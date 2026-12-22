@@ -1,4 +1,4 @@
-/** Verschlüsselte Lösungen. Im Projekt liegt nur Geheimtext; ohne Code vom Lösungsblatt ist er nicht lesbar.
+/** Verschlüsselte Lösungen. Im Projekt liegt nur Geheimtext; ohne Code von der Lehrkraft ist er nicht lesbar.
  *  Jede Aufgabe hat einen eigenen AES-256-Schlüssel. Er ist zweimal eingepackt: mit dem Code der Aufgabe und mit dem Code des Blatts. */
 export const RUNDEN = 2_000_000;
 export interface Paket { iv: string; ct: string }

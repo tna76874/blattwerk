@@ -42,7 +42,7 @@ Du änderst nur die Quellen. `dmake dev` erneuert den Katalog sofort, sonst `./d
 
 ## Lösungen mit Code
 
-Auf jedem Lösungsblatt stehen ein Code fürs ganze Blatt und ein Code je Aufgabe, zum Beispiel `K7XM-42R9`. Unter **Lösungen vergleichen** öffnet ein Code genau das, wofür er gilt.
+Zu jedem Blatt gibt es einen Code fürs ganze Blatt und einen je Aufgabe, zum Beispiel `K7XM-42R9`. Sie stehen nur auf dem Codeblatt der Lehrkraft, nicht auf den Lösungsblättern. Unter **Lösungen vergleichen** öffnet ein Code genau das, wofür er gilt.
 
 - **Echt verschlüsselt:** Jede Aufgabe liegt mit AES-256-GCM verschlüsselt in `loesungen/`. Ihr Schlüssel ist mit dem Code eingepackt (PBKDF2-SHA-256, 2 Millionen Runden). Im Repository steht kein Code und kein Klartext, auch GitHub kennt beides nicht. Deshalb braucht die Pipeline kein Secret.
 - **Echter Inhalt statt Bild:** Entschlüsselt werden Text, Formeln (KaTeX), Tabellen, Programme und Zeichnungen (SVG). Das passt sich jedem Bildschirm an und lässt sich vorlesen und kopieren.
