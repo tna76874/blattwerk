@@ -1,4 +1,4 @@
-import { h } from '../dom'; import { oeffne, saubererCode, type Inhalt, type Tresor } from '../tresor';
+import { h } from '../dom'; import { setzeFormeln } from '../md'; import { oeffne, saubererCode, type Inhalt, type Tresor } from '../tresor';
 /** Nummern der Blätter, zu denen es verschlüsselte Lösungen gibt. */
 const DA = import.meta.glob<string>('../../loesungen/*.json', { query: '?url', import: 'default' });
 /** „7-2.3“, „M7-3.1a“. Ein Übungsteil dahinter („7-2.3-1“) wird überlesen. */
@@ -6,12 +6,14 @@ export const liesBlatt = (s: string) => { const m = s.replace(/\s/g, '').replace
 export const gibtEs = (b: string) => `../../loesungen/${b}.json` in DA;
 export const blaetterZu = (nr: string) => [nr, nr + 'a', nr + 'b'].filter(gibtEs);
 const merke = { lies: (b: string): string[] => { try { return JSON.parse(sessionStorage.getItem('bw:codes:' + b) ?? '[]'); } catch { return []; } }, setze: (b: string, c: string[]) => { try { sessionStorage.setItem('bw:codes:' + b, JSON.stringify(c)); } catch { /* egal */ } } };
+/** Der Inhalt ist echt: Beim Entschlüsseln fällt jede Veränderung auf. */
+const ansicht = (o: Inhalt) => { const e = h('div', { class: 'blattlsg' }); e.innerHTML = o.html; return setzeFormeln(e); };
 /** Nach dem Schließen des Tabs muss der Code neu eingegeben werden. */
 export async function tresor(b: string): Promise<HTMLElement> {
   if (!crypto.subtle) throw new Error('Lösungen lassen sich nur über https oder localhost öffnen.');
   const t = await (await fetch(await DA[`../../loesungen/${b}.json`]())).json() as Tresor, offen = new Map<number, Inhalt>(), codes = merke.lies(b), wo = h('div'), info = h('p', { role: 'status', class: 'suchinfo' });
   const feld = h('input', { placeholder: 'XXXX-XXXX', 'aria-label': 'Code vom Lösungsblatt', autocomplete: 'off', autocapitalize: 'characters', spellcheck: 'false', maxlength: 12 }), knopf = h('button', { class: 'haupt' }, 'Öffnen');
-  const male = () => wo.replaceChildren(...t.aufgaben.map(a => { const o = offen.get(a.n); return h('details', { class: 'tresor' + (o ? ' offen' : '') }, h('summary', {}, h('b', {}, `Aufgabe ${a.n}`), h('span', {}, o ? 'offen' : 'verschlossen')), ...(o ? o.bilder.map((s, i) => h('img', { src: s, alt: i ? '' : o.text })) : [h('p', {}, 'Dafür brauchst du den Code dieser Aufgabe oder den Code fürs ganze Blatt.')])); }));
+  const male = () => wo.replaceChildren(...t.aufgaben.map(a => { const o = offen.get(a.n); return h('details', { class: 'tresor' + (o ? ' offen' : '') }, h('summary', {}, h('b', {}, `Aufgabe ${a.n}`), h('span', {}, o ? 'offen' : 'verschlossen')), ...(o ? [ansicht(o)] : [h('p', {}, 'Dafür brauchst du den Code dieser Aufgabe oder den Code fürs ganze Blatt.')])); }));
   const nimm = async (c: string) => { const r = await oeffne(t, c); r.forEach((v, k) => offen.set(k, v)); return [...r.keys()]; };
   for (const c of codes) await nimm(c); male();
   const form = h('form', { class: 'suche', onsubmit: async (e: Event) => {

@@ -11,6 +11,8 @@ const m = new Marked({ gfm: true, renderer: {
 import katex from 'katex'; import 'katex/dist/katex.min.css';
 /** Formeln zwischen $…$ */
 m.use({ extensions: [{ name: 'formel', level: 'inline', start: (t: string) => t.indexOf('$'), tokenizer(t: string) { const x = t.match(/^\$([^$\n]+)\$/); return x ? { type: 'formel', raw: x[0], text: x[1] } : undefined; }, renderer: t => katex.renderToString(String(t.text), { throwOnError: false, output: 'htmlAndMathml' }) }] });
+/** Formeln in fertigem HTML setzen (span.fm enthält LaTeX). */
+export function setzeFormeln(e: HTMLElement) { e.querySelectorAll<HTMLElement>('.fm').forEach(f => katex.render(f.textContent ?? '', f, { throwOnError: false, output: 'htmlAndMathml', displayMode: f.classList.contains('gross') })); return e; }
 export const md = (s: string) => m.parse(s, { async: false });
 export const mdZeile = (s: string) => m.parseInline(s, { async: false });
 export function mdEl(s: string, zeile = false) { const e = document.createElement(zeile ? 'span' : 'div'); e.className = 'md'; e.innerHTML = zeile ? mdZeile(s) : md(s); return e; }

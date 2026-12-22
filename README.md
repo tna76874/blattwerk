@@ -45,6 +45,7 @@ Du änderst nur die Quellen. `dmake dev` erneuert den Katalog sofort, sonst `./d
 Auf jedem Lösungsblatt stehen ein Code fürs ganze Blatt und ein Code je Aufgabe, zum Beispiel `K7XM-42R9`. Unter **Lösungen vergleichen** öffnet ein Code genau das, wofür er gilt.
 
 - **Echt verschlüsselt:** Jede Aufgabe liegt mit AES-256-GCM verschlüsselt in `loesungen/`. Ihr Schlüssel ist mit dem Code eingepackt (PBKDF2-SHA-256, 2 Millionen Runden). Im Repository steht kein Code und kein Klartext, auch GitHub kennt beides nicht. Deshalb braucht die Pipeline kein Secret.
+- **Echter Inhalt statt Bild:** Entschlüsselt werden Text, Formeln (KaTeX), Tabellen, Programme und Zeichnungen (SVG). Das passt sich jedem Bildschirm an und lässt sich vorlesen und kopieren.
 - **Grenze:** Die Codes sind kurz, damit man sie abtippen kann. Alle durchzuprobieren dauert mit einer sehr schnellen Grafikkarte Wochen. Für Hausaufgaben reicht das, für Prüfungen nicht.
 - **Weitergabe:** Wer einen Code hat, kann ihn weitersagen. Zurücknehmen lässt er sich nicht.
 - **Erzeugen:** `BLATTWERK_SCHLUESSEL=… node werkzeuge/tresor.mjs auftrag.json`, nur auf dem Rechner der Lehrkraft. Das Format steht oben in der Datei.
