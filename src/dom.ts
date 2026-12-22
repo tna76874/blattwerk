@@ -9,5 +9,5 @@ export const speicher = {
   lies<T>(k: string, sonst: T): T { try { const s = localStorage.getItem('iw:' + k); return s ? JSON.parse(s) as T : sonst; } catch { return sonst; } },
   setze(k: string, w: unknown) { try { localStorage.setItem('iw:' + k, JSON.stringify(w)); } catch { /* privat oder voll */ } }, weg(k: string) { try { localStorage.removeItem('iw:' + k); } catch { /* egal */ } },
 };
-export function lade(name: string, inhalt: string, art = 'text/plain') { const u = URL.createObjectURL(new Blob([inhalt], { type: art + ';charset=utf-8' })), a = h('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
+export function lade(name: string, inhalt: string | Uint8Array<ArrayBuffer>, art = 'text/plain') { const u = URL.createObjectURL(new Blob([inhalt], { type: art + ';charset=utf-8' })), a = h('a', { href: u, download: name }); document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 2000); }
 export const dateiname = (s: string) => s.normalize('NFC').replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').replace(/[^\w-]+/g, '_').replace(/^_|_$/g, '') || 'datei';

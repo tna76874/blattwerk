@@ -31,4 +31,4 @@ const quellen = (): Plugin => ({
     s.watcher.add(q); s.watcher.on('all', (_, f) => { if (f.startsWith(q) && f.endsWith('.md')) { clearTimeout(uhr); uhr = setTimeout(() => void baue(), 150); } }); return () => { void baue(); };
   },
 });
-export default defineConfig({ base: './', plugins: [beilagen(), koepfe(), quellen()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });
+export default defineConfig({ base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });
