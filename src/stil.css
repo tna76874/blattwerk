@@ -52,12 +52,9 @@ button,.knopf{font:inherit;font-weight:700;min-height:2.75rem;padding:.45rem 1.0
 .raster{cursor:pointer;touch-action:manipulation}
 
 .marke{display:flex;align-items:center;gap:.3rem;font-size:1.45rem;line-height:1;background:#fff;color:var(--dk);border-radius:14px;padding:.15rem .8rem .15rem .35rem}.marke b{color:#24803f}.marke .robo{display:block;width:2.6rem;position:relative}
-/* Papierstapel hinter der Figur: drei Blätter, die sich beim Draufzeigen auffächern */
-.stapel{position:relative;display:block;margin:0 .5rem 0 .3rem}.stapel i{position:absolute;left:.56rem;top:.5rem;width:1.38rem;height:1.8rem;border:2px solid var(--dk);border-radius:4px;background:linear-gradient(var(--blatt) 0 .4rem,#fff .4rem);transform-origin:50% 115%;transition:transform .35s cubic-bezier(.3,1.6,.5,1)}
-.stapel .mathe{--blatt:#1f5fc4;transform:translate(-3px,1px) rotate(-7deg)}.stapel .informatik{--blatt:#0a7461;transform:translate(-5px,2px) rotate(-13deg)}.stapel .physik{--blatt:#b8440c;transform:translate(-7px,3px) rotate(-19deg)}
-.marke:is(:hover,:focus-visible,:active) .mathe{transform:translate(-7px,-3px) rotate(-30deg)}.marke:is(:hover,:focus-visible,:active) .informatik{transform:translate(-2px,-9px) rotate(-8deg)}.marke:is(:hover,:focus-visible,:active) .physik{transform:translate(6px,-8px) rotate(14deg)}
-.marke .robo{transition:transform .35s cubic-bezier(.3,1.6,.5,1)}.marke:is(:hover,:focus-visible,:active) .robo{transform:translateY(2px) rotate(-3deg)}
-@media (prefers-reduced-motion:reduce){.stapel i,.marke .robo{transition:none}}
+/* Beim Draufzeigen winkt die Figur mit dem Stift */
+.marke .robo svg{overflow:visible}.marke .arm{transform-box:view-box;transform-origin:104px 80px}
+@media(prefers-reduced-motion:no-preference){.marke:is(:hover,:focus-visible,:active) .arm{animation:winken .5s 3 ease-in-out}@keyframes winken{25%{transform:rotate(-20deg)}75%{transform:rotate(16deg)}}}
 .held .robo{width:clamp(150px,30vw,330px);margin-top:.8rem}.held .robo,.geschafft .robo{background:#e2f3e6;border-radius:26px;padding:.6rem}
 /* Lösungen mit Code */
 .suche .suchinfo:not(.held *){color:var(--dk);font-weight:700}
@@ -111,3 +108,4 @@ button,.knopf{font:inherit;font-weight:700;min-height:2.75rem;padding:.45rem 1.0
 .tfenster .konsole{min-height:0;max-height:none;border-radius:0}
 .voll .ansicht .inhalt{height:max(18rem,calc(100vh - 13rem))}
 @media(min-width:1001px){.voll .arbeitsflaeche{grid-template-columns:minmax(230px,5fr) minmax(0,9fr)}}
+.tfenster[hidden]{display:none}.nano{display:flex;flex-direction:column;background:#14283c;color:#e8f0f7;border-radius:9px;height:22rem;overflow:hidden;font:.98rem/1.5 ui-monospace,monospace}.voll .nano{height:max(22rem,48vh)}.nkopf{display:flex;gap:1rem;justify-content:space-between;background:#e8f0f7;color:#14283c;padding:.2rem .8rem;overflow-wrap:anywhere}.nkopf span:last-child{min-width:5rem;text-align:right}.nano textarea{flex:1;min-height:0;width:100%;margin:0;border:0;border-radius:0;outline:0;resize:none;background:transparent;color:inherit;font:inherit;padding:.5rem .8rem;tab-size:4;white-space:pre;overflow:auto}.nano textarea::selection{background:#ffd76a;color:#14283c}.ninfo{min-height:1.5rem;text-align:center;color:#ffd76a}.nfrage{display:flex;gap:.6rem;align-items:center;margin:0;padding:.2rem .8rem;background:#24435f;color:#fff}.nfrage[hidden]{display:none}.nfrage input{flex:1;min-width:0;background:#fff;color:#14283c;font:inherit;border:0;border-radius:5px;padding:.15rem .5rem}.ntasten{display:flex;flex-wrap:wrap;gap:.2rem .3rem;padding:.35rem .5rem}.ntasten button{background:transparent;border:0;box-shadow:none;color:#e8f0f7;font:.86rem/1.3 ui-monospace,monospace;padding:.3rem .45rem;border-radius:5px;min-height:0}.ntasten button:hover,.ntasten button:focus-visible{background:#24435f}.ntasten b{background:#e8f0f7;color:#14283c;border-radius:4px;padding:0 .3rem;font-weight:600}

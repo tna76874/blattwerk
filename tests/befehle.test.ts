@@ -1,0 +1,10 @@
+import { describe, expect, it } from 'vitest'; import { bc, faktoren, hexdump, kalender, manNamen, manSeite, xxd, zusatz } from '../src/notizbuch/befehle';
+const B = (t: string) => new TextEncoder().encode(t);
+describe('zusätzliche Befehle', () => {
+  it.each([['2^100', '1267650600228229401496703205376'], ['2+3*4', '14'], ['(2+3)*4', '20'], ['10/3', '3'], ['scale=3; 10/3', '3.333'], ['-7/2', '-3'], ['17%5', '2'], ['-17%5', '-2'], ['scale=5; sqrt(2)', '1.41421'], ['a=5; a*a', '25'], ['1.5*1.5', '2.2'], ['scale=2; 1.5*1.5', '2.25'], ['2^3^2', '512'], ['scale=2; 1/4', '.25'], ['3>2', '1'], ['0.1+0.2', '.3'], ['5-5', '0'], ['sqrt(144)', '12'], ['scale=4; 2^-2', '.2500']])('bc: %s', (e, a) => { const r = bc(e); expect(r.fehler).toBe(''); expect(r.aus.trim()).toBe(a); });
+  it('bc meldet Fehler', () => { for (const e of ['1/0', '2+', '(2', '3 $ 4', '2^99999', 'sqrt(-1)']) expect(bc(e).fehler, e).toMatch(/^bc: /); });
+  it('Kalender', () => { expect(kalender(12, 2026)[2]).toBe('    1  2  3  4  5  6'); expect(kalender(2, 2028).at(-1)).toBe('28 29'); expect(kalender(2, 2027)[2]).toBe(' 1  2  3  4  5  6  7'); });
+  it('Primfaktoren', () => { expect(faktoren(360n)).toEqual([2n, 2n, 2n, 3n, 3n, 5n]); expect(faktoren(97n)).toEqual([97n]); expect(faktoren(1n)).toEqual([]); });
+  it('Bytes', () => { expect(xxd(B('Hi'), true)).toMatch(/^00000000: 01001000 01101001 +Hi\n$/); expect(xxd(B('Hallo\n'))).toMatch(/^00000000: 4861 6c6c 6f0a +Hallo\.\n$/); expect(hexdump(B('Hi'))).toMatch(/^00000000  48 69 +\|Hi\|\n00000002\n$/); });
+  it('man und Fehler', async () => { for (const n of manNamen) expect(manSeite(n)).toContain('Beispiele'); const z = zusatz(async () => undefined), c = { cwd: '/', fs: {} as never, stdin: '' }; expect((await z.shuf(['-i', '1-6'], c)).stdout.trim().split('\n').sort()).toEqual(['1', '2', '3', '4', '5', '6']); expect((await z.shuf(['-i', '1-6', '-n', '1'], c)).stdout).toMatch(/^[1-6]\n$/); expect((await z.vim([], c)).stderr).toContain('nano'); expect((await z.cal(['13', '2027'], c)).exitCode).toBe(1); });
+});

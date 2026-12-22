@@ -88,7 +88,7 @@ Eingaben bleiben im Browser. Nur das Notizbuch lädt Zusatzpakete wie `matplotli
 
 Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT) und die Schrift Atkinson Hyperlegible (OFL).
 
-- Notizbuch und Terminal teilen sich eine Dateiablage (`src/notizbuch/ablage.ts`), sie liegt nur im Browser. Das Terminal nutzt [just-bash](https://github.com/vercel-labs/just-bash) (Apache-2.0), ohne Netzzugriff.
+- Notizbuch und Terminal teilen sich eine Dateiablage (`src/notizbuch/ablage.ts`), sie liegt nur im Browser. Das Terminal nutzt [just-bash](https://github.com/vercel-labs/just-bash) (Apache-2.0), ohne Netzzugriff. Weitere Befehle (`bc`, `cal`, `shuf`, `factor`, `xxd`, `man` …) stehen in `src/notizbuch/befehle.ts`, der Editor `nano` in `src/notizbuch/nano.ts`.
 
 ## Mehr üben
 
