@@ -1,6 +1,8 @@
 import { h, speicher } from '../dom'; import { mdEl } from '../md'; import { Umgebung, zeigeCode } from '../umgebung/umgebung'; import { erwarteteAusgabe, LUECKE, pruefe, punkteVon } from './pruefen'; import { labor } from '../labor'; import { felderVon, fassungen } from './rechnen'; import { Koord } from '../mathe/koord'; import { term } from '../mathe/term'; import { robo } from '../bilder';
 import type { Antwort, Ergebnis, Lektion, Programm, Uebung } from './typen';
 
+/** Zeilen mit Formeln setzen, Programmzeilen unverändert lassen. */
+const zeileEl = (z: string) => /\$[^$]+\$/.test(z) ? mdEl(z, true) : z;
 export interface Rahmen { schluessel: string; test?: boolean; vorschau?: boolean; kennung?: string; nur?: number[]; fertig?: () => Node | null; /** Lösung sofort anbieten, mit Lösungsweg (Mehr üben) */ sofort?: boolean; weg?: () => Node; geloest?: () => void; stand?: (nr: number, a: Antwort, e?: Ergebnis) => void }
 const mische = <T>(a: T[], saat: string) => { let s = [...saat].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7); const r = [...a]; for (let i = r.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = (s >>> 8) % (i + 1);[r[i], r[j]] = [r[j], r[i]]; } return r; };
 
@@ -29,8 +31,8 @@ function feld(u: Uebung, saat: string, melde: () => void, test: boolean): Feld {
       return { el: h('div', { class: 'zuordnen' }, ...u.paare.map((p, i) => h('div', {}, mdEl(p[0], true), s[i]))), antwort: () => s.map(x => x.value), setze: a => s.forEach((x, i) => { x.value = ((a ?? []) as string[])[i] ?? ''; }), markiere: marke(s), loesung: () => h('ul', {}, ...u.paare.map(p => h('li', {}, mdEl(p[0], true), ' → ' + p[1]))) };
     }
     case 'reihenfolge': {
-      let l = u.gemischt ? [...u.zeilen] : mische(u.zeilen, saat); if (!u.gemischt && l.every((z, i) => z === u.zeilen[i])) l.reverse(); const el = h('ol', { class: 'reihe' }), male = () => el.replaceChildren(...l.map((z, i) => { const b = (t: string, d: number) => h('button', { type: 'button', class: 'klein', 'aria-label': t === '▲' ? 'nach oben' : 'nach unten', disabled: i + d < 0 || i + d >= l.length, onclick: () => { [l[i], l[i + d]] = [l[i + d], l[i]]; male(); melde(); } }, t); return h('li', {}, h('span', {}, z), b('▲', -1), b('▼', 1)); })); male();
-      return { el, antwort: () => [...l], setze: a => { if (Array.isArray(a) && a.length === l.length) { l = a as string[]; male(); } }, loesung: () => h('ol', {}, ...u.zeilen.map(z => h('li', {}, z))) };
+      let l = u.gemischt ? [...u.zeilen] : mische(u.zeilen, saat); if (!u.gemischt && l.every((z, i) => z === u.zeilen[i])) l.reverse(); const el = h('ol', { class: 'reihe' }), male = () => el.replaceChildren(...l.map((z, i) => { const b = (t: string, d: number) => h('button', { type: 'button', class: 'klein', 'aria-label': t === '▲' ? 'nach oben' : 'nach unten', disabled: i + d < 0 || i + d >= l.length, onclick: () => { [l[i], l[i + d]] = [l[i + d], l[i]]; male(); melde(); } }, t); return h('li', {}, h('span', {}, zeileEl(z)), b('▲', -1), b('▼', 1)); })); male();
+      return { el, antwort: () => [...l], setze: a => { if (Array.isArray(a) && a.length === l.length) { l = a as string[]; male(); } }, loesung: () => h('ol', {}, ...u.zeilen.map(z => h('li', {}, zeileEl(z)))) };
     }
     case 'offen': { const t = h('textarea', { rows: String(u.zeilen ?? 4), oninput: melde, 'aria-label': 'Antwort' }); return { el: t, antwort: () => t.value, setze: a => { t.value = String(a ?? ''); }, loesung: () => u.muster ? mdEl(u.muster) : null }; }
     case 'rechnen': {
