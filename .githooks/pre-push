@@ -1,0 +1,4 @@
+#!/bin/sh
+# Das Repo ist öffentlich: keine Blätter, Lehrkraftfassungen, Codes oder Schlüssel hochladen.
+git ls-files | grep -E '\.(pdf|docx)$|_Lehrkraft|codes\.tex|schluessel$' || exit 0
+echo "Abbruch: Diese Dateien gehören nicht ins öffentliche Repo." >&2; exit 1

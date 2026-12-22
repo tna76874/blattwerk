@@ -1,0 +1,7 @@
+import winkt from './logo/figur_winkt.svg?raw'; import duo from './logo/duo.svg?raw'; import froh from './logo/figur_froh.svg?raw'; import { h } from './dom'; import { FAECHER } from './faecher';
+const svg = (box: string, inhalt: string, klasse: string) => { const e = h('span', { class: klasse, 'aria-hidden': 'true' }); e.innerHTML = `<svg viewBox="${box}">${inhalt}</svg>`; return e; };
+export const symbol = (id: string) => svg('0 0 48 48', FAECHER.find(f => f.id === id)?.symbol ?? '', 'symbol');
+/** Die Figur von Blattwerk (gezeichnet in werkzeuge/blattwerk/zeichnen.py). */
+export const robo = (g: 'ruhig' | 'froh' | 'duo' = 'ruhig') => { const e = h('span', { class: 'robo', 'aria-hidden': 'true' }); e.innerHTML = { ruhig: winkt, froh, duo }[g]; return e; };
+const Z: Record<string, string> = { start: '<path d="M8 22L24 8l16 14v18H29V29H19v11H8z"/>', katalog: '<rect x="8" y="8" width="14" height="14" rx="3"/><rect x="26" y="8" width="14" height="14" rx="3"/><rect x="8" y="26" width="14" height="14" rx="3"/><rect x="26" y="26" width="14" height="14" rx="3"/>', labor: '<path d="M18 7h12M20 7v13L9 38a3 3 0 0 0 3 4h24a3 3 0 0 0 3-4L28 20V7M14 31h20"/>', code: '<path d="M16 13L5 24l11 11M32 13l11 11-11 11M27 9l-6 30"/>', stern: '<path d="M24 6l5.4 11.4 12.6 1.7-9.2 8.7 2.3 12.4L24 34.1l-11.1 6.1 2.3-12.4L6 19.1l12.6-1.7z"/>', oeffnen: '<path d="M6 38V11h13l4 5h19v22zM24 34V22m-6 5l6-6 6 6"/>' };
+export const zeichen = (n: string) => svg('0 0 48 48', Z[n] ?? '', 'symbol');

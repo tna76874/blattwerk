@@ -1,0 +1,12 @@
+node_modules/
+dist/
+.npm/
+*.log
+# Niemals veröffentlichen: Lehrkraftfassungen, Blätter, Abgaben
+blattwerk-inhalt/
+.blattwerk-schluessel*
+codes.tex
+*_Lehrkraft.md
+Abgabe_*.json
+*.pdf
+*.docx

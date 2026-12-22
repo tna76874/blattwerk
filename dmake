@@ -1,0 +1,23 @@
+#!/bin/sh
+# dmake = make im Container (Docker oder Podman). Beispiel: ./dmake dev
+set -eu
+cd "$(dirname "$0")"
+IMAGE="${IMAGE:-docker.io/library/node:22-bookworm-slim}"
+NAME=informatik-werkstatt-make
+# Lehrkraftfassungen mit Lösungen liegen außerhalb des Projekts.
+Q="${QUELLEN:-../blattwerk-inhalt/katalog}"
+if [ -n "${ENGINE:-}" ]; then :; elif command -v docker >/dev/null 2>&1; then ENGINE=docker; elif command -v podman >/dev/null 2>&1; then ENGINE=podman; else echo "dmake braucht Docker oder Podman." >&2; exit 1; fi
+# Das Node-Bild enthält kein make, deshalb einmal ein kleines eigenes Bild bauen.
+"$ENGINE" image inspect "$NAME" >/dev/null 2>&1 || printf 'FROM %s\nRUN apt-get update && apt-get install -y --no-install-recommends make && rm -rf /var/lib/apt/lists/*\n' "$IMAGE" | "$ENGINE" build -t "$NAME" -
+PORT="${PORT:-5173}"; server=""; extra=""
+for a in "$@"; do case "$a" in PORT=*) PORT="${a#PORT=}" ;; dev|vorschau) server=ja ;; esac; done
+[ -z "$server" ] || extra="-p 127.0.0.1:$PORT:$PORT"
+[ ! -t 0 ] || extra="$extra -it"
+# Dateien sollen dir gehören, nicht root.
+if "$ENGINE" --version 2>/dev/null | grep -qi podman; then nutzer="--userns=keep-id"; else nutzer="--user $(id -u):$(id -g)"; fi
+# Eigene Pakete für den Container: unabhängig davon, wer node_modules im Projektordner angelegt hat.
+cache="${XDG_CACHE_HOME:-$HOME/.cache}/informatik-werkstatt/node_modules"; mkdir -p "$cache"
+if [ -d "$Q" ]; then Q="$(cd "$Q" && pwd)"; else Q=""; fi
+[ -z "$Q" ] || set -- "$@" QUELLEN=/quellen
+# shellcheck disable=SC2086
+exec "$ENGINE" run --rm --init $extra $nutzer -e HOME=/tmp -e "PORT=$PORT" -v "$PWD:/app:z" -v "$cache:/app/node_modules:z" ${Q:+-v "$Q:/quellen:z"} -w /app "$NAME" make "$@"

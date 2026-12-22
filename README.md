@@ -1,0 +1,92 @@
+<img src="src/logo/logo.svg" alt="Blattwerk" width="320">
+
+# Blattwerk
+
+**https://s.hilberg.eu**
+
+Digitale Begleitung für den Unterricht in Mathe, Informatik und Physik. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
+
+- **Katalog:** alle Übungen und Labore durchsuchen, sammeln und als Link teilen. Jede hat eine eigene Nummer, zum Beispiel `M7-3.2-2`.
+- **Labore:** 15 für Mathe und Physik, 18 für Informatik. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft.
+- **Rechnen mit wechselnden Zahlen, Zeichnen im Koordinatensystem**, Auswahl, Lücken, Zuordnen und mehr.
+- **Programmieren** mit Blöcken, Python und Struktogramm nebeneinander, dazu ein Python-Notizbuch (`.ipynb`).
+- **Eigenes Material und Tests** im Browser schreiben, über Moodle verteilen, auswerten.
+
+Alles läuft im Browser, ohne Anmeldung und ohne eigenen Server.
+
+## Lokal starten
+
+Du brauchst nur Docker oder Podman:
+
+```sh
+./dmake dev        # http://localhost:5173, lädt bei jeder Änderung neu
+./dmake test       # Typen, Musterlösungen und Katalog prüfen
+./dmake bau        # fertige Website in dist/
+./dmake vorschau   # fertige Website ansehen
+```
+
+Beenden mit Strg + C, anderer Port mit `PORT=8080`. Mit Node ab Version 22 geht dasselbe mit `make`.
+
+## Was öffentlich ist und was nicht
+
+| Ordner | Inhalt | auf GitHub |
+|---|---|---|
+| `../blattwerk-inhalt/katalog/` | deine Lehrkraftfassungen **mit Lösungen** | **nein**, liegt außerhalb |
+| `katalog/` | daraus erzeugt, **ohne Lösungen** | ja |
+| `loesungen/` | Aufgaben mit Lösungen der Arbeitsblätter, **verschlüsselt** | ja |
+| Arbeitsblätter, Lösungsblätter, Schlüssel | bleiben in einem privaten Repo oder auf deinem Rechner | nein |
+
+Du änderst nur die Quellen. `dmake dev` erneuert den Katalog sofort, sonst `./dmake katalog`. Ein anderer Ordner geht mit `QUELLEN=/pfad ./dmake dev`.
+
+**So prüft sich eine Übung ohne Lösung:** Der Katalog enthält Prüfwerte (Hashes). Erklärungen sind verschlüsselt und werden erst mit der richtigen Antwort lesbar. Das verhindert Nachschlagen, aber kein gezieltes Durchprobieren. Bei „Gib die Ausgabe an“ ergibt sich die Lösung immer aus dem gezeigten Programm. `make test` bricht ab, wenn eine Lösung im Klartext in den Katalog gerät.
+
+## Lösungen mit Code
+
+Auf jedem Lösungsblatt stehen ein Code fürs ganze Blatt und ein Code je Aufgabe, zum Beispiel `K7XM-42R9`. Unter **Lösungen vergleichen** öffnet ein Code genau das, wofür er gilt.
+
+- **Echt verschlüsselt:** Jede Aufgabe liegt mit AES-256-GCM verschlüsselt in `loesungen/`. Ihr Schlüssel ist mit dem Code eingepackt (PBKDF2-SHA-256, 2 Millionen Runden). Im Repository steht kein Code und kein Klartext, auch GitHub kennt beides nicht. Deshalb braucht die Pipeline kein Secret.
+- **Grenze:** Die Codes sind kurz, damit man sie abtippen kann. Alle durchzuprobieren dauert mit einer sehr schnellen Grafikkarte Wochen. Für Hausaufgaben reicht das, für Prüfungen nicht.
+- **Weitergabe:** Wer einen Code hat, kann ihn weitersagen. Zurücknehmen lässt er sich nicht.
+- **Erzeugen:** `BLATTWERK_SCHLUESSEL=… node werkzeuge/tresor.mjs auftrag.json`, nur auf dem Rechner der Lehrkraft. Das Format steht oben in der Datei.
+
+## Neue Lektion, neues Fach
+
+```sh
+./dmake neu F=mathe K=8 NR=1.1 T=Terme
+```
+
+Das legt `../blattwerk-inhalt/katalog/mathe/8/1.1.md` an. Das Format steht in [docs/MATERIAL.md](docs/MATERIAL.md).
+
+- **Fach:** ein Eintrag in `src/faecher.ts` und eine Farbe in `src/stil.css`.
+- **Labor:** eine Funktion in `src/labor/` und eine Zeile in `src/labor/liste.ts`.
+- **Befehl beim Programmieren:** `src/umgebung/befehle.ts`.
+- **Übungstyp:** `typen.ts`, `lektion.ts`, `pruefen.ts` und `anzeige.ts` in `src/uebungen/`.
+- **Name der Plattform:** `src/marke.ts`, dazu der Titel in `index.html`.
+
+## Tests mit Moodle
+
+1. Unter **Für Lehrkräfte → Material und Tests erstellen** schreiben, `modus: test` setzen.
+2. **Schülerfassung speichern** und in Moodle einstellen. Die Lehrkraftfassung behältst du.
+3. Die Lernenden geben ihre Abgabedatei in Moodle ab.
+4. Unter **Tests auswerten** Lehrkraftfassung und Abgaben laden.
+
+Eine Website ohne Server kann andere Fenster oder veränderte Dateien nicht verhindern. Benotete Tests brauchen Aufsicht oder einen abgesicherten Browser. Lade Tests nie in dieses Repository.
+
+## Veröffentlichen auf GitHub Pages
+
+- Jeder Push auf `main` prüft alles und veröffentlicht die Seite (`.github/workflows/seite.yml`). Pull Requests werden nur geprüft.
+- Einmalig: *Settings → Pages*, Quelle *GitHub Actions*, Domain `s.hilberg.eu`, *Enforce HTTPS*. Ohne HTTPS lassen sich Lösungen nicht öffnen.
+
+## Datenschutz
+
+Eingaben bleiben im Browser. Nur das Notizbuch lädt Zusatzpakete wie `matplotlib` von jsDelivr, und zwar erst, wenn ein Programm sie importiert.
+
+## Lizenz
+
+[CC BY-NC-SA 4.0](LICENSE): Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk, s.hilberg.eu“.
+
+Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT) und die Schrift Atkinson Hyperlegible (OFL).
+
+## Mehr üben
+
+Zu jeder Nummer gibt es unter `#/ueben/<Nummer>` immer neue Zusatzaufgaben in drei Stufen, mit offener Lösung und Lösungsweg. Die Vorlagen stehen in `training/`, die Schreibweise in `docs/UEBEN.md`.

@@ -1,0 +1,34 @@
+import { defineConfig, type Plugin } from 'vite';
+import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { load } from 'js-yaml';
+import { join, resolve } from 'node:path';
+// @ts-expect-error reines JavaScript, damit es auch ohne Vite läuft
+import { baueKatalog } from './werkzeuge/katalog.mjs';
+/** Stellt Dateien aus node_modules (Pyodide, Blockly-Symbole) unter festen Adressen bereit: ohne fremde Server. */
+const ORDNER: Record<string, { von: string; nur?: RegExp }> = { pyodide: { von: 'node_modules/pyodide', nur: /^(pyodide\.mjs|pyodide\.asm\.(mjs|js|wasm)|python_stdlib\.zip|pyodide-lock\.json)$/ }, blockly: { von: 'node_modules/blockly/media' } };
+const ART: Record<string, string> = { mjs: 'text/javascript', js: 'text/javascript', wasm: 'application/wasm', json: 'application/json', zip: 'application/zip', svg: 'image/svg+xml', png: 'image/png' };
+function beilagen(): Plugin {
+  return {
+    name: 'beilagen',
+    configureServer(s) { s.middlewares.use((q, r, weiter) => { const m = (q.url ?? '').split('?')[0].match(/\/(pyodide|blockly)\/([\w.-]+)$/), f = m && join(ORDNER[m[1]].von, m[2]); if (!f || !existsSync(f) || !statSync(f).isFile()) return weiter(); r.setHeader('Content-Type', ART[f.split('.').pop()!] ?? 'application/octet-stream'); createReadStream(f).pipe(r); }); },
+    generateBundle() { for (const [ziel, o] of Object.entries(ORDNER)) for (const n of readdirSync(o.von)) if (!o.nur || o.nur.test(n)) this.emitFile({ type: 'asset', fileName: `${ziel}/${n}`, source: readFileSync(join(o.von, n)) }); },
+  };
+}
+/** ?kopf liefert nur den Kopf einer Lektion, ?eintraege die Kurzfassung ihrer Übungen für den Katalog: So bleibt die Startseite klein. */
+const koepfe = (): Plugin => ({
+  name: 'koepfe', enforce: 'pre', load(id) {
+    const a = id.match(/\.md\?(kopf|eintraege)$/)?.[1]; if (!a) return null; const f = id.slice(0, id.lastIndexOf('?')), t = readFileSync(f, 'utf8'); this.addWatchFile(f);
+    const u = [...t.matchAll(/^```uebung[ \t]*\n([\s\S]*?)\n```[ \t]*$/gm)].map(m => load(m[1]) as Record<string, never>);
+    const wert = a === 'kopf' ? { ...load(t.match(/^---\n([\s\S]*?)\n---/)![1]) as object, nummern: u.flatMap((x, i) => x.typ === 'labor' ? [] : [i]) } : u.map(x => ({ typ: x.typ, titel: x.titel, name: x.name, stufe: x.stufe, blatt: x.blatt, text: String(x.text || (x.varianten as { t: string }[] | undefined)?.[0]?.t || (x.aussagen as { a: string }[] | undefined)?.map(a => a.a).join(' ') || x.inhalt || '').replace(/\[\[\]\]/g, '…').slice(0, 160) }));
+    return { code: 'export default ' + JSON.stringify(wert), moduleType: 'js' };
+  },
+});
+/** Entwicklungsserver: Änderungen an den Lehrkraftfassungen landen sofort im Katalog. */
+const quellen = (): Plugin => ({
+  name: 'quellen', apply: 'serve', async configureServer(s) {
+    const q = resolve(process.env.QUELLEN ?? '../blattwerk-inhalt/katalog'); if (process.env.VITEST || !existsSync(q)) return; let uhr: ReturnType<typeof setTimeout>;
+    const baue = async () => { try { const r = baueKatalog(q, 'katalog', await s.ssrLoadModule('/src/uebungen/lektion.ts')); if (r.geaendert) s.config.logger.info(`Katalog: ${r.geaendert} Lektionen neu`); r.fehler.forEach((f: string) => s.config.logger.error(f)); } catch (e) { s.config.logger.error(String(e)); } };
+    s.watcher.add(q); s.watcher.on('all', (_, f) => { if (f.startsWith(q) && f.endsWith('.md')) { clearTimeout(uhr); uhr = setTimeout(() => void baue(), 150); } }); return () => { void baue(); };
+  },
+});
+export default defineConfig({ base: './', plugins: [beilagen(), koepfe(), quellen()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });
