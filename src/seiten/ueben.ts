@@ -1,4 +1,4 @@
-import { h, speicher } from '../dom'; import { mdEl } from '../md'; import { zeigeLektion } from '../uebungen/anzeige'; import { FAECHER, fach, liesNummer, nummer } from '../faecher'; import { liesHeft, mische, ziehe, type Heft, type Vorlage } from '../ueben/ziehen'; import { robo } from '../bilder'; import type { Eintrag } from '../main';
+import { h, speicher } from '../dom'; import { mdEl } from '../md'; import { zeigeLektion } from '../uebungen/anzeige'; import { FAECHER, fach, liesNummer, nummer } from '../faecher'; import { liesHeft, mische, type Heft, type Vorlage } from '../ueben/ziehen'; import { zieheSicher } from '../ueben/pruefer'; import { robo } from '../bilder'; import type { Eintrag } from '../main';
 const HEFTE = import.meta.glob<string>('../../training/*/*.yaml', { query: '?raw', import: 'default' });
 const STUFEN = [[1, 'Einstieg'], [2, 'Training'], [3, 'Knobelei']] as const;
 const pfad = (f: string, k: string) => `../../training/${f}/${k}.yaml`;
@@ -17,7 +17,7 @@ function runde(vorlagen: Vorlage[], schl: string): HTMLElement {
   const biete = (n: number, satz: string) => { const x = da.find(y => y[0] === n); if (x) hinweis.replaceChildren(h('div', { class: 'meldung gut angebot' }, h('span', {}, satz), h('button', { type: 'button', onclick: () => stufe(n) }, sterne(n), ' ' + x[1]))); };
   function neu() {
     if (!stapel.length) { stapel = mische(vorlagen.filter(v => v.s === s), Math.random); if (stapel.length > 1 && stapel[stapel.length - 1] === letzte) stapel.reverse(); }
-    const g = ziehe(letzte = stapel.pop()!); let gewertet = false; hinweis.replaceChildren(); male();
+    const g = zieheSicher(letzte = stapel.pop()!); let gewertet = false; hinweis.replaceChildren(); male();
     const werte = (ok: boolean) => { if (gewertet) return; gewertet = true; if (ok) { stand[s] = (stand[s] ?? 0) + 1; speicher.setze('ueb:' + schl, stand); serie++; daneben = 0; if (serie >= 3) biete(s + 1, serie === 3 ? 'Drei in Folge! Trau dich an die nächste Stufe.' : 'Das sitzt. Die nächste Stufe wartet.'); } else { serie = 0; if (++daneben >= 2) biete(s - 1, 'Ganz schön knifflig? Übe erst noch eine Stufe leichter.'); } male(); };
     const z = zeigeLektion({ kopf: { titel: '' }, teile: [{ art: 'uebung', nr: 0, u: g.u }] }, { schluessel: 'ueb', vorschau: true, sofort: true, nur: [0], weg: g.weg ? () => mdEl(g.weg!) : undefined, geloest: () => werte(false), stand: (_n, _a, e) => { if (!e) return; if (e.ok) { werte(true); weiter.classList.add('haupt'); } else werte(false); } });
     const weiter = h('button', { type: 'button', class: 'weiter', onclick: () => { neu(); wo.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 'Nächste Aufgabe →'); wo.replaceChildren(z.el, h('div', { class: 'leiste' }, weiter));

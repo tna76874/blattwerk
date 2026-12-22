@@ -2,7 +2,7 @@
 
 Zu jeder Nummer gibt es unter `#/ueben/<Nummer>` immer neue Aufgaben in drei Stufen. Sie sind zusätzlich zu den Arbeitsblättern. Ihre Lösungen stehen offen in diesem Projekt, gehören also nicht in Tests.
 
-Die Vorlagen liegen in `training/<fach>/<klasse>.yaml`, nach Nummern geordnet. Eine neue Vorlage ist eine neue Zeile. `npx vitest run tests/ueben.test.ts` würfelt jede 30-mal aus und prüft sie.
+Die Vorlagen liegen in `training/<fach>/<klasse>.yaml`, nach Nummern geordnet. Eine neue Vorlage ist eine neue Zeile. Danach `make generator NUR=mathe/8` aufrufen.
 
 | Angabe | Bedeutung |
 |---|---|
@@ -21,3 +21,21 @@ Die Vorlagen liegen in `training/<fach>/<klasse>.yaml`, nach Nummern geordnet. E
 | `extra` | weitere Angaben des Übungstyps, zum Beispiel `{muss: [for]}` |
 
 In Texten: `{a}` Zahl, `{a:+}` mit Rechenzeichen, `{a:k}` mit Klammer bei negativen Zahlen, `{=a*2}` ausgerechnet, `{a:b}` als Bitfolge, `{a:z}` als ASCII-Zeichen, `{a:x}` ohne Tausenderpunkt.
+
+## Zufallsgenerator und Prüfung
+
+Der Generator würfelt Zahlen aus `zahlen`, rechnet die Lösung mit denselben Zahlen aus und füllt Text, Tipp und Lösungsweg. Er läuft als normales TypeScript im Browser, WebAssembly ist dafür nicht nötig. Geprüft wird dreimal (`src/ueben/pruefer.ts`):
+
+1. **Beim Schreiben:** `make generator` zieht jede Vorlage 1000-mal. Fehler (✗) müssen behoben werden, Hinweise (?) sind zum Nachsehen.
+2. **Vor jeder Veröffentlichung:** `make test` zieht jede Vorlage 40-mal. Bei einem Fehler geht die Website nicht online.
+3. **Beim Üben:** Jede gezogene Aufgabe wird kurz geprüft, bevor sie erscheint. Eine fehlerhafte wird verworfen und neu gezogen.
+
+| Regel | Fehler, wenn … |
+|---|---|
+| Text | ein Platzhalter offen bleibt, eine Formel nicht darstellbar ist oder zwei Vorzeichen aufeinandertreffen |
+| Lösung | sie keine endliche Zahl ist oder die richtige Antwort abgelehnt wird |
+| Runden | die wie verlangt gerundete Antwort abgelehnt wird oder eine Angabe zum Runden fehlt |
+| Toleranz | eine um 20 % falsche Antwort angenommen wird |
+| Auswahl | zwei Antworten gleich sind |
+| Vielfalt | es weniger als 8 Zahlenvarianten gibt |
+| Hinweis: Lösungsweg | das Ergebnis nicht im Lösungsweg steht, zum Beispiel weil dort eine andere Zahl herauskommt |

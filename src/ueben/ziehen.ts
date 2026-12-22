@@ -50,7 +50,7 @@ export function ziehe(v: Vorlage, z: Zufall = Math.random): Gezogen {
     for (let i = 0; i < 3000; i++) {
       const w: Werte = {}; for (const [n, b] of B) w[n] = einer(b, z); for (const [n, t] of Object.entries(v.dazu ?? {})) w[n] = term(t)(w); if (ok && !ok(w)) continue;
       const f = (s: string) => fuelle(s, w), hilfe = tipps.length ? { hilfe: tipps.map(f) } : {}, weg = v.weg && f(v.weg);
-      if (v.programm) return mit({ typ: 'programm', welt: /turtle/.test(v.programm) ? 'turtle' : 'konsole', text: f(text), loesung: f(v.programm), ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}), ...(v.eingaben ? { eingaben: v.eingaben } : {}), ...hilfe }, weg);
+      if (v.programm) return mit({ typ: 'programm', welt: /turtle/.test(v.programm) ? 'turtle' : 'konsole', text: f(text), loesung: f(v.programm), ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}), ...(v.eingaben ? { eingaben: v.eingaben.map(e => e.map(f)) } : {}), ...hilfe }, weg);
       if (v.code) return mit({ typ: 'ausgabe', text: f(text || 'Gib an, was dieses Programm ausgibt.'), code: f(v.code), ...(v.ansicht ? { ansicht: v.ansicht } : {}), ...hilfe }, weg);
       if (v.fragen) { const [q, r, ...x] = einer(v.fragen, z).map(f), e = x.find(y => y[0] === '!'), o = mische([...new Set([r, ...x.filter(y => y[0] !== '!')])], z); return mit({ typ: 'auswahl', text: q, optionen: o, richtig: o.indexOf(r), ...hilfe }, weg ?? e?.slice(1)); }
       return mit({ typ: 'rechnen', text, zahlen: Object.fromEntries(Object.entries(w).filter(([n]) => n in v.zahlen!).map(([n, x]) => [n, [x]])), dazu: v.dazu, ...(v.felder ? { felder: v.felder.map(x => x.name ? { ...x, name: f(x.name) } : x) } : { loesung: v.loesung, einheit: v.einheit, toleranz: v.toleranz }), ...hilfe }, weg);

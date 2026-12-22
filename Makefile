@@ -3,7 +3,7 @@ PORT ?= 5173
 QUELLEN ?= ../blattwerk-inhalt/katalog
 export QUELLEN
 .DEFAULT_GOAL := hilfe
-.PHONY: hilfe dev test bau vorschau katalog neu sauber
+.PHONY: hilfe dev test bau vorschau katalog generator neu sauber
 
 hilfe: ## diese Übersicht
 	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/^([a-z]+):.*## (.*)/  \1\t\2/' | expand -t 14
@@ -29,6 +29,10 @@ vorschau: bau ## fertige Website lokal ansehen
 
 katalog: node_modules/.fertig ## Katalog aus den Lehrkraftfassungen erzeugen (ohne Lösungen)
 	node werkzeuge/katalog.mjs "$(QUELLEN)"
+
+N ?= 1000
+generator: node_modules/.fertig ## Zufallsaufgaben gründlich prüfen (N=1000 Ziehungen je Vorlage, NUR=mathe/8)
+	node werkzeuge/generator.mjs $(N) $(NUR)
 
 neu: ## neue Lektion: make neu F=mathe K=8 NR=3.4 T="Mein Titel"
 	@test -n "$(F)" && test -n "$(K)" && test -n "$(NR)" && test -n "$(T)" || { echo 'Aufruf: make neu F=mathe K=8 NR=3.4 T="Mein Titel"'; exit 1; }
