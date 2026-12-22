@@ -18,7 +18,7 @@ function suche() {
   const i = h('input', { placeholder: 'z. B. 7-2.3', 'aria-label': 'Nummer vom Arbeitsblatt', autocomplete: 'off', enterkeyhint: 'go' }), info = h('p', { class: 'suchinfo', role: 'status' }), sag = (t: string) => { info.textContent = i.value.trim() ? `Zu „${i.value}“ ${t}` : 'Tippe zuerst die Nummer von deinem Blatt ein.'; if (!i.value.trim()) i.focus(); };
   const loesungen = () => { const n = liesBlatt(i.value); if (n && blaetterZu(n).length) location.hash = '#/loesung/' + n; else sag('gibt es keine Lösungen. Schau noch einmal auf dein Blatt.'); };
   const ueben = () => { const o = liesNummer(i.value.trim().replace(/[ab]$/i, '')); if (finde(o)) location.hash = zu(o!); else sag('finde ich keine Übungen. Schau noch einmal auf dein Blatt.'); };
-  return h('form', { class: 'suche doppelt', onsubmit: (e: Event) => { e.preventDefault(); loesungen(); } }, h('label', {}, 'Welche Nummer steht auf deinem Blatt?'), i, h('div', {}, h('button', { class: 'haupt' }, 'Lösungen vergleichen'), h('button', { type: 'button', onclick: ueben }, 'Am PC üben')), info);
+  return h('form', { class: 'suche doppelt', onsubmit: (e: Event) => { e.preventDefault(); loesungen(); } }, h('label', {}, 'Welche Nummer steht auf deinem Blatt?'), i, h('div', {}, h('button', { class: 'haupt' }, 'Lösungen vergleichen'), h('button', { type: 'button', onclick: ueben }, 'Weitere Übungen')), info);
 }
 
 function start() {
