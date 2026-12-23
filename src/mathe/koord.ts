@@ -5,9 +5,9 @@ const NS = 'http://www.w3.org/2000/svg';
 export const s = (t: string, a: Record<string, string | number>, text = '') => { const e = document.createElementNS(NS, t); for (const [k, v] of Object.entries(a)) e.setAttribute(k, String(v)); if (text) e.textContent = text; return e; };
 /** Koordinatensystem als SVG. oben/unten: Ebenen für bewegliche Teile. */
 export class Koord {
-  b = 600; h = 420; svg; ebene = s('g', {}); el;
+  b = 600; h = 420; /** Rand links */ l = 34; svg; ebene = s('g', {}); el;
   constructor(public a: Achsen, titel = 'Koordinatensystem') {
-    const [x0, x1] = a.x, [y0, y1] = a.y, R = 26; this.h = a.gleich ? Math.round((this.b - 2 * R) * (y1 - y0) / (x1 - x0) + 2 * R) : a.hoehe ?? 400; this.svg = s('svg', { viewBox: `0 0 ${this.b} ${this.h}`, role: 'img', 'aria-label': titel }) as SVGSVGElement;
+    const [x0, x1] = a.x, [y0, y1] = a.y; if (x0 >= 0) this.l = Math.max(34, 14 + 13 * Math.max(...[y0, y1, a.schritt?.[1] ?? 0].map(v => de(v).length))); this.h = a.gleich ? Math.round((this.b - 26 - this.l) * (y1 - y0) / (x1 - x0) + 52) : a.hoehe ?? 400; this.svg = s('svg', { viewBox: `0 0 ${this.b} ${this.h}`, role: 'img', 'aria-label': titel }) as SVGSVGElement;
     const [sx, sy] = a.schritt ?? [schoen(x1 - x0), schoen(y1 - y0)], g = s('g', { class: 'gitter' }), nx = Math.min(Math.max(0, x0), x1), ny = Math.min(Math.max(0, y0), y1), n = (v: number, d: number) => Math.round(v / d) * d;
     for (let v = n(Math.ceil(x0 / sx - 1e-9) * sx, sx); v <= x1 + 1e-9; v += sx) { g.append(s('line', { x1: this.X(v), x2: this.X(v), y1: this.Y(y0), y2: this.Y(y1) })); if (Math.abs(v) > 1e-9) g.append(s('text', { x: this.X(v), y: this.Y(ny) + 17, 'text-anchor': 'middle' }, a.pi ? this.pi(v) : de(v))); }
     for (let v = n(Math.ceil(y0 / sy - 1e-9) * sy, sy); v <= y1 + 1e-9; v += sy) { g.append(s('line', { x1: this.X(x0), x2: this.X(x1), y1: this.Y(v), y2: this.Y(v) })); if (Math.abs(v) > 1e-9) g.append(s('text', { x: this.X(nx) - 7, y: this.Y(v) + 5, 'text-anchor': 'end' }, de(v))); }
@@ -15,7 +15,7 @@ export class Koord {
     this.svg.append(g, this.ebene); this.el = h('div', { class: 'koord' }); this.el.append(this.svg);
   }
   private pi(v: number) { const z = Math.round(v / Math.PI * 2); return z % 2 ? `${z === 1 ? '' : z === -1 ? '−' : z < 0 ? '−' + -z : z}π/2` : `${z === 2 ? '' : z === -2 ? '−' : de(z / 2)}π`; }
-  X(x: number) { return 34 + (x - this.a.x[0]) / (this.a.x[1] - this.a.x[0]) * (this.b - 60); }
+  X(x: number) { return this.l + (x - this.a.x[0]) / (this.a.x[1] - this.a.x[0]) * (this.b - 26 - this.l); }
   Y(y: number) { return this.h - 26 - (y - this.a.y[0]) / (this.a.y[1] - this.a.y[0]) * (this.h - 52); }
   leer() { this.ebene.replaceChildren(); }
   graph(f: (x: number) => number, klasse = 'k1') {
@@ -25,7 +25,7 @@ export class Koord {
   }
   linie(x1: number, y1: number, x2: number, y2: number, klasse = 'k2') { this.ebene.append(s('line', { x1: this.X(x1), y1: this.Y(y1), x2: this.X(x2), y2: this.Y(y2), class: 'kurve ' + klasse })); }
   punkt(x: number, y: number, name = '', klasse = '') { this.ebene.append(s('circle', { cx: this.X(x), cy: this.Y(y), r: 7, class: 'punkt ' + klasse })); if (name) this.ebene.append(s('text', { x: this.X(x) + 10, y: this.Y(y) - 10, class: 'name' }, name)); }
-  ort(e: PointerEvent | MouseEvent): [number, number] { const m = this.svg.getScreenCTM()!.inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [this.a.x[0] + (p.x - 34) / (this.b - 60) * (this.a.x[1] - this.a.x[0]), this.a.y[0] + (this.h - 26 - p.y) / (this.h - 52) * (this.a.y[1] - this.a.y[0])]; }
+  ort(e: PointerEvent | MouseEvent): [number, number] { const m = this.svg.getScreenCTM()!.inverse(), p = new DOMPoint(e.clientX, e.clientY).matrixTransform(m); return [this.a.x[0] + (p.x - this.l) / (this.b - 26 - this.l) * (this.a.x[1] - this.a.x[0]), this.a.y[0] + (this.h - 26 - p.y) / (this.h - 52) * (this.a.y[1] - this.a.y[0])]; }
 }
 /** Griff zum Ziehen mit Maus, Finger oder Pfeiltasten. */
 export function griff(k: Koord, name: string, hole: () => [number, number], setze: (x: number, y: number) => void, schritt = .5): SVGElement {

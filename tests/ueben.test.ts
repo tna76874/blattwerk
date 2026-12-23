@@ -1,6 +1,6 @@
-import { describe, expect, it } from 'vitest'; import { readdirSync, readFileSync } from 'node:fs'; import katex from 'katex'; import { liesHeft, type Vorlage } from '../src/ueben/ziehen'; import { validiere, zieheSicher } from '../src/ueben/pruefer'; import { wuerfel } from '../src/uebungen/siegel';
+import { describe, expect, it } from 'vitest'; import { readdirSync, readFileSync } from 'node:fs'; import katex from 'katex'; import { liesHeft, type Vorlage } from '../src/ueben/ziehen'; import { liesLaborhefte, liesQuelle } from '../src/ueben/labore'; import { LABORE } from '../src/labor/liste'; import { LABORNAMEN } from '../src/labor/index'; import { binom } from '../src/labor/mathe_mehr'; import { laengen, vigenere } from '../src/labor/informatik_mehr'; import { validiere, zieheSicher } from '../src/ueben/pruefer'; import { wuerfel } from '../src/uebungen/siegel';
 const formel = (t: string) => { try { katex.renderToString(t); return ''; } catch (e) { return (e as Error).message; } };
-const hefte = readdirSync('training', { recursive: true }).map(String).filter(f => f.endsWith('.yaml'));
+const hefte = readdirSync('training', { recursive: true }).map(String).filter(f => /^\w+\/\w+\.yaml$/.test(f));
 describe.each(hefte)('Mehr üben %s', f => {
   const heft = liesHeft(readFileSync('training/' + f, 'utf8')), [fach, k] = f.replace('.yaml', '').split('/'), da = readdirSync(`katalog/${fach}/${k}`).map(x => x.replace('.md', ''));
   it('gibt es zu jeder Lektion', () => { expect(Object.keys(heft).sort()).toEqual(da.sort()); });
@@ -8,6 +8,27 @@ describe.each(hefte)('Mehr üben %s', f => {
     for (const s of [1, 2, 3]) expect(V.filter(v => v.s === s).length, `Stufe ${s}`).toBeGreaterThanOrEqual(2);
     for (const v of V) expect(validiere(v, wuerfel(v.t), 40, formel).fehler, v.t).toEqual([]);
   });
+});
+const labore = liesLaborhefte(readFileSync('training/labore.yaml', 'utf8'));
+describe('Laborhefte', () => {
+  it('gibt es zu jedem Labor', () => { expect(Object.keys(labore).sort()).toEqual(LABORE.map(l => l[0]).sort()); });
+  it.each(Object.entries(labore))('%s', (_n, L) => {
+    expect(L.probiere.length).toBeGreaterThan(0); for (const p of L.probiere) { expect(p).toHaveLength(2); p.forEach(x => expect(typeof x).toBe('string')); }
+    for (const q of L.aus ?? []) { const { fach, klasse, nr } = liesQuelle(q); expect(liesHeft(readFileSync(`training/${fach}/${klasse}.yaml`, 'utf8'))[nr], q).toBeTruthy(); }
+    for (const v of L.aufgaben) expect(validiere(v, wuerfel(v.t), 40, formel).fehler, v.t).toEqual([]);
+  });
+  it('jedes Labor der Liste ist gebaut', () => { for (const [n] of LABORE) expect(LABORNAMEN).toContain(n); });
+  it('unverständliche Quelle fällt auf', () => { expect(() => liesQuelle('mathe 7')).toThrow(/nicht verständlich/); });
+});
+describe('Rechnen in den Laboren', () => {
+  it('Vigenère hin und zurück', () => { expect(vigenere('HAUS', 'BC')).toBe('ICVU'); expect(vigenere('ICVU', 'BC', -1)).toBe('HAUS'); });
+  it('Lauflängen beginnen mit Weiß', () => { expect(laengen([0, 0, 1, 1, 1, 0])).toEqual([2, 3, 1]); expect(laengen([1, 1])).toEqual([0, 2]); });
+  it('Binomialverteilung', () => { expect(binom(4, .5, 2)).toBeCloseTo(.375, 12); expect([...Array(21)].reduce((s, _, k) => s + binom(20, .3, k), 0)).toBeCloseTo(1, 12); });
+});
+describe('Neue Aufgabenformate', () => {
+  const zieh = (x: Partial<Vorlage>, i: number) => zieheSicher({ s: 1, t: 'Probe', ...x } as Vorlage, wuerfel('f' + i));
+  it('Fehler finden: die markierte Zeile weicht als erste ab', () => { const gut = ['A', 'B', 'C']; for (let i = 0; i < 20; i++) { const r = zieh({ text: 'Rechne.', fehler: gut, falsch: [[2, 'X', 'Y', '!Weil.']] }, i), u = r.u as unknown as { optionen: string[]; richtig: number }; expect(u.optionen[u.richtig]).toContain('X'); expect(u.optionen.join()).not.toContain('B'); expect(r.weg).toContain('Weil.'); } });
+  it('Ordnen: gleiche Werte werden nie gezogen', () => { for (let i = 0; i < 40; i++) { const u = zieh({ zahlen: { a: '1..9', b: '1..9' }, ordne: [['{a} m', 'a'], ['{b} m', 'b'], ['50 cm', 0.5]] }, i) as unknown as { u?: { zeilen: string[] }; zeilen?: string[] }, z = (u.u?.zeilen ?? u.zeilen)!; expect(z[0]).toBe('50 cm'); expect(parseInt(z[1])).toBeLessThan(parseInt(z[2])); } });
 });
 // Der Prüfer selbst: Er muss fehlerhafte Vorlagen finden, sonst nützt er nichts.
 describe('Prüfer für Zufallsaufgaben', () => {

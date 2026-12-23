@@ -14,6 +14,9 @@ Die Vorlagen liegen in `training/<fach>/<klasse>.yaml`, nach Nummern geordnet. E
 | `paare` | `[links, rechts]`, bis zu vier werden gezogen |
 | `karten` | `[Frage, Antwort/andere Antwort, '!Erklärung']`, eine wird gezogen |
 | `reihen` | `[Auftrag, Schritt 1, Schritt 2, …]` in der richtigen Reihenfolge |
+| `sorten` | `{Gruppe: [Begriff, Begriff], …}`, gezogene Begriffe werden den Gruppen zugeordnet |
+| `ordne` | `[[Text, Term], …]`, die Texte werden nach dem Wert des Terms geordnet, der kleinste oben. Gleiche Werte werden nicht gezogen. |
+| `fehler`, `falsch` | `fehler` ist der richtige Rechenweg, Zeile für Zeile. `falsch` enthält Fassungen `[Nummer der ersten falschen Zeile, neue Zeile, Folgezeile, …, '!Erklärung']`. Gefragt ist die erste falsche Zeile. Die Folgezeilen müssen mit dem Fehler weiterrechnen. |
 | `code` | Python-Programm, gefragt ist die Ausgabe. `ansicht: struktogramm` zeigt ein Struktogramm. |
 | `programm` | Musterlösung, gefragt ist das Programm. `eingaben` wie in `MATERIAL.md` |
 | `gitter` | neues Roboterfeld mit so vielen geraden Strecken |
@@ -21,6 +24,20 @@ Die Vorlagen liegen in `training/<fach>/<klasse>.yaml`, nach Nummern geordnet. E
 | `extra` | weitere Angaben des Übungstyps, zum Beispiel `{muss: [for]}` |
 
 In Texten: `{a}` Zahl, `{a:+}` mit Rechenzeichen, `{a:k}` mit Klammer bei negativen Zahlen, `{=a*2}` ausgerechnet, `{a:b}` als Bitfolge, `{a:z}` als ASCII-Zeichen, `{a:x}` ohne Tausenderpunkt.
+
+In Formeln ersetzt `{a}` auch dann eine Zahl, wenn LaTeX gemeint ist. Heißt eine Zahl `a`, schreibe deshalb `\vec a` statt `\vec{a}` und `\frac U I` statt `\frac{U}{I}`.
+
+## Aufträge und Übungen zu den Laboren
+
+`training/labore.yaml` hat zu jedem Labor einen Eintrag. Er erscheint auf der Seite `#/labor/<Name>`.
+
+| Angabe | Bedeutung |
+|---|---|
+| `probiere` | Forscheraufträge als `[Auftrag, Erklärung zum Aufklappen]` |
+| `aus` | passende Nummern, zum Beispiel `mathe/7:3.2`. Ihre Vorlagen werden mitgezogen und die Themen verlinkt. |
+| `aufgaben` | eigene Vorlagen wie oben |
+
+Prüfen: `make generator NUR=labore`.
 
 ## Zufallsgenerator und Prüfung
 

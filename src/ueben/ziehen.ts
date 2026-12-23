@@ -6,6 +6,12 @@ import { load } from 'js-yaml'; import { fuelle, bereich } from '../uebungen/rec
 export interface Vorlage {
   s: 1 | 2 | 3; t: string; text?: string | string[]; weg?: string; tipp?: string | string[]; zahlen?: Record<string, string | number | number[]>; dazu?: Record<string, string>; wenn?: string; loesung?: string | number; einheit?: string; toleranz?: number; felder?: Rechenfeld[];
   aussagen?: string[]; fragen?: string[][]; paare?: [string, string][]; karten?: string[][]; reihen?: string[][]; macher?: string; woerter?: string[]; schluessel?: string; code?: string; programm?: string; ansicht?: string | string[]; /** Neues Roboterfeld: Zahl der geraden Strecken */ gitter?: number; eingaben?: string[][]; extra?: Record<string, unknown>;
+  /** Fehler finden: richtige Zeilen; falsch: [Nummer der ersten falschen Zeile, falsche Zeile, passende Folgezeilen …, '!Erklärung'] */
+  fehler?: string[]; falsch?: (string | number)[][];
+  /** Sortieren: Gruppe → Beispiele, fünf werden gezogen */
+  sorten?: Record<string, string[]>;
+  /** Der Größe nach ordnen: [Anzeige, Wert als Term] */
+  ordne?: [string, string | number][];
 }
 export type Heft = Record<string, Vorlage[]>;
 export type Zufall = () => number;
@@ -42,6 +48,13 @@ function gang(strecken: number, z: Zufall): { karte: string; loesung: string } {
   }
   throw new Error('Kein Roboterfeld gefunden.');
 }
+/** Lösungsweg mit einem Fehler. null: Mit diesen Zahlen ist die falsche Zeile zufällig richtig. */
+function fehlerweg(v: Vorlage, f: (s: string) => string, z: Zufall): { u: object; weg: string } | null {
+  const [nr, ...rest] = einer(v.falsch!, z), i = Number(nr) - 1, neu = rest.map(String), warum = neu.find(x => x[0] === '!') ?? '', falsch = neu.filter(x => x[0] !== '!').map(f), gut = v.fehler!.map(x => f(String(x))), o = gut.map((x, k) => falsch[k - i] ?? x);
+  if (o[i] === gut[i] || new Set(o).size < o.length) return null;
+  return { u: { typ: 'auswahl', optionen: o, richtig: i }, weg: `Der Fehler steckt in Zeile ${i + 1}. ${f(warum.slice(1))} Richtig ist: ${gut[i]}` };
+}
+const FEHLERFRAGE = 'In welcher Zeile passiert der **erste Fehler**?', ORDNEN = 'Ordne der Größe nach. Oben steht der kleinste Wert.';
 export function ziehe(v: Vorlage, z: Zufall = Math.random): Gezogen {
   const kern = { titel: v.t, stufe: v.s }, tipps = v.tipp ? [v.tipp].flat() : [], mit = (u: object, weg?: string): Gezogen => ({ u: { ...kern, ...(tipps.length ? { hilfe: tipps } : {}), ...u, ...v.extra } as Uebung, weg, v });
   let text = Array.isArray(v.text) ? einer(v.text, z) : v.text ?? '';
@@ -50,6 +63,8 @@ export function ziehe(v: Vorlage, z: Zufall = Math.random): Gezogen {
     for (let i = 0; i < 3000; i++) {
       const w: Werte = {}; for (const [n, b] of B) w[n] = einer(b, z); for (const [n, t] of Object.entries(v.dazu ?? {})) w[n] = term(t)(w); if (ok && !ok(w)) continue;
       const f = (s: string) => fuelle(s, w), hilfe = tipps.length ? { hilfe: tipps.map(f) } : {}, weg = v.weg && f(v.weg);
+      if (v.fehler) { const e = fehlerweg(v, f, z); if (!e) continue; return mit({ ...e.u, text: `${f(text)}\n\n${FEHLERFRAGE}`, ...hilfe }, e.weg); }
+      if (v.ordne) { const o = v.ordne.map(([a, b]) => [f(String(a)), term(String(b))(w)] as const).sort((a, b) => a[1] - b[1]); if (o.some((x, k) => k && x[1] - o[k - 1][1] < 1e-9) || new Set(o.map(x => x[0])).size < o.length) continue; return mit({ typ: 'reihenfolge', text: f(text || ORDNEN), zeilen: o.map(x => x[0]), ...hilfe }, weg); }
       if (v.programm) return mit({ typ: 'programm', welt: /turtle/.test(v.programm) ? 'turtle' : 'konsole', text: f(text), loesung: f(v.programm), ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}), ...(v.eingaben ? { eingaben: v.eingaben.map(e => e.map(f)) } : {}), ...hilfe }, weg);
       if (v.code) return mit({ typ: 'ausgabe', text: f(text || 'Gib an, was dieses Programm ausgibt.'), code: f(v.code), ...(v.ansicht ? { ansicht: v.ansicht } : {}), ...hilfe }, weg);
       if (v.fragen) { const [q, r, ...x] = einer(v.fragen, z).map(f), e = x.find(y => y[0] === '!'), o = mische([...new Set([r, ...x.filter(y => y[0] !== '!')])], z); return mit({ typ: 'auswahl', text: q, optionen: o, richtig: o.indexOf(r), ...hilfe }, weg ?? e?.slice(1)); }
@@ -57,6 +72,8 @@ export function ziehe(v: Vorlage, z: Zufall = Math.random): Gezogen {
     }
     throw new Error(`„${v.t}“: keine passenden Zahlen gefunden.`);
   }
+  if (v.fehler) { const e = fehlerweg(v, s => s, z)!; return mit({ ...e.u, text: `${text}\n\n${FEHLERFRAGE}` }, e.weg); }
+  if (v.sorten) { const G = Object.entries(v.sorten).map(([g, l]) => mische(l, z).map(x => [String(x), g] as [string, string])), erst = G.map(l => l[0]), mehr = mische(G.flatMap(l => l.slice(1)), z); return mit({ typ: 'zuordnen', text: text || 'Sortiere ein.', paare: mische([...erst, ...mehr.slice(0, Math.max(0, 5 - erst.length))], z), rechts: Object.keys(v.sorten) }, v.weg); }
   if (v.gitter) { const g = gang(v.gitter, z); return mit({ typ: 'programm', welt: 'gitter', text, karten: [g.karte], start: '', loesung: g.loesung, ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}) }); }
   if (v.macher) { const [q, l, weg] = MACHER[v.macher](einer(v.woerter ?? ['X'], z), v.schluessel ? einer(bereich(v.schluessel), z) : 0, z); return mit({ typ: 'eingabe', text: q, loesung: l }, weg); }
   if (v.aussagen) return mit({ typ: 'wahrfalsch', text, aussagen: mische(v.aussagen, z).slice(0, 4).map(a => { const m = a.match(/^([+-]) (.*?)(?: \| (.*))?$/)!; return { a: m[2], w: m[1] === '+', b: m[3] }; }) });

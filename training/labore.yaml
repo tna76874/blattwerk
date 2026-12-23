@@ -1,0 +1,652 @@
+# Forscheraufträge und Übungen zu den Laboren (#/labor/<name>). Schreibweise: docs/UEBEN.md
+# probiere: [Auftrag, Erklärung zum Aufklappen]. aus: passende Hefte. aufgaben: eigene Vorlagen (s = Stufe).
+funktion:
+  probiere:
+    - ['Lass $c$ fest und verändere nur $m$. Welcher Punkt bleibt immer auf der Geraden?', 'Der Punkt $(0 \mid c)$. Für $x = 0$ fällt $m \cdot x$ weg.']
+    - ['Stelle $m$ auf eine negative Zahl. Was ist jetzt anders?', 'Die Gerade fällt von links nach rechts. Pro Schritt nach rechts geht es um $m$ nach unten.']
+    - ['Finde zwei Einstellungen, bei denen die Gerade durch $(2 \mid 3)$ geht.', 'Zum Beispiel $m = 1$, $c = 1$ oder $m = 0{,}5$, $c = 2$. Es gibt unendlich viele.']
+  aus: ['mathe/7:3.1', 'mathe/7:3.2']
+  aufgaben:
+    - {s: 1, t: Steigt oder fällt?, sorten: {steigt: ['$y = 2x - 5$', '$y = 0{,}5x$', '$y = -3 + x$', '$y = \frac{1}{4}x + 1$'], fällt: ['$y = -x + 4$', '$y = 3 - 2x$', '$y = -0{,}1x$'], waagerecht: ['$y = 4$', '$y = -2$']}}
+    - {s: 2, t: Steile Geraden, text: 'Ordne die Geraden nach ihrer Steigung. Oben steht die kleinste.', zahlen: {a: -5..-2, b: 0.5..1.5/0.5, c: 2..6, d: -9..9, e: 1..9}, ordne: [['$y = {a}x + {e}$', a], ['$y = {b}x + 2$', b], ['$y = 7 + {c}x$', c], ['$y = {e}$', 0]]}
+    - {s: 3, t: Fehler im Rechenweg, text: 'Gesucht ist die Gerade mit der Steigung {m} durch $P({x} \mid {y})$.', zahlen: {m: 2..5, x: 2..5, c: 1..6}, dazu: {y: m*x+c}, fehler: ['$y = {m}x + c$', '${y} = {m} \cdot {x} + c$', '${y} = {=m*x} + c$', '$c = {c}$'], falsch: [[2, '${x} = {m} \cdot {y} + c$', '${x} = {=m*y} + c$', '$c = {=x-m*y}$', '!Der $y$-Wert steht links, der $x$-Wert wird für $x$ eingesetzt.'], [4, '$c = {=y+m*x}$', '!${=m*x}$ muss man auf beiden Seiten abziehen.']]}
+waage:
+  probiere:
+    - ['Löse eine Gleichung und zähle deine Schritte. Geht es auch mit weniger?', 'Oft reichen drei Schritte: alle $x$ auf eine Seite, alle Zahlen auf die andere, durch den Faktor teilen.']
+    - ['Teile einmal zuerst, bevor du subtrahierst. Was passiert?', 'Das ist erlaubt, aber es entstehen oft Brüche. Deshalb teilt man meistens zuletzt.']
+    - ['Multipliziere beide Seiten mit $-1$. Hat sich die Lösung geändert?', 'Nein. Jede Umformung auf beiden Seiten lässt die Lösung gleich, solange man nicht mit 0 multipliziert.']
+  aus: ['mathe/7:2.1']
+  aufgaben:
+    - {s: 1, t: Welcher Schritt zuerst?, fragen: [['$4x + 7 = 31$', '$- 7$', '$: 4$', '$+ 7$'], ['$5x - 3 = 22$', '$+ 3$', '$- 3$', '$: 5$'], ['$6x = 2x + 20$', '$- 2x$', '$+ 2x$', '$- 20$'], ['$\frac{x}{3} = 5$', '$\cdot 3$', '$: 3$', '$- 3$']], text: 'Welche Umformung bringt dich am besten weiter?'}
+    - {s: 2, t: Kisten und Kugeln, text: 'Links liegen {a} gleiche Kisten und {b} Kugeln, rechts {c} Kisten und {d} Kugeln. Die Waage ist im Gleichgewicht. Berechne, wie viele Kugeln in einer Kiste sind.', zahlen: {a: 4..8, c: 1..3, x: 2..9, b: 1..9}, dazu: {d: (a-c)*x+b}, loesung: x, tipp: 'Nimm auf beiden Seiten gleich viele Kisten weg.', weg: '${a}x + {b} = {c}x + {d}$, also ${=a-c}x = {=d-b}$ und $x = {x}$.'}
+    - {s: 3, t: Wo kippt die Waage?, zahlen: {a: 3..9, b: 2..9, x: 2..8, c: 1..2}, dazu: {d: (a-c)*x+b}, text: 'Lea löst ${a}x + {b} = {c}x + {d}$.', fehler: ['${a}x + {b} = {c}x + {d}$', '${=a-c}x + {b} = {d}$', '${=a-c}x = {=d-b}$', '$x = {x}$'], falsch: [[2, '${=a+c}x + {b} = {d}$', '${=a+c}x = {=d-b}$', '$x = {=round((d-b)/(a+c),2)}$', '!Rechts wurde ${c}x$ abgezogen, links aber addiert.'], [3, '${=a-c}x = {=d+b}$', '$x = {=round((d+b)/(a-c),2)}$', '!Auf beiden Seiten muss man ${b}$ abziehen.']]}
+prozent:
+  probiere:
+    - ['Stelle 100 € und 20 % ein, dann 20 € und 100 %. Vergleiche.', 'Beides ergibt 20 €. $p\,\%$ von $G$ sind so viel wie $G\,\%$ von $p$.']
+    - ['Erhöhe um 50 % und senke das Ergebnis um 50 %. Kommst du zurück?', 'Nein. Aus 200 € werden 300 €, dann 150 €. Beim Senken ist der Grundwert größer.']
+  aus: ['mathe/7:4.1', 'mathe/7:4.2']
+  aufgaben:
+    - {s: 1, t: Schätzen am Streifen, fragen: [['24 von 98', 'etwa 25 %', 'etwa 40 %', 'etwa 10 %'], ['61 von 119', 'etwa 50 %', 'etwa 60 %', 'etwa 20 %'], ['19 von 203', 'etwa 10 %', 'etwa 20 %', 'etwa 2 %'], ['152 von 199', 'etwa 75 %', 'etwa 50 %', 'etwa 90 %']], text: 'Schätze den Anteil, ohne genau zu rechnen.'}
+    - {s: 2, t: Was ist gegeben?, sorten: {Grundwert gesucht: ['12 € sind 30 %. Wie viel sind 100 %?', 'Nach 5 km sind 20 % geschafft. Wie lang ist der Weg?'], Prozentsatz gesucht: ['Von 40 Losen gewinnen 6.', '18 von 24 Kindern sind da.'], Prozentwert gesucht: ['15 % von 80 €', 'Ein Drittel mehr als 60 kg: Wie viel kommt dazu?', '8 % Zucker in 250 g']}}
+    - {s: 3, t: Der Größe nach, zahlen: {p: 5..45/5, q: 50..95/5, G: 60..200/20}, ordne: [['{p} % von {G} €', p*G/100], ['{q} % von {=G/2} €', q*G/200], ['{=G/5} €', G/5], ['{=G/4} € um 100 % erhöht', G/2]]}
+zins:
+  probiere:
+    - ['Stelle 5 % und 30 Jahre ein. Vergleiche die blauen und orangen Säulen.', 'Mit Zinseszins wächst der Betrag jedes Jahr stärker, denn auch die Zinsen werden verzinst.']
+    - ['Verdopple den Zinssatz. Verdoppelt sich auch der Gewinn?', 'Nein, er wächst über viele Jahre um viel mehr als das Doppelte.']
+  aus: ['mathe/7:4.3', 'mathe/8:1.3']
+  aufgaben:
+    - {s: 1, t: Faktor zum Zinssatz, text: 'Der Zinssatz ist {p} %. Gib den Faktor an, mit dem das Guthaben jedes Jahr multipliziert wird.', zahlen: {p: 0.5..9.5/0.5}, loesung: 1+p/100, toleranz: 0.00001, weg: '$1 + \frac{{p}}{100} = {=1+p/100}$'}
+    - {s: 2, t: Faustregel 72, text: 'Mit der Faustregel „72 geteilt durch den Zinssatz“ schätzt man die Verdopplungszeit. Berechne sie für {p} %.', zahlen: {p: [1, 1.5, 2, 2.5, 3, 4, 4.5, 5, 6, 8, 9, 12]}, loesung: 72/p, einheit: Jahre, weg: '$72 : {p} = {=72/p}$'}
+    - {s: 3, t: Fehler beim Zinseszins, text: '{K} € werden 3 Jahre lang mit {p} % verzinst.', zahlen: {K: 1000..5000/500, p: 2..6}, fehler: ['Faktor pro Jahr: $1 + \frac{{p}}{100} = {=1+p/100}$', 'Nach 3 Jahren: ${K:x} \cdot {=1+p/100}^3$', 'Ergebnis: etwa {=round(K*(1+p/100)^3,2)} €'], falsch: [[1, 'Faktor pro Jahr: $1 + \frac{{p}}{10} = {=1+p/10}$', 'Nach 3 Jahren: ${K:x} \cdot {=1+p/10}^3$', 'Ergebnis: etwa {=round(K*(1+p/10)^3,2)} €', '!Prozent bedeutet Hundertstel.'], [2, 'Nach 3 Jahren: ${K:x} \cdot {=1+p/100} \cdot 3$', 'Ergebnis: etwa {=round(K*(1+p/100)*3,2)} €', '!Der Faktor wird dreimal malgenommen, also hoch 3.']]}
+ortslinie:
+  probiere:
+    - ['Wähle „gleich weit von A und B“ und bewege den Abstand. Welche Linie entsteht?', 'Die Schnittpunkte liegen alle auf der Mittelsenkrechten von $\overline{AB}$.']
+    - ['Mache den Abstand kleiner als 3 cm. Warum gibt es keine Punkte mehr?', 'A und B sind 6 cm voneinander entfernt. Zwei Kreise mit weniger als 3 cm Radius treffen sich nicht.']
+  aus: ['mathe/7:5.1']
+  aufgaben:
+    - {s: 1, t: Bedingung und Linie, paare: [['gleich weit von $A$ und $B$', 'Mittelsenkrechte'], ['3 cm von $A$ entfernt', 'Kreis um $A$'], ['2 cm von der Geraden $g$ entfernt', 'zwei Parallelen zu $g$'], ['gleich weit von beiden Schenkeln', 'Winkelhalbierende']]}
+    - {s: 2, t: Kreise um A und B, text: 'A und B sind {d} cm voneinander entfernt. Um beide werden Kreise mit demselben Radius gezeichnet. Gib den kleinsten Radius an, bei dem sie sich berühren.', zahlen: {d: 3..15}, loesung: d/2, einheit: cm, weg: '${d} : 2 = {=d/2}$'}
+    - {s: 3, t: Schatzsuche, fragen: [['Der Schatz liegt gleich weit von zwei Bäumen und 5 m vom Brunnen entfernt. Wie viele Stellen sind höchstens möglich?', 2, 1, 4, '!Eine Gerade schneidet einen Kreis höchstens zweimal.'], ['Der Schatz liegt 3 m von einem geraden Weg und 5 m vom Brunnen entfernt. Wie viele Stellen sind höchstens möglich?', 4, 2, 1, '!Zwei Parallelen schneiden den Kreis je höchstens zweimal.'], ['Der Schatz liegt gleich weit von drei Bäumen entfernt, die nicht in einer Reihe stehen. Wie viele Stellen gibt es?', 1, 2, 3, '!Das ist der Mittelpunkt des Umkreises.']]}
+winkel:
+  probiere:
+    - ['Verändere α und beobachte den Stufenwinkel. Was fällt dir auf?', 'Er ist immer genauso groß wie α, weil g und h parallel sind.']
+    - ['Bei welchem α sind alle Winkel gleich groß?', 'Bei 90°. Dann steht die Gerade senkrecht auf beiden Parallelen.']
+  aus: ['mathe/7:6.1']
+  aufgaben:
+    - {s: 1, t: Gleich groß oder 180°?, sorten: {gleich groß: [Stufenwinkel an Parallelen, Wechselwinkel an Parallelen, Scheitelwinkel], zusammen 180°: [Nebenwinkel, 'Winkel und Nebenwinkel seines Stufenwinkels', alle drei Winkel im Dreieck]}}
+    - {s: 2, t: Zwei Schritte, text: 'An zwei Parallelen ist α = {a}°. Der Winkel γ ist Nebenwinkel des Stufenwinkels von α. Berechne γ.', zahlen: {a: 25..155}, loesung: 180-a, einheit: °, weg: 'Der Stufenwinkel hat {a}°, also ist $\gamma = 180° - {a}° = {=180-a}°$.'}
+    - {s: 3, t: Winkel mit Gleichung, text: 'Zwei Nebenwinkel sind ${m}x$ und $x$ groß (in Grad). Berechne $x$.', zahlen: {m: [2, 3, 4, 5, 8, 9, 11, 14, 17]}, loesung: 180/(m+1), einheit: °, weg: '${=m+1}x = 180$, also $x = {=180/(m+1)}$.'}
+dreieck:
+  probiere:
+    - ['Ziehe an einer Ecke und beobachte die Winkelsumme.', 'Sie bleibt immer bei 180°, egal wie das Dreieck aussieht.']
+    - ['Mache einen Winkel möglichst groß. Wo liegt die längste Seite?', 'Sie liegt immer dem größten Winkel gegenüber.']
+    - ['Versuche, ein Dreieck mit zwei stumpfen Winkeln zu bauen.', 'Das geht nicht: Zwei Winkel über 90° wären zusammen schon mehr als 180°.']
+  aus: ['mathe/7:6.1', 'mathe/7:5.2']
+  aufgaben:
+    - {s: 1, t: Art nach Winkeln, sorten: {spitzwinklig: ['60°, 60°, 60°', '50°, 60°, 70°', '80°, 45°, 55°'], rechtwinklig: ['90°, 30°, 60°', '45°, 45°, 90°'], stumpfwinklig: ['120°, 30°, 30°', '100°, 50°, 30°', '95°, 40°, 45°']}}
+    - {s: 2, t: Gleichschenklig, text: 'In einem gleichschenkligen Dreieck ist der Winkel an der Spitze {g}° groß. Berechne einen Basiswinkel.', zahlen: {g: 20..140/2}, loesung: (180-g)/2, einheit: °, weg: '$(180° - {g}°) : 2 = {=(180-g)/2}°$'}
+    - {s: 3, t: Geht dieses Dreieck?, aussagen: ['- Es gibt ein Dreieck mit den Seiten 3 cm, 4 cm und 8 cm. | $3 + 4 < 8$', '+ Es gibt ein Dreieck mit den Seiten 5 cm, 6 cm und 10 cm. | $5 + 6 > 10$', '- Ein Dreieck kann zwei rechte Winkel haben. | Für den dritten blieben 0°.', '+ Ein Dreieck kann rechtwinklig und gleichschenklig sein. | 90°, 45°, 45°', '- Ein gleichseitiges Dreieck kann stumpfwinklig sein. | Alle Winkel sind 60°.', '+ Die längste Seite liegt dem größten Winkel gegenüber. | Das gilt in jedem Dreieck.']}
+kennwerte:
+  probiere:
+    - ['Ziehe den größten Wert ganz nach rechts. Welcher Kennwert bewegt sich?', 'Nur der Mittelwert. Der Median hängt nur von der Mitte der geordneten Liste ab.']
+    - ['Bringe Mittelwert und Median an dieselbe Stelle.', 'Das klappt zum Beispiel, wenn die Punkte symmetrisch um die Mitte liegen.']
+  aus: ['mathe/6:7.2', 'mathe/7:7.1']
+  aufgaben:
+    - {s: 1, t: Welcher Kennwert?, sorten: {Mittelwert: ['alles gerecht aufteilen', 'Summe durch Anzahl'], Median: ['Wert in der Mitte der geordneten Liste', 'kaum von Ausreißern beeinflusst'], Spannweite: ['größter minus kleinster Wert', 'Wie weit liegen die Werte auseinander?']}}
+    - {s: 2, t: Fehler beim Median, text: 'Gesucht ist der Median von {a}; {b}; {c}; {d}; {e}.', zahlen: {a: 10..19, b: 1..9, c: 30..39, d: 20..29, e: 40..49}, fehler: ['Ordnen: {b}; {a}; {d}; {c}; {e}', 'Es sind 5 Werte, die Mitte ist der 3. Wert.', 'Der Median ist {d}.'], falsch: [[1, 'Ordnen: nicht nötig, es bleibt {a}; {b}; {c}; {d}; {e}', 'Es sind 5 Werte, die Mitte ist der 3. Wert.', 'Der Median ist {c}.', '!Vor dem Ablesen muss man ordnen.'], [2, 'Es sind 5 Werte, die Mitte ist $5 : 2 = 2{,}5$, also der 2. Wert.', 'Der Median ist {a}.', '!Beim 3. Wert liegen auf jeder Seite zwei Werte.']]}
+    - {s: 3, t: Ausreißer, text: 'Vier Werte haben den Mittelwert {m}. Ein fünfter Wert zieht den Mittelwert auf {n}. Berechne den fünften Wert.', zahlen: {m: 4..12, k: 1..6}, dazu: {n: m+k}, loesung: 5*(m+k)-4*m, weg: '$5 \cdot {n} - 4 \cdot {m} = {=5*(m+k)-4*m}$'}
+zehnerpotenz:
+  probiere:
+    - ['Erhöhe $k$ um 1. Was macht das Komma?', 'Es wandert eine Stelle nach rechts, die Zahl wird zehnmal so groß.']
+    - ['Stelle $k = 0$ ein und erkläre das Ergebnis.', '$10^0 = 1$. Die Zahl ist genau der Faktor $a$.']
+  aus: ['mathe/10:1.1']
+  aufgaben:
+    - {s: 1, t: Riesig oder winzig?, sorten: {größer als 1: ['$3 \cdot 10^5$', '$1{,}2 \cdot 10^1$', '$9 \cdot 10^0$'], kleiner als 1: ['$4 \cdot 10^{-3}$', '$9{,}9 \cdot 10^{-1}$', '$7 \cdot 10^{-9}$']}}
+    - {s: 2, t: Der Größe nach, zahlen: {a: 1.1..9.9/0.1, b: 1.1..9.9/0.1, n: 3..6, c: 11..99}, ordne: [['${a} \cdot 10^{{n}}$', a*10^n], ['${b} \cdot 10^{{=n+1}}$', b*10^(n+1)], ['${c} \cdot 10^{{=n+1}}$', c*10^(n+1)], ['${a} \cdot 10^{-{n}}$', a*10^(-n)]]}
+    - {s: 3, t: Normdarstellung prüfen, zahlen: {a: 12..99, b: 2..9, n: 3..7, m: 2..5}, wenn: a*b%10 != 0 and a*b >= 100, text: 'Berechne $({a} \cdot 10^{{n}}) \cdot ({b} \cdot 10^{{m}})$ und gib das Ergebnis in Normdarstellung an.', fehler: ['$= ({a} \cdot {b}) \cdot (10^{{n}} \cdot 10^{{m}})$', '$= {=a*b} \cdot 10^{{=n+m}}$', '$= {=a*b/100} \cdot 10^{{=n+m+2}}$'], falsch: [[2, '$= {=a*b} \cdot 10^{{=n*m}}$', '$= {=a*b/100} \cdot 10^{{=n*m+2}}$', '!Beim Multiplizieren werden die Hochzahlen addiert.'], [3, '$= {=a*b/100} \cdot 10^{{=n+m-2}}$', '!Der Faktor wird durch 100 geteilt, also muss die Zehnerpotenz 100-mal so groß werden.']]}
+koerper:
+  probiere:
+    - ['Stelle beim Zylinder und beim Kegel dieselben Maße ein. Vergleiche die Volumen.', 'Der Kegel hat genau ein Drittel des Zylindervolumens.']
+    - ['Verdopple den Radius, dann die Höhe. Was wirkt stärker?', 'Der Radius: Er geht quadratisch ein, das Volumen vervierfacht sich.']
+  aus: ['mathe/10:2.1', 'mathe/10:2.2', 'mathe/10:2.3']
+  aufgaben:
+    - {s: 1, t: Formel zum Körper, paare: [['$\pi r^2 h$', Zylinder], ['$\frac{1}{3} \pi r^2 h$', Kegel], ['$\frac{4}{3} \pi r^3$', Kugel], ['$\frac{1}{3} a^2 h$', quadratische Pyramide], ['$a^3$', Würfel]]}
+    - {s: 2, t: Was fasst mehr?, text: 'Ordne die Volumen. Oben steht das kleinste.', zahlen: {r: 2..6, h: 3..12}, ordne: [['Kegel, $r = {r}$, $h = {h}$', r^2*h/3], ['Zylinder, $r = {r}$, $h = {h}$', r^2*h], ['Zylinder, $r = {=2*r}$, $h = {h}$', 4*r^2*h], ['Kegel, $r = {r}$, $h = {=2*h}$', 2*r^2*h/3]]}
+    - {s: 3, t: Umkehraufgabe, text: 'Ein Zylinder soll {V} cm³ fassen und {h} cm hoch sein. Berechne den Radius. Runde auf eine Nachkommastelle.', zahlen: {V: 200..2000/50, h: 5..20}, loesung: sqrt(V/(pi*h)), einheit: cm, toleranz: 0.051, weg: '$r = \sqrt{\frac V{\pi h}} = \sqrt{\frac{{V:x}}{\pi \cdot {h}}} \approx {=round(sqrt(V/(pi*h)),1)}$'}
+einheitskreis:
+  probiere:
+    - ['Für welche Winkel ist der Sinus negativ?', 'Zwischen 180° und 360°. Dort liegt P unter der $x$-Achse.']
+    - ['Suche zwei Winkel mit demselben Sinus.', 'Zum Beispiel 40° und 140°. Es gilt $\sin(180° - \alpha) = \sin\alpha$.']
+    - ['Wo sind Sinus und Kosinus gleich groß?', 'Bei 45° und bei 225°.']
+  aus: ['mathe/10:5.1']
+  aufgaben:
+    - {s: 1, t: Vorzeichen, sorten: {'Sinus und Kosinus positiv': ['30°', '80°', '45°'], 'nur Sinus positiv': ['100°', '150°', '170°'], 'beide negativ': ['200°', '260°'], 'nur Kosinus positiv': ['300°', '350°']}}
+    - {s: 2, t: Zweiter Winkel, text: 'Es ist $\sin {a}° = \sin \beta$ mit $90° < \beta < 180°$. Gib β an.', zahlen: {a: 5..85}, loesung: 180-a, einheit: °, weg: '$180° - {a}° = {=180-a}°$'}
+    - {s: 3, t: Zweiter Winkel beim Kosinus, text: 'Es ist $\cos {a}° = \cos \beta$ mit $180° < \beta < 360°$. Gib β an.', zahlen: {a: 5..175}, loesung: 360-a, einheit: °, weg: '$360° - {a}° = {=360-a}°$'}
+sekante:
+  probiere:
+    - ['Halbiere $h$ immer wieder. Wohin strebt die mittlere Änderungsrate?', 'Bei $f(x) = 0{,}5x^2$ gegen $x_0$. Das ist die Steigung der Tangente.']
+    - ['Warum darf $h$ nicht 0 sein?', 'Dann müsste man durch 0 teilen, und P und Q wären derselbe Punkt.']
+  aus: ['mathe/10:6.1', 'mathe/10:6.2']
+  aufgaben:
+    - {s: 1, t: Zeichnung und Formel, paare: [['$f(x_0 + h) - f(x_0)$', 'Höhenunterschied von P und Q'], ['$h$', 'waagerechter Abstand von P und Q'], ['$\frac{f(x_0 + h) - f(x_0)}{h}$', 'Steigung der Sekante'], ['Grenzwert für $h \to 0$', 'Steigung der Tangente']]}
+    - {s: 2, t: Sekante berechnen, text: 'Berechne für $f(x) = x^2$ die Steigung der Sekante durch die Stellen {a} und {=a+h}.', zahlen: {a: -4..6, h: [0.5, 1, 1.5, 2, 3]}, loesung: 2*a+h, weg: '$\frac{{=(a+h)^2} - {=a^2:k}}{{h}} = {=2*a+h}$'}
+    - {s: 3, t: Fehler bei der h-Methode, text: 'Gesucht ist $f''({a})$ für $f(x) = x^2$.', zahlen: {a: 2..12}, fehler: ['$\frac{({a} + h)^2 - {a}^2}{h}$', '$= \frac{{=a^2} + {=2*a}h + h^2 - {=a^2}}{h}$', '$= {=2*a} + h$', 'Für $h \to 0$ ergibt sich ${=2*a}$.'], falsch: [[2, '$= \frac{{=a^2} + h^2 - {=a^2}}{h}$', '$= h$', 'Für $h \to 0$ ergibt sich $0$.', '!Beim Quadrieren fehlt der mittlere Summand der binomischen Formel.'], [3, '$= {=2*a} + h^2$', '!Auch $h^2$ wird durch $h$ geteilt.']]}
+zahlengerade:
+  probiere:
+    - ['Rechne $-3 + 5$ und danach $-3 - (-5)$. Vergleiche.', 'Beides ergibt 2. Eine negative Zahl abziehen wirkt wie addieren.']
+    - ['Finde eine Aufgabe mit Minus, bei der der Sprung nach rechts geht.', 'Zum Beispiel $4 - (-2) = 6$.']
+    - ['Vertausche Start und Zahl, einmal bei Plus und einmal bei Minus.', 'Bei Plus bleibt das Ergebnis gleich, bei Minus wechselt es das Vorzeichen.']
+  aus: ['mathe/5:5.1', 'mathe/5:5.2']
+  aufgaben:
+    - {s: 1, t: Nach links oder rechts?, sorten: {nach rechts: ['$+ 4$', '$- (-3)$', '$+ 9$', '$- (-1)$'], nach links: ['$- 5$', '$+ (-2)$', '$- 8$', '$+ (-7)$']}, text: 'In welche Richtung springt man auf der Zahlengeraden?'}
+    - {s: 2, t: Der Größe nach, zahlen: {a: 2..9, b: 2..9, c: 2..9}, ordne: [['${a} - (-{b})$', a+b], ['$-{a} - {b}$', -a-b], ['$-{c} + {b}$', b-c], ['$0 - {c}$', -c]]}
+    - {s: 3, t: Fehler bei den Vorzeichen, text: 'Berechne $-{a} - (-{b}) + (-{c})$.', zahlen: {a: 3..15, b: 2..15, c: 2..9}, fehler: ['$= -{a} + {b} - {c}$', '$= {=b-a} - {c}$', '$= {=b-a-c}$'], falsch: [[1, '$= -{a} - {b} - {c}$', '$= {=-a-b} - {c}$', '$= {=-a-b-c}$', '!Minus und Minus nebeneinander werden zu Plus.'], [2, '$= {=-a-b} - {c}$', '$= {=-a-b-c}$', '!Zu $-{a}$ kommen ${b}$ dazu.']]}
+rechteck:
+  probiere:
+    - ['Baue verschiedene Rechtecke mit 24 Kästchen. Welches hat den kleinsten Umfang?', 'Das mit den Seiten 4 und 6. Je ähnlicher die Seiten, desto kleiner der Umfang.']
+    - ['Verdopple beide Seiten. Was passiert mit Umfang und Flächeninhalt?', 'Der Umfang verdoppelt sich, der Flächeninhalt wird viermal so groß.']
+  aus: ['mathe/5:6.1', 'mathe/5:6.2']
+  aufgaben:
+    - {s: 1, t: Umfang oder Fläche?, sorten: {Umfang: [Zaun um den Garten, Leiste am Bilderrahmen, einmal um den Sportplatz laufen], Flächeninhalt: [Teppich fürs Zimmer, Wand streichen, Rasen säen, Fliesen für den Boden]}}
+    - {s: 2, t: Seite gesucht, text: 'Ein Rechteck hat den Umfang {U} cm. Eine Seite ist {a} cm lang. Berechne die andere.', zahlen: {a: 3..15, b: 2..14}, dazu: {U: 2*(a+b)}, loesung: b, einheit: cm, tipp: 'Halbiere zuerst den Umfang.', weg: '${U} : 2 = {=a+b}$ und ${=a+b} - {a} = {b}$'}
+    - {s: 3, t: Fehler gesucht, text: 'Ein Rechteck hat den Flächeninhalt {A} cm² und eine Seite mit {a} cm. Gesucht ist der Umfang.', zahlen: {a: 3..12, b: 3..12}, dazu: {A: a*b}, wenn: a != b, fehler: ['Andere Seite: ${A} : {a} = {b}$ cm', 'Halber Umfang: ${a} + {b} = {=a+b}$ cm', 'Umfang: $2 \cdot {=a+b} = {=2*(a+b)}$ cm'], falsch: [[1, 'Andere Seite: ${A} - {a} = {=A-a}$ cm', 'Halber Umfang: ${a} + {=A-a} = {A}$ cm', 'Umfang: $2 \cdot {A} = {=2*A}$ cm', '!Fläche ist Länge mal Breite, also teilt man.'], [3, 'Umfang: ${=a+b} \cdot 4 = {=4*(a+b)}$ cm', '!Jede Seite kommt zweimal vor, nicht viermal.']]}
+bruch:
+  probiere:
+    - ['Verdopple beim linken Bruch Zähler und Nenner. Was siehst du?', 'Die gefärbte Länge bleibt gleich. Man hat nur feiner geteilt, also erweitert.']
+    - ['Lass den Zähler gleich und vergrößere den Nenner.', 'Der Bruch wird kleiner, weil die Stücke kleiner werden.']
+    - ['Stelle einen Bruch ein, der größer als 1 ist.', 'Der Zähler muss größer sein als der Nenner. Dann reicht ein Streifen nicht.']
+  aus: ['mathe/6:2.2', 'mathe/6:2.3', 'mathe/6:3.1']
+  aufgaben:
+    - {s: 1, t: Größer oder kleiner als ein Halb?, sorten: {'kleiner als $\frac{1}{2}$': ['$\frac{3}{8}$', '$\frac{2}{5}$', '$\frac{4}{9}$'], 'genau $\frac{1}{2}$': ['$\frac{4}{8}$', '$\frac{6}{12}$'], 'größer als $\frac{1}{2}$': ['$\frac{5}{9}$', '$\frac{3}{5}$', '$\frac{7}{12}$']}}
+    - {s: 2, t: Brüche ordnen, zahlen: {b: 3..9, d: 3..11, f: 2..12}, wenn: b != d and d != f and b != f, ordne: [['$\frac{1}{{b}}$', 1/b], ['$\frac{{=d-1}}{{d}}$', (d-1)/d], ['$\frac{{=f+1}}{{f}}$', (f+1)/f], ['$\frac{2}{{=2*b+1}}$', 2/(2*b+1)]]}
+    - {s: 3, t: Fehler beim Addieren, text: 'Berechne $\frac{1}{{b}} + \frac{{c}}{{=2*b}}$.', zahlen: {b: 3..12, c: [1, 3, 5, 7]}, wenn: 'ggt(c+2, 2*b) == 1 and c < 2*b', fehler: ['Gemeinsamer Nenner: ${=2*b}$', '$= \frac{2}{{=2*b}} + \frac{{c}}{{=2*b}}$', '$= \frac{{=c+2}}{{=2*b}}$'], falsch: [[2, '$= \frac{1}{{=2*b}} + \frac{{c}}{{=2*b}}$', '$= \frac{{=c+1}}{{=2*b}}$', '!Beim Erweitern muss man auch den Zähler mit 2 multiplizieren.'], [3, '$= \frac{{=c+2}}{{=4*b}}$', '!Der gemeinsame Nenner bleibt stehen, addiert werden nur die Zähler.']]}
+zufall:
+  probiere:
+    - ['Wirf 10-mal, dann 1000-mal. Wann liegen die Säulen näher an den Wahrscheinlichkeiten?', 'Bei vielen Versuchen. Die relative Häufigkeit nähert sich der Wahrscheinlichkeit an.']
+    - ['Welche Augensumme kommt bei zwei Würfeln am häufigsten? Warum?', 'Die 7, denn dafür gibt es sechs Möglichkeiten: 1+6, 2+5, 3+4, 4+3, 5+2, 6+1.']
+    - ['Fünfmal hintereinander kam keine 6. Ist sie jetzt „dran“?', 'Nein. Der Würfel hat kein Gedächtnis, die Chance bleibt $\frac{1}{6}$.']
+  aus: ['mathe/8:4.1', 'mathe/8:4.2']
+  aufgaben:
+    - {s: 1, t: Wie wahrscheinlich?, sorten: {sicher: ['Der Würfel zeigt weniger als 7.', 'Die Münze zeigt Kopf oder Zahl.'], möglich: ['Der Würfel zeigt eine 3.', 'Zweimal hintereinander Kopf', 'Zehnmal hintereinander eine 6'], unmöglich: ['Der Würfel zeigt eine 0.', 'Zwei Würfel haben die Augensumme 1.']}}
+    - {s: 2, t: Wie oft etwa?, text: 'Ein Würfel wird {n}-mal geworfen. Wie viele Sechsen erwartest du ungefähr?', zahlen: {n: 60..1200/60}, loesung: n/6, weg: '${n:x} : 6 = {=n/6}$'}
+    - {s: 3, t: Augensumme, fragen: [['Mit welcher Wahrscheinlichkeit ist die Augensumme zweier Würfel 4?', '$\frac{3}{36}$', '$\frac{1}{11}$', '$\frac{4}{36}$', '!1+3, 2+2, 3+1'], ['Mit welcher Wahrscheinlichkeit ist die Augensumme mindestens 11?', '$\frac{3}{36}$', '$\frac{2}{36}$', '$\frac{2}{11}$', '!5+6, 6+5, 6+6'], ['Mit welcher Wahrscheinlichkeit zeigen zwei Würfel dieselbe Zahl?', '$\frac{1}{6}$', '$\frac{1}{36}$', '$\frac{1}{3}$', '!Es gibt 6 Paschs unter 36 Ergebnissen.']]}
+strahlensatz:
+  probiere:
+    - ['Verdopple ZA′. Was passiert mit A′B′?', 'Die Strecke verdoppelt sich auch. Alle Längen wachsen mit demselben Faktor.']
+    - ['Wann ist der Streckfaktor kleiner als 1?', 'Wenn A′ zwischen Z und A liegt. Dann wird verkleinert.']
+  aus: ['mathe/8:6.1', 'mathe/8:6.2', 'mathe/9:3.2']
+  aufgaben:
+    - {s: 1, t: Größer oder kleiner?, sorten: {vergrößert: ['$k = 3$', '$k = 1{,}2$', '$k = \frac{5}{4}$'], verkleinert: ['$k = 0{,}5$', '$k = \frac{2}{3}$', '$k = 0{,}99$']}}
+    - {s: 2, t: Schatten, text: 'Ein {a} m langer Stab wirft einen {b} m langen Schatten. Ein Baum wirft zur gleichen Zeit einen {c} m langen Schatten. Berechne die Höhe des Baums.', zahlen: {a: [1, 1.5, 2], k: 3..12, b: [1.2, 1.5, 2, 2.5, 3]}, dazu: {c: b*k}, loesung: a*k, einheit: m, weg: 'Streckfaktor: ${c} : {b} = {k}$, Höhe: ${k} \cdot {a} = {=a*k}$'}
+    - {s: 3, t: Fehler im Ansatz, text: 'Z ist der Schnittpunkt der Strahlen, $\overline{ZA} = {a}$, $\overline{AA''} = {d}$, $\overline{AB} = {b}$. Gesucht ist $\overline{A''B''}$.', zahlen: {a: [2, 4, 5, 10], d: 1..12, b: 2..9}, wenn: d != a, fehler: ['$\overline{ZA''} = {a} + {d} = {=a+d}$', '$k = \frac{{=a+d}}{{a}} = {=(a+d)/a}$', '$\overline{A''B''} = {=(a+d)/a} \cdot {b} = {=(a+d)/a*b}$'], falsch: [[2, '$k = \frac{{d}}{{a}} = {=d/a}$', '$\overline{A''B''} = {=d/a} \cdot {b} = {=d/a*b}$', '!Alle Strecken werden vom Zentrum Z aus gemessen.'], [2, '$k = \frac{{a}}{{=a+d}} \approx {=round(a/(a+d),2)}$', '$\overline{A''B''} \approx {=round(a/(a+d)*b,2)}$', '!Neue Länge durch alte Länge, nicht umgekehrt.']]}
+gleichungssystem:
+  probiere:
+    - ['Stelle beide Steigungen gleich ein. Wie viele Lösungen gibt es?', 'Keine, wenn die Achsenabschnitte verschieden sind. Sind auch sie gleich, gibt es unendlich viele.']
+    - ['Lies den Schnittpunkt ab und setze ihn in beide Gleichungen ein.', 'Beide Gleichungen müssen stimmen. Genau das bedeutet „Lösung des Gleichungssystems“.']
+  aus: ['mathe/8:7.1', 'mathe/8:7.2']
+  aufgaben:
+    - {s: 1, t: Wie viele Lösungen?, sorten: {keine: ['$y = 2x + 1$ und $y = 2x - 3$', '$y = -x$ und $y = 4 - x$'], genau eine: ['$y = x$ und $y = -x$', '$y = 3x + 1$ und $y = 2x + 1$', '$y = 5$ und $y = 2x$'], unendlich viele: ['$y = x + 2$ und $2y = 2x + 4$', '$y = 3x$ und $y - 3x = 0$']}}
+    - {s: 2, t: Gleichsetzen, text: 'Berechne den Schnittpunkt von $y = {m}x {c:+}$ und $y = {n}x {d:+}$.', zahlen: {m: 2..6, n: -4..1, x: -5..6, c: -9..9}, wenn: c != 0 and n != 0 and n != 1 and (m-n)*x+c != 0, dazu: {d: (m-n)*x+c}, felder: [{name: '$x =$', loesung: x}, {name: '$y =$', loesung: m*x+c}], weg: '${=m-n}x = {=d-c}$, also $x = {x}$ und $y = {m} \cdot {x:k} {c:+} = {=m*x+c}$.'}
+    - {s: 3, t: Fehler beim Einsetzen, text: 'Löse $y = {a}x - {b}$ und $x + y = {s}$.', zahlen: {a: 2..5, x: 2..8, b: 1..9}, dazu: {y: a*x-b, s: x+a*x-b}, fehler: ['$x + {a}x - {b} = {s}$', '${=a+1}x = {=s+b}$', '$x = {x}$', '$y = {a} \cdot {x} - {b} = {y}$'], falsch: [[2, '${=a+1}x = {=s-b}$', '$x = {=round((s-b)/(a+1),2)}$', '$y = {=round(a*(s-b)/(a+1)-b,2)}$', '!Um $-{b}$ loszuwerden, addiert man ${b}$.'], [4, '$y = {a} \cdot {x} + {b} = {=a*x+b}$', '!In der ersten Gleichung steht $- {b}$.']]}
+parabel:
+  probiere:
+    - ['Verändere $d$. In welche Richtung wandert die Parabel?', 'Bei positivem $d$ nach rechts, obwohl in der Klammer ein Minus steht. Der Scheitel liegt dort, wo die Klammer 0 ist.']
+    - ['Mache $a$ negativ.', 'Die Parabel öffnet sich nach unten, der Scheitel bleibt an derselben Stelle.']
+    - ['Stelle eine Parabel ohne Nullstellen ein.', 'Zum Beispiel $a > 0$ und $e > 0$: Der tiefste Punkt liegt über der $x$-Achse.']
+  aus: ['mathe/9:1.1', 'mathe/9:1.2', 'mathe/10:4.1']
+  aufgaben:
+    - {s: 1, t: Scheitelpunkt, text: 'Gib den Scheitelpunkt von $y = {a}(x {=-d:+})^2 {e:+}$ an.', zahlen: {a: 2..5, d: -9..9, e: -9..9}, wenn: d != 0 and e != 0, felder: [{name: '$x =$', loesung: d}, {name: '$y =$', loesung: e}], weg: 'Die Klammer ist 0 für $x = {d}$. Der Scheitel ist $S({d} \mid {e})$.'}
+    - {s: 2, t: Wie viele Nullstellen?, sorten: {keine: ['$y = (x - 1)^2 + 3$', '$y = -x^2 - 2$', '$y = 2(x + 4)^2 + 1$'], genau eine: ['$y = (x + 2)^2$', '$y = -3(x - 5)^2$'], zwei: ['$y = x^2 - 4$', '$y = -(x + 1)^2 + 2$', '$y = 3(x - 2)^2 - 1$']}}
+    - {s: 3, t: Faktor gesucht, text: 'Eine Parabel hat den Scheitel $S({d} \mid {e})$ und geht durch $P({=d+u} \mid {=e+a*u^2})$. Berechne $a$.', zahlen: {d: -4..5, e: -5..6, u: 1..4, a: [-3, -2, -1.5, -0.5, 0.5, 1.5, 2, 3]}, loesung: a, weg: '${=e+a*u^2} = a \cdot {u}^2 {e:+}$, also $a = {a}$.', wenn: e != 0}
+sinus:
+  probiere:
+    - ['Verdopple $b$. Was passiert mit der Periode?', 'Sie halbiert sich, denn die Periode ist $\frac{2\pi}{b}$.']
+    - ['Welcher Regler ändert die Höhe der Wellen, welcher die Mittellinie?', '$a$ ist die Amplitude, $d$ verschiebt die Mittellinie.']
+  aus: ['mathe/10:5.2', 'mathe/10:5.3']
+  aufgaben:
+    - {s: 1, t: Was macht was?, text: 'Betrachtet wird $y = a \cdot \sin(b \cdot x) + d$.', sorten: {'$a$': [Abstand von der Mittellinie zum Hochpunkt, 'spiegelt den Graphen, wenn er negativ ist'], '$b$': ['Zahl der Wellen auf $2\pi$', macht die Periode kürzer], '$d$': [Höhe der Mittellinie, schiebt den Graphen nach oben]}}
+    - {s: 2, t: Größter Wert, text: 'Gib den größten und den kleinsten Wert von $y = {a} \cdot \sin(x) {d:+}$ an.', zahlen: {a: 2..9, d: -8..8}, wenn: d != 0, felder: [{name: größter Wert, loesung: a+d}, {name: kleinster Wert, loesung: d-a}], weg: '${d} + {a} = {=a+d}$ und ${d} - {a} = {=d-a}$'}
+    - {s: 3, t: Periode und Faktor, text: 'Eine Schwingung hat die Periode {p}. Gib den Faktor $b$ in $\sin(b \cdot x)$ an. Runde auf zwei Nachkommastellen.', zahlen: {p: 2..24}, loesung: 2*pi/p, toleranz: 0.0051, weg: '$b = \frac{2\pi}{{p}} \approx {=round(2*pi/p,2)}$'}
+binomial:
+  probiere:
+    - ['Setze $p = 0{,}5$. Welche Form hat das Histogramm?', 'Es ist symmetrisch zur Mitte $\frac{n}{2}$.']
+    - ['Vergrößere $n$. Wird die Verteilung breiter?', 'Ja, die Standardabweichung wächst mit $\sqrt{n}$, im Verhältnis zu $n$ wird sie aber schmaler.']
+    - ['Stelle den Bereich von μ − σ bis μ + σ ein. Wie groß ist die Wahrscheinlichkeit?', 'Etwa 68 %, wenn σ groß genug ist.']
+  aus: ['mathe/11:4.2', 'mathe/11:4.3']
+  aufgaben:
+    - {s: 1, t: Wo liegt die höchste Säule?, text: 'Eine Zufallsgröße ist binomialverteilt mit $n = {n}$ und $p = {p}$. Gib den Erwartungswert an.', zahlen: {n: 10..100/10, p: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]}, loesung: n*p, weg: '${n} \cdot {p} = {=n*p}$'}
+    - {s: 2, t: Wie breit?, text: 'Ordne nach der Standardabweichung. Oben steht die kleinste.', zahlen: {n: 20..100/10}, ordne: [['$n = {n}$, $p = 0{,}5$', n*0.25], ['$n = {n}$, $p = 0{,}1$', n*0.09], ['$n = {n}$, $p = 0{,}7$', n*0.21], ['$n = {=2*n}$, $p = 0{,}5$', n*0.5]]}
+    - {s: 3, t: Bereiche übersetzen, sorten: {'$P(X \le 5)$': [höchstens 5 Treffer, weniger als 6 Treffer], '$1 - P(X \le 5)$': [mehr als 5 Treffer, mindestens 6 Treffer], '$1 - P(X \le 4)$': [mindestens 5 Treffer, mehr als 4 Treffer]}}
+leiter:
+  probiere:
+    - ['Kehre nur den Strom um, dann Strom und Feld. Was macht die Kraft?', 'Bei einer Umkehrung dreht sie sich um, bei zweien bleibt sie gleich.']
+    - ['Lege den Strom parallel zum Feld.', 'Dann wirkt keine Kraft. Nur der Anteil senkrecht zum Feld zählt.']
+  aus: ['physik/J1:2.2']
+  aufgaben:
+    - {s: 1, t: Kraft oder keine Kraft?, sorten: {Kraft wirkt: ['$I$ nach rechts, $B$ nach oben', '$I$ in die Ebene hinein, $B$ nach links', '$I$ nach oben, $B$ aus der Ebene heraus'], keine Kraft: ['$I$ nach rechts, $B$ nach rechts', '$I$ nach oben, $B$ nach unten', 'kein Strom im Leiter']}}
+    - {s: 2, t: Kräfte ordnen, text: 'Der Leiter steht senkrecht zum Feld. Ordne die Kräfte. Oben steht die kleinste.', zahlen: {I: 2..6, B: 20..100/10, l: 3..9}, ordne: [['{I} A, {B} mT, {l} cm', I*B*l], ['{=2*I} A, {B} mT, {l} cm', 2*I*B*l], ['{=2*I} A, {=2*B} mT, {l} cm', 4*I*B*l], ['{I} A, {=B/2} mT, {l} cm', I*B*l/2]]}
+    - {s: 3, t: Fehler bei den Einheiten, text: 'Ein {l} cm langer Leiter mit {I} A steht senkrecht zu einem Feld mit {B} mT. Gesucht ist die Kraft.', zahlen: {l: 2..9, I: 2..9, B: 20..90/10}, fehler: ['$l = {=l/100}\,\text{m}$', '$B = {=B/1000}\,\text{T}$', '$F = B \cdot I \cdot l = {=round(B*I*l/100000,6)}\,\text{N}$'], falsch: [[1, '$l = {=l/10}\,\text{m}$', '$B = {=B/1000}\,\text{T}$', '$F = B \cdot I \cdot l = {=round(B*I*l/10000,6)}\,\text{N}$', '!1 m sind 100 cm.'], [2, '$B = {=B/100}\,\text{T}$', '$F = B \cdot I \cdot l = {=round(B*I*l/10000,6)}\,\text{N}$', '!1 T sind 1000 mT.']]}
+bewegung:
+  probiere:
+    - ['Stelle $a = 0$ ein. Wie sehen beide Diagramme aus?', 'Das $t$-$s$-Diagramm ist eine steigende Gerade, das $t$-$v$-Diagramm eine waagerechte.']
+    - ['Wähle $v_0 = 12$ m/s und $a = -2$ m/s². Wann steht der Wagen?', 'Nach 6 s ist $v = 0$. Danach würde er rückwärts fahren.']
+    - ['Verdopple die Startgeschwindigkeit beim Bremsen. Wie weit rollt der Wagen?', 'Viermal so weit. Der Bremsweg wächst quadratisch.']
+  aus: ['physik/11:1.1']
+  aufgaben:
+    - {s: 1, t: Diagramm und Bewegung, paare: [['waagerechte Linie im $t$-$s$-Diagramm', der Wagen steht], ['waagerechte Linie im $t$-$v$-Diagramm', gleich bleibende Geschwindigkeit], ['steigende Gerade im $t$-$v$-Diagramm', gleichmäßiges Anfahren], ['fallende Gerade im $t$-$v$-Diagramm bis 0', gleichmäßiges Bremsen]]}
+    - {s: 2, t: Fläche im Diagramm, text: 'Ein Wagen fährt {t} s lang mit {v} m/s und bremst dann in {b} s gleichmäßig bis zum Stand. Berechne den gesamten Weg.', zahlen: {t: 2..10, v: 4..20/2, b: 2..8}, loesung: v*t+v*b/2, einheit: m, tipp: 'Rechteck und Dreieck unter dem Graphen', weg: '${v} \cdot {t} + \frac{{v} \cdot {b}}{2} = {=v*t+v*b/2}$'}
+    - {s: 3, t: Fehler beim Bremsweg, text: 'Ein Auto fährt mit {k} km/h und bremst mit 5 m/s².', zahlen: {k: 36..144/9}, fehler: ['$v = {k} : 3{,}6 = {=k/3.6}\,\frac{\text{m}}{\text{s}}$', '$t = {=k/3.6} : 5 = {=k/18}\,\text{s}$', '$s = \frac{5}{2} \cdot {=k/18}^2 = {=round(2.5*(k/18)^2,2)}\,\text{m}$'], falsch: [[1, '$v = {k} \cdot 3{,}6 = {=k*3.6}\,\frac{\text{m}}{\text{s}}$', '$t = {=k*3.6} : 5 = {=k*0.72}\,\text{s}$', '$s = \frac{5}{2} \cdot {=k*0.72}^2 = {=round(2.5*(k*0.72)^2,2)}\,\text{m}$', '!Von km/h in m/s teilt man durch 3,6.'], [3, '$s = 5 \cdot {=k/18}^2 = {=round(5*(k/18)^2,2)}\,\text{m}$', '!Der Faktor $\frac{1}{2}$ fehlt.']]}
+stromkreis:
+  probiere:
+    - ['Vergrößere in der Reihenschaltung $R_1$. Was passiert mit dem Strom?', 'Er wird im ganzen Kreis kleiner, denn der Gesamtwiderstand wächst.']
+    - ['Vergleiche den Gesamtwiderstand parallel mit dem kleineren der beiden Widerstände.', 'Er ist immer kleiner. Der zweite Weg erleichtert den Strom.']
+  aus: ['physik/9:1.1']
+  aufgaben:
+    - {s: 1, t: Reihe oder parallel?, sorten: {Reihenschaltung: [überall gleiche Stromstärke, Spannungen teilen sich auf, 'eine Lampe kaputt, alle aus'], Parallelschaltung: [überall gleiche Spannung, Ströme teilen sich auf, Steckdosen in der Wohnung]}}
+    - {s: 2, t: Drei in Reihe, text: 'Drei Widerstände mit {a} Ω, {b} Ω und {c} Ω liegen in Reihe an {U} V. Berechne die Stromstärke.', zahlen: {a: 10..50/10, b: 10..50/10, c: 10..50/10, I: [0.1, 0.2, 0.5]}, dazu: {U: (a+b+c)*I}, loesung: I, einheit: A, weg: '$R = {=a+b+c}\,\Omega$, $I = {U} : {=a+b+c} = {I}$ A'}
+    - {s: 3, t: Fehler in der Parallelschaltung, text: 'Zwei Widerstände mit {R} Ω und {R} Ω sind parallel an {U} V angeschlossen.', zahlen: {R: 10..100/10, U: [6, 9, 12, 24]}, fehler: ['Strom durch jeden Widerstand: ${U} : {R} = {=round(U/R,3)}$ A', 'Gesamtstrom: $2 \cdot {=round(U/R,3)} = {=2*round(U/R,3)}$ A', 'Gesamtwiderstand: ${R} : 2 = {=R/2}$ Ω'], falsch: [[1, 'Strom durch jeden Widerstand: ${=U/2} : {R} = {=round(U/2/R,3)}$ A', 'Gesamtstrom: $2 \cdot {=round(U/2/R,3)} = {=2*round(U/2/R,3)}$ A', '!Parallel liegt an jedem Widerstand die volle Spannung.'], [3, 'Gesamtwiderstand: ${R} + {R} = {=2*R}$ Ω', '!Addieren darf man nur in der Reihenschaltung.']]}
+hebel:
+  probiere:
+    - ['Stelle links 6 N bei 10 cm ein. Finde drei verschiedene Gleichgewichte.', 'Kraft mal Abstand muss rechts auch 60 ergeben, zum Beispiel 3 N bei 20 cm, 2 N bei 30 cm oder 4 N bei 15 cm.']
+    - ['Kann eine kleine Kraft eine große ausgleichen?', 'Ja, wenn ihr Abstand entsprechend größer ist. So arbeitet ein Brecheisen.']
+  aufgaben:
+    - {s: 1, t: Drehmoment, text: 'Eine Kraft von {F} N wirkt im Abstand {a} m von der Drehachse. Berechne das Drehmoment.', zahlen: {F: 5..60/5, a: [0.1, 0.2, 0.25, 0.4, 0.5, 1.5, 2]}, loesung: F*a, einheit: Nm, weg: '$M = {F} \cdot {a} = {=F*a}$'}
+    - {s: 1, t: Hebel im Alltag, sorten: {einseitiger Hebel: [Schubkarre, Nussknacker, Flaschenöffner], zweiseitiger Hebel: [Wippe, Schere, Balkenwaage]}}
+    - {s: 2, t: Auf der Wippe, text: 'Ein Kind mit {m} kg sitzt {a} m von der Mitte entfernt. In welchem Abstand muss ein Kind mit {n} kg sitzen, damit die Wippe im Gleichgewicht ist?', zahlen: {n: [20, 25, 30, 40, 50], m: 20..60/5, a: [1, 1.2, 1.5, 2]}, wenn: 'm != n and m*a*20 % n == 0 and m*a/n <= 3', loesung: m*a/n, einheit: m, weg: '$\frac{{m} \cdot {a}}{{n}} = {=m*a/n}$'}
+    - {s: 2, t: Stimmt das?, aussagen: ['+ Doppelter Abstand bedeutet doppeltes Drehmoment. | $M = F \cdot a$', '- Der längere Hebelarm gewinnt immer. | Es kommt auch auf die Kraft an.', '+ Türklinken sitzen weit weg vom Scharnier, damit man wenig Kraft braucht. | Großer Abstand, kleine Kraft.', '- Mit einem Hebel spart man Arbeit. | Man spart Kraft, der Weg wird aber länger.', '+ Das Drehmoment hat die Einheit Newtonmeter. | Kraft mal Länge']}
+    - {s: 3, t: Drei Gewichte, text: 'Links hängen {F} N bei {a} cm und {G} N bei {b} cm. Rechts hängen {H} N. In welchem Abstand herrscht Gleichgewicht?', zahlen: {F: 1..6, a: 5..30/5, G: 1..6, b: 5..30/5, H: 2..10}, wenn: a != b and (F*a+G*b)%H == 0, loesung: (F*a+G*b)/H, einheit: cm, tipp: 'Addiere links die Drehmomente.', weg: '$\frac{{F} \cdot {a} + {G} \cdot {b}}{{H}} = {=(F*a+G*b)/H}$'}
+    - {s: 3, t: Fehler am Hebel, text: 'Links wirken {F} N bei {a} cm. Rechts soll bei {b} cm eine Kraft das Gleichgewicht halten.', zahlen: {F: 4..20/2, a: 10..40/10, b: [5, 10, 20, 50]}, wenn: a != b, fehler: ['Drehmoment links: ${F}\,\text{N} \cdot {=a/100}\,\text{m} = {=F*a/100}\,\text{Nm}$', 'Rechts muss dasselbe Drehmoment wirken.', 'Kraft rechts: ${=F*a/100} : {=b/100} = {=F*a/b}\,\text{N}$'], falsch: [[1, 'Drehmoment links: ${F}\,\text{N} \cdot {=a/10}\,\text{m} = {=F*a/10}\,\text{Nm}$', 'Rechts muss dasselbe Drehmoment wirken.', 'Kraft rechts: ${=F*a/10} : {=b/100} = {=10*F*a/b}\,\text{N}$', '!{a} cm sind {=a/100} m.'], [3, 'Kraft rechts: ${=F*a/100} \cdot {=b/100} = {=F*a*b/10000}\,\text{N}$', '!Aus $M = F \cdot a$ folgt $F = M : a$.']]}
+feder:
+  probiere:
+    - ['Verdopple die Masse. Was macht die Dehnung?', 'Sie verdoppelt sich. Kraft und Dehnung sind proportional.']
+    - ['Vergleiche eine weiche Feder (D = 10 N/m) mit einer harten (D = 50 N/m).', 'Die harte Feder dehnt sich bei gleicher Kraft nur ein Fünftel so weit. Im Diagramm ist ihre Gerade steiler.']
+  aufgaben:
+    - {s: 1, t: Kraft berechnen, text: 'Eine Feder mit $D = {D}\,\frac{\text{N}}{\text{m}}$ wird um {s} cm gedehnt. Berechne die Kraft.', zahlen: {D: 10..200/10, s: 2..20}, loesung: D*s/100, einheit: N, weg: '$F = {D} \cdot {=s/100} = {=D*s/100}$'}
+    - {s: 1, t: Proportional, text: 'Bei {F} N dehnt sich eine Feder um {s} cm. Berechne die Dehnung bei {=F*k} N.', zahlen: {F: 1..5, s: 1..6, k: 2..5}, loesung: s*k, einheit: cm, weg: '{k}-fache Kraft, {k}-fache Dehnung: ${k} \cdot {s} = {=s*k}$'}
+    - {s: 2, t: Federkonstante, text: 'Eine Kraft von {F} N dehnt eine Feder um {s} cm. Berechne $D$ in N/m.', zahlen: {s: [2, 4, 5, 8, 10, 20], D: 20..200/20}, dazu: {F: D*s/100}, loesung: D, einheit: N/m, weg: '$D = \frac{{F}}{{=s/100}} = {D}$'}
+    - {s: 2, t: Hart oder weich?, text: 'Alle Federn werden mit derselben Kraft gezogen. Ordne nach der Dehnung. Oben steht die kleinste.', zahlen: {a: 10..30/5, b: 40..60/5, c: 70..90/5}, ordne: [['$D = {a}$ N/m', 1/a], ['$D = {b}$ N/m', 1/b], ['$D = {c}$ N/m', 1/c]]}
+    - {s: 3, t: Aussagen, aussagen: ['+ Im $s$-$F$-Diagramm ist die Steigung die Federkonstante. | $D = \frac{F}{s}$', '- Ein Gummiband gehorcht genau dem Hookeschen Gesetz. | Seine Kennlinie ist gekrümmt.', '+ Überdehnt man eine Feder, geht sie nicht mehr ganz zurück. | Sie ist dann bleibend verformt.', '- Je größer $D$, desto weiter dehnt sich die Feder bei gleicher Kraft. | Umgekehrt, sie ist härter.', '+ Auf dem Mond dehnt dieselbe Masse die Feder weniger. | Die Gewichtskraft ist kleiner.']}
+    - {s: 3, t: Zwei Federn, text: 'Zwei gleiche Federn mit $D = {D}$ N/m hängen nebeneinander und tragen gemeinsam {F} N. Berechne die Dehnung in cm.', zahlen: {D: [20, 25, 40, 50, 100], s: 2..15}, dazu: {F: 2*D*s/100}, loesung: s, einheit: cm, tipp: 'Jede Feder trägt die halbe Last.', weg: '${F} : 2 = {=F/2}$ N je Feder, ${=F/2} : {D} = {=s/100}$ m, also {s} cm.'}
+brechung:
+  probiere:
+    - ['Lass Licht von Luft in Glas und von Glas in Luft laufen. Wann geht es zum Lot hin?', 'Beim Übergang in den optisch dichteren Stoff (größeres $n$) zum Lot hin, sonst vom Lot weg.']
+    - ['Stelle Glas nach Luft ein und vergrößere den Winkel. Was passiert ab etwa 42°?', 'Es tritt kein Licht mehr aus: Totalreflexion. So bleibt Licht in Glasfasern gefangen.']
+    - ['Was passiert bei 0°?', 'Das Licht läuft gerade weiter, ohne Knick.']
+  aufgaben:
+    - {s: 1, t: Zum Lot oder vom Lot?, sorten: {zum Lot hin: [Luft nach Wasser, Luft nach Glas, Wasser nach Glas], vom Lot weg: [Wasser nach Luft, Glas nach Wasser, Diamant nach Luft]}}
+    - {s: 1, t: Reflexion, text: 'Ein Lichtstrahl trifft mit dem Einfallswinkel {a}° auf einen Spiegel. Gib den Winkel zwischen einfallendem und reflektiertem Strahl an.', zahlen: {a: 5..80}, loesung: 2*a, einheit: °, weg: 'Einfallswinkel gleich Reflexionswinkel: $2 \cdot {a}° = {=2*a}°$'}
+    - {s: 2, t: Brechungswinkel, text: 'Licht geht von Luft in Wasser ($n = 1{,}33$), der Einfallswinkel ist {a}°. Berechne den Brechungswinkel. Runde auf eine Nachkommastelle.', zahlen: {a: 10..80}, loesung: asin(sin(a*pi/180)/1.33)*180/pi, einheit: °, toleranz: 0.06, weg: '$\sin\beta = \frac{\sin {a}°}{1{,}33}$, also $\beta \approx {=round(asin(sin(a*pi/180)/1.33)*180/pi,1)}°$'}
+    - {s: 2, t: Alltag erklären, paare: [[Ein Strohhalm im Glas sieht geknickt aus., Brechung an der Wasseroberfläche], [Glasfaserkabel, Totalreflexion], [Spiegelbild im See, Reflexion], [Regenbogen, Brechung in Wassertropfen]]}
+    - {s: 3, t: Grenzwinkel, text: 'Licht läuft in einem Stoff mit $n = {n}$ und trifft auf Luft. Berechne den Grenzwinkel der Totalreflexion. Runde auf eine Nachkommastelle.', zahlen: {n: 1.3..2.5/0.05}, loesung: asin(1/n)*180/pi, einheit: °, toleranz: 0.06, weg: '$\sin\alpha = \frac{1}{{n}}$, also $\alpha \approx {=round(asin(1/n)*180/pi,1)}°$'}
+    - {s: 3, t: Brechzahl bestimmen, text: 'Licht fällt aus Luft mit {a}° auf einen Stoff und wird auf {b}° gebrochen. Berechne die Brechzahl. Runde auf zwei Nachkommastellen.', zahlen: {a: 30..75/5, b: 15..40}, wenn: sin(a*pi/180)/sin(b*pi/180) > 1.25 and sin(a*pi/180)/sin(b*pi/180) < 2.5, loesung: sin(a*pi/180)/sin(b*pi/180), toleranz: 0.0051, weg: '$n = \frac{\sin {a}°}{\sin {b}°} \approx {=round(sin(a*pi/180)/sin(b*pi/180),2)}$'}
+wurf:
+  probiere:
+    - ['Wirf aus 0 m Höhe mit verschiedenen Winkeln. Wann fliegt der Ball am weitesten?', 'Bei 45°. Aus größerer Höhe ist der beste Winkel etwas flacher.']
+    - ['Vergleiche die Weiten bei 30° und 60°.', 'Vom Boden aus sind sie gleich. Der steile Wurf fliegt höher und länger, aber langsamer nach vorn.']
+    - ['Wirf waagerecht (0°) aus 10 m Höhe mit verschiedenen Geschwindigkeiten. Ändert sich die Flugzeit?', 'Nein. Sie hängt nur von der Höhe ab.']
+  aufgaben:
+    - {s: 1, t: Waagerecht und senkrecht, sorten: {bleibt gleich: [Geschwindigkeit in waagerechter Richtung, Beschleunigung nach unten], ändert sich: [Geschwindigkeit in senkrechter Richtung, Höhe des Balls, Richtung der Bewegung]}, text: 'Ein Ball fliegt ohne Luftwiderstand. Sortiere ein.'}
+    - {s: 1, t: Weite beim waagerechten Wurf, text: 'Ein Ball rollt mit {v} m/s vom Tisch und fällt {t} s lang. Berechne, wie weit er in waagerechter Richtung kommt.', zahlen: {v: 1..12, t: [0.4, 0.5, 0.6, 0.8, 1.2, 1.5]}, loesung: v*t, einheit: m, weg: '${v} \cdot {t} = {=v*t}$'}
+    - {s: 2, t: Fallzeit, text: 'Ein Ball wird aus {h} m Höhe waagerecht geworfen. Berechne die Flugzeit mit $g = 9{,}81\,\frac{\text{m}}{\text{s}^2}$. Runde auf zwei Nachkommastellen.', zahlen: {h: 1..40}, loesung: sqrt(2*h/9.81), einheit: s, toleranz: 0.0051, weg: '$t = \sqrt{\frac{2 \cdot {h}}{9{,}81}} \approx {=round(sqrt(2*h/9.81),2)}$'}
+    - {s: 2, t: Stimmt das?, aussagen: ['+ Eine fallen gelassene und eine waagerecht geworfene Kugel treffen gleichzeitig auf. | Gleiche Höhe, gleiche Fallzeit.', '- Im höchsten Punkt ist die Geschwindigkeit beim schrägen Wurf null. | Nur der senkrechte Anteil ist null.', '+ Im höchsten Punkt wirkt weiter die Erdanziehung. | Sonst käme der Ball nicht zurück.', '- Ein doppelt so schneller Wurf kommt vom Boden aus doppelt so weit. | Viermal so weit.', '+ Mit Luftwiderstand fliegt der Ball weniger weit. | Er wird ständig gebremst.']}
+    - {s: 3, t: Zerlegen, text: 'Ein Ball wird mit {v} m/s unter {w}° abgeworfen. Berechne die Anteile der Geschwindigkeit. Runde auf zwei Nachkommastellen.', zahlen: {v: 5..25, w: 20..70/5}, felder: [{name: waagerecht, loesung: v*cos(w*pi/180), einheit: m/s, toleranz: 0.0051}, {name: senkrecht, loesung: v*sin(w*pi/180), einheit: m/s, toleranz: 0.0051}], weg: '${v} \cdot \cos {w}° \approx {=round(v*cos(w*pi/180),2)}$ und ${v} \cdot \sin {w}° \approx {=round(v*sin(w*pi/180),2)}$'}
+    - {s: 3, t: Wurfweite vom Boden, text: 'Ein Ball wird vom Boden mit {v} m/s unter {w}° abgeworfen. Berechne die Wurfweite mit $\frac{v^2 \sin(2\alpha)}{g}$ und $g = 9{,}81\,\frac{\text{m}}{\text{s}^2}$. Runde auf eine Nachkommastelle.', zahlen: {v: 8..30, w: 15..75/5}, loesung: v^2*sin(2*w*pi/180)/9.81, einheit: m, toleranz: 0.06, weg: '$\frac{{v}^2 \cdot \sin {=2*w}°}{9{,}81} \approx {=round(v^2*sin(2*w*pi/180)/9.81,1)}$'}
+zerfall:
+  probiere:
+    - ['Sage voraus, wie viele von 400 Kernen beim Würfel nach einem Schritt zerfallen. Probiere es mehrmals.', 'Im Mittel $400 : 6 \approx 67$, aber jedes Mal ein bisschen anders. Der einzelne Kern ist unberechenbar.']
+    - ['Zähle bei der Münze, nach wie vielen Schritten nur noch etwa 100 da sind.', 'Nach 2 Schritten. Pro Schritt halbiert sich die Anzahl ungefähr.']
+    - ['Wird die Zahl jemals genau null?', 'In der Rechnung nie, im Versuch schon: Irgendwann ist auch der letzte Kern zerfallen.']
+  aus: ['mathe/10:3.2']
+  aufgaben:
+    - {s: 1, t: Halbwertszeiten zählen, text: 'Von {N} Kernen zerfällt in jeder Halbwertszeit die Hälfte. Berechne den Rest nach {n} Halbwertszeiten.', zahlen: {k: 1..9, n: 2..5}, dazu: {N: k*100*2^n}, loesung: 100*k, weg: '${N:x} : 2^{{n}} = {=100*k}$'}
+    - {s: 2, t: Halbwertszeit finden, text: 'Nach {t} Tagen ist nur noch ein {q}-tel der Kerne da. Berechne die Halbwertszeit.', zahlen: {n: 2..5, T: 2..20}, dazu: {q: 2^n, t: n*T}, loesung: T, einheit: Tage, tipp: 'Wie oft wurde halbiert?', weg: '${q} = 2^{{n}}$, also ${t} : {n} = {T}$'}
+    - {s: 3, t: Alter bestimmen, text: 'C-14 hat eine Halbwertszeit von 5730 Jahren. In einem Holzstück sind noch {p} % vorhanden. Berechne das Alter in Jahren. Runde auf ganze Jahre.', zahlen: {p: 10..90/5}, loesung: 5730*ln(100/p)/ln(2), einheit: Jahre, toleranz: 20, weg: '$t = 5730 \cdot \frac{\ln {=p/100}}{\ln 0{,}5} \approx {=round(5730*ln(100/p)/ln(2)):x}$'}
+eigencode:
+  probiere:
+    - ['Gib zwei Buchstaben dasselbe Codewort. Was meldet das Labor?', 'Es gibt mehrere Lesarten, der Empfänger kann die Buchstaben nicht unterscheiden.']
+    - ['Setze E = 0 und N = 00. Warum geht das schief?', 'EE und N ergeben beide 00. Kein Codewort darf der Anfang eines anderen sein, dann ist der Code sicher lesbar.']
+  aus: ['informatik/7:1.1']
+  aufgaben:
+    - {s: 1, t: Bits zählen, text: 'E hat den Code 0, N hat 10, T hat 110. Wie viele Bit braucht ein Text mit {e}-mal E, {n}-mal N und {t}-mal T?', zahlen: {e: 2..9, n: 1..6, t: 1..5}, loesung: e+2*n+3*t, einheit: Bit, weg: '${e} \cdot 1 + {n} \cdot 2 + {t} \cdot 3 = {=e+2*n+3*t}$'}
+    - {s: 2, t: Lesbar oder nicht?, sorten: {immer eindeutig: ['A = 0, B = 10, C = 11', 'A = 00, B = 01, C = 10', 'A = 1, B = 01, C = 001'], mehrdeutig: ['A = 0, B = 1, C = 01', 'A = 1, B = 11, C = 10', 'A = 0, B = 00, C = 1']}}
+    - {s: 3, t: Kurze Codes, fragen: [['Ein Buchstabe kommt sehr oft vor. Welches Codewort passt am besten?', '0', '1101', '111'], ['A = 0, B = 10. Welches Codewort für C hält den Code eindeutig?', '11', '1', '100', '!1 wäre der Anfang von 10, und 100 beginnt mit 10.'], ['Wie viele Zeichen kann man mit genau 3 Bit je Zeichen darstellen?', 8, 6, 9]]}
+ascii:
+  probiere:
+    - ['Vergleiche die Bitfolgen von A und a.', 'Sie unterscheiden sich in genau einem Bit, der Unterschied ist 32.']
+    - ['Übersetze die Ziffer 7. Ist das die Binärzahl 111?', 'Nein, das Zeichen „7“ hat die Nummer 55, also 0110111.']
+  aus: ['informatik/7:1.2']
+  aufgaben:
+    - {s: 1, t: Was für ein Zeichen?, sorten: {Großbuchstabe: ['65', '77', '90'], Kleinbuchstabe: ['97', '110', '122'], Ziffer: ['48', '53', '57']}, text: 'Nutze die ASCII-Tabelle im Labor.'}
+    - {s: 2, t: Bitfolge zur Nummer, text: 'Ein Zeichen hat die Bitfolge {n:b}. Berechne seine ASCII-Nummer.', zahlen: {n: 65..122}, loesung: n, toleranz: 0, weg: 'Stellenwerte 64, 32, 16, 8, 4, 2, 1: Das ergibt {n}.'}
+    - {s: 3, t: Geheime Post, macher: ascii-bits, woerter: [HUND, BROT, MOND, WALD, EULE, KEKS, FISCH, TAUBE, LAMPE]}
+asciitabelle:
+  probiere:
+    - ['Suche A und a. Wie groß ist der Abstand?', '65 und 97, also 32. Das gilt für jeden Buchstaben.']
+    - ['Warum steht zwischen Z (90) und a (97) eine Lücke mit Sonderzeichen?', 'So liegt a genau 32 über A. Groß und klein unterscheiden sich dann nur in einem Bit.']
+  aus: ['informatik/7:1.2']
+  aufgaben:
+    - {s: 1, t: Groß und klein, text: 'Ein Großbuchstabe hat die Nummer {n}. Gib die Nummer des passenden Kleinbuchstabens an.', zahlen: {n: 65..90}, loesung: n+32, weg: '${n} + 32 = {=n+32}$'}
+    - {s: 2, t: Alphabet der Computer, text: 'Der Computer sortiert nach ASCII-Nummern. Bringe die Wörter in seine Reihenfolge.', reihen: [['Sortiere nach ASCII-Nummern.', '10', Apfel, Zug, apfel, zug], ['Sortiere nach ASCII-Nummern.', '7', '9', Bach, bach, dach]]}
+    - {s: 3, t: Stimmt das?, aussagen: ['+ Das Leerzeichen hat auch eine Nummer. | 32', '- In ASCII gibt es ein ü. | Mit 7 Bit gibt es nur 128 Zeichen, keine Umlaute.', '+ Das Zeichen „5“ und die Zahl 5 sind für den Computer verschieden. | Das Zeichen hat die Nummer 53.', '- Kleinbuchstaben haben kleinere Nummern als Großbuchstaben. | A ist 65, a ist 97.', '+ Mit 7 Bit sind 128 Nummern möglich. | $2^7 = 128$']}
+pixel:
+  probiere:
+    - ['Male ein Bild, schreibe die Bitfolge dazu und ändere dann nur die Breite.', 'Das Bild zerfällt. Die Bitfolge allein genügt nicht, man muss auch die Breite kennen.']
+    - ['Verdopple Breite und Höhe. Wie viele Bit braucht das Bild jetzt?', 'Viermal so viele.']
+  aus: ['informatik/7:1.3']
+  aufgaben:
+    - {s: 1, t: Bits im Bild, text: 'Ein Schwarzweißbild hat {b} mal {h} Pixel. Berechne die Anzahl der Bits.', zahlen: {b: 5..30, h: 5..20}, loesung: b*h, einheit: Bit, weg: '${b} \cdot {h} = {=b*h}$'}
+    - {s: 2, t: Zeile fehlt, text: 'Eine Bitfolge hat {n} Bit, das Bild ist {b} Pixel breit. Berechne die Höhe.', zahlen: {b: 4..16, h: 4..16}, dazu: {n: b*h}, loesung: h, einheit: Pixel, weg: '${n} : {b} = {h}$'}
+    - {s: 3, t: Speicher ordnen, text: 'Ordne die Bilder nach ihrem Speicherbedarf. Oben steht das kleinste.', zahlen: {a: 6..26/2}, ordne: [['{a} mal {a} Pixel, schwarzweiß', a*a], ['{a} mal {a} Pixel, 4 Farben', 2*a*a], ['{=2*a} mal {=2*a} Pixel, schwarzweiß', 4*a*a], ['{a} mal {a} Pixel, 256 Farben', 8*a*a]]}
+raster:
+  probiere:
+    - ['Fülle den Kreis mit 8 Pixeln je Zeile, dann schau dir 32 an.', 'Je mehr Pixel, desto glatter wirkt der Rand. Ganz rund wird er nie.']
+    - ['Welche Form sieht schon mit wenigen Pixeln gut aus?', 'Gerade, waagerechte und senkrechte Kanten passen ins Raster. Schräge und runde Kanten werden zu Treppen.']
+  aus: ['informatik/7:1.3']
+  aufgaben:
+    - {s: 1, t: Viermal so viele, text: 'Ein Bild hat {n} mal {n} Pixel. Gib an, wie viele Pixel es bei doppelter Auflösung in beide Richtungen hat.', zahlen: {n: 4..40/2}, loesung: 4*n*n, einheit: Pixel, weg: '${=2*n} \cdot {=2*n} = {=4*n*n}$'}
+    - {s: 2, t: Pixel oder Vektor?, sorten: {Pixelbild: [Foto vom Handy, wird beim Vergrößern eckig, speichert jeden Punkt], Vektorgrafik: [speichert Formen und Koordinaten, bleibt beim Vergrößern scharf, gut für Logos]}}
+    - {s: 3, t: Druckqualität, text: 'Ein Drucker setzt {d} Punkte je Zentimeter. Berechne, wie viele Pixel ein Bild von {b} cm mal {h} cm braucht.', zahlen: {d: 50..120/10, b: 4..15, h: 3..12}, loesung: d*b*d*h, einheit: Pixel, toleranz: 0, weg: '$({d} \cdot {b}) \cdot ({d} \cdot {h}) = {=d*b*d*h}$'}
+datenmenge:
+  probiere:
+    - ['Rechne 1 GB in MB, kB und Byte um. Welche Regel erkennst du?', 'Mit jeder Stufe nach unten kommen drei Nullen dazu.']
+    - ['Wie viele Fotos mit 4 MB passen auf 32 GB?', '8000 Stück, denn $32\,000 : 4 = 8000$.']
+  aus: ['informatik/7:1.4']
+  aufgaben:
+    - {s: 1, t: Was braucht wie viel?, text: 'Ordne nach der Größe. Oben steht das Kleinste.', reihen: [['Ordne von klein nach groß.', ein Buchstabe, eine Textnachricht, ein Handyfoto, ein Spielfilm in HD], ['Ordne von klein nach groß.', '500 Byte', '3 kB', '2 MB', '1 GB', '1 TB'], ['Ordne von klein nach groß.', '8 Bit', '900 Byte', '1 kB', '0,5 MB']]}
+    - {s: 2, t: Einheiten mischen, zahlen: {a: 2..9, b: 100..900/100, c: 2..9}, ordne: [['{a} GB', a*1000], ['{b} MB', b], ['{=c*1000} kB', c], ['{=c*10000} MB', c*10000]]}
+    - {s: 3, t: Fehler bei der Ladezeit, text: 'Eine Datei mit {m} MB wird mit {v} Megabit pro Sekunde geladen.', zahlen: {v: [8, 16, 40, 80], k: 2..20}, dazu: {m: v*k}, fehler: ['Datenmenge: ${m} \cdot 8 = {=8*m:x}$ Megabit', 'Zeit: ${=8*m:x} : {v} = {=8*k}$ Sekunden'], falsch: [[1, 'Datenmenge: ${m} : 8 = {=m/8}$ Megabit', 'Zeit: ${=m/8} : {v} = {=k/8}$ Sekunden', '!Ein Byte hat 8 Bit, also sind es mehr Megabit als Megabyte.'], [2, 'Zeit: ${=8*m:x} \cdot {v} = {=8*m*v:x}$ Sekunden', '!Man teilt die Datenmenge durch die Geschwindigkeit.']]}
+caesar:
+  probiere:
+    - ['Verschlüssle mit 3 und das Ergebnis noch einmal mit 4. Geht das auch in einem Schritt?', 'Ja, mit Schlüssel 7. Zweimal Caesar ist nicht sicherer als einmal.']
+    - ['Was passiert bei Schlüssel 13, wenn du zweimal verschlüsselst?', 'Du bekommst den Klartext zurück, denn 13 + 13 = 26.']
+  aus: ['informatik/7:3.1']
+  aufgaben:
+    - {s: 1, t: Buchstabe schieben, fragen: [['D mit Schlüssel 4', H, G, A], ['Y mit Schlüssel 3', B, C, V], ['M mit Schlüssel 13', Z, A, Y], ['X mit Schlüssel 5', C, D, S]], text: 'Welcher Geheimbuchstabe entsteht?'}
+    - {s: 2, t: Zweimal verschlüsselt, text: 'Ein Text wird erst mit {a}, dann mit {b} verschlüsselt. Gib den einen Schlüssel an, der dasselbe bewirkt (0 bis 25).', zahlen: {a: 5..25, b: 5..25}, loesung: (a+b)%26, toleranz: 0, weg: '{a} + {b} = {=a+b}, ab 26 beginnt man von vorn: {=(a+b)%26}'}
+    - {s: 3, t: Botschaft entschlüsseln, macher: caesar-ent, schluessel: '6..22', woerter: [BRIEFKASTEN, SCHNEEBALL, GARTENHAUS, WINTERWALD, SCHATZTRUHE]}
+bruteforce:
+  probiere:
+    - ['Wie viele Schlüssel musst du höchstens testen?', '25. Schlüssel 0 ändert nichts.']
+    - ['Reichen die ersten vier Buchstaben, um den richtigen Schlüssel zu erkennen?', 'Meistens ja, denn nur einer ergibt den Anfang eines deutschen Wortes. Sicher ist es erst mit dem ganzen Text.']
+  aus: ['informatik/7:3.2']
+  aufgaben:
+    - {s: 1, t: Kurz geknackt, macher: caesar-knacken, schluessel: '1..4', woerter: [HAUS, KATZE, LICHT, WASSER, BLUME, STERN]}
+    - {s: 2, t: Zeit zum Testen, text: 'Ein Kind braucht {t} Sekunden je Schlüssel. Berechne, wie lange alle 25 Schlüssel dauern.', zahlen: {t: 4..40/2}, loesung: 25*t, einheit: Sekunden, weg: '$25 \cdot {t} = {=25*t}$'}
+    - {s: 3, t: Mehr Schlüssel, text: 'Ein Zahlenschloss hat {n} Stellen mit den Ziffern 0 bis 9. Ein Versuch dauert {t} Sekunden. Berechne die längste Zeit in Sekunden.', zahlen: {n: 3..5, t: 2..6}, loesung: 10^n*t, einheit: Sekunden, toleranz: 0, weg: '$10^{{n}} \cdot {t} = {=10^n*t}$'}
+haeufigkeit:
+  probiere:
+    - ['Suche die höchste Säule und vermute, dass sie für E steht. Teste den Schlüssel.', 'Bei längeren Texten klappt das oft. Bei kurzen kann auch N oder R am häufigsten sein.']
+    - ['Tippe einen eigenen Text ohne E ein. Was wird aus der Methode?', 'Sie führt in die Irre. Die Methode braucht genug normalen Text.']
+  aus: ['informatik/7:3.2']
+  aufgaben:
+    - {s: 1, t: Schlüssel aus E, fragen: [[H, 3, 8, 5], [J, 5, 10, 3], [M, 8, 13, 5], [B, 23, 2, 3, '!Von E sind es 23 Schritte bis B, man läuft über Z hinaus.']], text: 'Der häufigste Buchstabe im Geheimtext ist angegeben. Er steht für E. Wie heißt der Schlüssel?'}
+    - {s: 2, t: Anteil von E, text: 'Ein Text hat {n} Buchstaben. Etwa 17 % davon sind E. Berechne, wie viele E man erwartet.', zahlen: {n: 100..2000/100}, loesung: n*0.17, weg: '$0{,}17 \cdot {n:x} = {=n*0.17}$'}
+    - {s: 3, t: Wann klappt die Analyse?, sorten: {klappt gut: [langer deutscher Text mit Caesar, ein Buchkapitel mit Ersetzungstabelle], klappt schlecht: [ein einziges Wort, eine Liste mit Telefonnummern, ein Text ganz ohne E]}}
+substitution:
+  probiere:
+    - ['Würfle eine Tabelle und suche einen Buchstaben, der auf sich selbst abgebildet wird.', 'Das kommt oft vor, im Mittel einer je Tabelle.']
+    - ['Warum hilft hier Durchprobieren nicht mehr?', 'Es gibt $26 \cdot 25 \cdot 24 \cdot \ldots \approx 4 \cdot 10^{26}$ Tabellen. Knacken lässt sich das Verfahren trotzdem, über Häufigkeiten.']
+  aus: ['informatik/7:3.3']
+  aufgaben:
+    - {s: 1, t: Nachschlagen, macher: tabelle, woerter: [TOR, HUT, BUS, EIS, RAD, OHR]}
+    - {s: 2, t: Kleine Alphabete, fragen: [['Wie viele Tabellen gibt es für die drei Buchstaben A, B, C?', 6, 3, 9, '!$3 \cdot 2 \cdot 1$'], ['Wie viele Tabellen gibt es für vier Buchstaben?', 24, 16, 4, '!$4 \cdot 3 \cdot 2 \cdot 1$'], ['Wie viele Tabellen gibt es für fünf Buchstaben?', 120, 25, 20, '!$5 \cdot 4 \cdot 3 \cdot 2 \cdot 1$']]}
+    - {s: 3, t: Was verrät der Geheimtext?, aussagen: ['+ Gleiche Buchstaben im Klartext bleiben im Geheimtext gleich. | Deshalb erkennt man Doppelbuchstaben.', '- Die Wortlängen verändern sich. | Jeder Buchstabe wird durch genau einen ersetzt.', '+ Caesar ist ein Sonderfall der Ersetzungstabelle. | Dort ist die Tabelle nur verschoben.', '- Mehr Schlüssel bedeuten immer mehr Sicherheit. | Die Häufigkeiten verraten viel.', '+ Lange Texte lassen sich leichter knacken als kurze. | Die Häufigkeiten sind deutlicher.']}
+transport:
+  probiere:
+    - ['Spiele alle drei Schutzarten durch. Wo unterscheidet sich der Server?', 'Nur bei der Ende-zu-Ende-Verschlüsselung kann auch der Server die Nachricht nicht lesen.']
+    - ['Warum bleibt die Nachricht auf den Handys immer lesbar?', 'Dort wird ver- und entschlüsselt. Wer das entsperrte Handy hat, liest mit.']
+  aus: ['informatik/6:1.1', 'informatik/6:1.2']
+  aufgaben:
+    - {s: 1, t: Postkarte oder Brief?, sorten: {wie eine Postkarte: [Nachricht ohne Verschlüsselung, offenes WLAN ohne https], wie ein verschlossener Brief: [Ende-zu-Ende-Verschlüsselung, 'https zwischen Browser und Server']}}
+    - {s: 2, t: Wer kann lesen?, fragen: [['Transportverschlüsselung: Wer kann die Nachricht unterwegs lesen?', der Server der App, jeder im WLAN, niemand], ['Ende-zu-Ende-Verschlüsselung: Wer kann den Inhalt lesen?', nur Sender und Empfänger, der Server der App, der Internetanbieter], ['Ohne Verschlüsselung: Wer kann mitlesen?', alle auf dem Weg, nur der Server, niemand]]}
+    - {s: 3, t: Was bleibt sichtbar?, aussagen: ['+ Auch mit Ende-zu-Ende-Verschlüsselung weiß der Server, wer wem schreibt. | Das sind Metadaten.', '- https schützt auch vor einer gefälschten Webseite mit eigener Adresse. | Es schützt nur die Verbindung.', '+ Eine Datensicherung in der Cloud kann unverschlüsselt sein. | Dann hilft die Verschlüsselung im Chat wenig.', '- Verschlüsselte Nachrichten kann der Empfänger nicht weiterleiten. | Doch, er sieht ja den Klartext.', '+ Ein Bildschirmfoto umgeht jede Verschlüsselung. | Auf dem Handy ist der Text lesbar.']}
+morse:
+  probiere:
+    - ['Vergleiche die Zeichen von E und Q. Warum ist E so kurz?', 'E kommt oft vor, Q selten. Kurze Zeichen für häufige Buchstaben sparen Zeit.']
+    - ['Lass die Pausen weg. Ist · · · · eindeutig?', 'Nein: H, SE, II oder EEEE. Ohne Pausen ist Morsecode mehrdeutig.']
+  aus: ['informatik/6:3.1']
+  aufgaben:
+    - {s: 1, t: Kurz oder lang?, text: 'Schau in der Morsetabelle im Labor nach.', sorten: {'beginnt kurz (·)': [A, E, S, H], 'beginnt lang (−)': [T, N, M, O]}}
+    - {s: 2, t: Wörter lesen, macher: morse-lesen, woerter: [HILFE, SCHIFF, INSEL, STURM, RETTUNG, ANKER]}
+    - {s: 3, t: Zeit zum Senden, text: 'Ein kurzes Signal dauert 1 Schlag, ein langes 3, dazwischen 1 Schlag Pause. Ein Zeichen besteht aus {k} kurzen und {l} langen Signalen. Berechne seine Dauer in Schlägen.', zahlen: {k: 1..5, l: 1..5}, loesung: k+3*l+(k+l-1), weg: 'Signale: ${k} + 3 \cdot {l} = {=k+3*l}$, Pausen: ${=k+l-1}$, zusammen ${=2*k+4*l-1}$'}
+braille:
+  probiere:
+    - ['Vergleiche A bis J mit K bis T. Was fällt dir auf?', 'K bis T sind A bis J mit einem zusätzlichen Punkt unten links (Punkt 3).']
+    - ['Wie viele verschiedene Zeichen sind mit 6 Punkten möglich?', '$2^6 = 64$, mit dem leeren Feld.']
+  aus: ['informatik/6:3.1']
+  aufgaben:
+    - {s: 1, t: Wie viele Punkte?, text: 'A hat Punkt 1, B die Punkte 1 und 2, C die Punkte 1 und 4, G die Punkte 1, 2, 4, 5. Sortiere nach der Anzahl der Punkte.', sorten: {ein Punkt: [A], zwei Punkte: [B, C], vier Punkte: [G]}}
+    - {s: 2, t: Muster zählen, text: 'Ein Fühlcode hat {n} Punktstellen, jede ist erhaben oder flach. Berechne die Anzahl der Muster.', zahlen: {n: 2..10}, loesung: 2^n, weg: '$2^{{n}} = {=2^n}$'}
+    - {s: 3, t: Vom ersten zum zweiten Block, fragen: [['A hat Punkt 1. Welche Punkte hat K?', '1 und 3', '1 und 2', '2 und 3'], ['B hat die Punkte 1 und 2. Welche Punkte hat L?', '1, 2 und 3', '1, 2 und 4', '1 und 3'], ['C hat die Punkte 1 und 4. Welche Punkte hat M?', '1, 3 und 4', '1, 4 und 5', '3 und 4']]}
+netz:
+  probiere:
+    - ['Unterbrich eine Leitung auf dem orangen Weg.', 'Die Nachricht nimmt einen anderen Weg. Deshalb ist das Internet robust.']
+    - ['Welche einzelnen Leitungen sind lebenswichtig?', 'Keine. Erst wenn beide Leitungen von Mia oder beide von Tom ausfallen, ist Schluss.']
+  aus: ['informatik/6:1.1', 'informatik/11:3.2']
+  aufgaben:
+    - {s: 1, t: Leitungen zählen, text: 'In einem Sternnetz sind {n} Computer mit einem Switch verbunden. Gib die Anzahl der Leitungen an.', zahlen: {n: 3..30}, loesung: n, toleranz: 0, weg: 'Jeder Computer hat genau eine Leitung zum Switch: {n}.'}
+    - {s: 2, t: Was fällt aus?, sorten: {alle sind getrennt: [Switch im Sternnetz defekt, das einzige Verbindungsgerät ausgeschaltet], nur einer ist getrennt: [ein Kabel im Sternnetz defekt, der eigene WLAN-Stick ist kaputt], niemand ist getrennt: [ein Kabel im Ring defekt, eine von drei Leitungen im Vollnetz defekt]}}
+    - {s: 3, t: Jeder mit jedem, text: '{n} Computer sollen alle direkt miteinander verbunden sein. Berechne die Anzahl der Leitungen.', zahlen: {n: 4..30}, loesung: n*(n-1)/2, weg: '${n} \cdot {=n-1} : 2 = {=n*(n-1)/2}$'}
+suchindex:
+  probiere:
+    - ['Suche nach „hund“ und nach „hunde“. Warum gibt es Unterschiede?', 'Der Index kennt nur genaue Wörter. Echte Suchmaschinen erkennen auch verwandte Formen.']
+    - ['Welche Wörter bringen fast nichts?', 'Wörter wie „und“ oder „für“ stehen auf vielen Seiten und sagen wenig über den Inhalt.']
+  aus: ['informatik/6:2.1']
+  aufgaben:
+    - {s: 1, t: Gutes Suchwort?, sorten: {hilft: [Vulkanausbruch, Eichhörnchen, Fahrradreifen], hilft kaum: [und, das, ist, ein]}}
+    - {s: 2, t: Schritte der Suchmaschine, reihen: [['Bringe die Schritte in die richtige Reihenfolge.', Ein Programm besucht Webseiten., Die Wörter kommen in den Index., Jemand gibt Suchwörter ein., Passende Seiten werden im Index nachgeschlagen., Die Treffer werden sortiert angezeigt.]]}
+    - {s: 3, t: UND und ODER, text: '{a} Seiten enthalten „Hund“, {b} enthalten „Katze“, {c} enthalten beide Wörter. Berechne, wie viele Seiten mindestens eines der Wörter enthalten.', zahlen: {a: 10..50, b: 10..50, c: 2..9}, loesung: a+b-c, tipp: 'Die Seiten mit beiden Wörtern wurden doppelt gezählt.', weg: '${a} + {b} - {c} = {=a+b-c}$'}
+bildausschnitt:
+  probiere:
+    - ['Zoome heran, bis der Platz voll wirkt. Welche Schlagzeile würde dazu passen?', 'Zum Beispiel „Riesiger Andrang“, obwohl nur neun Leute da sind. Der Ausschnitt lügt, ohne dass etwas verändert wurde.']
+    - ['Vergleiche den Filter „düster“ mit „freundlich“.', 'Farben erzeugen Stimmung. Dieselbe Szene wirkt bedrohlich oder fröhlich.']
+  aus: ['informatik/7:4.4', 'informatik/6:4.2']
+  aufgaben:
+    - {s: 1, t: Ausschnitt oder Bearbeitung?, sorten: {nur anders gezeigt: [näher herangezoomt, von unten fotografiert, Rand weggeschnitten], Bild verändert: [Person herausretuschiert, Himmel ausgetauscht, Gesicht glatter gemacht]}}
+    - {s: 2, t: Wirkung, paare: [[von unten fotografiert, wirkt groß und mächtig], [von oben fotografiert, wirkt klein und schwach], [sehr nah, wirkt persönlich oder bedrängend], [warme Farben, wirkt freundlich]]}
+    - {s: 3, t: Fotos prüfen, aussagen: ['+ Auch ein unbearbeitetes Foto kann täuschen. | Der Ausschnitt entscheidet mit.', '- Ein Foto in den Nachrichten beweist immer die Schlagzeile. | Es kann alt oder von einem anderen Ort sein.', '+ Eine Rückwärtssuche zeigt, wo ein Bild früher erschienen ist. | So findet man alte Bilder.', '- KI-Bilder erkennt man immer an falschen Händen. | Moderne Bilder haben solche Fehler oft nicht mehr.', '+ Man sollte fragen, wer das Bild verbreitet und warum. | Die Quelle ist wichtig.']}
+geld:
+  probiere:
+    - ['Kaufe genau so viele Kristalle, wie du brauchst. Geht das?', 'Meistens nicht. Es bleibt ein Rest, der zum nächsten Kauf verleitet.']
+    - ['Öffne Kisten mit 5 % Chance. Wie viele braucht man im Mittel?', 'Im Mittel 20, manche aber viel mehr. Darauf verlassen kann man sich nie.']
+  aus: ['informatik/7:4.2']
+  aufgaben:
+    - {s: 1, t: Pakete, text: 'Ein Gegenstand kostet {k} Kristalle, es gibt sie nur in Paketen zu 100. Gib an, wie viele Pakete man braucht.', zahlen: {k: 110..990/20}, loesung: ceil(k/100), toleranz: 0, weg: '{=ceil(k/100)} Pakete sind {=100*ceil(k/100)} Kristalle, das reicht gerade.'}
+    - {s: 2, t: Im Mittel, text: 'Eine Kiste kostet {p} € und enthält mit {c} % Wahrscheinlichkeit die gesuchte Figur. Berechne, wie viel man im Mittel dafür ausgibt.', zahlen: {p: [0.5, 1, 1.5, 2, 2.5], c: [1, 2, 4, 5, 10, 20]}, loesung: p*100/c, einheit: €, weg: 'Im Mittel ${=100/c}$ Kisten: ${=100/c} \cdot {p} = {=p*100/c}$'}
+    - {s: 3, t: Garantiert nach …, text: 'Die Chance je Kiste ist {c} %. Berechne die Wahrscheinlichkeit, dass {n} Kisten hintereinander leer ausgehen, in Prozent. Runde auf eine Nachkommastelle.', zahlen: {c: [5, 10, 20, 25], n: 2..10}, loesung: 100*(1-c/100)^n, einheit: '%', toleranz: 0.06, weg: '${=1-c/100}^{{n}} \approx {=round(100*(1-c/100)^n,1)}\,\%$'}
+passwort:
+  probiere:
+    - ['Was hilft mehr: drei Zeichen länger oder Sonderzeichen dazu?', 'Probiere 8 Kleinbuchstaben gegen 11 Kleinbuchstaben und gegen 8 gemischte Zeichen. Meist gewinnt die Länge.']
+    - ['Warum ist „Sommer2026!“ trotz 11 Zeichen schwach?', 'Angreifer probieren zuerst Wörter, Jahreszahlen und übliche Endungen. Die Rechnung gilt nur für zufällige Passwörter.']
+  aus: ['informatik/6:4.1', 'informatik/10:3.3']
+  aufgaben:
+    - {s: 1, t: Stark oder schwach?, sorten: {schwach: ['123456', 'passwort', 'Max2014', 'qwertz'], stark: ['Gurke-Mond-Leiter-Schal', 'x7!Lq92#vRt5', 'vier zufällige Wörter hintereinander']}}
+    - {s: 2, t: Möglichkeiten vergleichen, text: 'Ordne nach der Anzahl der Möglichkeiten. Oben steht die kleinste.', zahlen: {n: 4..7, m: 3..6}, ordne: [['{n} Ziffern', 10^n], ['{m} Kleinbuchstaben', 26^m], ['{=n+1} Ziffern', 10^(n+1)], ['{=n+3} Kleinbuchstaben', 26^(n+3)]]}
+    - {s: 3, t: Ein Zeichen mehr, text: 'Ein Passwort aus {z} möglichen Zeichen wird um {k} Zeichen verlängert. Das Durchprobieren dauerte vorher {t} Sekunden. Berechne die neue Dauer in Sekunden.', zahlen: {z: [10, 26, 52], k: 1..2, t: 2..9}, loesung: t*z^k, einheit: Sekunden, toleranz: 0, weg: '${t} \cdot {z}^{{k}} = {=t*z^k}$'}
+logik:
+  probiere:
+    - ['Fülle „not (A and B)“ aus und vergleiche mit „not (A or B)“.', 'Das erste ist nur falsch, wenn beide wahr sind. Das zweite ist nur wahr, wenn beide falsch sind.']
+    - ['Finde eine Bedingung, die genau dann wahr ist, wenn A und B verschieden sind.', '„(A or B) and not (A and B)“. Das nennt man exklusives Oder.']
+  aus: ['informatik/8:1.2']
+  aufgaben:
+    - {s: 1, t: Wahr oder falsch?, sorten: {'True': ['True and True', 'False or True', 'not False', 'not (True and False)'], 'False': ['True and False', 'False or False', 'not True', 'not (True or False)']}}
+    - {s: 2, t: Zeilen der Tabelle, text: 'Eine Bedingung enthält {n} Variablen, jede kann wahr oder falsch sein. Gib die Anzahl der Zeilen der Wahrheitstabelle an.', zahlen: {n: 1..10}, loesung: 2^n, toleranz: 0, weg: '$2^{{n}} = {=2^n}$'}
+    - {s: 3, t: Gleichwertig, paare: [['`not (A and B)`', '`not A or not B`'], ['`not (A or B)`', '`not A and not B`'], ['`not not A`', '`A`'], ['`A and True`', '`A and A`'], ['`not (x > 5)`', '`x <= 5`']], text: 'Welche Bedingungen bedeuten dasselbe?'}
+sprachmodell:
+  probiere:
+    - ['Lass das Modell drei Sätze würfeln. Sind sie sinnvoll?', 'Sie klingen richtig gebaut, sind aber manchmal Unsinn. Das Modell kennt nur Häufigkeiten, keine Bedeutung.']
+    - ['Füge einen Satz fünfmal in den Trainingstext ein. Was ändert sich?', 'Das Modell wiederholt ihn viel öfter. Trainingsdaten bestimmen, was herauskommt.']
+  aus: ['informatik/8:3.1']
+  aufgaben:
+    - {s: 1, t: Folgewort zählen, text: 'Nach „guten“ kommt {a}-mal „Morgen“, {b}-mal „Tag“ und {c}-mal „Abend“. Berechne, wie viel Prozent davon „Morgen“ sind.', zahlen: {a: 1..15, b: 1..10, c: 1..10}, wenn: a+b+c == 20 or a+b+c == 10 or a+b+c == 25, loesung: 100*a/(a+b+c), einheit: '%', weg: '$\frac{{a}}{{=a+b+c}} = {=100*a/(a+b+c)}\,\%$'}
+    - {s: 2, t: Kann das Modell das?, sorten: {ja: [ein wahrscheinliches nächstes Wort wählen, 'Sätze bilden, die es so nie gab'], nein: ['prüfen, ob ein Satz wahr ist', 'wissen, was ein Hund ist', 'ein Wort benutzen, das nie im Training vorkam']}, text: 'Es geht um das einfache Modell aus dem Labor.'}
+    - {s: 3, t: Wahrscheinlichkeit für zwei Wörter, text: 'Auf „der“ folgt in {p} % der Fälle „Hund“, auf „Hund“ in {q} % der Fälle „bellt“. Berechne, wie wahrscheinlich „der Hund bellt“ nach „der“ ist, in Prozent.', zahlen: {p: 10..90/10, q: 10..90/10}, loesung: p*q/100, einheit: '%', weg: '${=p/100} \cdot {=q/100} = {=p*q/10000}$, also ${=p*q/100}\,\%$'}
+binaer:
+  probiere:
+    - ['Schalte nur die Stelle 1 ein und aus. Was sagt sie über die Zahl?', 'Steht dort eine 1, ist die Zahl ungerade.']
+    - ['Schiebe eine Bitfolge um eine Stelle nach links.', 'Die Zahl verdoppelt sich, wie im Zehnersystem beim Anhängen einer Null mal 10.']
+    - ['Was ist die größte Zahl mit 8 Bit?', '$255 = 2^8 - 1$. Mit der 0 sind es 256 Zahlen.']
+  aus: ['informatik/9:1.1']
+  aufgaben:
+    - {s: 1, t: Gerade oder ungerade?, sorten: {gerade: ['1010', '110', '100100', '11110'], ungerade: ['1011', '111', '100001', '1101']}}
+    - {s: 2, t: Verschiedene Schreibweisen ordnen, zahlen: {a: 9..60, b: 9..60, c: 9..60}, wenn: a != b and b != c and a != c, ordne: [['{a:b} (binär)', a], ['{b} (dezimal)', b], ['{c:b} (binär)', c]]}
+    - {s: 3, t: Fehler beim Umrechnen, text: 'Die Zahl {n} soll durch wiederholtes Teilen in eine Binärzahl umgewandelt werden.', zahlen: {n: 18..30}, dazu: {a: floor(n/2), b: floor(n/4), c: floor(n/8)}, wenn: n != 21 and n != 27, fehler: ['{n} : 2 = {a} Rest {=n%2}', '{a} : 2 = {b} Rest {=a%2}', '{b} : 2 = {c} Rest {=b%2}', '{c} : 2 = 1 Rest {=c%2}, dann 1 : 2 = 0 Rest 1', 'Reste von unten nach oben: {n:b}'], falsch: [[5, 'Reste von oben nach unten: {=n%2}{=a%2}{=b%2}{=c%2}1', '!Der letzte Rest gehört zur größten Stelle, er steht vorn.'], [2, '{a} : 2 = {=b+1} Rest {=a%2}', '!Zweimal {=b+1} ist {=2*b+2}, das ist zu viel.']]}
+paritaet:
+  probiere:
+    - ['Finde das gekippte Bit, ohne alles zu zählen. Welche Reihenfolge ist schnell?', 'Erst die Zeile mit ungerader Anzahl suchen, dann die Spalte. Der Fehler sitzt an der Kreuzung.']
+    - ['Kann auch ein Paritätsbit selbst kippen?', 'Ja, und auch das findet man an Zeile und Spalte.']
+  aus: ['informatik/9:1.3', 'informatik/9:1.4']
+  aufgaben:
+    - {s: 1, t: Fehler oder nicht?, text: 'Die Anzahl der Einsen soll gerade sein.', sorten: {in Ordnung: ['1100', '10111', '0000', '111100'], fehlerhaft: ['1000', '1011', '00111', '111000']}}
+    - {s: 2, t: Anteil der Prüfbits, text: 'Ein Gitter mit {n} mal {n} Datenbits bekommt eine Prüfspalte und eine Prüfzeile mit Eckbit. Berechne die Anzahl der zusätzlichen Bits.', zahlen: {n: 3..30}, loesung: 2*n+1, weg: '${n} + {n} + 1 = {=2*n+1}$'}
+    - {s: 3, t: Zwei Fehler, aussagen: ['+ Zwei gekippte Bits in derselben Zeile bemerkt man an den Spalten. | Die Zeile sieht richtig aus, zwei Spalten nicht.', '- Zwei gekippte Bits lassen sich immer korrigieren. | Man weiß oft nicht, welche Kreuzungen gemeint sind.', '+ Vier Fehler an den Ecken eines Rechtecks bleiben unbemerkt. | In jeder Zeile und Spalte kippen zwei.', '- Ohne Fehler ist die Anzahl der Einsen in jeder Zeile ungerade. | Hier ist gerade vereinbart.', '+ Ein einzelner Fehler lässt sich immer korrigieren. | Zeile und Spalte zeigen genau auf ihn.']}
+vigenere:
+  probiere:
+    - ['Verschlüssle „BRUNNEN“. Werden die beiden N zum gleichen Buchstaben?', 'Meistens nicht, denn sie stehen unter verschiedenen Schlüsselbuchstaben.']
+    - ['Nimm als Schlüssel einen einzigen Buchstaben.', 'Dann ist es einfach Caesar.']
+    - ['Was passiert mit dem Schlüssel „A“?', 'Nichts, A verschiebt um 0.']
+  aus: ['informatik/9:4.1', 'informatik/9:4.2']
+  aufgaben:
+    - {s: 1, t: Schlüsselbuchstabe, fragen: [[A, 0, 1, 26], [C, 2, 3, 1], [F, 5, 6, 4], [K, 10, 11, 9], [Z, 25, 26, 24]], text: 'Um wie viele Stellen verschiebt dieser Schlüsselbuchstabe?'}
+    - {s: 2, t: Gleicher Schlüsselbuchstabe, text: 'Das Schlüsselwort hat {k} Buchstaben. Gib an, der wievielte Schlüsselbuchstabe über dem {n}. Buchstaben des Textes steht.', zahlen: {k: 3..7, n: 9..40}, loesung: (n-1)%k+1, toleranz: 0, weg: 'Nach je {k} Buchstaben beginnt das Schlüsselwort von vorn, es ist Nummer {=(n-1)%k+1}.'}
+    - {s: 3, t: Sicher oder nicht?, sorten: {macht es sicherer: [Schlüssel so lang wie der Text, Schlüssel ganz zufällig, Schlüssel nur einmal benutzen], macht es unsicherer: [kurzes Schlüsselwort, eigener Vorname als Schlüssel, denselben Schlüssel oft benutzen]}}
+sortieren:
+  probiere:
+    - ['Sortiere selbst mit möglichst wenigen Vertauschungen. Welche Strategie hilft?', 'Setze mit jedem Tausch mindestens eine Zahl an ihren endgültigen Platz.']
+    - ['Zähle die Vergleiche von Bubblesort bei 7 Zahlen.', 'Immer $6 + 5 + 4 + 3 + 2 + 1 = 21$, auch wenn die Liste schon fast sortiert ist.']
+    - ['Welche Zahl steht nach dem ersten Durchgang von Bubblesort sicher richtig?', 'Die größte. Sie wandert wie eine Luftblase nach rechts.']
+  aufgaben:
+    - {s: 1, t: Vertauschen oder nicht?, text: 'Bubblesort vergleicht zwei Nachbarn und sortiert aufsteigend.', sorten: {vertauschen: ['9, 4', '17, 12', '3, 1', '80, 79'], stehen lassen: ['2, 5', '6, 6', '11, 30', '0, 1']}}
+    - {s: 1, t: Größte nach rechts, zahlen: {a: 20..29, b: 10..19, c: 30..39, d: 1..9}, text: 'Bubblesort durchläuft die Liste {a}, {b}, {c}, {d} **einmal**. Bringe die Liste in die Reihenfolge, die danach dasteht.', ordne: [['{b}', 1], ['{a}', 2], ['{d}', 3], ['{c}', 4]]}
+    - {s: 2, t: Vergleiche zählen, text: 'Bubblesort sortiert {n} Zahlen und vergleicht im ersten Durchgang {=n-1}-mal, dann jedes Mal einmal weniger. Berechne die Anzahl aller Vergleiche.', zahlen: {n: 4..20}, loesung: n*(n-1)/2, weg: '$\frac{{n} \cdot {=n-1}}{2} = {=n*(n-1)/2}$'}
+    - {s: 2, t: Auswählen und einsetzen, reihen: [['Bringe die Schritte von Selectionsort (Sortieren durch Auswählen) in die richtige Reihenfolge.', Betrachte die ganze Liste., Suche die kleinste Zahl im unsortierten Teil., Vertausche sie mit der ersten Zahl dieses Teils., Der sortierte Teil ist um eine Zahl gewachsen., 'Wiederhole, bis nur noch eine Zahl übrig ist.']]}
+    - {s: 3, t: Doppelt so viele Zahlen, text: 'Bubblesort braucht für {n} Zahlen {v} Vergleiche. Berechne die Anzahl für {=2*n} Zahlen.', zahlen: {n: 5..50/5}, dazu: {v: n*(n-1)/2}, loesung: n*(2*n-1), tipp: 'Formel: Anzahl mal (Anzahl minus 1) durch 2', weg: '$\frac{{=2*n} \cdot {=2*n-1}}{2} = {=n*(2*n-1)}$, also etwa viermal so viele.'}
+    - {s: 3, t: Binär suchen, text: 'In einer sortierten Liste mit {z} Einträgen halbiert man bei jedem Schritt den Suchbereich. Gib an, nach wie vielen Halbierungen nur noch ein Eintrag übrig ist.', zahlen: {n: 3..12}, dazu: {z: 2^n}, loesung: n, toleranz: 0, weg: '${z:x} = 2^{{n}}$, also {n} Schritte.'}
+nachbarn:
+  probiere:
+    - ['Setze den gelben Punkt neben einen Ausreißer und vergleiche k = 1 mit k = 5.', 'Bei k = 1 entscheidet der Ausreißer allein, bei k = 5 wird er überstimmt.']
+    - ['Warum ist k immer ungerade?', 'Bei zwei Klassen gibt es dann nie ein Unentschieden.']
+  aus: ['informatik/10:2.2']
+  aufgaben:
+    - {s: 1, t: Abstimmen, fragen: [['blau, blau, orange', blau, orange, unentschieden], ['orange, blau, orange', orange, blau, unentschieden], ['blau, orange, orange, blau, blau', blau, orange, unentschieden], ['orange, orange, orange', orange, blau, unentschieden]], text: 'Das sind die Klassen der nächsten Nachbarn. Wie wird der neue Punkt eingeordnet?'}
+    - {s: 2, t: Wer ist näher?, text: 'Ordne die Punkte nach ihrem Abstand zu $(0 \mid 0)$. Oben steht der nächste.', zahlen: {a: 1..9, b: 1..9, c: 1..9, d: 1..9, e: 1..9, f: 1..9}, ordne: [['$({a} \mid {b})$', a^2+b^2], ['$({c} \mid {d})$', c^2+d^2], ['$({e} \mid {f})$', e^2+f^2]]}
+    - {s: 3, t: k wählen, sorten: {k zu klein: [ein Ausreißer entscheidet allein, das Ergebnis wechselt schon bei kleinen Änderungen], k zu groß: [die häufigere Klasse gewinnt fast immer, auch weit entfernte Punkte stimmen mit]}}
+lauflaenge:
+  probiere:
+    - ['Male eine Zeile, die sich gut komprimieren lässt, und eine, die dabei länger wird.', 'Lange Streifen sind günstig. Wechselt die Farbe bei jedem Pixel, braucht man 16 Längen, also viel mehr Bit als vorher.']
+    - ['Beginne die Zeile mit Schwarz. Wie lautet die erste Länge?', '0, denn vereinbart ist: Weiß zuerst.']
+  aus: ['informatik/11:2.1']
+  aufgaben:
+    - {s: 1, t: Passt die Länge?, text: 'Eine Zeile hat {n} Pixel. Die ersten Lauflängen sind {a}, {b} und {c}, dann kommt nur noch eine. Berechne sie.', zahlen: {n: [32, 40, 64], a: 2..9, b: 2..9, c: 2..9}, loesung: n-a-b-c, weg: '${n} - {a} - {b} - {c} = {=n-a-b-c}$'}
+    - {s: 2, t: Lohnt es sich?, sorten: {wird kürzer: [Logo mit großen einfarbigen Flächen, leere weiße Seite, Balkendiagramm], wird kaum kürzer: [Foto von einer Wiese, Schachbrett aus einzelnen Pixeln, Rauschen]}}
+    - {s: 3, t: Grenze berechnen, text: 'Eine Zeile hat {n} Pixel. Jede Lauflänge braucht {b} Bit. Gib an, wie viele Lauflängen höchstens vorkommen dürfen, damit man Speicher spart.', zahlen: {n: 32..256/16, b: 4..8}, loesung: ceil(n/b)-1, toleranz: 0, weg: '${b} \cdot {=ceil(n/b)-1} = {=b*(ceil(n/b)-1)}$ ist kleiner als {n}, eine Länge mehr nicht. Also {=ceil(n/b)-1}.'}
+pythagoras:
+  probiere:
+    - ['Mache beide Katheten gleich lang. Wie oft passt das kleine Quadrat in das große?', 'Genau zweimal, denn $c^2 = a^2 + a^2 = 2a^2$.']
+    - ['Verdopple beide Katheten. Was passiert mit c und mit $c^2$?', 'c verdoppelt sich, die Fläche $c^2$ wird viermal so groß.']
+    - ['Finde Dreiecke, bei denen alle drei Seiten ganze Zahlen sind.', 'Zum Beispiel 3, 4, 5 oder 5, 12, 13. Vielfache davon gehen auch: 6, 8, 10.']
+  aus: ['mathe/9:4.1', 'mathe/9:4.2']
+  aufgaben:
+    - {s: 1, t: Rechtwinklig?, sorten: {rechtwinklig: ['3, 4, 5', '6, 8, 10', '5, 12, 13', '8, 15, 17'], nicht rechtwinklig: ['2, 3, 4', '4, 5, 6', '6, 7, 9', '7, 8, 10']}}
+    - {s: 2, t: Kathete gesucht, text: 'Das Quadrat über der Hypotenuse hat {=a*a+b*b} cm², das über einer Kathete {=a*a} cm². Berechne die Länge der anderen Kathete.', zahlen: {a: 2..12, b: 2..12}, loesung: b, einheit: cm, weg: '${=a*a+b*b} - {=a*a} = {=b*b}$, also ist die Kathete ${b}$ cm lang.'}
+    - {s: 3, t: Fehler gesucht, text: 'Hypotenuse {c} cm, eine Kathete {a} cm. Gesucht ist die andere Kathete $b$.', zahlen: {k: 1..9, t: [3, 5, 7]}, dazu: {a: k*t, b: k*(t*t-1)/2, c: k*(t*t+1)/2}, fehler: ['${a}^2 + b^2 = {c}^2$', '$b^2 = {=c*c} - {=a*a} = {=b*b}$', '$b = {b}$'], falsch: [[2, '$b^2 = {=c*c} + {=a*a} = {=c*c+a*a}$', '$b \approx {=round(sqrt(c*c+a*a),2)}$', '!Beim Umstellen wird subtrahiert. Eine Kathete ist kürzer als die Hypotenuse.'], [3, '$b = {=b*b} : 2 = {=b*b/2}$', '!Die Umkehrung des Quadrierens ist das Wurzelziehen, nicht das Halbieren.']]}
+kreis:
+  probiere:
+    - ['Verdopple den Radius. Was passiert mit Umfang und Fläche?', 'Der Umfang verdoppelt sich, die Fläche wird viermal so groß.']
+    - ['Verdopple den Winkel. Was passiert mit Bogen und Ausschnitt?', 'Beide verdoppeln sich, denn beide sind proportional zum Winkel.']
+    - ['Finde einen Radius, bei dem Umfang und Fläche dieselbe Zahl haben.', 'Bei $r = 2$: $2 \pi \cdot 2 = 4\pi$ und $\pi \cdot 2^2 = 4\pi$. Die Einheiten sind aber verschieden.']
+  aus: ['mathe/9:5.1', 'mathe/9:5.2']
+  aufgaben:
+    - {s: 1, t: Grad und Bogenmaß, paare: [['30°', '$\frac{\pi}{6}$'], ['45°', '$\frac{\pi}{4}$'], ['60°', '$\frac{\pi}{3}$'], ['90°', '$\frac{\pi}{2}$'], ['180°', '$\pi$'], ['270°', '$\frac{3}{2}\pi$']]}
+    - {s: 2, t: Bruchteil des Kreises, text: 'Ein Kreisausschnitt hat den Winkel {w}°. Wie viel Prozent der Kreisfläche sind das?', zahlen: {w: 18..342/18}, loesung: w/3.6, einheit: '%', weg: '$\frac{{w}}{360} = {=w/360} = {=w/3.6}\,\%$'}
+    - {s: 3, t: Winkel gesucht, text: 'Bei einem Kreis mit dem Radius {r} cm ist ein Bogen ${=r*k}\pi$ cm lang. Berechne den Winkel in Grad.', zahlen: {r: [2, 3, 4, 5, 6, 8, 9, 10], k: [0.5, 1, 1.5]}, loesung: 180*k, einheit: °, weg: 'Der ganze Umfang ist ${=2*r}\pi$ cm. Der Anteil ist ${=r*k} : {=2*r} = {=k/2}$, also ${=k/2} \cdot 360° = {=180*k}°$.'}
+vierfelder:
+  probiere:
+    - ['Stelle „davon mit B“ in beiden Gruppen gleich ein. Wie liegt die Trennlinie im Quadrat?', 'Sie geht auf einer Höhe durch. Dann sind A und B unabhängig.']
+    - ['Mache A sehr selten (10 %) und lass 90 % davon B haben. Wie groß ist der Anteil mit A unter allen mit B?', 'Das hängt von der anderen Gruppe ab. Haben dort 50 % das Merkmal B, sind es nur 9 % von 54 %, also etwa 17 %.']
+  aus: ['mathe/9:6.1', 'mathe/9:6.2']
+  aufgaben:
+    - {s: 1, t: Welches Feld?, paare: [['$P(A \cap B)$', 'Feld A und B'], ['$P(B)$', 'Summe der Zeile B'], ['$P_A(B)$', 'Feld A und B geteilt durch Spaltensumme A'], ['$P_B(A)$', 'Feld A und B geteilt durch Zeilensumme B']]}
+    - {s: 2, t: Feld berechnen, text: 'Von {n} Personen haben {p} % das Merkmal A, davon {q} % auch B. Berechne die Anzahl mit A und B.', zahlen: {n: [200, 400, 500, 1000, 2000], p: 10..90/10, q: 10..90/10}, loesung: n*p*q/10000, weg: '${n} \cdot {=p/100} \cdot {=q/100} = {=n*p*q/10000}$'}
+    - {s: 3, t: Umgekehrt gefragt, text: '{x} Personen haben A und B, {y} haben nur B, {z} haben nur A. Berechne $P_B(A)$ in Prozent. Runde auf eine Nachkommastelle.', zahlen: {x: 5..60, y: 5..60, z: 5..60}, wenn: y != z, loesung: 100*x/(x+y), einheit: '%', toleranz: 0.051, weg: '$\frac{{x}}{{x} + {y}} = \frac{{x}}{{=x+y}} \approx {=round(100*x/(x+y),1)}\,\%$'}
+gluecksrad:
+  probiere:
+    - ['Drehe erst einmal, dann 1000-mal. Vergleiche den durchschnittlichen Gewinn mit dem berechneten Wert.', 'Bei wenigen Spielen schwankt er stark, bei vielen liegt er meist nahe am Erwartungswert.']
+    - ['Baue ein Spiel mit einem sehr hohen Hauptgewinn, das trotzdem ungünstig ist.', 'Zum Beispiel 5 € Einsatz und ein Feld mit 20 €: Die erwartete Auszahlung ist nur 2 €.']
+  aus: ['mathe/9:6.3']
+  aufgaben:
+    - {s: 1, t: Auszahlung im Mittel, text: 'Ein Glücksrad hat 10 gleiche Felder. {n} Felder zahlen {x} €, die anderen nichts. Berechne die erwartete Auszahlung.', zahlen: {n: 1..9, x: 1..20}, loesung: n*x/10, einheit: €, weg: '${=n/10} \cdot {x} = {=n*x/10}$'}
+    - {s: 2, t: Fair, text: 'Bei {n} von 10 Feldern gewinnt man, sonst gibt es nichts. Der Einsatz ist {e} €. Berechne die Auszahlung bei einem fairen Spiel.', zahlen: {n: [1, 2, 4, 5, 8], e: 1..8}, loesung: 10*e/n, einheit: €, weg: '${=n/10} \cdot x = {e}$, also $x = {=10*e/n}$.'}
+    - {s: 3, t: Spiele ordnen, text: 'Ordne nach dem erwarteten Gewinn. Oben steht der kleinste.', zahlen: {a: 1..6, b: 1..6, c: 1..5}, ordne: [['Einsatz 1 €, bei 1 von 10 Feldern gibt es {a} €', a/10-1], ['Einsatz 2 €, bei 2 von 10 Feldern gibt es {=b+3} €', (b+3)/5-2], ['Einsatz {c} €, bei 5 von 10 Feldern gibt es {=2*c} €', 0]]}
+kondensator:
+  probiere:
+    - ['Verdopple den Abstand bei gleicher Spannung. Was machen Feldstärke und Kapazität?', 'Beide halbieren sich.']
+    - ['Schiebe Glas zwischen die Platten.', 'Die Kapazität wird siebenmal so groß, die Feldstärke bleibt bei gleicher Spannung gleich.']
+  aus: ['physik/J1:1.2', 'physik/J1:1.4']
+  aufgaben:
+    - {s: 1, t: 'Spannung einstellen', text: 'Zwischen den Platten sind {d} mm Abstand. Das Feld soll {E} kV/m haben. Berechne die Spannung in V.', zahlen: {d: '1..10', E: '10..50/10'}, loesung: 'd*E', einheit: 'V', weg: '$U = E \cdot d = {=d*E}$ V'}
+    - {s: 2, t: 'Kapazität vergleichen', text: 'Die Fläche wird {a}-mal und der Abstand {b}-mal so groß. Mit welchem Faktor ändert sich die Kapazität?', zahlen: {a: '2..12', b: [2, 4, 5, 8]}, wenn: 'a != b', loesung: 'a/b', weg: '$\frac{{a}}{{b}} = {=a/b}$'}
+    - {s: 3, t: 'Energie verändern', text: 'Die Spannung am Kondensator steigt auf das {k}-Fache. Mit welchem Faktor wächst die gespeicherte Energie?', zahlen: {k: '1.5..6/0.5'}, loesung: 'k^2', weg: '${k}^2 = {=k^2}$'}
+entladung:
+  probiere:
+    - ['Merke eine Kurve und verdopple dann den Widerstand.', 'Die Entladung dauert doppelt so lange.']
+    - ['Ändere nur die Anfangsspannung. Was bleibt gleich?', 'Zeitkonstante und Halbwertszeit bleiben gleich.']
+  aus: ['physik/J1:1.5']
+  aufgaben:
+    - {s: 1, t: 'Zeitkonstante', text: 'Berechne die Zeitkonstante für {R} kΩ und {C} mF in s.', zahlen: {R: '1..50', C: '1..5'}, loesung: 'R*C', einheit: 's', weg: '${R} \cdot {C} = {=R*C}$ s'}
+    - {s: 2, t: 'Mehrmals halbieren', text: 'Die Halbwertszeit ist {T} s. Nach wie vielen Sekunden ist noch {=100/2^n} % der Spannung da?', zahlen: {T: '2..20', n: '1..3'}, loesung: 'n*T', einheit: 's', weg: '${n} \cdot {T} = {=n*T}$ s'}
+    - {s: 3, t: 'Widerstand gesucht', text: 'Die Spannung an {C} mF soll sich in {t} s halbieren. Berechne den Widerstand in kΩ. Runde auf eine Nachkommastelle.', zahlen: {C: '1..5', t: '2..30'}, loesung: 't/(C*ln(2))', einheit: 'kΩ', toleranz: 0.06, weg: '$R = \frac{t}{C \cdot \ln 2} \approx {=round(t/(C*ln(2)),1)}$ kΩ'}
+lorentzkraft:
+  probiere:
+    - ['Vergleiche Elektron und Proton im selben Feld.', 'Die Kraft ist gleich groß, zeigt aber in entgegengesetzte Richtungen.']
+    - ['Lege das Feld parallel zur Flugrichtung.', 'Dann wirkt keine Kraft, das Teilchen fliegt geradeaus.']
+  aus: ['physik/J1:3.1']
+  aufgaben:
+    - {s: 1, t: 'Kraft im Vergleich', text: 'Ein Teilchen wird {a}-mal so schnell, das Feld {b}-mal so stark. Mit welchem Faktor wächst die Lorentzkraft?', zahlen: {a: '2..9', b: '2..9'}, loesung: 'a*b', weg: '${a} \cdot {b} = {=a*b}$'}
+    - {s: 2, t: 'Flussdichte gesucht', text: 'Auf ein Elektron mit {v} · 10⁶ m/s wirken {=0.16*v*B} · 10⁻¹⁵ N. Berechne die Flussdichte in mT mit $e = 1{,}6 \cdot 10^{-19}$ C.', zahlen: {v: '1..20', B: '1..10'}, loesung: 'B', einheit: 'mT', weg: '$B = \frac{F}{e \cdot v} = {B}$ mT'}
+    - {s: 3, t: 'Richtig oder falsch?', aussagen: ['+ Die Lorentzkraft ändert nur die Richtung. | Sie steht senkrecht zur Bewegung.', '- Ein Neutron wird schwach abgelenkt. | Es trägt keine Ladung.', '+ Kehrt man das Feld um, kehrt sich die Kraft um. | Eine Richtung hat sich geändert.', '- Ein ruhendes Elektron wird vom Magnetfeld bewegt. | Ohne Geschwindigkeit keine Lorentzkraft.']}
+induktion:
+  probiere:
+    - ['Lass das Feld langsamer ansteigen. Was macht die Spannung?', 'Sie wird kleiner, dauert aber länger.']
+    - ['Wann ist die Spannung null, obwohl ein Feld da ist?', 'Solange das Feld gleich bleibt.']
+  aus: ['physik/J1:4.2']
+  aufgaben:
+    - {s: 1, t: 'Spannung vergleichen', text: 'Die Spule bekommt {a}-mal so viele Windungen, der Anstieg dauert {b}-mal so lange. Mit welchem Faktor ändert sich die Spannung?', zahlen: {a: '2..12', b: [2, 4, 5, 8]}, wenn: 'a != b', loesung: 'a/b', weg: '$\frac{{a}}{{b}} = {=a/b}$'}
+    - {s: 2, t: 'Windungen gesucht', text: 'Der Fluss steigt in {t} ms um {p} µVs. Die Spannung beträgt {=n*p/t/1000} V. Berechne die Windungszahl.', zahlen: {t: [1, 2, 4, 5], p: '10..100/10', n: '100..900/100'}, loesung: 'n', weg: '$n = \frac{U \cdot \Delta t}{\Delta\Phi} = {n}$'}
+    - {s: 3, t: 'Kurven deuten', aussagen: ['+ Gleichmäßig steigendes Feld ergibt konstante Spannung. | Die Änderungsrate ist konstant.', '- Ein starkes konstantes Feld ergibt eine hohe Spannung. | Ohne Änderung keine Spannung.', '+ Beim Abfallen des Felds hat die Spannung das andere Vorzeichen. | Der Fluss nimmt ab.', '- Eine größere Spulenfläche verringert die Spannung. | Der Fluss ändert sich stärker, die Spannung steigt.']}
+federpendel:
+  probiere:
+    - ['Ändere nur die Amplitude. Was macht die Periodendauer?', 'Sie bleibt gleich.']
+    - ['Vervierfache die Masse.', 'Die Periodendauer verdoppelt sich.']
+  aus: ['physik/J1:5.2']
+  aufgaben:
+    - {s: 1, t: 'Frequenz', text: 'Ein Pendel schwingt mit der Periodendauer {T} s. Berechne die Frequenz in Hz.', zahlen: {T: [0.1, 0.2, 0.25, 0.4, 0.5, 0.8, 1, 2, 4, 5]}, loesung: '1/T', einheit: 'Hz', weg: '$1 : {T} = {=1/T}$ Hz'}
+    - {s: 2, t: 'Härtere Feder', text: 'Die Federkonstante wird {=q*q}-mal so groß. Vorher war $T = {=q*x}$ s. Berechne die neue Periodendauer in s.', zahlen: {q: '2..5', x: '0.5..3/0.5'}, loesung: 'x', einheit: 's', weg: '${=q*x} : \sqrt{{=q*q}} = {x}$ s'}
+    - {s: 3, t: 'Federkonstante bestimmen', text: 'Ein Körper mit {k} g schwingt mit {T} s. Berechne die Federkonstante in N/m. Runde auf eine Nachkommastelle.', zahlen: {k: '100..900/100', T: '0.4..2/0.2'}, loesung: 'k/1000*(2*pi/T)^2', einheit: 'N/m', toleranz: 0.06, weg: '$D = m \cdot (\frac{2\pi}{T})^2 \approx {=round(k/1000*(2*pi/T)^2,1)}$ N/m'}
+schwingkreis:
+  probiere:
+    - ['Suche alle Zeitpunkte, zu denen der Kondensator leer ist.', 'Nach einem Viertel und nach drei Vierteln der Periode.']
+    - ['Wo steckt die Energie nach einer halben Periode?', 'Wieder im Kondensator, er ist aber umgekehrt geladen.']
+  aus: ['physik/J1:5.3']
+  aufgaben:
+    - {s: 1, t: 'Wo steckt die Energie?', sorten: {'im Kondensator': ['bei t = 0', 'nach einer halben Periode'], 'in der Spule': ['nach einer Viertelperiode', 'nach drei Vierteln der Periode']}}
+    - {s: 2, t: 'Zeit bis zum größten Strom', text: 'Die Periodendauer beträgt {T} ms, bei $t = 0$ ist der Kondensator voll. Nach wie vielen ms ist der Strom zum ersten Mal am größten?', zahlen: {T: '2..40/2'}, loesung: 'T/4', einheit: 'ms', weg: '${T} : 4 = {=T/4}$ ms'}
+    - {s: 3, t: 'Energie aufteilen', text: 'Die Spannung ist auf {p} % ihres größten Werts gesunken. Wie viel Prozent der Energie stecken in der Spule?', zahlen: {p: '10..90/10'}, loesung: '100-p*p/100', einheit: '%', weg: 'Im Kondensator sind ${=p/100}^2 = {=p*p/100}$ %, in der Spule {=100-p*p/100} %'}
+stehend:
+  probiere:
+    - ['Erhöhe die Zahl der Bäuche. Was macht die Frequenz?', 'Sie wächst im gleichen Verhältnis.']
+    - ['Verschiebe den Zeitpunkt. Welche Stellen bewegen sich nie?', 'Die Knoten.']
+  aus: ['physik/J2:1.3']
+  aufgaben:
+    - {s: 1, t: 'Wellenlänge', text: 'Auf einer {L} cm langen Saite stehen {n} Bäuche. Berechne die Wellenlänge in cm. Runde auf eine Nachkommastelle.', zahlen: {L: '20..120/10', n: '1..6'}, loesung: '2*L/n', einheit: 'cm', toleranz: 0.06, weg: '$\frac{2 \cdot {L}}{{n}} \approx {=round(2*L/n,1)}$ cm'}
+    - {s: 2, t: 'Knotenabstand', text: 'Benachbarte Knoten sind {x} cm voneinander entfernt. Die Frequenz ist {f} Hz. Berechne die Wellengeschwindigkeit in m/s.', zahlen: {x: '5..50/5', f: '100..800/100'}, loesung: '2*x*f/100', einheit: 'm/s', weg: '$c = \lambda \cdot f = {=2*x/100} \cdot {f} = {=2*x*f/100}$ m/s'}
+    - {s: 3, t: 'Obertöne', text: 'Der Grundton einer Saite hat {f} Hz. Berechne die Frequenz der Schwingung mit {n} Bäuchen in Hz.', zahlen: {f: '80..440/20', n: '2..6'}, loesung: 'n*f', einheit: 'Hz', weg: '${n} \cdot {f} = {=n*f}$ Hz'}
+doppelspalt:
+  probiere:
+    - ['Verkleinere den Spaltabstand. Was macht das Muster?', 'Die Streifen rücken weiter auseinander.']
+    - ['Sende einzelne Photonen. Ab wann erkennst du das Muster?', 'Erst nach vielen Nachweisen. Der Ort eines einzelnen Photons ist nicht vorhersagbar.']
+    - ['Lass den Weg der Photonen messen.', 'Das Interferenzmuster verschwindet.']
+  aus: ['physik/J2:2.2', 'physik/J2:3.3']
+  aufgaben:
+    - {s: 1, t: 'Gangunterschied', text: 'Licht hat {l} nm. Berechne den Gangunterschied am {k}. Maximum in nm.', zahlen: {l: '400..700/10', k: '1..4'}, loesung: 'k*l', einheit: 'nm', weg: '${k} \cdot {l} = {=k*l}$ nm'}
+    - {s: 2, t: 'Erstes Maximum', text: 'Licht mit {l} nm trifft auf einen Doppelspalt mit {g} mm Abstand. Der Schirm steht {e} m entfernt. Berechne den Abstand des 1. Maximums von der Mitte in mm. Runde auf zwei Nachkommastellen.', zahlen: {l: '400..700/10', g: [0.1, 0.2, 0.25, 0.5], e: '1..5'}, loesung: 'l*e/g/1000', einheit: 'mm', toleranz: 0.006, weg: '$a_1 = \frac{\lambda \cdot e}{g} \approx {=round(l*e/g/1000,2)}$ mm'}
+    - {s: 3, t: 'Wellenlänge bestimmen', text: 'Bei {g} mm Spaltabstand und {e} m Schirmabstand liegt das 1. Maximum {=l*e/g/1000} mm neben der Mitte. Berechne die Wellenlänge in nm.', zahlen: {l: '400..700/20', g: [0.2, 0.25, 0.5], e: '1..5'}, loesung: 'l', einheit: 'nm', toleranz: 0.5, weg: '$\lambda = \frac{a_1 \cdot g}{e} = {l}$ nm'}
+fotoeffekt:
+  probiere:
+    - ['Mach rotes Licht so hell wie möglich. Werden Elektronen frei?', 'Nein. Jedes einzelne Photon hat zu wenig Energie.']
+    - ['Ändere bei UV-Licht die Helligkeit. Was ändert sich?', 'Der Strom wird größer, die nötige Gegenspannung bleibt gleich.']
+  aus: ['physik/J2:3.1']
+  aufgaben:
+    - {s: 1, t: 'Energie der Elektronen', text: 'Ein Photon hat {E} eV, die Austrittsenergie beträgt {A} eV. Berechne die größte Bewegungsenergie in eV.', zahlen: {E: '2.5..6/0.1', A: [2.1, 2.3, 2.4]}, loesung: 'E-A', einheit: 'eV', toleranz: 0.001, weg: '${E} - {A} = {=round(E-A,2)}$ eV'}
+    - {s: 2, t: 'Energie eines Photons', text: 'Berechne die Energie eines Photons mit {l} nm in eV. Verwende $h \cdot c = 1243$ eV · nm. Runde auf zwei Nachkommastellen.', zahlen: {l: '200..700/10'}, loesung: '1243/l', einheit: 'eV', toleranz: 0.006, weg: '$1243 : {l} \approx {=round(1243/l,2)}$ eV'}
+    - {s: 3, t: 'Grenzwellenlänge', text: 'Ein Metall hat die Austrittsenergie {A} eV. Berechne die größte Wellenlänge in nm, die noch Elektronen auslöst. Verwende $h \cdot c = 1243$ eV · nm und runde auf ganze nm.', zahlen: {A: '2..5.6/0.1'}, loesung: '1243/A', einheit: 'nm', toleranz: 0.6, weg: '$1243 : {A} \approx {=round(1243/A)}$ nm'}
+niveaus:
+  probiere:
+    - ['Finde alle Übergänge mit sichtbarem Licht.', 'Sie enden alle auf n = 2.']
+    - ['Welcher Sprung im Bild hat die größte Energie?', 'Von n = 6 auf n = 1.']
+  aus: ['physik/J2:4.1']
+  aufgaben:
+    - {s: 1, t: 'Energie des Photons', text: 'Ein Atom fällt von −{a} eV auf −{b} eV. Berechne die Energie des Photons in eV.', zahlen: {a: '0.5..3/0.5', b: '3.5..10/0.5'}, loesung: 'b-a', einheit: 'eV', weg: '${b} - {a} = {=b-a}$ eV'}
+    - {s: 2, t: 'Wellenlänge', text: 'Ein Atom gibt {E} eV als Photon ab. Berechne die Wellenlänge in nm. Verwende $h \cdot c = 1243$ eV · nm und runde auf ganze nm.', zahlen: {E: '1.5..12/0.5'}, loesung: '1243/E', einheit: 'nm', toleranz: 0.6, weg: '$1243 : {E} \approx {=round(1243/E)}$ nm'}
+    - {s: 3, t: 'Mögliche Linien', text: 'Ein Atom ist auf dem {n}. Niveau. Wie viele verschiedene Sprünge nach unten sind insgesamt möglich, wenn es auch in mehreren Schritten fallen darf?', zahlen: {n: '3..12'}, loesung: 'n*(n-1)/2', weg: 'Jedes Paar von Niveaus ergibt eine Linie: $\frac{{n} \cdot {=n-1}}{2} = {=n*(n-1)/2}$'}

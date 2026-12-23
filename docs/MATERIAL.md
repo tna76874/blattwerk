@@ -71,4 +71,4 @@ loesung: m*x + c
 
 ## Labore zum Selbstarbeiten
 
-In den meisten Laboren geben die Lernenden die Zahlen oder Wörter von ihrem Blatt ein und lösen die Aufgabe selbst. Das Labor prüft, gibt Tipps und zeigt ein berechnetes Ergebnis erst nach drei Versuchen. Soll ein Labor nur zum Beobachten dienen, zeigt `zeigen: true` die Werte sofort. Das gilt für `prozent`, `zins`, `winkel`, `kennwerte`, `zehnerpotenz`, `koerper`, `sekante`, `datenmenge`, `leiter`, `bewegung` und `stromkreis`.
+In den meisten Laboren geben die Lernenden die Zahlen oder Wörter von ihrem Blatt ein und lösen die Aufgabe selbst. Das Labor prüft, gibt Tipps und zeigt ein berechnetes Ergebnis erst nach drei Versuchen. Soll ein Labor nur zum Beobachten dienen, zeigt `zeigen: true` die Werte sofort. Das gilt für `prozent`, `zins`, `winkel`, `kennwerte`, `zehnerpotenz`, `koerper`, `sekante`, `datenmenge`, `leiter`, `bewegung`, `stromkreis` und die Labore der Kursstufe Physik (`kondensator`, `entladung`, `lorentzkraft`, `induktion`, `federpendel`, `schwingkreis`, `stehend`, `doppelspalt`, `fotoeffekt`, `niveaus`).

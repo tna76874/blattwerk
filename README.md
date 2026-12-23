@@ -7,7 +7,7 @@
 Digitale Begleitung für den Unterricht in Mathe, Informatik und Physik. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
 
 - **Katalog:** alle Übungen und Labore durchsuchen, sammeln und als Link teilen. Jede hat eine eigene Nummer, zum Beispiel `M7-3.2-2`.
-- **Labore:** 15 für Mathe und Physik, 18 für Informatik. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft.
+- **Labore:** 25 für Mathe, 18 für Physik und 26 für Informatik. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
 - **Rechnen mit wechselnden Zahlen, Zeichnen im Koordinatensystem**, Auswahl, Lücken, Zuordnen und mehr.
 - **Programmieren** mit Blöcken, Python und Struktogramm nebeneinander, dazu ein Python-Notizbuch (`.ipynb`).
 - **Eigenes Material und Tests** im Browser schreiben, über Moodle verteilen, auswerten.
@@ -61,7 +61,7 @@ Zu jedem Blatt gibt es einen Code fürs ganze Blatt und einen je Aufgabe, zum Be
 Das legt `../blattwerk-inhalt/katalog/mathe/8/1.1.md` an. Das Format steht in [docs/MATERIAL.md](docs/MATERIAL.md).
 
 - **Fach:** ein Eintrag in `src/faecher.ts` und eine Farbe in `src/stil.css`.
-- **Labor:** eine Funktion in `src/labor/` und eine Zeile in `src/labor/liste.ts`.
+- **Labor:** eine Funktion in `src/labor/`, eine Zeile in `src/labor/liste.ts` und ein Eintrag in `training/labore.yaml` (Aufträge und Übungen, siehe [docs/UEBEN.md](docs/UEBEN.md)).
 - **Befehl beim Programmieren:** `src/umgebung/befehle.ts`.
 - **Übungstyp:** `typen.ts`, `lektion.ts`, `pruefen.ts` und `anzeige.ts` in `src/uebungen/`.
 - **Name der Plattform:** `src/marke.ts`, dazu der Titel in `index.html`.

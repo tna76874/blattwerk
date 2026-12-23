@@ -7,7 +7,7 @@ export const klassenMitHeft = () => Object.keys(HEFTE).map(p => p.match(/trainin
 const sterne = (s: number) => h('span', { class: 'sterne', 'aria-hidden': 'true' }, '★'.repeat(s), h('i', {}, '★'.repeat(3 - s)));
 
 /** Übungsrunde: immer eine Aufgabe, immer neue Zahlen, Lösung jederzeit. */
-function runde(vorlagen: Vorlage[], schl: string): HTMLElement {
+export function runde(vorlagen: Vorlage[], schl: string): HTMLElement {
   const stand = speicher.lies<Record<string, number>>('ueb:' + schl, {}), da = STUFEN.filter(([s]) => vorlagen.some(v => v.s === s)); let s = speicher.lies<number>('uebstufe:' + schl, 1), serie = 0, daneben = 0, stapel: Vorlage[] = [], letzte: Vorlage | null = null;
   if (!da.some(x => x[0] === s)) s = da[0][0];
   const wo = h('div', { class: 'uebkarte' }), hinweis = h('div', { role: 'status' }), reihe = h('p', { class: 'serie' });

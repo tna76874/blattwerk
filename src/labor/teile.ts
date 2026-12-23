@@ -1,4 +1,4 @@
-import { h } from '../dom'; import { de } from '../mathe/term'; import { alsZahl } from '../uebungen/pruefen';
+import { h } from '../dom'; import { mdEl } from '../md'; import { de } from '../mathe/term'; import { alsZahl } from '../uebungen/pruefen';
 export type Opt = Record<string, unknown>;
 export const wahl = (t: string, l: string[], f: () => void, w = l[0]) => { const s = h('select', { onchange: f, 'aria-label': t }, ...l.map(x => h('option', { value: x }, x))); s.value = w; return { s, el: h('label', { class: 'regler' }, t + ' ', s) }; };
 /** Schieberegler mit Komma-Anzeige. */
@@ -8,13 +8,13 @@ export const reihe = (...k: (Node | null)[]) => h('div', { class: 'reihe-regler'
 export const werte = (...z: [string, string][]) => h('dl', { class: 'werte' }, ...z.map(([a, b]) => h('div', {}, h('dt', {}, a), h('dd', {}, b))));
 const glatt = (x: string) => x.toLowerCase().replace(/[\s·]/g, '').replace(/[•]/g, '.').replace(/[—–−]/g, '-');
 /** Ergebnisfeld: Der Wert steht nicht da, sondern wird selbst berechnet. Nach drei Versuchen kann man ihn ansehen. */
-export type Ziel = { name: string; zeig: string; soll: number | string; einheit?: string; liste?: string[] };
+export type Ziel = { name: string; zeig: string; soll: number | string; einheit?: string; liste?: string[]; /** Formel oder Hinweis, erscheint nach dem ersten Fehlversuch */ tipp?: string };
 export const rechne = (offen: boolean, ...z: Ziel[]) => offen ? werte(...z.map(x => [x.name, x.zeig] as [string, string])) : h('div', { class: 'werte rechne' }, ...z.map(x => {
   const f = x.liste ? h('select', { 'aria-label': x.name }, h('option', { value: '' }, 'wählen …'), ...x.liste.map(l => h('option', { value: l }, l))) : h('input', { 'aria-label': x.name, inputmode: typeof x.soll === 'number' ? 'decimal' : 'text', autocomplete: 'off', onkeydown: (e: Event) => { if ((e as KeyboardEvent).key === 'Enter') { e.preventDefault(); e.stopPropagation(); los(); } } }), info = h('small', { role: 'status' }); let n = 0;
   const fertig = (gut: boolean) => el.replaceChildren(h('b', {}, x.name), h('span', { class: gut ? 'stimmt' : '' }, (gut ? '✓ ' : '') + x.zeig)), los = () => {
     const w = f.value; if (!w.trim()) { info.textContent = 'Trage zuerst dein Ergebnis ein.'; return; }
     if (typeof x.soll === 'number' ? Math.abs(alsZahl(w) - x.soll) <= Math.max(Math.abs(x.soll) * .006, 1e-12) : glatt(w) === glatt(x.soll)) { fertig(true); return; }
-    n++; info.textContent = x.liste ? 'Noch nicht. Überlege noch einmal.' : 'Noch nicht. Rechne noch einmal nach.'; if (n === 3) el.append(h('button', { type: 'button', onclick: () => fertig(false) }, 'Ergebnis zeigen'));
+    n++; info.textContent = x.liste ? 'Noch nicht. Überlege noch einmal.' : 'Noch nicht. Rechne noch einmal nach.'; if (n === 1 && x.tipp) el.append(h('small', { class: 'formeltipp' }, 'Tipp: ', mdEl(x.tipp, true))); if (n === 3) el.append(h('button', { type: 'button', onclick: () => fertig(false) }, 'Ergebnis zeigen'));
   }, el = h('div', {}, h('b', {}, x.name), h('span', { class: 'eingabe' }, f, x.einheit ?? '', h('button', { type: 'button', onclick: () => los() }, 'Prüfen')), info); return el;
 }));
 /** Zeichen für Zeichen selbst übersetzen. Falsche Felder werden markiert, danach gibt es Tipps. */
@@ -25,3 +25,15 @@ export const stueckweise = (z: { oben: string; soll: string }[], o: { breite?: n
   return { el: h('div', {}, h('div', { class: 'stuecke' }, ...z.map((x, i) => h('label', {}, h('span', {}, x.oben === ' ' ? '␣' : x.oben), f[i] ?? h('i', {}, x.soll === ' ' ? '␣' : x.soll)))), h('div', { class: 'reihe-regler' }, h('button', { type: 'button', class: 'haupt', onclick: pr }, 'Prüfen'), tipp), info), wert: () => f.map((x, i) => x ? x.value : z[i].soll) };
 };
 export const klappe = (t: string, ...k: (Node | string)[]) => h('details', { class: 'nachsehen' }, h('summary', {}, t), ...k);
+
+export const zufall = (a: number, b: number) => a + Math.floor(Math.random() * (b - a + 1));
+export const eins = <T>(l: readonly T[]): T => l[zufall(0, l.length - 1)];
+/** Herausforderung auf der Laborseite: etwas gezielt einstellen. ok() liefert true oder einen Hinweis. In Lektionen (ohne o.seite) erscheint sie nicht. */
+export interface Auftrag { text: string; ok: () => true | string }
+export const auftrag = (o: Opt, neu: () => Auftrag): HTMLElement | null => {
+  if (!o.seite) return null;
+  const text = h('div'), info = h('p', { role: 'status' }), stand = h('span', { class: 'zaehler' }); let a: Auftrag, n = 0, da = false;
+  const zieh = () => { a = neu(); da = false; text.replaceChildren(mdEl(a.text)); info.className = ''; info.textContent = ''; weiter.classList.remove('haupt'); };
+  const weiter = h('button', { type: 'button', onclick: () => zieh() }, 'Neue Aufgabe'), pr = h('button', { type: 'button', class: 'haupt', onclick: () => { const e = a.ok(); info.className = 'meldung ' + (e === true ? 'gut' : 'schlecht'); info.textContent = e === true ? 'Geschafft!' : e; if (e === true) { if (!da) { da = true; n++; } stand.textContent = `${n} geschafft`; weiter.classList.add('haupt'); } } }, 'Prüfen');
+  zieh(); return h('section', { class: 'auftrag' }, h('h3', {}, 'Herausforderung'), text, reihe(pr, weiter, stand), info);
+};
