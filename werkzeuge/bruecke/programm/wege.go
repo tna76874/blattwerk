@@ -17,6 +17,9 @@ import (
 
 // wege findet den Weg ins Internet: direkt oder über den Proxy, der im System, in der Umgebung oder von Hand gesetzt ist.
 type wege struct {
+	suche      func() fund
+	suchMu     sync.Mutex
+	fund       fund
 	mu         sync.Mutex
 	art        string   // auto, direkt oder hand
 	hand       *url.URL // von Hand gesetzt
@@ -35,7 +38,7 @@ type zielKey struct{}
 var errAnmeldung = errors.New("Proxy verlangt Anmeldung")
 
 func neueWege() *wege {
-	g := &wege{art: "auto", anmeldung: map[string]*url.Userinfo{}, merker: map[string]gemerkt{}, system: systemProxy}
+	g := &wege{art: "auto", anmeldung: map[string]*url.Userinfo{}, merker: map[string]gemerkt{}, system: systemProxy, suche: suche}
 	basis := func() *http.Transport {
 		return &http.Transport{ForceAttemptHTTP2: true, TLSHandshakeTimeout: 15 * time.Second, ResponseHeaderTimeout: 60 * time.Second, IdleConnTimeout: 30 * time.Second}
 	}
@@ -98,7 +101,7 @@ func leseProxy(t string) (*url.URL, error) {
 	return &url.URL{Scheme: u.Scheme, Host: u.Host, User: u.User}, nil
 }
 
-// fuer nennt den Proxy für eine Adresse, nil heißt direkt. „auto“: erst die Umgebung (HTTPS_PROXY), dann das System.
+// fuer nennt den Proxy für eine Adresse, nil heißt direkt. „auto“: Umgebung (HTTPS_PROXY), System, sonst selbst suchen (suche.go).
 func (g *wege) fuer(u *url.URL) *url.URL {
 	g.mu.Lock()
 	art, p := g.art, g.hand
@@ -113,7 +116,9 @@ func (g *wege) fuer(u *url.URL) *url.URL {
 				g.merker[u.Host] = m
 				g.mu.Unlock()
 			}
-			p = m.proxy
+			if p = m.proxy; p == nil {
+				p = g.gesucht().proxy
+			}
 		}
 	}
 	if p == nil {
@@ -159,7 +164,11 @@ func (g *wege) hole(q *http.Request) (*http.Response, error) {
 	a, err := g.ueberProxy.RoundTrip(q.WithContext(context.WithValue(q.Context(), zielKey{}, p)))
 	if errors.Is(err, errAnmeldung) {
 		g.mu.Lock()
-		g.wartet, g.falsch = p.Host, p.User != nil
+		g.wartet = p.Host
+		if p.User != nil { // nicht noch einmal senden: Zu viele Fehlversuche sperren oft das Konto
+			g.falsch = true
+			delete(g.anmeldung, p.Host)
+		}
 		g.mu.Unlock()
 		return nil, nein{502, "Der Schul-Proxy verlangt eine Anmeldung"}
 	}

@@ -22,7 +22,15 @@ Unter „Weg ins Internet“ gibt es drei Möglichkeiten: **Automatisch** (Vorei
 | Mac | fester Proxy; aus einem Proxy-Skript der erste genannte Proxy |
 | Linux | GNOME-Einstellungen; aus einem Proxy-Skript der erste genannte Proxy |
 
-Die Umgebungsvariable `HTTPS_PROXY` hat auf allen Systemen Vorrang. Verlangt der Proxy eine Anmeldung, fragt die Website nach Name und Passwort. Beides geht nur an das Programm auf demselben Rechner und ist vergessen, sobald es beendet wird; gemerkt wird nur der gewählte Weg. Es geht die einfache Anmeldung (Basic), nicht NTLM oder Kerberos. Prüft die Schule verschlüsselte Verbindungen mit eigenem Zertifikat, gilt das im System hinterlegte.
+Die Umgebungsvariable `HTTPS_PROXY` hat auf allen Systemen Vorrang. Ist nichts eingetragen und kommt der Computer auch nicht direkt ins Internet, **sucht die Brücke selbst**, in dieser Reihenfolge:
+
+1. ein Proxy-Programm auf demselben Computer (Ports 3128, 8080, 3129, 8888), wie es in Schulnetzen, zum Beispiel mit paedML, vorkommt. Hat sich dieses Programm schon am Schulnetz angemeldet, braucht es hier keine Anmeldung mehr, auch bei NTLM oder Kerberos.
+2. ein Proxy-Skript unter `http://wpad/wpad.dat`
+3. `proxy` oder `firewall` im Schulnetz, Port 3128 oder 8080
+
+Die Seite zeigt den gefundenen Proxy an. Liegt er woanders, trägt man ihn unter „Proxy der Schule“ ein (Liste ändern: `programm/suche.go`).
+
+ Verlangt der Proxy eine Anmeldung, fragt die Website nach Name und Passwort. Beides geht nur an das Programm auf demselben Rechner und bleibt dort im Arbeitsspeicher: Nach einem Neustart gibt man es wieder ein. Gemerkt wird nur der gewählte Weg. Ein abgelehntes Passwort wird nicht noch einmal gesendet, damit kein Konto gesperrt wird. Es geht die einfache Anmeldung (Basic), nicht NTLM oder Kerberos. Prüft die Schule verschlüsselte Verbindungen mit eigenem Zertifikat, gilt das im System hinterlegte.
 
 ## Sicherheit
 

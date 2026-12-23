@@ -25,6 +25,8 @@ type zustand struct {
 	Anmeldung   string   `json:"anmeldung"` // dieser Proxy wartet auf Name und Passwort
 	Falsch      bool     `json:"falsch"`    // die letzte Anmeldung wurde abgelehnt
 	Angemeldet  bool     `json:"angemeldet"`
+	Gefunden    bool     `json:"gefunden"` // Proxy selbst gesucht
+	Gesperrt    bool     `json:"gesperrt"` // kein Weg ins Internet gefunden
 }
 
 type wunsch struct {
@@ -36,6 +38,9 @@ type wunsch struct {
 
 func (g *wege) zustand() zustand {
 	p := g.fuer(&url.URL{Scheme: "https", Host: "github.com"})
+	g.suchMu.Lock()
+	f := g.fund
+	g.suchMu.Unlock()
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	z := zustand{Name: "blattwerk-bruecke", Version: version, Dienste: slices.Sorted(maps.Keys(dienste)), Einstellbar: true, Art: g.art, Anmeldung: g.wartet, Falsch: g.falsch}
@@ -44,6 +49,10 @@ func (g *wege) zustand() zustand {
 	}
 	if p != nil {
 		z.Proxy, z.Angemeldet = p.Host, p.User != nil && g.wartet == ""
+	}
+	if g.art == "auto" && !f.bis.IsZero() {
+		z.Gefunden = p != nil && f.proxy != nil && p.Host == f.proxy.Host
+		z.Gesperrt = p == nil && !f.frei
 	}
 	return z
 }
@@ -89,6 +98,9 @@ func (g *wege) waehle(art, adresse string) error {
 	default:
 		return errors.New("Diese Einstellung kenne ich nicht")
 	}
+	g.suchMu.Lock()
+	g.fund = fund{} // neu suchen
+	g.suchMu.Unlock()
 	g.mu.Lock()
 	defer g.mu.Unlock()
 	if u != nil && u.User != nil { // Anmeldung aus der Adresse nur im Speicher behalten

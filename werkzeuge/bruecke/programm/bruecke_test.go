@@ -54,6 +54,7 @@ func TestIntern(t *testing.T) {
 
 func TestBruecke(t *testing.T) {
 	w, ziele := neueBruecke([]string{seite}), []string{}
+	w.wege.waehle("direkt", "")
 	w.hole = func(q *http.Request) (*http.Response, error) {
 		ziele = append(ziele, q.URL.String())
 		switch q.URL.Path {
@@ -112,12 +113,15 @@ func TestProxyMitAnmeldung(t *testing.T) {
 		io.WriteString(w, "durch den Proxy")
 	}))
 	defer git.Close()
-	n := 0
+	n, versuche := 0, 0
 	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
 		if q.Method != "CONNECT" || q.Host != "git.gibtsnicht.example:443" {
 			t.Error("unerwartet:", q.Method, q.Host)
 		}
 		if q.Header.Get("Proxy-Authorization") != "Basic "+base64.StdEncoding.EncodeToString([]byte("mia:geh:eim")) {
+			if q.Header.Get("Proxy-Authorization") != "" {
+				versuche++
+			}
 			w.Header().Set("Proxy-Authenticate", "Basic")
 			w.WriteHeader(407)
 			return
@@ -164,6 +168,10 @@ func TestProxyMitAnmeldung(t *testing.T) {
 	setz(`{"name":"mia","passwort":"falsch"}`)
 	if frag(w, "GET", pfad, seite); !w.wege.zustand().Falsch {
 		t.Error("falsches Passwort nicht gemeldet")
+	}
+	falsche := versuche
+	if frag(w, "GET", pfad, seite); versuche != falsche || !w.wege.zustand().Falsch {
+		t.Error("falsches Passwort noch einmal gesendet")
 	}
 	if z := setz(`{"name":"mia","passwort":"geh:eim"}`); z.Anmeldung != "" || !z.Angemeldet {
 		t.Errorf("%+v", z)
@@ -231,5 +239,55 @@ func TestSystemangaben(t *testing.T) {
 	}
 	if a := name(ausGnome(strings.Replace(gn, "MODUS", "manual", 1), "git.schule.de", kein)); a != "" {
 		t.Error(a)
+	}
+}
+
+// Kein Proxy eingetragen, direkt gesperrt: Die Brücke findet das Hilfsprogramm auf diesem Computer.
+func TestSuche(t *testing.T) {
+	t.Setenv("HTTPS_PROXY", "")
+	t.Setenv("https_proxy", "")
+	adresse := func(f http.HandlerFunc) string {
+		s := httptest.NewServer(f)
+		t.Cleanup(s.Close)
+		return s.Listener.Addr().String()
+	}
+	web := adresse(func(w http.ResponseWriter, _ *http.Request) { w.WriteHeader(404) })
+	px := adresse(func(w http.ResponseWriter, q *http.Request) {
+		if q.Method != "CONNECT" {
+			t.Error(q.Method)
+		}
+		w.Header().Set("Proxy-Authenticate", "Basic")
+		w.WriteHeader(407)
+	})
+	l, _ := net.Listen("tcp", "127.0.0.1:0")
+	zu := l.Addr().String()
+	l.Close()
+	alt := []any{lokal, imNetz, proben, wpadURL}
+	defer func() {
+		lokal, imNetz, proben, wpadURL = alt[0].([]string), alt[1].([]string), alt[2].([]string), alt[3].(string)
+	}()
+	imNetz, proben, wpadURL = nil, []string{zu}, "http://"+zu+"/"
+	neu := func() *wege {
+		g := neueWege()
+		g.system = func(*url.URL) (*url.URL, error) { return nil, nil }
+		return g
+	}
+	lokal = []string{zu, web, px}
+	if z := neu().zustand(); z.Proxy != px || !z.Gefunden || z.Gesperrt {
+		t.Errorf("%+v", z)
+	}
+	lokal = []string{zu, web}
+	if z := neu().zustand(); z.Proxy != "" || !z.Gesperrt {
+		t.Errorf("%+v", z)
+	}
+	proben, lokal = []string{web}, []string{px}
+	if z := neu().zustand(); z.Proxy != "" || z.Gesperrt {
+		t.Errorf("direkt geht vor: %+v", z)
+	}
+	g := neu()
+	g.system = func(*url.URL) (*url.URL, error) { return proxyVon("schule", "3128"), nil }
+	g.suche = func() fund { t.Error("Suche trotz Systemeinstellung"); return fund{} }
+	if z := g.zustand(); z.Proxy != "schule:3128" || z.Gefunden {
+		t.Errorf("%+v", z)
 	}
 }
