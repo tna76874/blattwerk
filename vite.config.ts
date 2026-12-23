@@ -4,6 +4,8 @@ import { load } from 'js-yaml';
 import { join, resolve } from 'node:path';
 // @ts-expect-error reines JavaScript, damit es auch ohne Vite läuft
 import { baueKatalog } from './werkzeuge/katalog.mjs';
+// @ts-expect-error reines JavaScript, läuft auch als eigener Dienst
+import { bediene } from './werkzeuge/git-weiche/server.mjs';
 /** Stellt Dateien aus node_modules (Pyodide, Blockly-Symbole) unter festen Adressen bereit: ohne fremde Server. */
 const ORDNER: Record<string, { von: string; nur?: RegExp }> = { pyodide: { von: 'node_modules/pyodide', nur: /^(pyodide\.mjs|pyodide\.asm\.(mjs|js|wasm)|python_stdlib\.zip|pyodide-lock\.json)$/ }, blockly: { von: 'node_modules/blockly/media' } };
 const ART: Record<string, string> = { mjs: 'text/javascript', js: 'text/javascript', wasm: 'application/wasm', json: 'application/json', zip: 'application/zip', svg: 'image/svg+xml', png: 'image/png' };
@@ -31,4 +33,6 @@ const quellen = (): Plugin => ({
     s.watcher.add(q); s.watcher.on('all', (_, f) => { if (f.startsWith(q) && f.endsWith('.md')) { clearTimeout(uhr); uhr = setTimeout(() => void baue(), 150); } }); return () => { void baue(); };
   },
 });
-export default defineConfig({ base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });
+/** Git-Weiche im Entwicklungsserver: git clone von beliebigen Servern, nur für die eigene Seite. */
+const gitWeiche = (): Plugin => ({ name: 'git-weiche', apply: 'serve', configureServer(s) { s.middlewares.use((q, r, weiter) => { const u = (q as { originalUrl?: string }).originalUrl ?? q.url ?? ''; if (!u.startsWith('/git-weiche/')) return weiter(); q.url = u; const h = q.headers.host ?? ''; q.headers.origin ??= q.headers['sec-fetch-site'] === 'same-origin' ? `http://${h}` : ''; bediene(q, r, { pfad: '/git-weiche/', herkunft: /^(localhost|127\.0\.0\.1)(:\d+)?$/.test(h) ? [`http://${h}`] : [] }).catch(() => r.destroy()); }); } });
+export default defineConfig({ base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen(), gitWeiche()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });

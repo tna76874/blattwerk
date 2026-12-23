@@ -2,10 +2,12 @@
  *  Pfade sind relativ zum Arbeitsordner; Ordner enden mit „/“ und haben keinen Inhalt. */
 export type Inhalt = Uint8Array<ArrayBuffer>; export type Stand = Map<string, Inhalt>;
 export interface Aenderung { setze: [string, Inhalt][]; weg: string[] }
-export const WURZEL = '/arbeit', GRENZE = 5_000_000, GESAMT = 50_000_000;
+export const WURZEL = '/arbeit', GRENZE = 5_000_000, PAKET = 40_000_000, GESAMT = 100_000_000;
+/** Dateien, die git nach ihrem Inhalt benennt: Sie ändern sich nie, und die Pakete dürfen größer sein. */
+const gitDatei = (p: string) => /(^|\/)\.git\/objects\//.test(p), grenze = (p: string) => gitDatei(p) ? PAKET : GRENZE;
 export const gleich = (a?: Uint8Array, b?: Uint8Array) => a === b || (!!a && !!b && a.length === b.length && a.every((x, i) => x === b[i]));
 /** Was muss man tun, damit aus alt neu wird? */
-export function unterschied(alt: Stand, neu: Stand): Aenderung { return { setze: [...neu].filter(([p, i]) => !alt.has(p) || !gleich(alt.get(p), i)), weg: [...alt.keys()].filter(p => !neu.has(p)) }; }
+export function unterschied(alt: Stand, neu: Stand): Aenderung { return { setze: [...neu].filter(([p, i]) => !alt.has(p) || (gitDatei(p) ? alt.get(p)!.length !== i.length : !gleich(alt.get(p), i))), weg: [...alt.keys()].filter(p => !neu.has(p)) }; }
 export function wende(s: Stand, a: Aenderung): Stand { a.weg.forEach(p => s.delete(p)); a.setze.forEach(([p, i]) => s.set(p, i)); return s; }
 /** Macht aus einem Namen einen sicheren Pfad im Arbeitsordner; '' heißt ungültig. */
 export function pfad(name: string): string { const t = name.normalize('NFC').replace(/\\/g, '/').split('/').map(x => x.trim()).filter(x => x && x !== '.'); return t.some(x => x === '..' || /[\0-\x1f]/.test(x)) ? '' : t.join('/'); }
@@ -26,8 +28,8 @@ export class Ablage {
   /** Übernimmt Änderungen; was zu groß ist, bleibt draußen und wird genannt. */
   uebernimm(a: Aenderung): string[] {
     const zuviel: string[] = [], ok: [string, Inhalt][] = []; let summe = [...this.dateien].filter(([p]) => !a.weg.includes(p)).reduce((s, [, i]) => s + i.length, 0);
-    for (const [p, i] of a.setze) { const n = summe + i.length - (this.dateien.get(p)?.length ?? 0); if (i.length > GRENZE || n > GESAMT) zuviel.push(p); else { summe = n; ok.push([p, i]); } }
-    wende(this.dateien, { setze: ok, weg: a.weg }); this.fehler = zuviel.length ? `Zu groß (höchstens 5 MB je Datei, 50 MB zusammen): ${zuviel.join(', ')}` : '';
+    for (const [p, i] of a.setze) { const n = summe + i.length - (this.dateien.get(p)?.length ?? 0); if (i.length > grenze(p) || n > GESAMT) zuviel.push(p); else { summe = n; ok.push([p, i]); } }
+    wende(this.dateien, { setze: ok, weg: a.weg }); this.fehler = zuviel.length ? `Zu groß (höchstens 5 MB je Datei, 100 MB zusammen): ${zuviel.join(', ')}` : '';
     if ((ok.length || a.weg.length) && this.db) void this.db.then(d => { const s = d.transaction('dateien', 'readwrite').objectStore('dateien'); a.weg.forEach(p => s.delete(p)); ok.forEach(([p, i]) => s.put(i, p)); s.transaction.onerror = () => { this.fehler = 'Der Speicher des Browsers ist voll.'; this.melde(); }; }).catch(() => 0);
     if (ok.length || a.weg.length || zuviel.length) this.melde(); return zuviel;
   }

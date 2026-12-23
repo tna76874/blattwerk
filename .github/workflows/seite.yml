@@ -15,6 +15,9 @@ jobs:
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       - run: make bau
+        env:
+          # Adresse der Git-Weiche (Settings → Secrets and variables → Actions → Variables), siehe docs/GIT-WEICHE.md
+          VITE_GIT_WEICHE: ${{ vars.GIT_WEICHE }}
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'
         with: { path: dist }
