@@ -1,12 +1,12 @@
 /** Der eigene Platz in einem Treffpunkt: Einwahl, Konto, Arbeitsstand, Nachrichten und Runden. Alles Persönliche wird hier im Browser verschlüsselt. */
-import { eigen, TREFF } from '../dom'; import { ablage, type Inhalt } from '../notizbuch/ablage';
+import { eigen, TREFF, TREFF_LEITUNG } from '../dom'; import { ablage, type Inhalt } from '../notizbuch/ablage';
 import { ausPasswort, ausRettung, b64, type Bund, bytes, neuerBund, neuerRettungscode, packe, packeAus, Schluessel, text, vonB64 } from './krypto'; import { Leitung, mitPin, type Ziel } from './leitung';
-export interface Mitglied { name: string; adresse: string; aus?: boolean; pub?: string }
+export interface Mitglied { name: string; adresse: string; aus?: boolean; pub?: string; leitung?: boolean }
 export interface Raum { raum: string; leitung: string; topologie: string; pause: boolean; regeln: { nurGeprueft: boolean; neue: boolean; dienste: Record<string, boolean> }; mitglieder: Mitglied[]; kanten: [string, string][]; alle: Mitglied[] }
 export interface Post { nr: number; zeit: number; von: string; an: string; dienst: string; inhalt?: string; geheim: Record<string, string>; weg?: string[]; verpasst?: string[] }
 export interface Punkte { team: number; nr: number[]; punkte: number; zuletzt: number }
 export interface Runde { id: string; art: 'battle' | 'live' | 'duell'; titel: string; themen: string[]; stufe: number; anzahl: number; saat: string; start: number; ende: number; teams: number; von?: string; an?: string; stand: Record<string, Punkte> }
-interface Willkommen { name: string; buendel: string; wieder: string; echt: string; raum: Raum; post: Post[]; runden: Runde[]; zeit: number }
+interface Willkommen { name: string; buendel: string; wieder: string; echt: string; raum: Raum; post: Post[]; runden: Runde[]; zeit: number; leitung?: boolean }
 interface Gruss { raum: string; id: string; neue: boolean }
 interface Merk { ziel: Ziel; gruss: Gruss; name: string; wieder: string; bund: Bund }
 interface Eintrag { k: string; z: number; w?: string }
@@ -16,6 +16,8 @@ export type Anlass = 'zustand' | 'raum' | 'post' | 'runde' | 'pruef' | 'stand' |
 const HIER = /^(treff:|nb:terminal)/, MAX = 2_100_000;
 
 class Treff {
+  /** Als Leitung dabei: Man kann schreiben und mitmachen, der eigene Arbeitsstand bleibt aber in diesem Browser. */
+  leitung = false;
   zustand: Zustand = 'aus'; ziel: Ziel | null = null; gruss: Gruss | null = null; name = ''; echt = ''; raum: Raum | null = null; post: Post[] = []; runden: Runde[] = []; pruef = false; grund = ''; zuGross = new Set<string>(); fehler = ''; versatz = 0; vorbei = false;
   private l: Leitung | null = null; private bund: Bund | null = null; private s: Schluessel | null = null; private wieder = ''; private hoerer = new Set<(a: Anlass, neu?: Post) => void>(); private z: Record<string, number> = {}; private offen = new Set<string>(); private uhr = 0; private laeuft: Promise<void> | null = null; private still = false; private reihe: Promise<unknown> = Promise.resolve(); private wo = ''; private konto = '';
   hoere(f: (a: Anlass, neu?: Post) => void) { this.hoerer.add(f); return () => { this.hoerer.delete(f); }; }
@@ -32,6 +34,11 @@ class Treff {
     if (this.verbunden) throw new Error('Du bist schon angemeldet. Melde dich zuerst ab.'); let schein = ''; if (w.pin) ({ ziel, schein } = await mitPin(ziel, w.pin.replace(/\D/g, ''), w.raum ?? ''));
     const l = await Leitung.zu(ziel); try { this.gruss = await l.frage<Gruss>('einlass', schein ? { schein } : { link: w.link }); } catch (e) { l.zu(); throw e; }
     this.l?.zu(); this.l = l; this.ziel = ziel; this.grund = ''; l.ende = () => { if (this.l === l) { this.l = null; if (this.zustand === 'tuer') { this.grund = 'Die Verbindung zum Treffpunkt ist abgerissen. Wähle dich noch einmal ein.'; this.setze('aus'); } } }; this.setze('tuer'); return this.gruss;
+  }
+  /** Die Leitung kommt mit einem Schein aus der Verwaltung herein, siehe dabei.ts. */
+  async leite(ziel: Ziel, gruss: Gruss, bund: Bund, schein: string) {
+    if (this.bund && !this.leitung) throw new Error(`In diesem Tab bist du als ${this.name} im Raum ${this.gruss?.raum}. Melde dich dort ab oder öffne die Verwaltung in einem neuen Tab.`); if (this.bund) this.raeume(); else if (this.l) this.verlasse();
+    const l = await Leitung.zu(ziel); this.l = l; this.ziel = ziel; this.gruss = gruss; this.grund = ''; try { await this.herein(await l.frage<Willkommen>('weiter', schein), bund); } catch (e) { l.zu(); this.l = null; if (this.bund) this.raeume(); this.setze('aus'); throw e; }
   }
   verlasse() { const l = this.l; this.l = null; l?.zu(); this.gruss = null; this.ziel = null; this.setze('aus'); }
   async anlegen(name: string, pass: string, mitnehmen: boolean): Promise<string> {
@@ -50,36 +57,36 @@ class Treff {
 
   /** Angemeldet: eigenen Stand laden, auf Meldungen hören. */
   private async herein(w: Willkommen, bund: Bund) {
-    const l = this.l!, fremd = eigen.an && (this.konto !== `${this.gruss!.id}|${w.name}`); if (fremd) this.leere(); this.konto = `${this.gruss!.id}|${w.name}`; this.bund = bund; this.s = await Schluessel.aus(bund); if (!eigen.an) { for (const k of Object.keys(sessionStorage)) if (k.startsWith('iw:')) sessionStorage.removeItem(k); this.z = {}; this.offen.clear(); eigen.an = true; await ablage().wechsle(false); }
+    const l = this.l!; this.leitung = !!w.leitung; const fremd = !this.leitung && eigen.an && (this.konto !== `${this.gruss!.id}|${w.name}`); if (fremd) this.leere(); this.konto = `${this.gruss!.id}|${w.name}`; this.bund = bund; this.s = await Schluessel.aus(bund); if (!this.leitung && !eigen.an) { for (const k of Object.keys(sessionStorage)) if (k.startsWith('iw:')) sessionStorage.removeItem(k); this.z = {}; this.offen.clear(); eigen.an = true; await ablage().wechsle(false); }
     this.name = w.name; this.echt = w.echt; this.wieder = w.wieder; this.raum = w.raum; this.versatz = w.zeit - Date.now(); this.runden = w.runden; this.pruef = false; this.vorbei = false; this.merke(); this.hakeEin();
     this.post = []; for (const p of w.post) this.post.push(await this.entschluessle(p));
     l.melde = (t, d) => { this.reihe = this.reihe.then(() => this.nimm(t, d)).catch(e => console.error(e)); }; l.ende = () => { if (this.l !== l) return; this.l = null; if (!this.bund) return; this.setze('getrennt'); if (!this.still) void this.nochmal(); };
-    this.still = false; this.wo = ''; await this.gleicheAb(); this.setze('drin'); this.zeigeWo(document.title);
+    this.still = false; this.wo = ''; if (!this.leitung) await this.gleicheAb(); this.setze('drin'); if (!this.leitung) this.zeigeWo(document.title);
   }
-  private hakeEin() { eigen.geaendert = k => { if (!HIER.test(k)) this.spaeter('s:' + k); }; ablage().geaendert = p => p.forEach(x => this.spaeter('d:' + x)); }
-  private merke() { const m: Merk = { ziel: this.ziel!, gruss: this.gruss!, name: this.name, wieder: this.wieder, bund: this.bund! }; try { sessionStorage.setItem(TREFF, JSON.stringify(m)); } catch { /* dann eben ohne Neuladen */ } }
+  private hakeEin() { if (this.leitung) return; eigen.geaendert = k => { if (!HIER.test(k)) this.spaeter('s:' + k); }; ablage().geaendert = p => p.forEach(x => this.spaeter('d:' + x)); }
+  private merke() { const m: Merk = { ziel: this.ziel!, gruss: this.gruss!, name: this.name, wieder: this.wieder, bund: this.bund! }; try { sessionStorage.setItem(this.leitung ? TREFF_LEITUNG : TREFF, JSON.stringify(m)); } catch { /* dann eben ohne Neuladen */ } }
   private async nimm(t: string, d: unknown) {
     if (t === 'raum') { this.raum = d as Raum; this.sag('raum'); }
     else if (t === 'post') { const p = await this.entschluessle(d as Post); if (this.post.some(x => x.nr === p.nr)) return; this.post = [...this.post, p].slice(-600); this.sag('post', p); }
     else if (t === 'runde') { const r = d as Runde; this.runden = [...this.runden.filter(x => x.id !== r.id), r].sort((a, b) => a.start - b.start); this.sag('runde'); }
     else if (t === 'runde.weg') { this.runden = this.runden.filter(x => x.id !== d); this.sag('runde'); }
     else if (t === 'pruef') { this.pruef = true; this.sag('pruef'); }
-    else if (t === 'ende') { this.still = true; this.grund = String(d); this.vorbei = true; if (/gelöscht/.test(this.grund)) { this.raeume(); this.setze('aus'); } this.sag('grund'); }
+    else if (t === 'ende') { this.still = true; this.grund = String(d); this.vorbei = true; if (this.leitung) { this.raeume(); this.setze('aus'); } else if (/gelöscht/.test(this.grund)) { this.raeume(); this.setze('aus'); } this.sag('grund'); }
   }
   /** Seite neu geladen: Der Tab kennt die Anmeldung noch. */
   async weiter(): Promise<boolean> {
-    if (this.bund) return true; let m: Merk; try { m = JSON.parse(sessionStorage.getItem(TREFF) ?? '') as Merk; } catch { return false; }
+    if (this.bund) return true; let m: Merk; const ich = sessionStorage.getItem(TREFF); try { m = JSON.parse(ich ?? sessionStorage.getItem(TREFF_LEITUNG) ?? '') as Merk; } catch { return false; } this.leitung = !ich;
     this.konto = `${m.gruss.id}|${m.name}`; this.ziel = m.ziel; this.gruss = m.gruss; this.name = m.name; this.wieder = m.wieder; this.bund = m.bund; this.s = await Schluessel.aus(m.bund); try { this.z = Object.fromEntries(Object.entries(JSON.parse(sessionStorage.getItem('treff:z') ?? '{}') as Record<string, number>).filter(([k]) => k.startsWith('s:'))); this.offen = new Set((JSON.parse(sessionStorage.getItem('treff:offen') ?? '[]') as string[]).filter(k => k.startsWith('s:'))); } catch { /* von vorn */ }
     this.hakeEin(); this.setze('getrennt'); await this.verbindeNeu(); return true;
   }
   private async verbindeNeu(): Promise<boolean> {
     if (!this.bund || !this.ziel || this.l) return !!this.l; let l: Leitung; try { l = await Leitung.zu(this.ziel); } catch { if (!this.still) void this.nochmal(); return false; }
-    try { this.l = l; await this.herein(await l.frage<Willkommen>('weiter', this.wieder), this.bund); this.grund = ''; return true; } catch (e) { this.l = null; l.zu(); if (l.offen) { this.still = this.vorbei = true; this.grund = (e as Error).message; this.sag('grund'); } this.setze('getrennt'); return false; }
+    try { this.l = l; await this.herein(await l.frage<Willkommen>('weiter', this.wieder), this.bund); this.grund = ''; return true; } catch (e) { this.l = null; l.zu(); if (l.offen) { this.still = this.vorbei = true; this.grund = (e as Error).message; if (this.leitung) { this.raeume(); this.grund = ''; this.setze('aus'); return false; } this.sag('grund'); } this.setze('getrennt'); return false; }
   }
   private pause = 0; private async nochmal() { if (this.pause) return; this.pause = window.setTimeout(() => { this.pause = 0; void this.verbindeNeu(); }, 1500 + Math.random() * 2500); }
   /** Alles Eigene aus diesem Tab entfernen. */
-  private leere() { eigen.an = false; eigen.geaendert = () => 0; const a = ablage(); a.geaendert = () => 0; for (const k of Object.keys(sessionStorage)) if (k.startsWith('iw:') || k.startsWith('treff:') || k === TREFF) sessionStorage.removeItem(k); this.bund = null; this.s = null; this.raum = null; this.post = []; this.runden = []; this.name = this.echt = this.wieder = this.konto = ''; this.z = {}; this.offen.clear(); this.pruef = false; this.zuGross.clear(); clearTimeout(this.uhr); clearTimeout(this.pause); this.pause = 0; }
-  private raeume() { this.leere(); void ablage().wechsle(true); const l = this.l; this.l = null; l?.zu(); }
+  private leere() { if (!this.leitung) { eigen.an = false; eigen.geaendert = () => 0; ablage().geaendert = () => 0; } for (const k of Object.keys(sessionStorage)) if (k.startsWith('iw:') || k.startsWith('treff:') || k === TREFF || k === TREFF_LEITUNG) sessionStorage.removeItem(k); this.bund = null; this.s = null; this.raum = null; this.post = []; this.runden = []; this.name = this.echt = this.wieder = this.konto = ''; this.z = {}; this.offen.clear(); this.pruef = false; this.zuGross.clear(); clearTimeout(this.uhr); clearTimeout(this.pause); this.pause = 0; }
+  private raeume() { this.leere(); if (!this.leitung) void ablage().wechsle(true); this.leitung = false; const l = this.l; this.l = null; l?.zu(); }
   /** Meldet ab. Erst sichern, dann vergessen. */
   async abmelden(trotzdem = false) { if (this.l) { await this.sichere(); if (!this.offen.size || trotzdem) await this.l?.frage('abmelden').catch(() => 0); } if (this.offen.size && !trotzdem) throw new Error('Ein Teil deiner Arbeit ist noch nicht beim Treffpunkt angekommen.'); this.raeume(); this.grund = ''; this.gruss = null; this.ziel = null; this.setze('aus'); }
   frage<T>(t: string, d?: unknown, geduld?: number): Promise<T> { return this.l ? this.l.frage<T>(t, d, geduld) : Promise.reject(new Error('Gerade gibt es keine Verbindung zum Treffpunkt.')); }
@@ -119,7 +126,7 @@ class Treff {
     } this.merkeStand();
   }
   /** Für git und Ähnliches: Der Treffpunkt holt etwas aus dem Internet, wenn die Leitung es erlaubt. */
-  get internet() { return !!this.raum?.regeln.dienste.internet && this.verbunden; }
+  get internet() { return !(this.leitung && this.ziel?.art === 'host') && !!this.raum?.regeln.dienste.internet && this.verbunden; }
   async holeNetz(methode: string, pfad: string, frage: string, b: Uint8Array) { const r = await this.frage<{ art: string; inhalt: string }>('netz', { methode, pfad, frage, inhalt: b64(b) }, 130_000); return { art: r.art, inhalt: vonB64(r.inhalt) }; }
 }
 export const treff = new Treff();

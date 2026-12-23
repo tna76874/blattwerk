@@ -1,5 +1,5 @@
 import '@fontsource/atkinson-hyperlegible/latin-400.css'; import '@fontsource/atkinson-hyperlegible/latin-700.css'; import '@fontsource/atkinson-hyperlegible/latin-ext-400.css'; import './stil.css';
-import { vollbildKnopf } from './vollbild'; import { eigen, h, lade, speicher, TREFF } from './dom'; import { liesLektion } from './uebungen/lektion'; import type { Lektion, Programm } from './uebungen/typen';
+import { vollbildKnopf } from './vollbild'; import { eigen, h, lade, speicher, TREFF, TREFF_LEITUNG } from './dom'; import { liesLektion } from './uebungen/lektion'; import type { Lektion, Programm } from './uebungen/typen';
 import { FAECHER, fach, liesNummer, nummer, type Ort } from './faecher'; import { LEITSATZ, NAME } from './marke'; import { robo, symbol, zeichen } from './bilder'; import { LABORE } from './labor/liste'; import { blaetterZu, liesBlatt } from './seiten/loesung';
 /** Neue Lektion = neue Datei katalog/<fach>/<klasse>/<nr>.md (erzeugt aus der Lehrkraftfassung). */
 interface Kurz { titel: string; einheit?: string; ziele?: string[]; nummern: number[] }
@@ -71,4 +71,4 @@ addEventListener('hashchange', () => void route());
 /** Der Treffpunkt wird erst geladen, wenn man ihn braucht: beim Öffnen seiner Seite oder wenn dieser Tab schon angemeldet ist. */
 let balkenDa = false; async function mitTreff() { if (balkenDa) return; balkenDa = true; const { balken } = await import('./treff/seite'); app.before(balken()); }
 addEventListener('hashchange', () => { if (/^#\/(treffpunkt|t\/)/.test(location.hash)) void mitTreff(); });
-void (async () => { if (/^#\/(treffpunkt|t\/)/.test(location.hash)) await mitTreff(); if (sessionStorage.getItem(TREFF)) { await mitTreff(); const { treff } = await import('./treff/treff'), laeuft = treff.weiter(); await Promise.race([laeuft, new Promise(r => setTimeout(r, 2500))]); } await route(); })();
+void (async () => { if (/^#\/(treffpunkt|t\/)/.test(location.hash)) await mitTreff(); if (sessionStorage.getItem(TREFF) || sessionStorage.getItem(TREFF_LEITUNG)) { await mitTreff(); const { treff } = await import('./treff/treff'), laeuft = treff.weiter(); await Promise.race([laeuft, new Promise(r => setTimeout(r, 2500))]); } await route(); })();

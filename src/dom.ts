@@ -6,7 +6,7 @@ export function h<K extends keyof HTMLElementTagNameMap>(tag: K, a: Record<strin
   e.append(...kinder.filter(k => k || k === '') as (Node | string)[]); return e;
 }
 /** Wer in einem Treffpunkt angemeldet ist, arbeitet mit einem eigenen Stand: Er liegt nur in diesem Tab und verschlüsselt beim Treffpunkt (src/treff/treff.ts). */
-export const TREFF = 'iw-treff';
+export const TREFF = 'iw-treff', TREFF_LEITUNG = 'iw-treff-leitung';
 export const eigen = { an: (() => { try { return !!sessionStorage.getItem(TREFF); } catch { return false; } })(), geaendert: (_k: string) => {} };
 const lager = () => eigen.an ? sessionStorage : localStorage;
 export const speicher = {
