@@ -29,6 +29,8 @@ func (n nein) Error() string { return n.text }
 
 type bruecke struct {
 	seiten  []string
+	lauf    context.Context // endet mit der Brücke
+	beende  context.CancelFunc
 	wege    *wege
 	besucht atomic.Bool                                 // hat die Website schon angefragt?
 	hole    func(*http.Request) (*http.Response, error) // für Tests austauschbar
@@ -36,7 +38,8 @@ type bruecke struct {
 
 func neueBruecke(seiten []string) *bruecke {
 	g := neueWege()
-	return &bruecke{seiten: seiten, wege: g, hole: g.hole}
+	lauf, beende := context.WithCancel(context.Background())
+	return &bruecke{lauf: lauf, beende: beende, seiten: seiten, wege: g, hole: g.hole}
 }
 
 func (w *bruecke) ServeHTTP(r http.ResponseWriter, q *http.Request) {
@@ -74,6 +77,15 @@ func (w *bruecke) ServeHTTP(r http.ResponseWriter, q *http.Request) {
 		}
 		h.Set("Content-Type", "application/json")
 		json.NewEncoder(r).Encode(w.wege.zustand())
+		return
+	}
+	if q.URL.Path == "/ende" {
+		if q.Method != http.MethodPost || !istJSON(q) {
+			sag(405, "Nur mit POST")
+			return
+		}
+		sag(200, "Die Brücke ist beendet")
+		w.beende()
 		return
 	}
 	a, art, err := w.weiter(q)

@@ -56,8 +56,13 @@ func (g *wege) zustand() zustand {
 	return z
 }
 
+// istJSON zwingt den Browser zur Vorabfrage: Fremde Webseiten können so nichts auslösen.
+func istJSON(q *http.Request) bool {
+	return strings.HasPrefix(q.Header.Get("Content-Type"), "application/json")
+}
+
 func (g *wege) aendere(q *http.Request) error {
-	if !strings.HasPrefix(q.Header.Get("Content-Type"), "application/json") {
+	if !istJSON(q) {
 		return nein{415, "JSON erwartet"}
 	}
 	var w wunsch

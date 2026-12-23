@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/base64"
 	"encoding/json"
 	"io"
@@ -10,9 +11,11 @@ import (
 	"net/netip"
 	"net/url"
 	"os"
+	"os/exec"
 	"path/filepath"
 	"strings"
 	"testing"
+	"time"
 )
 
 const seite, refs = "https://s.hilberg.eu", "/info/refs?service=git-upload-pack"
@@ -62,6 +65,43 @@ func TestWebseiten(t *testing.T) {
 	}
 	if w.seiten[0] != seite {
 		t.Error("geöffnet wird", w.seiten[0])
+	}
+}
+
+func TestEnde(t *testing.T) {
+	w := neueBruecke([]string{seite})
+	for i, f := range []struct {
+		methode, von, art string
+		code              int
+	}{{"POST", "https://boese.example", "application/json", 403}, {"POST", seite, "text/plain", 405}, {"GET", seite, "application/json", 405}, {"POST", seite, "application/json", 200}} {
+		q := httptest.NewRequest(f.methode, "/ende", strings.NewReader("{}"))
+		q.Header.Set("Origin", f.von)
+		q.Header.Set("Content-Type", f.art)
+		r := httptest.NewRecorder()
+		w.ServeHTTP(r, q)
+		if r.Code != f.code || (w.lauf.Err() != nil) != (i == 3) {
+			t.Error(f, r.Code, w.lauf.Err())
+		}
+	}
+}
+
+func TestFenster(t *testing.T) {
+	if err := zeige(t.Context(), [][]string{{"gibt-es-nicht"}}); err != errKeinFenster {
+		t.Error(err)
+	}
+	if _, err := exec.LookPath("sh"); err != nil {
+		t.Skip()
+	}
+	if err := zeige(t.Context(), [][]string{{"sh", "-c", "exit 1"}}); err != errKeinFenster {
+		t.Error("sofort gescheitert zählt nicht", err)
+	}
+	if err := zeige(t.Context(), [][]string{{"sh", "-c", "exit 1"}, {"sh", "-c", "exit 0"}}); err != nil {
+		t.Error(err)
+	}
+	ctx, halt := context.WithTimeout(t.Context(), 100*time.Millisecond)
+	defer halt()
+	if err := zeige(ctx, [][]string{{"sh", "-c", "exec sleep 20"}}); err != nil || ctx.Err() == nil {
+		t.Error("das Fenster schließt mit der Brücke", err)
 	}
 }
 

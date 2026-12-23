@@ -7,7 +7,8 @@ Im Terminal des Programmierlabors holt `git clone ADRESSE` öffentliche Projekte
 ## Benutzen
 
 1. Auf der Website *Programmieren → Internet-Brücke* öffnen (oder im Terminal `git clone https://…` eingeben, dann erscheint dasselbe Feld darunter) und das Programm laden.
-2. Programm starten und das Fenster offen lassen. Mehr ist dort nicht zu tun, installiert wird nichts.
+2. Programm starten. Ein Fenster „Blattwerk-Brücke“ zeigt, dass es läuft. Schließt man es, ist die Brücke aus; auf der Website geht das mit *Brücke beenden*. Installiert wird nichts.
+   Windows zeigt ein Konsolenfenster, der Mac sein Terminal, Linux ein kleines Dialogfenster (zenity, yad, kdialog oder xmessage) oder ein Terminal.
 3. Alles Weitere steht auf der Website: Zustand, Weg ins Internet, Anmeldung am Schul-Proxy, Verbindungstest. Wartet dort niemand, öffnet das Programm die Seite selbst (`-still` schaltet das ab).
 
 Das Programm ist nicht signiert, deshalb warnen Windows und Mac beim ersten Start. Windows: „Weitere Informationen“ → „Trotzdem ausführen“. Mac: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Auf verwalteten Schulrechnern muss es eventuell die Administration freigeben.
