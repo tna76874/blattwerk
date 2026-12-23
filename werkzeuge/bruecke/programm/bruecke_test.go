@@ -1,0 +1,185 @@
+package main
+
+import (
+	"encoding/base64"
+	"io"
+	"net"
+	"net/http"
+	"net/http/httptest"
+	"net/netip"
+	"net/url"
+	"strings"
+	"testing"
+)
+
+const seite, refs = "https://s.hilberg.eu", "/info/refs?service=git-upload-pack"
+
+func frag(w *bruecke, methode, pfad, von string) *httptest.ResponseRecorder {
+	q := httptest.NewRequest(methode, pfad, strings.NewReader(""))
+	q.Header.Set("Origin", von)
+	r := httptest.NewRecorder()
+	w.ServeHTTP(r, q)
+	return r
+}
+func antwort(code int, art, ort, t string) *http.Response {
+	return &http.Response{StatusCode: code, Header: http.Header{"Content-Type": {art}, "Location": {ort}}, Body: io.NopCloser(strings.NewReader(t))}
+}
+
+func TestPruefe(t *testing.T) {
+	for _, h := range []string{"github.com", "gitlab.com", "codeberg.org", "git.schule.example.de"} {
+		if _, err := pruefe(dienste["git"], "GET", "https://"+h+"/a/b.git"+refs); err != nil {
+			t.Error(h, err)
+		}
+	}
+	for _, a := range []string{"https://127.0.0.1/a" + refs, "https://2130706433/a" + refs, "https://[::1]/a" + refs, "https://localhost/a" + refs, "https://nas.local/a" + refs, "http://github.com/a" + refs, "https://github.com:8443/a" + refs, "https://x:y@github.com/a" + refs, "https://github.com/a/info/refs?service=git-receive-pack", "https://github.com/a"} {
+		if _, err := pruefe(dienste["git"], "GET", a); err == nil {
+			t.Error("durchgelassen:", a)
+		}
+	}
+	if _, err := pruefe(dienste["git"], "POST", "https://github.com/a/git-receive-pack"); err == nil {
+		t.Error("push durchgelassen")
+	}
+}
+
+func TestIntern(t *testing.T) {
+	for a, soll := range map[string]bool{"10.1.2.3": true, "192.168.1.1": true, "169.254.169.254": true, "127.0.0.1": true, "::1": true, "fd00::1": true, "fe80::1": true, "::ffff:192.168.1.1": true, "140.82.121.3": false, "2606:50c0::1": false} {
+		if istIntern(netip.MustParseAddr(a)) != soll {
+			t.Error(a)
+		}
+	}
+}
+
+func TestBruecke(t *testing.T) {
+	w, ziele := neueBruecke([]string{seite}), []string{}
+	w.hole = func(q *http.Request) (*http.Response, error) {
+		ziele = append(ziele, q.URL.String())
+		switch q.URL.Path {
+		case "/alt/info/refs":
+			return antwort(301, "", "https://codeberg.org/neu"+refs, ""), nil
+		case "/fies/info/refs":
+			return antwort(301, "", "https://169.254.169.254/neu"+refs, ""), nil
+		case "/html/info/refs":
+			return antwort(200, "text/html", "", "<html>"), nil
+		}
+		return antwort(200, "application/x-git-upload-pack-advertisement", "", "ok"), nil
+	}
+	if r := frag(w, "GET", "/", seite); r.Code != 200 || r.Header().Get("Access-Control-Allow-Origin") != seite {
+		t.Error("nicht bereit", r.Code)
+	} else if !strings.Contains(r.Body.String(), `"dienste":["git"]`) {
+		t.Error(r.Body)
+	}
+	if r := frag(w, "GET", "/web/github.com/a"+refs, seite); r.Code != 404 {
+		t.Error("unbekannter Dienst", r.Code)
+	}
+	if r := frag(w, "OPTIONS", "/git/github.com/a/git-upload-pack", seite); r.Code != 204 || r.Header().Get("Access-Control-Allow-Private-Network") != "true" {
+		t.Error("Vorabfrage", r.Code)
+	}
+	for _, von := range []string{"https://boese.example", ""} {
+		if r := frag(w, "GET", "/git/github.com/a"+refs, von); r.Code != 403 || len(ziele) != 0 {
+			t.Error("fremde Seite", r.Code)
+		}
+	}
+	for pfad, code := range map[string]int{"/github.com/a": 200, "/github.com/alt": 200, "/github.com/fies": 403, "/github.com/html": 502, "/192.168.1.1/a": 403} {
+		if r := frag(w, "GET", "/git"+pfad+refs, seite); r.Code != code {
+			t.Error(pfad, r.Code, r.Body)
+		}
+	}
+	for _, z := range ziele {
+		if strings.Contains(z, "169.254") {
+			t.Error("interne Umleitung verfolgt")
+		}
+	}
+}
+
+func TestDirektNieInsEigeneNetz(t *testing.T) {
+	s := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { t.Error("erreicht") }))
+	defer s.Close()
+	g := neueWege()
+	g.vonHand("aus")
+	q, _ := http.NewRequest("GET", s.URL, nil)
+	if _, err := g.hole(q); err == nil {
+		t.Error("eigenes Netz erreicht")
+	}
+}
+
+// Ein Schul-Proxy mit Anmeldung: erst abgelehnt, nach Eingabe im Fenster zugelassen.
+func TestProxyMitAnmeldung(t *testing.T) {
+	git := httptest.NewTLSServer(http.HandlerFunc(func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Content-Type", "application/x-git-upload-pack-advertisement")
+		io.WriteString(w, "durch den Proxy")
+	}))
+	defer git.Close()
+	n := 0
+	proxy := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, q *http.Request) {
+		if q.Method != "CONNECT" || q.Host != "git.gibtsnicht.example:443" {
+			t.Error("unerwartet:", q.Method, q.Host)
+		}
+		if q.Header.Get("Proxy-Authorization") != "Basic "+base64.StdEncoding.EncodeToString([]byte("mia:geh:eim")) {
+			w.Header().Set("Proxy-Authenticate", "Basic")
+			w.WriteHeader(407)
+			return
+		}
+		n++
+		z, err := net.Dial("tcp", git.Listener.Addr().String())
+		if err != nil {
+			t.Error(err)
+			return
+		}
+		c, _, _ := w.(http.Hijacker).Hijack()
+		io.WriteString(c, "HTTP/1.1 200 OK\r\n\r\n")
+		go func() { io.Copy(z, c); z.Close() }()
+		io.Copy(c, z)
+		c.Close()
+	}))
+	defer proxy.Close()
+	w := neueBruecke([]string{seite})
+	w.wege.ueberProxy.TLSClientConfig = git.Client().Transport.(*http.Transport).TLSClientConfig.Clone()
+	w.wege.ueberProxy.TLSClientConfig.ServerName = "example.com"
+	p, _ := url.Parse(proxy.URL)
+	w.wege.system = func(*url.URL) (*url.URL, error) { return p, nil }
+	t.Setenv("HTTPS_PROXY", "")
+	t.Setenv("https_proxy", "")
+	pfad := "/git/git.gibtsnicht.example/a" + refs
+	if r := frag(w, "GET", pfad, seite); r.Code != 502 || !strings.Contains(r.Body.String(), "Anmeldung") {
+		t.Fatal(r.Code, r.Body)
+	}
+	eingaben(w.wege, strings.NewReader("mia\ngeh:eim\n"))
+	if r := frag(w, "GET", pfad, seite); r.Code != 200 || r.Body.String() != "durch den Proxy" || n != 1 {
+		t.Fatal(r.Code, r.Body, n)
+	}
+}
+
+func TestSystemangaben(t *testing.T) {
+	kein := func(string) string { t.Error("Skript unnötig geholt"); return "" }
+	name := func(u *url.URL) string {
+		if u == nil {
+			return ""
+		}
+		return u.String()
+	}
+	mac := "<dictionary> {\n  ExceptionsList : <array> {\n    0 : *.local\n    1 : schule.de\n  }\n  HTTPSEnable : 1\n  HTTPSPort : 3128\n  HTTPSProxy : proxy.schule.de\n}\n"
+	if a := name(ausScutil(mac, "github.com", kein)); a != "http://proxy.schule.de:3128" {
+		t.Error(a)
+	}
+	if a := name(ausScutil(mac, "git.schule.de", kein)); a != "" {
+		t.Error(a)
+	}
+	pac := func(a string) string {
+		if a != "http://wpad/p.pac" {
+			t.Error(a)
+		}
+		return "function FindProxyForURL(u,h){\n// PROXY alt:1\nif(isPlainHostName(h)) return 'DIRECT'; return 'PROXY 10.0.0.1:8080; DIRECT'; }"
+	}
+	if a := name(ausScutil("  ProxyAutoConfigEnable : 1\n  ProxyAutoConfigURLString : http://wpad/p.pac\n", "github.com", pac)); a != "http://10.0.0.1:8080" {
+		t.Error(a)
+	}
+	gn := "org.gnome.system.proxy autoconfig-url 'http://wpad/p.pac'\norg.gnome.system.proxy ignore-hosts ['localhost', '*.schule.de']\norg.gnome.system.proxy mode 'MODUS'\norg.gnome.system.proxy.https host 'px'\norg.gnome.system.proxy.https port 3128\n"
+	for modus, soll := range map[string]string{"none": "", "manual": "http://px:3128", "auto": "http://10.0.0.1:8080"} {
+		if a := name(ausGnome(strings.Replace(gn, "MODUS", modus, 1), "github.com", pac)); a != soll {
+			t.Error(modus, a)
+		}
+	}
+	if a := name(ausGnome(strings.Replace(gn, "MODUS", "manual", 1), "git.schule.de", kein)); a != "" {
+		t.Error(a)
+	}
+}

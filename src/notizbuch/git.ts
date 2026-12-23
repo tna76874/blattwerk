@@ -1,15 +1,13 @@
 /** git für das Terminal, läuft ganz im Browser (isomorphic-git). clone, fetch und pull holen öffentliche
- *  Projekte von jedem Git-Server über die Git-Weiche (werkzeuge/git-weiche). push geht nur zwischen Ordnern der eigenen Dateiablage. */
+ *  Projekte von jedem Git-Server über die Blattwerk-Brücke (werkzeuge/bruecke). push geht nur zwischen Ordnern der eigenen Dateiablage. */
 import type { IFileSystem } from 'just-bash/browser'; import { Buffer } from 'buffer';
 (globalThis as { Buffer?: unknown }).Buffer ??= Buffer;
 import type { Ergebnis } from './befehle';
-import type { HttpClient } from 'isomorphic-git';
+import { bereit, netzweg } from './bruecke'; export { netzweg };
 type Git = typeof import('isomorphic-git'); type FS = IFileSystem;
 const gut = (stdout = ''): Ergebnis => ({ stdout, stderr: '', exitCode: 0 });
 class Halt extends Error { constructor(t: string, public code = 1) { super(t); } }
 export const HAUPT = 'main';
-/** Adresse der Git-Weiche: im Entwicklungsserver eingebaut, auf der Website über VITE_GIT_WEICHE. Tests setzen beides selbst. */
-export const netzweg: { weiche: string; http?: HttpClient } = { weiche: (import.meta.env.VITE_GIT_WEICHE as string | undefined)?.replace(/\/+$/, '') || (import.meta.env.DEV && typeof location !== 'undefined' ? location.origin + '/git-weiche' : '') };
 /** Macht aus git@host:a/b, ssh:// und http:// eine https-Adresse. */
 export const httpsAdresse = (u: string) => u.replace(/^(?:ssh:\/\/)?git@([^:/]+)[:/]/, 'https://$1/').replace(/^(http|git|ssh):\/\//, 'https://');
 
@@ -69,7 +67,7 @@ export async function git(args: string[], cwd: string, tfs: FS, heim: string): P
     const kopiere = async (von: string, nach: string) => { await tfs.mkdir(nach, { recursive: true }); for (const n of await tfs.readdir(von)) { const a = `${von}/${n}`, b = `${nach}/${n}`; if ((await tfs.stat(a)).isDirectory) await kopiere(a, b); else if (!await tfs.exists(b)) await tfs.writeFile(b, await tfs.readFileBuffer(a)); } };
     const gitOrdner = async (p: string) => await tfs.exists(p + '/.git') ? p + '/.git' : await tfs.exists(p + '/HEAD') && await tfs.exists(p + '/objects') ? p : ''; const netz = (u: string) => /^(https?:|git@|ssh:|git:)/.test(u);
     const NETZ = 'Ins Internet schicken geht hier nicht, dafür bräuchte es dein Passwort. Zwischen eigenen Ordnern klappt es: git push';
-    const netzHolen = async (u: string) => { if (/^https:\/\/[^/]*@/.test(u)) throw new Halt('Bitte keine Passwörter in die Adresse schreiben. Hier gehen nur öffentliche Projekte.'); if (!netzweg.weiche) throw new Halt('Das Klonen aus dem Internet ist auf dieser Seite noch nicht eingerichtet (Git-Weiche fehlt).'); return { fs, http: netzweg.http ?? (await import('isomorphic-git/http/web')).default, corsProxy: netzweg.weiche, url: u }; };
+    const netzHolen = async (u: string) => { if (/^https:\/\/[^/]*@/.test(u)) throw new Halt('Bitte keine Passwörter in die Adresse schreiben. Hier gehen nur öffentliche Projekte.'); if (!await bereit()) throw new Halt('Zum Klonen aus dem Internet muss auf diesem Computer die Blattwerk-Brücke laufen.'); return { fs, http: netzweg.http ?? (await import('isomorphic-git/http/web')).default, corsProxy: netzweg.bruecke + '/git', url: u }; };
     const netzFehler = (e: unknown, u: string) => { const x = e as { code?: string; data?: { statusCode?: number; response?: string } }; if (e instanceof Halt) return e; const c = x.data?.statusCode; return new Halt(c === 401 || c === 404 || c === 403 && !x.data?.response?.includes('erlaubt') ? `${u} gibt es nicht, oder das Projekt ist nicht öffentlich.` : x.code === 'HttpError' ? `${u}: ${x.data?.response || 'Der Server antwortet nicht richtig.'}` : x.code === 'NotFoundError' || x.code === 'NoRefspecError' ? 'Diesen Zweig gibt es dort nicht.' : `Das Projekt konnte nicht geholt werden (Internet weg oder mehr als 40 MB?). Bei großen Projekten hilft: git clone --depth 1 ${u}`, 128); };
     if (was === 'clone') { let tiefe = 50, nurZweig = ''; const w: string[] = []; for (let i = 0; i < rest.length; i++) { const a = rest[i]!; if (a === '--depth') tiefe = Number(rest[++i]); else if (a.startsWith('--depth=')) tiefe = Number(a.slice(8)); else if (a === '-b' || a === '--branch') nurZweig = rest[++i] ?? ''; else if (!a.startsWith('-')) w.push(a); } const [u, z] = w; if (!(tiefe >= 1)) throw new Halt('Nach --depth kommt eine Zahl ab 1, zum Beispiel: git clone --depth 1 ADRESSE'); if (!u) throw new Halt('Was soll kopiert werden? Zum Beispiel: git clone projekt kopie'); if (netz(u)) {
         const url = httpsAdresse(u).replace(/\/+$/, ''), name = z ?? url.split('/').pop()!.replace(/\.git$/, ''), dir = P(name), da = await tfs.exists(dir); if (!name || !/^https:\/\/[^/]+\/./.test(url)) throw new Halt('Die Adresse ist nicht vollständig, zum Beispiel: git clone https://codeberg.org/name/projekt'); if (da && (await tfs.readdir(dir)).length) throw new Halt(`Der Ordner ${name} ist schon da. Nimm einen anderen Namen: git clone ${u} kopie`);
