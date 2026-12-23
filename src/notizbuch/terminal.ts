@@ -23,7 +23,7 @@ export const HILFE = `Die wichtigsten Befehle:
   nano datei       Text ändern (Strg+O speichert, Strg+X beendet)
   less datei       Langen Text ansehen (q beendet)
   git help         Versionen speichern mit git
-  ping anna        Klassennetz: Ist anna da? (auch traceroute, curl …)
+  ping anna        Treffpunkt: Ist anna da? (auch traceroute, curl …)
   man befehl       Beispiele zu einem Befehl
   oeffne datei     Datei im Fenster „Dateien“ öffnen
   clear            Bildschirm leeren

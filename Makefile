@@ -3,7 +3,7 @@ PORT ?= 5173
 QUELLEN ?= ../blattwerk-inhalt/katalog
 export QUELLEN
 .DEFAULT_GOAL := hilfe
-.PHONY: hilfe bruecke dev test bau vorschau katalog generator neu sauber
+.PHONY: hilfe dev test bau vorschau katalog generator neu sauber
 
 hilfe: ## diese Übersicht
 	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/^([a-z]+):.*## (.*)/  \1\t\2/' | expand -t 14
@@ -16,9 +16,6 @@ node_modules/.fertig: package-lock.json
 
 dev: node_modules/.fertig ## Entwicklungsserver, lädt bei jeder Änderung neu (PORT=5173)
 	npx vite --host --port $(PORT) --strictPort
-
-bruecke: ## Blattwerk-Brücke für Windows, Mac und Linux nach public/bruecke/ bauen (braucht Go und Python)
-	sh werkzeuge/bruecke/programm/bauen.sh
 
 test: node_modules/.fertig ## Typen prüfen, alle Lektionen und Musterlösungen ausführen
 	npx tsc --noEmit

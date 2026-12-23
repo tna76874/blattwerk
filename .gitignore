@@ -1,6 +1,5 @@
 node_modules/
 dist/
-public/bruecke/
 .npm/
 *.log
 # Niemals veröffentlichen: Lehrkraftfassungen, Blätter, Abgaben

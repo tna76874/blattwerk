@@ -1,5 +1,6 @@
 /** Gemeinsame Dateiablage von Python-Notizbuch und Terminal. Liegt im Browser (IndexedDB), nichts wird hochgeladen.
  *  Pfade sind relativ zum Arbeitsordner; Ordner enden mit „/“ und haben keinen Inhalt. */
+import { eigen } from '../dom';
 export type Inhalt = Uint8Array<ArrayBuffer>; export type Stand = Map<string, Inhalt>;
 export interface Aenderung { setze: [string, Inhalt][]; weg: string[] }
 export const WURZEL = '/arbeit', GRENZE = 5_000_000, PAKET = 40_000_000, GESAMT = 100_000_000;
@@ -18,6 +19,10 @@ export const groesse = (n: number) => n < 1000 ? `${n} Byte` : n < 1e6 ? `${(n /
 const oeffneDb = () => new Promise<IDBDatabase>((ja, nein) => { const r = indexedDB.open('blattwerk-ablage', 1); r.onupgradeneeded = () => { r.result.createObjectStore('dateien'); }; r.onsuccess = () => ja(r.result); r.onerror = () => nein(r.error); });
 export class Ablage {
   dateien: Stand = new Map(); fehler = ''; private hoerer = new Set<() => void>(); private db: Promise<IDBDatabase> | null = null; bereit: Promise<void>;
+  /** Meldet geänderte Pfade, damit der Treffpunkt sie sichern kann. */
+  geaendert: (p: string[]) => void = () => 0;
+  /** An- und Abmelden im Treffpunkt: eigene Dateien nur im Arbeitsspeicher oder wieder die dieses Browsers. */
+  wechsle(dauerhaft: boolean) { this.dateien.clear(); this.fehler = ''; this.db = null; this.bereit = dauerhaft ? this.lade() : Promise.resolve(); this.melde(); return this.bereit; }
   constructor(dauerhaft = true) { this.bereit = dauerhaft ? this.lade() : Promise.resolve(); }
   private async lade() {
     try { this.db = oeffneDb(); const s = (await this.db).transaction('dateien').objectStore('dateien'), k = s.getAllKeys(), w = s.getAll(); await new Promise<void>((ja, nein) => { s.transaction.oncomplete = () => ja(); s.transaction.onerror = () => nein(s.transaction.error); }); k.result.forEach((p, i) => { if (!this.dateien.has(String(p))) this.dateien.set(String(p), w.result[i] as Inhalt); }); } catch { this.db = null; this.fehler = 'Dieser Browser merkt sich die Dateien nur, solange die Seite offen ist.'; }
@@ -31,7 +36,7 @@ export class Ablage {
     for (const [p, i] of a.setze) { const n = summe + i.length - (this.dateien.get(p)?.length ?? 0); if (i.length > grenze(p) || n > GESAMT) zuviel.push(p); else { summe = n; ok.push([p, i]); } }
     wende(this.dateien, { setze: ok, weg: a.weg }); this.fehler = zuviel.length ? `Zu groß (höchstens 5 MB je Datei, 100 MB zusammen): ${zuviel.join(', ')}` : '';
     if ((ok.length || a.weg.length) && this.db) void this.db.then(d => { const s = d.transaction('dateien', 'readwrite').objectStore('dateien'); a.weg.forEach(p => s.delete(p)); ok.forEach(([p, i]) => s.put(i, p)); s.transaction.onerror = () => { this.fehler = 'Der Speicher des Browsers ist voll.'; this.melde(); }; }).catch(() => 0);
-    if (ok.length || a.weg.length || zuviel.length) this.melde(); return zuviel;
+    if (ok.length || a.weg.length) this.geaendert([...ok.map(([p]) => p), ...a.weg]); if (ok.length || a.weg.length || zuviel.length) this.melde(); return zuviel;
   }
   schreibe(p: string, t: string | Inhalt) { return this.uebernimm({ setze: [[p, typeof t === 'string' ? alsBytes(t) : t]], weg: [] }); }
   /** Löscht eine Datei oder einen Ordner mit allem darin. */
@@ -40,7 +45,7 @@ export class Ablage {
   liste(): string[] { const s = new Set(this.dateien.keys()); for (const p of this.dateien.keys()) p.split('/').slice(0, -1).forEach((_, i, t) => { s.add(t.slice(0, i + 1).join('/') + '/'); }); return [...s].sort((a, b) => a.localeCompare(b, 'de')); }
 }
 let eine: Ablage | null = null;
-export const ablage = () => eine ??= new Ablage();
+export const ablage = () => eine ??= new Ablage(!eigen.an);
 /** Beispiele zum Einlesen und Auswerten. */
 export const BEISPIELE: [string, string][] = [
   ['noten.csv', 'name;fach;note\nAli;Mathe;2\nBea;Mathe;1\nCem;Mathe;3\nAli;Deutsch;3\nBea;Deutsch;2\nCem;Deutsch;1\n'],

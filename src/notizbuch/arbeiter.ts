@@ -9,6 +9,7 @@ async function start(basis: string): Promise<Py> {
   p.FS.mkdirTree('/home/pyodide/infomodules'); p.FS.writeFile('/home/pyodide/turtle.py', turtlePy); p.FS.writeFile('/home/pyodide/klassennetz.py', netzPy); p.FS.writeFile('/home/pyodide/infomodules/__init__.py', ''); p.FS.writeFile('/home/pyodide/infomodules/turtleinit.py', 'from turtle import *\nfrom turtle import newturtle\n');
   p.FS.mkdirTree(WURZEL);
   p.globals.set('_frage', (t: string) => new Promise<string>(r => { warte = r; sende({ t: 'frage', text: t }); }));
+  p.globals.set('_netz', (art: string, d: string) => new Promise<string>(r => { netzWartet = r; sende({ t: 'netz', art, text: d }); }));
   await p.runPythonAsync(`
 import builtins, ast, sys, os, importlib
 for _p in ('/home/pyodide', '${WURZEL}'):
@@ -74,7 +75,7 @@ async def _lauf(code, vorrat, args=None, ordner=''):
         if ordner: os.chdir(alt if os.path.isdir(alt) else '${WURZEL}')
 `); return p;
 }
-let warte: ((t: string) => void) | null = null; const stand: Stand = new Map();
+let warte: ((t: string) => void) | null = null, netzWartet: ((t: string) => void) | null = null; const stand: Stand = new Map();
 /** Bringt Änderungen aus der Ablage in das Dateisystem von Python. */
 function hin(p: Py, a: Aenderung) {
   const still = (f: () => void) => { try { f(); } catch { /* schon weg */ } };
@@ -88,6 +89,7 @@ function zurueck(p: Py): Aenderung {
 }
 self.onmessage = async ({ data: d }) => {
   if (d.t === 'antwort') { warte?.(d.text); warte = null; return; }
+  if (d.t === 'netz') { netzWartet?.(d.text); netzWartet = null; return; }
   try {
     py ??= start(d.basis); const p = await py; sende({ t: 'bereit', id: d.id }); if (d.t !== 'lauf') return;
     if (d.dateien) hin(p, d.dateien); const out = { batched: (s: string) => sende({ t: 'aus', id: d.id, text: s + '\n' }) }; p.setStdout(out); p.setStderr(out); await p.loadPackagesFromImports(d.code).catch(() => sende({ t: 'aus', id: d.id, text: 'Zusatzpakete konnten nicht geladen werden (Internet nötig).\n' }));

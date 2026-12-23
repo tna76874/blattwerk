@@ -2,6 +2,7 @@
   "name": "blattwerk",
   "private": true,
   "version": "0.1.0",
+  "license": "AGPL-3.0-or-later",
   "type": "module",
   "scripts": {
     "dev": "vite --host",
@@ -16,6 +17,7 @@
     "@codemirror/state": "^6.7.6",
     "@codemirror/view": "^6.44.4",
     "@fontsource/atkinson-hyperlegible": "^5.3.1",
+    "@noble/curves": "^2.5.2",
     "blockly": "^13.5.1",
     "buffer": "^6.0.3",
     "codemirror": "^6.0.2",
@@ -24,7 +26,8 @@
     "just-bash": "3.6.5",
     "katex": "^0.19.1",
     "marked": "^18.4.4",
-    "pyodide": "^314.0.8"
+    "pyodide": "^314.0.8",
+    "qrcode-generator": "^2.0.4"
   },
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",

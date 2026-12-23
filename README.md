@@ -12,7 +12,9 @@ Digitale Begleitung für den Unterricht in Mathe, Informatik und Physik. **Papie
 - **Programmieren** mit Blöcken, Python und Struktogramm nebeneinander, dazu ein Python-Notizbuch (`.ipynb`).
 - **Eigenes Material und Tests** im Browser schreiben, über Moodle verteilen, auswerten.
 
-Alles läuft im Browser, ohne Anmeldung und ohne eigenen Server.
+- **Treffpunkt:** Eine Klasse verbindet sich zum gemeinsamen Üben, für Duelle, Chat und Netzwerk-Versuche, siehe [docs/TREFFPUNKT.md](docs/TREFFPUNKT.md).
+
+Alles läuft im Browser, ohne Anmeldung und ohne eigenen Server. Nur ein Treffpunkt braucht bei einer Person ein kleines Programm oder einen Server.
 
 ## Lokal starten
 
@@ -76,21 +78,21 @@ Eine Website ohne Server kann andere Fenster oder veränderte Dateien nicht verh
 ## Veröffentlichen auf GitHub Pages
 
 - Jeder Push auf `main` prüft alles und veröffentlicht die Seite (`.github/workflows/seite.yml`). Pull Requests werden nur geprüft.
-- Einmalig: *Settings → Pages*, Quelle *GitHub Actions*, Domain `s.hilberg.eu`, *Enforce HTTPS*. Ohne HTTPS lassen sich Lösungen nicht öffnen.
+- Einmalig: *Settings → Pages*, Quelle *GitHub Actions*, Domain `s.hilberg.eu`, *Enforce HTTPS*. Für eine eigene Adresse `public/CNAME` und `SEITE` in `src/marke.ts` ändern und beim Treffpunkt-Programm `-webseite https://…` angeben. Ohne HTTPS lassen sich Lösungen nicht öffnen.
 
 ## Datenschutz
 
-Eingaben bleiben im Browser. Nur das Notizbuch lädt Zusatzpakete wie `matplotlib` von jsDelivr, und zwar erst, wenn ein Programm sie importiert.
+Eingaben bleiben im Browser. Wer sich in einem Treffpunkt anmeldet, speichert seinen Stand dort verschlüsselt. Nur das Notizbuch lädt Zusatzpakete wie `matplotlib` von jsDelivr, und zwar erst, wenn ein Programm sie importiert.
 
 ## Lizenz
 
-[CC BY-NC-SA 4.0](LICENSE): Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk, s.hilberg.eu“.
+- **Programm** (alles außer den Inhalten): [AGPL 3.0 oder später](LICENSE). Jede und jeder darf die Seite selbst betreiben und verändern, muss den geänderten Quelltext aber offenlegen.
+- **Aufgaben und Inhalte** (`katalog/`, `training/`, `loesungen/`): [CC BY-NC-SA 4.0](LICENSE-INHALTE), Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk, s.hilberg.eu“.
 
 Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT) und die Schrift Atkinson Hyperlegible (OFL).
 
-- `git clone` von beliebigen Git-Servern braucht die Blattwerk-Brücke, siehe [docs/BRUECKE.md](docs/BRUECKE.md).
-- Klassennetz (`src/netz/`): Computer im selben Raum chatten, spielen und erforschen Netze, ebenfalls über die Brücke, siehe [docs/BRUECKE.md](docs/BRUECKE.md#klassennetz).
-- Notizbuch und Terminal teilen sich eine Dateiablage (`src/notizbuch/ablage.ts`), sie liegt nur im Browser. Das Terminal nutzt [just-bash](https://github.com/vercel-labs/just-bash) (Apache-2.0), ohne Netzzugriff außer über die Brücke. Weitere Befehle (`bc`, `cal`, `shuf`, `factor`, `xxd`, `man` …) stehen in `src/notizbuch/befehle.ts`, der Editor `nano` in `src/notizbuch/nano.ts`.
+- `git clone` von beliebigen Git-Servern und die Netzwerk-Befehle laufen über das Treffpunkt-Programm oder den Treffpunkt, siehe [docs/TREFFPUNKT.md](docs/TREFFPUNKT.md).
+- Notizbuch und Terminal teilen sich eine Dateiablage (`src/notizbuch/ablage.ts`), sie liegt nur im Browser. Das Terminal nutzt [just-bash](https://github.com/vercel-labs/just-bash) (Apache-2.0), ohne Netzzugriff außer über den Treffpunkt. Weitere Befehle (`bc`, `cal`, `shuf`, `factor`, `xxd`, `man` …) stehen in `src/notizbuch/befehle.ts`, der Editor `nano` in `src/notizbuch/nano.ts`.
 
 ## Mehr üben
 
