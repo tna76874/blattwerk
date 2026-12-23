@@ -15,18 +15,17 @@ import (
 // Die Einstellungsseite der Website spricht mit der Adresse „/“: GET liefert den Zustand, POST ändert etwas.
 
 type zustand struct {
-	Name        string   `json:"name"`
-	Version     string   `json:"version"`
-	Dienste     []string `json:"dienste"`
-	Einstellbar bool     `json:"einstellbar"`
-	Art         string   `json:"art"`       // auto, direkt oder hand
-	Adresse     string   `json:"adresse"`   // Proxy von Hand
-	Proxy       string   `json:"proxy"`     // gerade benutzter Proxy, leer heißt direkt
-	Anmeldung   string   `json:"anmeldung"` // dieser Proxy wartet auf Name und Passwort
-	Falsch      bool     `json:"falsch"`    // die letzte Anmeldung wurde abgelehnt
-	Angemeldet  bool     `json:"angemeldet"`
-	Gefunden    bool     `json:"gefunden"` // Proxy selbst gesucht
-	Gesperrt    bool     `json:"gesperrt"` // kein Weg ins Internet gefunden
+	Name       string   `json:"name"`
+	Version    string   `json:"version"`
+	Dienste    []string `json:"dienste"`
+	Art        string   `json:"art"`       // auto, direkt oder hand
+	Adresse    string   `json:"adresse"`   // Proxy von Hand
+	Proxy      string   `json:"proxy"`     // gerade benutzter Proxy, leer heißt direkt
+	Anmeldung  string   `json:"anmeldung"` // dieser Proxy wartet auf Name und Passwort
+	Falsch     bool     `json:"falsch"`    // die letzte Anmeldung wurde abgelehnt
+	Angemeldet bool     `json:"angemeldet"`
+	Gefunden   bool     `json:"gefunden"` // Proxy selbst gesucht
+	Gesperrt   bool     `json:"gesperrt"` // kein Weg ins Internet gefunden
 }
 
 type wunsch struct {
@@ -43,7 +42,7 @@ func (g *wege) zustand() zustand {
 	g.suchMu.Unlock()
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	z := zustand{Name: "blattwerk-bruecke", Version: version, Dienste: slices.Sorted(maps.Keys(dienste)), Einstellbar: true, Art: g.art, Anmeldung: g.wartet, Falsch: g.falsch}
+	z := zustand{Name: "blattwerk-bruecke", Version: version, Dienste: slices.Sorted(maps.Keys(dienste)), Art: g.art, Anmeldung: g.wartet, Falsch: g.falsch}
 	if g.hand != nil {
 		z.Adresse = strings.TrimPrefix(g.hand.String(), "http://")
 	}

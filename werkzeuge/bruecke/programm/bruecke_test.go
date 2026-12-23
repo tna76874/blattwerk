@@ -52,6 +52,19 @@ func TestIntern(t *testing.T) {
 	}
 }
 
+func TestWebseiten(t *testing.T) {
+	w := neueBruecke(strings.Split(webseiten, ","))
+	w.wege.waehle("direkt", "")
+	for von, soll := range map[string]int{seite: 200, "http://localhost:5173": 200, "http://127.0.0.1:5173": 200, "http://localhost:8080": 403, "http://localhost:5173.boese.example": 403, "null": 403} {
+		if r := frag(w, "GET", "/", von); r.Code != soll {
+			t.Error(von, r.Code)
+		}
+	}
+	if w.seiten[0] != seite {
+		t.Error("geöffnet wird", w.seiten[0])
+	}
+}
+
 func TestBruecke(t *testing.T) {
 	w, ziele := neueBruecke([]string{seite}), []string{}
 	w.wege.waehle("direkt", "")

@@ -20,8 +20,11 @@ import (
 
 const port = "8765"
 
+// webseiten dürfen die Brücke benutzen: Blattwerk selbst und sein Entwicklungsserver (./dmake dev) auf diesem Rechner.
+const webseiten = "https://s.hilberg.eu,http://localhost:5173,http://127.0.0.1:5173"
+
 func main() {
-	seite := flag.String("webseite", "https://s.hilberg.eu", "Website, die die Brücke benutzen darf (mehrere mit Komma)")
+	seite := flag.String("webseite", webseiten, "Website, die die Brücke benutzen darf (mehrere mit Komma)")
 	still := flag.Bool("still", false, "die Website nicht von selbst öffnen")
 	flag.Parse()
 	w := neueBruecke(strings.Split(*seite, ","))

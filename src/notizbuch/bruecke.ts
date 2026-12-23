@@ -1,8 +1,8 @@
-/** Verbindung zur Blattwerk-Brücke: im Entwicklungsserver eingebaut, sonst das kleine Programm auf dem eigenen Rechner (werkzeuge/bruecke).
+/** Verbindung zur Blattwerk-Brücke, dem kleinen Programm auf dem eigenen Rechner (werkzeuge/bruecke).
  *  Alles, was man dazu sieht und einstellt, steckt in einem Baustein: brueckeFeld(). Er steht auf der Seite „Internet-Brücke“ und bei Bedarf unter dem Terminal. */
 import type { HttpClient } from 'isomorphic-git'; import { h } from '../dom';
-export interface Zustand { name: string; version: string; dienste: string[]; einstellbar: boolean; art: 'auto' | 'direkt' | 'hand'; adresse: string; proxy: string; anmeldung: string; falsch: boolean; angemeldet: boolean; gefunden: boolean; gesperrt: boolean }
-export const netzweg: { bruecke: string; fehlt: boolean; http?: HttpClient } = { bruecke: import.meta.env.DEV && typeof location !== 'undefined' ? location.origin + '/bruecke' : 'http://localhost:8765', fehlt: false };
+export interface Zustand { name: string; version: string; dienste: string[]; art: 'auto' | 'direkt' | 'hand'; adresse: string; proxy: string; anmeldung: string; falsch: boolean; angemeldet: boolean; gefunden: boolean; gesperrt: boolean }
+export const netzweg: { bruecke: string; fehlt: boolean; http?: HttpClient } = { bruecke: 'http://localhost:8765', fehlt: false };
 const frage = async (aendern?: object): Promise<Zustand> => { const a = await fetch(netzweg.bruecke + '/', aendern ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(aendern) } : {}); if (!a.ok) throw new Error(await a.text()); return await a.json() as Zustand; };
 export const zustand = () => frage().catch(() => null);
 /** Läuft die Brücke, und kennt sie den Dienst? */
@@ -30,7 +30,6 @@ export function brueckeFeld(weiter?: () => void, sys: System = system(navigator.
   const mit = (z: Zustand): Node[] => {
     const melde = h('p', { class: 'leise', role: 'status' }), tu = async (w: object) => { try { zeichne(await frage(w), true); return true; } catch (e) { melde.textContent = e instanceof TypeError ? 'Die Brücke antwortet nicht mehr.' : String((e as Error).message); return false; } };
     const probe = h('button', { type: 'button', onclick: async () => { probe.disabled = true; melde.textContent = 'Probiere …'; let t: string; try { const a = await fetch(`${netzweg.bruecke}/git/${PROBE}`); t = a.ok ? '✓ Der Weg ins Internet ist frei.' : '✗ ' + await a.text(); await a.body?.cancel().catch(() => 0); } catch { t = '✗ Die Brücke antwortet nicht.'; } probe.disabled = false; const n = await zustand(); if (n && n.anmeldung !== z.anmeldung) zeichne(n, true); (el.querySelector('.probe') ?? melde).textContent = t; } }, 'Verbindung testen') as HTMLButtonElement; melde.classList.add('probe');
-    if (!z.einstellbar) return [h('p', {}, 'Im Entwicklungsserver ist die Brücke eingebaut, hier gibt es nichts einzustellen.'), h('div', { class: 'leiste' }, probe), melde];
     const teile: Node[] = [];
     if (z.anmeldung || z.angemeldet) { const n = h('input', { type: 'text', autocomplete: 'username', autocapitalize: 'off', spellcheck: false }) as HTMLInputElement, p = h('input', { type: 'password', autocomplete: 'current-password' }) as HTMLInputElement, f = h('form', { class: 'anmeldung', onsubmit: (e: Event) => { e.preventDefault(); void tu({ name: n.value, passwort: p.value }).then(ok => { if (ok && weiter) fertig(); }); } }, h('label', {}, 'Name', n), h('label', {}, 'Passwort', p), h('button', { type: 'submit' }, 'Anmelden'));
       teile.push(z.anmeldung ? h('div', { class: 'wichtig' }, h('b', {}, z.falsch ? 'Name oder Passwort stimmt nicht.' : `Der Proxy ${z.anmeldung} möchte eine Anmeldung.`), h('p', {}, 'Meist sind es die Zugangsdaten vom Schulcomputer. Sie bleiben auf diesem Rechner und sind vergessen, sobald du das Programm schließt.'), f) : h('details', {}, h('summary', {}, `Angemeldet bei ${z.proxy}`), f)); }

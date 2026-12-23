@@ -34,12 +34,12 @@ Die Seite zeigt den gefundenen Proxy an. Liegt er woanders, trägt man ihn unter
 
 ## Sicherheit
 
-Nur vom eigenen Rechner erreichbar, antwortet nur `https://s.hilberg.eu` (andere Adresse: `-webseite https://…`), nur Lesen (`clone`, `fetch`, `pull`), nur https, nur öffentliche Rechnernamen, höchstens 40 MB je Abruf. Private Projekte und `push` gehen nicht. Auf Tablets und Handys gibt es die Brücke nicht.
+Nur vom eigenen Rechner erreichbar, antwortet nur `https://s.hilberg.eu` und dem Entwicklungsserver auf demselben Rechner (`http://localhost:5173`; andere Adresse: `-webseite https://…`), nur Lesen (`clone`, `fetch`, `pull`), nur https, nur öffentliche Rechnernamen, höchstens 40 MB je Abruf. Private Projekte und `push` gehen nicht. Auf Tablets und Handys gibt es die Brücke nicht.
 
 ## Weitere Dienste
 
-Ein Dienst ist ein Eintrag in `werkzeuge/bruecke/programm/dienste.go` (und für `./dmake dev` in `bruecke.mjs`). Er legt fest, welche Aufrufe erlaubt sind und wie die Antwort aussehen muss. Prüfung der Adressen, Proxy, Anmeldung und Größe gelten für alle. Die Website fragt mit `bereit('name')`, ob die laufende Brücke den Dienst kennt, und bietet sonst den Download an. Ein Dienst, der alles durchlässt, ist nicht vorgesehen: Er wäre ein offener Weg am Browserschutz vorbei.
+Ein Dienst ist ein Eintrag in `werkzeuge/bruecke/programm/dienste.go`. Er legt fest, welche Aufrufe erlaubt sind und wie die Antwort aussehen muss. Prüfung der Adressen, Proxy, Anmeldung und Größe gelten für alle. Die Website fragt mit `bereit('name')`, ob die laufende Brücke den Dienst kennt, und bietet sonst den Download an. Ein Dienst, der alles durchlässt, ist nicht vorgesehen: Er wäre ein offener Weg am Browserschutz vorbei.
 
 ## Bauen
 
-`make bruecke` (Go und Python) legt die Programme nach `public/bruecke/`. Auf GitHub passiert das bei jedem Push; dort laufen die Tests der Brücke auch unter Windows und macOS. `./dmake dev` hat eine eigene Brücke eingebaut (`werkzeuge/bruecke/*.mjs`).
+`make bruecke` (Go und Python) legt die Programme nach `public/bruecke/`. Auf GitHub passiert das bei jedem Push; dort laufen die Tests der Brücke auch unter Windows und macOS. `./dmake dev` benutzt dasselbe Programm wie die Website: starten, fertig. Damit der Download dort klappt, muss `make bruecke` einmal gelaufen sein.
