@@ -21,6 +21,7 @@ export const HILFE = `Die wichtigsten Befehle:
   python3 datei.py Python-Programm starten
   nano datei       Text ändern (Strg+O speichert, Strg+X beendet)
   less datei       Langen Text ansehen (q beendet)
+  git help         Versionen speichern mit git
   man befehl       Beispiele zu einem Befehl
   oeffne datei     Datei im Fenster „Dateien“ öffnen
   clear            Bildschirm leeren
@@ -40,7 +41,7 @@ export function neueShell(B: typeof import('just-bash/browser'), ab: Ablage, an:
     await zurueck(); const ordner = c.cwd.startsWith(WURZEL) ? c.cwd : WURZEL, e = await an.python(code, rest, new TextDecoder().decode(Uint8Array.from(String(c.stdin ?? ''), z => z.charCodeAt(0))), ordner); await hin(); if (e.svg || e.bild) zeigBild(e); return r(e.fehler ? 1 : 0, e.aus, e.fehler ? e.fehler + '\n' : '');
   });
   const extra = zusatz(async o => editor({ ...o, speichere: o.speichere && (async (n, t) => { const f = await o.speichere!(n, t); if (!f) await zurueck(); return f; }) })), gibts = new Set<string>(B.getCommandNames());
-  bash = new B.Bash({ cwd: WURZEL, env: umg, files: { [WURZEL + '/.da']: '' }, customCommands: [...Object.entries(extra).filter(([n]) => !gibts.has(n)).map(([n, f]) => B.defineCommand(n, (args, c) => f(args, c as never))), py('python3'), py('python'), B.defineCommand('hilfe', async () => ({ stdout: HILFE, stderr: '', exitCode: 0 })), B.defineCommand('oeffne', async (args, c) => { const p = args[0] && c.fs.resolvePath(c.cwd, args[0]); if (!p || !p.startsWith(WURZEL + '/')) return { stdout: '', stderr: 'Welche Datei? Zum Beispiel: oeffne text.txt\n', exitCode: 1 }; if (!await c.fs.exists(p)) await c.fs.writeFile(p, ''); await zurueck(); an.oeffne(p.slice(WURZEL.length + 1)); return { stdout: '', stderr: '', exitCode: 0 }; })] });
+  bash = new B.Bash({ cwd: WURZEL, env: umg, files: { [WURZEL + '/.da']: '' }, customCommands: [...Object.entries(extra).filter(([n]) => !gibts.has(n)).map(([n, f]) => B.defineCommand(n, (args, c) => f(args, c as never))), py('python3'), py('python'), B.defineCommand('git', async (args, c) => (await import('./git')).git(args, c.cwd, c.fs, WURZEL)), B.defineCommand('hilfe', async () => ({ stdout: HILFE, stderr: '', exitCode: 0 })), B.defineCommand('oeffne', async (args, c) => { const p = args[0] && c.fs.resolvePath(c.cwd, args[0]); if (!p || !p.startsWith(WURZEL + '/')) return { stdout: '', stderr: 'Welche Datei? Zum Beispiel: oeffne text.txt\n', exitCode: 1 }; if (!await c.fs.exists(p)) await c.fs.writeFile(p, ''); await zurueck(); an.oeffne(p.slice(WURZEL.length + 1)); return { stdout: '', stderr: '', exitCode: 0 }; })] });
   const da = bash.fs.rm(WURZEL + '/.da');
   return {
     prompt: () => (wo === WURZEL ? '~' : wo.startsWith(WURZEL + '/') ? '~' + wo.slice(WURZEL.length) : wo) + ' $',
@@ -49,7 +50,7 @@ export function neueShell(B: typeof import('just-bash/browser'), ab: Ablage, an:
       if (!r.stderr.includes('syntax error')) for (const m of zeile.matchAll(/(?:^|[;\n])\s*(?:function\s+)?([\w-]+)\s*\(\)\s*\{[\s\S]*?(?:;|\n)\s*\}/g)) funk += m[0].replace(/^[;\n\s]+/, '') + '\n';
       return { aus: r.stdout, fehler: r.stderr, leere: /\x1b\[2J/.test(r.stdout) };
     },
-    async ergaenze(vor: string): Promise<string[]> { await da; await ab.bereit; await hin(); const w = vor.match(/[^\s;|&<>]*$/)![0], erst = /(^|[;|&]\s*)$/.test(vor.slice(0, vor.length - w.length)); if (erst && !w.includes('/')) return [...B.getCommandNames(), 'cd', 'python3', 'hilfe', 'oeffne', ...Object.keys(extra).filter(n => !/^(vi|vim|pico)$/.test(n))].filter(n => n.startsWith(w)).sort().map(n => n + ' ').filter((n, i, a) => a.indexOf(n) === i); const i = w.lastIndexOf('/') + 1, d = bash.fs.resolvePath(wo, w.slice(0, i) || '.'); try { return (await bash.fs.readdirWithFileTypes!(d)).filter(e => e.name.startsWith(w.slice(i))).map(e => w.slice(0, i) + e.name + (e.isDirectory ? '/' : ' ')).sort(); } catch { return []; } },
+    async ergaenze(vor: string): Promise<string[]> { await da; await ab.bereit; await hin(); const w = vor.match(/[^\s;|&<>]*$/)![0], erst = /(^|[;|&]\s*)$/.test(vor.slice(0, vor.length - w.length)); if (erst && !w.includes('/')) return [...B.getCommandNames(), 'cd', 'python3', 'git', 'hilfe', 'oeffne', ...Object.keys(extra).filter(n => !/^(vi|vim|pico)$/.test(n))].filter(n => n.startsWith(w)).sort().map(n => n + ' ').filter((n, i, a) => a.indexOf(n) === i); const i = w.lastIndexOf('/') + 1, d = bash.fs.resolvePath(wo, w.slice(0, i) || '.'); try { return (await bash.fs.readdirWithFileTypes!(d)).filter(e => e.name.startsWith(w.slice(i))).map(e => w.slice(0, i) + e.name + (e.isDirectory ? '/' : ' ')).sort(); } catch { return []; } },
   };
 }
 const gemeinsam = (a: string[]) => a.reduce((x, y) => { let i = 0; while (i < x.length && x[i] === y[i]) i++; return x.slice(0, i); });
