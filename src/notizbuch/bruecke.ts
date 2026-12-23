@@ -1,22 +1,47 @@
-/** Verbindung zur Blattwerk-Brücke: im Entwicklungsserver eingebaut, sonst das kleine Programm auf dem eigenen Rechner (werkzeuge/bruecke). */
+/** Verbindung zur Blattwerk-Brücke: im Entwicklungsserver eingebaut, sonst das kleine Programm auf dem eigenen Rechner (werkzeuge/bruecke).
+ *  Alles, was man dazu sieht und einstellt, steckt in einem Baustein: brueckeFeld(). Er steht auf der Seite „Internet-Brücke“ und bei Bedarf unter dem Terminal. */
 import type { HttpClient } from 'isomorphic-git'; import { h } from '../dom';
+export interface Zustand { name: string; version: string; dienste: string[]; einstellbar: boolean; art: 'auto' | 'direkt' | 'hand'; adresse: string; proxy: string; anmeldung: string; falsch: boolean; angemeldet: boolean }
 export const netzweg: { bruecke: string; fehlt: boolean; http?: HttpClient } = { bruecke: import.meta.env.DEV && typeof location !== 'undefined' ? location.origin + '/bruecke' : 'http://localhost:8765', fehlt: false };
+const frage = async (aendern?: object): Promise<Zustand> => { const a = await fetch(netzweg.bruecke + '/', aendern ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(aendern) } : {}); if (!a.ok) throw new Error(await a.text()); return await a.json() as Zustand; };
+export const zustand = () => frage().catch(() => null);
 /** Läuft die Brücke, und kennt sie den Dienst? */
-export const bereit = async (dienst = 'git') => { const ja = !!netzweg.http || await fetch(netzweg.bruecke + '/').then(async a => a.ok && ((await a.json()) as { dienste?: string[] }).dienste?.includes(dienst) === true).catch(() => false); netzweg.fehlt = !ja; return ja; };
-export type System = 'windows' | 'mac' | 'linux' | 'linux-arm' | '';
+export const bereit = async (dienst = 'git') => { const ja = !!netzweg.http || !!(await zustand())?.dienste?.includes(dienst); netzweg.fehlt = !ja; return ja; };
+/** Hat gerade etwas nicht geklappt, was man auf der Einstellungsseite lösen kann? */
+export const brauchtHilfe = async () => { const f = netzweg.fehlt; netzweg.fehlt = false; return f || !!(await zustand())?.anmeldung; };
+export type System = 'windows' | 'mac' | 'linux' | 'linux-arm' | ''; type Rechner = Exclude<System, ''>;
 /** Welches Programm passt? '' heißt: auf diesem Gerät gibt es keines (Tablet, Handy, Chromebook). */
 export function system(ua: string, finger = 0): System { if (/Android|iPhone|iPad|CrOS/.test(ua) || /Mac/.test(ua) && finger > 1) return ''; return /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux/.test(ua) ? /aarch64|arm/i.test(ua) ? 'linux-arm' : 'linux' : ''; }
-const DATEI: Record<Exclude<System, ''>, [string, string]> = { windows: ['blattwerk-bruecke.exe', 'Windows'], mac: ['blattwerk-bruecke-mac.zip', 'Mac'], linux: ['blattwerk-bruecke-linux.zip', 'Linux'], 'linux-arm': ['blattwerk-bruecke-linux-arm.zip', 'Raspberry Pi'] };
-const START: Record<Exclude<System, ''>, string[]> = {
+const DATEI: Record<Rechner, [string, string]> = { windows: ['blattwerk-bruecke.exe', 'Windows'], mac: ['blattwerk-bruecke-mac.zip', 'Mac'], linux: ['blattwerk-bruecke-linux.zip', 'Linux'], 'linux-arm': ['blattwerk-bruecke-linux-arm.zip', 'Raspberry Pi'] };
+const START: Record<Rechner, string[]> = {
   windows: ['Doppelklick auf blattwerk-bruecke.exe.', 'Warnt Windows: „Weitere Informationen“, dann „Trotzdem ausführen“.'],
   mac: ['ZIP öffnen, dann Doppelklick auf blattwerk-bruecke.', 'Warnt der Mac: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.'],
   linux: ['ZIP entpacken und im Terminal des Computers starten: ./blattwerk-bruecke'], 'linux-arm': ['ZIP entpacken und im Terminal des Computers starten: ./blattwerk-bruecke'],
 };
-/** Kasten unter dem Terminal: Programm laden, starten, danach geht es von selbst weiter. */
-export function brueckeKasten(verbunden: () => void, sys: System = system(navigator.userAgent, navigator.maxTouchPoints)): HTMLElement {
-  const zu = h('button', { type: 'button', class: 'klein', 'aria-label': 'Schließen', onclick: () => el.remove() }, '✕'), kopf = h('div', { class: 'leiste' }, h('b', {}, 'Internet für das Terminal einschalten'), h('span', { class: 'luft' }), zu), lade = (s: Exclude<System, ''>, k: string) => h('a', { class: k, href: './bruecke/' + DATEI[s][0], download: DATEI[s][0] }, k ? `Blattwerk-Brücke für ${DATEI[s][1]} laden` : DATEI[s][1]);
-  const el = h('section', { class: 'bruecke', 'aria-label': 'Blattwerk-Brücke' }, kopf) as HTMLElement; if (!sys) { el.append(h('p', {}, 'Das geht nur an einem Computer mit Windows, Mac oder Linux. Alles andere im Terminal klappt auch hier.')); return el; }
-  const stand = h('p', { class: 'wstand', role: 'status' }, '○ Warte auf die Blattwerk-Brücke …');
-  el.append(h('p', {}, 'Dafür braucht es ein kleines Programm auf diesem Computer. Es muss nichts installiert werden.'), h('ol', {}, h('li', {}, lade(sys, 'knopf')), ...START[sys].map(t => h('li', {}, t)), h('li', {}, 'Fenster offen lassen. Fragt der Browser nach Zugriff auf Geräte oder Apps im lokalen Netz: erlauben.')), stand, h('p', { class: 'leise' }, 'Anderes System? ', ...(Object.keys(DATEI) as Exclude<System, ''>[]).filter(s => s !== sys).flatMap((s, i) => [i ? ', ' : '', lade(s, '')])));
-  const uhr = setInterval(async () => { if (!el.isConnected) { clearInterval(uhr); return; } if (!await bereit() || !el.isConnected) return; clearInterval(uhr); stand.textContent = '● Verbunden'; stand.classList.add('da'); setTimeout(() => { el.remove(); verbunden(); }, 900); }, 2000); return el;
+const PROBE = 'github.com/octocat/Hello-World/info/refs?service=git-upload-pack';
+
+/** Laden, Zustand, Weg ins Internet, Anmeldung und Probe. weiter() läuft einmal, sobald alles bereit ist (für das Terminal). */
+export function brueckeFeld(weiter?: () => void, sys: System = system(navigator.userAgent, navigator.maxTouchPoints)): HTMLElement {
+  const licht = h('p', { class: 'wstand', role: 'status' }, '○ Suche die Brücke …'), inhalt = h('div'), el = h('section', { class: 'bruecke', 'aria-label': 'Internet-Brücke' }, h('div', { class: 'leiste' }, h('b', {}, 'Internet-Brücke'), h('span', { class: 'luft' }), licht), inhalt) as HTMLElement;
+  if (weiter) el.firstElementChild!.append(h('button', { type: 'button', class: 'klein', 'aria-label': 'Schließen', onclick: () => el.remove() }, '✕'));
+  let bild = '', war = false; const zeige = (t: string, da = false) => { licht.textContent = t; licht.classList.toggle('da', da); };
+  const laden = (s: Rechner, k = '') => h('a', { class: k, href: './bruecke/' + DATEI[s][0], download: DATEI[s][0] }, k ? `Für ${DATEI[s][1]} laden` : DATEI[s][1]);
+  const ohne = () => sys ? [h('p', {}, 'Für manches im Internet braucht der Browser Hilfe: ein kleines Programm auf diesem Computer. Du startest es nur, installiert wird nichts.'), h('ol', {}, h('li', {}, laden(sys, 'knopf haupt')), ...START[sys].map(t => h('li', {}, t)), h('li', {}, 'Fenster offen lassen, hier geht es von selbst weiter. Fragt der Browser nach Zugriff auf Geräte oder Apps im lokalen Netz: erlauben.')), h('p', { class: 'leise' }, 'Anderes System? ', ...(Object.keys(DATEI) as Rechner[]).filter(s => s !== sys).flatMap((s, i) => [i ? ', ' : '', laden(s)]))] : [h('p', {}, 'Die Brücke gibt es nur für Computer mit Windows, Mac oder Linux. Alles andere klappt auch hier.')];
+  const mit = (z: Zustand): Node[] => {
+    const melde = h('p', { class: 'leise', role: 'status' }), tu = async (w: object) => { try { zeichne(await frage(w), true); return true; } catch (e) { melde.textContent = e instanceof TypeError ? 'Die Brücke antwortet nicht mehr.' : String((e as Error).message); return false; } };
+    const probe = h('button', { type: 'button', onclick: async () => { probe.disabled = true; melde.textContent = 'Probiere …'; let t: string; try { const a = await fetch(`${netzweg.bruecke}/git/${PROBE}`); t = a.ok ? '✓ Der Weg ins Internet ist frei.' : '✗ ' + await a.text(); await a.body?.cancel().catch(() => 0); } catch { t = '✗ Die Brücke antwortet nicht.'; } probe.disabled = false; const n = await zustand(); if (n && n.anmeldung !== z.anmeldung) zeichne(n, true); (el.querySelector('.probe') ?? melde).textContent = t; } }, 'Verbindung testen') as HTMLButtonElement; melde.classList.add('probe');
+    if (!z.einstellbar) return [h('p', {}, 'Im Entwicklungsserver ist die Brücke eingebaut, hier gibt es nichts einzustellen.'), h('div', { class: 'leiste' }, probe), melde];
+    const teile: Node[] = [];
+    if (z.anmeldung || z.angemeldet) { const n = h('input', { type: 'text', autocomplete: 'username', autocapitalize: 'off', spellcheck: false }) as HTMLInputElement, p = h('input', { type: 'password', autocomplete: 'current-password' }) as HTMLInputElement, f = h('form', { class: 'anmeldung', onsubmit: (e: Event) => { e.preventDefault(); void tu({ name: n.value, passwort: p.value }).then(ok => { if (ok && weiter) fertig(); }); } }, h('label', {}, 'Name', n), h('label', {}, 'Passwort', p), h('button', { type: 'submit' }, 'Anmelden'));
+      teile.push(z.anmeldung ? h('div', { class: 'wichtig' }, h('b', {}, z.falsch ? 'Name oder Passwort stimmt nicht.' : `Der Proxy ${z.anmeldung} möchte eine Anmeldung.`), h('p', {}, 'Meist sind es die Zugangsdaten vom Schulcomputer. Sie bleiben auf diesem Rechner und sind vergessen, sobald du das Programm schließt.'), f) : h('details', {}, h('summary', {}, `Angemeldet bei ${z.proxy}`), f)); }
+    const adr = h('input', { type: 'text', value: z.adresse, placeholder: '10.1.1.1:8080', 'aria-label': 'Adresse des Proxys', autocapitalize: 'off', spellcheck: false, disabled: z.art !== 'hand' }) as HTMLInputElement, setze = h('button', { type: 'button', disabled: z.art !== 'hand', onclick: () => void tu({ art: 'hand', adresse: adr.value }) }, 'Übernehmen') as HTMLButtonElement; adr.addEventListener('keydown', e => { if (e.key === 'Enter') setze.click(); });
+    const wahl = (art: Zustand['art'], t: string, u: string, ...mehr: Node[]) => h('div', { class: 'wahl' }, h('label', {}, h('input', { type: 'radio', name: 'bweg', checked: z.art === art, onchange: () => { adr.disabled = setze.disabled = art !== 'hand'; if (art === 'hand') adr.focus(); else void tu({ art }); } }), h('span', {}, h('b', {}, t), h('small', {}, u))), ...mehr);
+    teile.push(h('fieldset', {}, h('legend', {}, 'Weg ins Internet'), wahl('auto', 'Automatisch', 'nimmt die Einstellung dieses Computers'), wahl('direkt', 'Direkt', 'ohne Proxy, zum Beispiel zu Hause'), wahl('hand', 'Proxy der Schule', 'Adresse und Port von Hand', h('div', { class: 'leiste' }, adr, setze))), h('div', { class: 'leiste' }, probe, melde)); return teile;
+  };
+  /** Baut nur neu, wenn sich etwas geändert hat, damit beim Tippen nichts verschwindet. */
+  function zeichne(z: Zustand | null, sofort = false) { const neu = JSON.stringify(z); if (z) zeige(z.anmeldung ? '● Anmeldung nötig' : z.proxy ? `● Verbunden über ${z.proxy}` : '● Verbunden', !z.anmeldung); else zeige('○ Warte auf das Programm …'); if (neu === bild && !sofort) return; bild = neu; inhalt.replaceChildren(...(z ? mit(z) : ohne())); }
+  function fertig() { if (war) return; war = true; setTimeout(() => { if (el.isConnected) { el.remove(); weiter!(); } }, 900); }
+  let ersteAntwort = true; const schau = async () => { const z = await zustand(); zeichne(z); if (weiter && z && !z.anmeldung && !ersteAntwort) fertig(); ersteAntwort = false; };
+  void schau(); let lebte = false; const uhr = setInterval(() => { if (!el.isConnected) { if (lebte) clearInterval(uhr); return; } lebte = true; if (!war && !document.hidden) void schau(); }, 2000); return el;
 }
+export const brueckeSeite = () => h('div', {}, h('p', {}, 'Damit holst du Dinge aus dem Internet ins Terminal, zum Beispiel mit ', h('code', {}, 'git clone'), '.'), brueckeFeld());

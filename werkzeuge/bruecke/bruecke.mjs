@@ -23,7 +23,7 @@ export async function bruecke(q, { pfad = '/', herkunft, hole = fetch, vorher = 
   if (q.method === 'OPTIONS') return new Response(null, { status: 204, headers: { ...kopf, 'Access-Control-Allow-Methods': 'GET, POST', 'Access-Control-Allow-Headers': 'content-type, accept, git-protocol', 'Access-Control-Max-Age': '86400' } });
   try {
     const hier = new URL(q.url); if (!hier.pathname.startsWith(pfad)) throw new Nein(404, 'Unbekannte Adresse');
-    if (q.method === 'GET' && hier.pathname === pfad && !hier.search) return new Response(JSON.stringify({ name: 'blattwerk-bruecke', version: 'dev', dienste: ['git'] }), { headers: { ...kopf, 'Content-Type': 'application/json' } });
+    if (q.method === 'GET' && hier.pathname === pfad && !hier.search) return new Response(JSON.stringify({ name: 'blattwerk-bruecke', version: 'dev', dienste: ['git'], einstellbar: false, art: 'auto', adresse: '', proxy: '', anmeldung: '', falsch: false, angemeldet: false }), { headers: { ...kopf, 'Content-Type': 'application/json' } });
     const git = pfad + 'git/'; if (!hier.pathname.startsWith(git)) throw new Nein(404, 'Diesen Dienst kennt die Brücke nicht');
     let ziel = 'https://' + hier.pathname.slice(git.length) + hier.search; const inhalt = q.method === 'POST' ? await q.arrayBuffer() : undefined; if (inhalt && inhalt.byteLength > 2e6) throw new Nein(413, 'Anfrage zu groß');
     const headers = { 'User-Agent': 'git/2.40 blattwerk', Accept: q.headers.get('accept') ?? '*/*' }; if (inhalt) headers['Content-Type'] = 'application/x-git-upload-pack-request';

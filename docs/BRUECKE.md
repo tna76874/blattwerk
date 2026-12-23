@@ -6,25 +6,23 @@ Im Terminal des Programmierlabors holt `git clone ADRESSE` öffentliche Projekte
 
 ## Benutzen
 
-1. Im Terminal `git clone https://…` eingeben. Läuft die Brücke nicht, erscheint ein Kasten mit dem passenden Download.
-2. Programm starten und das Fenster offen lassen. Installieren muss man nichts.
-3. Die Website merkt das und klont von selbst weiter.
+1. Auf der Website *Programmieren → Internet-Brücke* öffnen (oder im Terminal `git clone https://…` eingeben, dann erscheint dasselbe Feld darunter) und das Programm laden.
+2. Programm starten und das Fenster offen lassen. Mehr ist dort nicht zu tun, installiert wird nichts.
+3. Alles Weitere steht auf der Website: Zustand, Weg ins Internet, Anmeldung am Schul-Proxy, Verbindungstest. Wartet dort niemand, öffnet das Programm die Seite selbst (`-still` schaltet das ab).
 
-Das Programm ist nicht kostenpflichtig signiert, deshalb warnen Windows und Mac beim ersten Start. Windows: „Weitere Informationen“ → „Trotzdem ausführen“. Mac: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Auf verwalteten Schulrechnern muss es eventuell die Administration freigeben.
+Das Programm ist nicht signiert, deshalb warnen Windows und Mac beim ersten Start. Windows: „Weitere Informationen“ → „Trotzdem ausführen“. Mac: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“. Auf verwalteten Schulrechnern muss es eventuell die Administration freigeben.
 
 ## Schul-Proxy
 
-Die Brücke nimmt der Reihe nach: Eingabe von Hand, `HTTPS_PROXY`, Einstellung des Systems. Beim Start steht im Fenster, welcher Weg gilt.
+Unter „Weg ins Internet“ gibt es drei Möglichkeiten: **Automatisch** (Voreinstellung), **Direkt** und **Proxy der Schule** mit eigener Adresse. „Automatisch“ erkennt:
 
 | System | wird erkannt |
 |---|---|
 | Windows | fester Proxy, Proxy-Skript (PAC), automatische Suche (WPAD) |
 | Mac | fester Proxy; aus einem Proxy-Skript der erste genannte Proxy |
-| Linux | `HTTPS_PROXY` und GNOME-Einstellungen; aus einem Proxy-Skript der erste genannte Proxy |
+| Linux | GNOME-Einstellungen; aus einem Proxy-Skript der erste genannte Proxy |
 
-- Von Hand im Fenster: `proxy 10.1.1.1:8080` oder `proxy aus`; beim Start: `blattwerk-bruecke -proxy 10.1.1.1:8080`.
-- Verlangt der Proxy eine Anmeldung, fragt das Fenster nach Name und Passwort. Beides bleibt nur im Speicher, bis das Fenster zu ist. Es geht die einfache Anmeldung (Basic), nicht NTLM oder Kerberos.
-- Prüft die Schule verschlüsselte Verbindungen mit eigenem Zertifikat, gilt das im System hinterlegte Zertifikat.
+Die Umgebungsvariable `HTTPS_PROXY` hat auf allen Systemen Vorrang. Verlangt der Proxy eine Anmeldung, fragt die Website nach Name und Passwort. Beides geht nur an das Programm auf demselben Rechner und ist vergessen, sobald es beendet wird; gemerkt wird nur der gewählte Weg. Es geht die einfache Anmeldung (Basic), nicht NTLM oder Kerberos. Prüft die Schule verschlüsselte Verbindungen mit eigenem Zertifikat, gilt das im System hinterlegte.
 
 ## Sicherheit
 

@@ -2,12 +2,15 @@ package main
 
 import (
 	"encoding/base64"
+	"encoding/json"
 	"io"
 	"net"
 	"net/http"
 	"net/http/httptest"
 	"net/netip"
 	"net/url"
+	"os"
+	"path/filepath"
 	"strings"
 	"testing"
 )
@@ -95,7 +98,7 @@ func TestDirektNieInsEigeneNetz(t *testing.T) {
 	s := httptest.NewServer(http.HandlerFunc(func(http.ResponseWriter, *http.Request) { t.Error("erreicht") }))
 	defer s.Close()
 	g := neueWege()
-	g.vonHand("aus")
+	g.waehle("direkt", "")
 	q, _ := http.NewRequest("GET", s.URL, nil)
 	if _, err := g.hole(q); err == nil {
 		t.Error("eigenes Netz erreicht")
@@ -143,9 +146,56 @@ func TestProxyMitAnmeldung(t *testing.T) {
 	if r := frag(w, "GET", pfad, seite); r.Code != 502 || !strings.Contains(r.Body.String(), "Anmeldung") {
 		t.Fatal(r.Code, r.Body)
 	}
-	eingaben(w.wege, strings.NewReader("mia\ngeh:eim\n"))
+	setz := func(j string) zustand {
+		q := httptest.NewRequest("POST", "/", strings.NewReader(j))
+		q.Header.Set("Origin", seite)
+		q.Header.Set("Content-Type", "application/json")
+		r := httptest.NewRecorder()
+		w.ServeHTTP(r, q)
+		var z zustand
+		if r.Code != 200 || json.Unmarshal(r.Body.Bytes(), &z) != nil {
+			t.Error(j, r.Code, r.Body)
+		}
+		return z
+	}
+	if z := w.wege.zustand(); z.Anmeldung != p.Host || z.Falsch || z.Proxy != p.Host {
+		t.Errorf("%+v", z)
+	}
+	setz(`{"name":"mia","passwort":"falsch"}`)
+	if frag(w, "GET", pfad, seite); !w.wege.zustand().Falsch {
+		t.Error("falsches Passwort nicht gemeldet")
+	}
+	if z := setz(`{"name":"mia","passwort":"geh:eim"}`); z.Anmeldung != "" || !z.Angemeldet {
+		t.Errorf("%+v", z)
+	}
 	if r := frag(w, "GET", pfad, seite); r.Code != 200 || r.Body.String() != "durch den Proxy" || n != 1 {
 		t.Fatal(r.Code, r.Body, n)
+	}
+	// Einstellungen überleben einen Neustart, das Passwort nicht.
+	w.wege.datei = filepath.Join(t.TempDir(), "x", "e.json")
+	if z := setz(`{"art":"hand","adresse":"mia:geheim@10.1.1.1:8080"}`); z.Adresse != "10.1.1.1:8080" || z.Proxy != "10.1.1.1:8080" || !z.Angemeldet {
+		t.Errorf("%+v", z)
+	}
+	if b, _ := os.ReadFile(w.wege.datei); strings.Contains(string(b), "geheim") || !strings.Contains(string(b), "10.1.1.1:8080") {
+		t.Error("gespeichert:", string(b))
+	}
+	neu := neueWege()
+	neu.datei = w.wege.datei
+	neu.lade()
+	if z := neu.zustand(); z.Art != "hand" || z.Adresse != "10.1.1.1:8080" || z.Angemeldet {
+		t.Errorf("%+v", z)
+	}
+	if z := setz(`{"art":"direkt"}`); z.Proxy != "" {
+		t.Errorf("%+v", z)
+	}
+	for _, von := range []string{"https://boese.example", ""} {
+		q := httptest.NewRequest("POST", "/", strings.NewReader(`{"art":"auto"}`))
+		q.Header.Set("Origin", von)
+		q.Header.Set("Content-Type", "application/json")
+		r := httptest.NewRecorder()
+		if w.ServeHTTP(r, q); r.Code != 403 || w.wege.zustand().Art != "direkt" {
+			t.Error("fremde Seite darf einstellen", von)
+		}
 	}
 }
 

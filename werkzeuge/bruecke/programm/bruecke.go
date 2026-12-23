@@ -7,11 +7,11 @@ import (
 	"errors"
 	"fmt"
 	"io"
-	"maps"
 	"mime"
 	"net/http"
 	"slices"
 	"strings"
+	"sync/atomic"
 	"time"
 )
 
@@ -28,9 +28,10 @@ type nein struct {
 func (n nein) Error() string { return n.text }
 
 type bruecke struct {
-	seiten []string
-	wege   *wege
-	hole   func(*http.Request) (*http.Response, error) // für Tests austauschbar
+	seiten  []string
+	wege    *wege
+	besucht atomic.Bool                                 // hat die Website schon angefragt?
+	hole    func(*http.Request) (*http.Response, error) // für Tests austauschbar
 }
 
 func neueBruecke(seiten []string) *bruecke {
@@ -61,9 +62,18 @@ func (w *bruecke) ServeHTTP(r http.ResponseWriter, q *http.Request) {
 		r.WriteHeader(204)
 		return
 	}
-	if q.Method == http.MethodGet && q.URL.Path == "/" {
+	w.besucht.Store(true)
+	if q.URL.Path == "/" {
+		if q.Method == http.MethodPost {
+			if err := w.wege.aendere(q); err != nil {
+				var n nein
+				errors.As(err, &n)
+				sag(n.code, n.text)
+				return
+			}
+		}
 		h.Set("Content-Type", "application/json")
-		json.NewEncoder(r).Encode(map[string]any{"name": "blattwerk-bruecke", "version": version, "dienste": slices.Sorted(maps.Keys(dienste))})
+		json.NewEncoder(r).Encode(w.wege.zustand())
 		return
 	}
 	a, art, err := w.weiter(q)
@@ -73,7 +83,7 @@ func (w *bruecke) ServeHTTP(r http.ResponseWriter, q *http.Request) {
 			sag(n.code, n.text)
 		} else {
 			fmt.Println("Fehler:", err)
-			sag(502, "Der Server ist nicht erreichbar. Steht der Rechner hinter einem Schul-Proxy? Dann im Fenster der Blattwerk-Brücke eintippen: proxy ADRESSE:PORT")
+			sag(502, "Der Server ist nicht erreichbar. Steht der Computer hinter einem Schul-Proxy? Den Weg ins Internet stellst du bei „Internet-Brücke“ ein")
 		}
 		return
 	}

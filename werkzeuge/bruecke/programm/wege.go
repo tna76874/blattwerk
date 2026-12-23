@@ -18,10 +18,13 @@ import (
 // wege findet den Weg ins Internet: direkt oder über den Proxy, der im System, in der Umgebung oder von Hand gesetzt ist.
 type wege struct {
 	mu         sync.Mutex
+	art        string   // auto, direkt oder hand
 	hand       *url.URL // von Hand gesetzt
-	aus        bool     // „proxy aus“
+	merker     map[string]gemerkt
+	datei      string // hier wird die Wahl gemerkt
 	anmeldung  map[string]*url.Userinfo
-	wartet     string
+	wartet     string // dieser Proxy verlangt eine Anmeldung
+	falsch     bool
 	system     func(*url.URL) (*url.URL, error)
 	direkt     *http.Transport
 	ueberProxy *http.Transport
@@ -32,7 +35,7 @@ type zielKey struct{}
 var errAnmeldung = errors.New("Proxy verlangt Anmeldung")
 
 func neueWege() *wege {
-	g := &wege{anmeldung: map[string]*url.Userinfo{}, system: systemProxy}
+	g := &wege{art: "auto", anmeldung: map[string]*url.Userinfo{}, merker: map[string]gemerkt{}, system: systemProxy}
 	basis := func() *http.Transport {
 		return &http.Transport{ForceAttemptHTTP2: true, TLSHandshakeTimeout: 15 * time.Second, ResponseHeaderTimeout: 60 * time.Second, IdleConnTimeout: 30 * time.Second}
 	}
@@ -90,40 +93,28 @@ func leseProxy(t string) (*url.URL, error) {
 	}
 	u, err := url.Parse(t)
 	if err != nil || u.Hostname() == "" || (u.Scheme != "http" && u.Scheme != "https" && u.Scheme != "socks5") {
-		return nil, errors.New("Diese Proxy-Adresse verstehe ich nicht. Beispiel: proxy 10.1.1.1:8080")
+		return nil, errors.New("Diese Proxy-Adresse verstehe ich nicht. Beispiel: 10.1.1.1:8080")
 	}
 	return &url.URL{Scheme: u.Scheme, Host: u.Host, User: u.User}, nil
 }
 
-func (g *wege) vonHand(t string) error {
-	g.mu.Lock()
-	defer g.mu.Unlock()
-	g.wartet = ""
-	if t == "aus" {
-		g.hand, g.aus = nil, true
-		return nil
-	}
-	u, err := leseProxy(t)
-	if err == nil {
-		g.hand, g.aus = u, false
-	}
-	return err
-}
-
-// fuer nennt den Proxy für eine Adresse, nil heißt direkt. Reihenfolge: von Hand, Umgebung (HTTPS_PROXY), System.
+// fuer nennt den Proxy für eine Adresse, nil heißt direkt. „auto“: erst die Umgebung (HTTPS_PROXY), dann das System.
 func (g *wege) fuer(u *url.URL) *url.URL {
 	g.mu.Lock()
-	hand, aus := g.hand, g.aus
+	art, p := g.art, g.hand
+	m, frisch := g.merker[u.Host]
 	g.mu.Unlock()
-	if aus {
-		return nil
-	}
-	p := hand
-	if p == nil {
-		p, _ = http.ProxyFromEnvironment(&http.Request{URL: u})
-	}
-	if p == nil && !umgebungGesetzt() {
-		p, _ = g.system(u)
+	if art == "auto" {
+		if p, _ = http.ProxyFromEnvironment(&http.Request{URL: u}); p == nil && !umgebungGesetzt() {
+			if !frisch || time.Since(m.wann) > time.Minute { // die Suche nach einem Proxy-Skript kann dauern
+				m = gemerkt{wann: time.Now()}
+				m.proxy, _ = g.system(u)
+				g.mu.Lock()
+				g.merker[u.Host] = m
+				g.mu.Unlock()
+			}
+			p = m.proxy
+		}
 	}
 	if p == nil {
 		return nil
@@ -137,20 +128,17 @@ func (g *wege) fuer(u *url.URL) *url.URL {
 	return &k
 }
 
-func umgebungGesetzt() bool { return os.Getenv("HTTPS_PROXY")+os.Getenv("https_proxy") != "" }
-
-func (g *wege) beschreibung() string {
-	if p := g.fuer(&url.URL{Scheme: "https", Host: "github.com"}); p != nil {
-		return "über den Proxy " + p.Host
-	}
-	return "direkt, kein Proxy eingestellt"
+type gemerkt struct {
+	proxy *url.URL
+	wann  time.Time
 }
 
-func (g *wege) wartetAufAnmeldung() string { g.mu.Lock(); defer g.mu.Unlock(); return g.wartet }
+func umgebungGesetzt() bool { return os.Getenv("HTTPS_PROXY")+os.Getenv("https_proxy") != "" }
+
 func (g *wege) anmelden(host, name, pass string) {
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	g.anmeldung[host], g.wartet = url.UserPassword(name, pass), ""
+	g.anmeldung[host], g.wartet, g.falsch = url.UserPassword(name, pass), "", false
 	g.ueberProxy.CloseIdleConnections()
 }
 
@@ -171,17 +159,9 @@ func (g *wege) hole(q *http.Request) (*http.Response, error) {
 	a, err := g.ueberProxy.RoundTrip(q.WithContext(context.WithValue(q.Context(), zielKey{}, p)))
 	if errors.Is(err, errAnmeldung) {
 		g.mu.Lock()
-		neu := g.wartet == ""
-		falsch := p.User != nil
-		g.wartet = p.Host
+		g.wartet, g.falsch = p.Host, p.User != nil
 		g.mu.Unlock()
-		if neu {
-			if falsch {
-				fmt.Println("\nDer Proxy hat Name oder Passwort nicht angenommen.")
-			}
-			fmt.Printf("\nDer Proxy %s verlangt eine Anmeldung.\nBenutzername: ", p.Host)
-		}
-		return nil, nein{502, "Der Schul-Proxy verlangt eine Anmeldung. Gib Name und Passwort im Fenster der Blattwerk-Brücke ein und versuche es dann noch einmal"}
+		return nil, nein{502, "Der Schul-Proxy verlangt eine Anmeldung"}
 	}
 	return a, err
 }

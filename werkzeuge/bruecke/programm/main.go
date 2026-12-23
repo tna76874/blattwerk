@@ -1,47 +1,61 @@
 // Blattwerk-Brücke: kleines Programm für den eigenen Rechner. Es verbindet Blattwerk mit dem Internet, wo der Browser
 // allein nicht hinkommt, auch durch einen Schul-Proxy. Was durchgelassen wird, legt je Aufgabe ein Dienst fest (dienste.go).
-// Es ist nur von diesem Rechner aus erreichbar, antwortet nur der eigenen Website und speichert nichts.
+// Man startet es nur; alle Einstellungen stehen auf der Website unter #/bruecke (einstellungen.go).
+// Es ist nur von diesem Rechner aus erreichbar und antwortet nur der eigenen Website.
 package main
 
 import (
 	"bufio"
-	"errors"
 	"flag"
 	"fmt"
-	"io"
 	"net"
 	"net/http"
 	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
 	"strings"
 	"time"
-
-	"golang.org/x/term"
 )
 
 const port = "8765"
 
 func main() {
 	seite := flag.String("webseite", "https://s.hilberg.eu", "Website, die die Brücke benutzen darf (mehrere mit Komma)")
-	proxy := flag.String("proxy", "", "Proxy von Hand, zum Beispiel 10.1.1.1:8080 (sonst gelten die Einstellungen des Systems)")
+	still := flag.Bool("still", false, "die Website nicht von selbst öffnen")
 	flag.Parse()
 	w := neueBruecke(strings.Split(*seite, ","))
-	fmt.Printf("Blattwerk-Brücke %s\n===================\n", version)
-	if *proxy != "" {
-		if err := w.wege.vonHand(*proxy); err != nil {
-			ende(err.Error())
-		}
+	if d, err := os.UserConfigDir(); err == nil {
+		w.wege.datei = filepath.Join(d, "blattwerk-bruecke", "einstellungen.json")
+		w.wege.lade()
 	}
+	einstellungen := w.seiten[0] + "/#/bruecke"
 	l, err := net.Listen("tcp", "127.0.0.1:"+port)
 	if err != nil {
-		ende("Port " + port + " ist belegt. Wahrscheinlich läuft die Blattwerk-Brücke schon in einem anderen Fenster.")
+		ende("Die Blattwerk-Brücke läuft wahrscheinlich schon in einem anderen Fenster (Port " + port + " ist belegt).")
 	}
-	fmt.Println("Läuft. Lass dieses Fenster offen und geh zurück zur Website.\nZum Beenden das Fenster schließen.")
-	fmt.Println("Internet: " + w.wege.beschreibung())
-	fmt.Println("\nNur falls nötig, hier eintippen:  proxy ADRESSE:PORT   oder   proxy aus")
-	go eingaben(w.wege, os.Stdin)
-	s := &http.Server{Handler: w, ReadHeaderTimeout: 10 * time.Second}
-	if err := s.Serve(l); err != nil && !errors.Is(err, http.ErrServerClosed) {
+	fmt.Printf("Blattwerk-Brücke %s läuft.\n\nLass dieses Fenster offen. Zum Beenden schließe es.\nAlles Weitere steht auf der Website: %s\n", version, einstellungen)
+	if !*still {
+		// Wartet auf der Website schon jemand auf die Brücke, geht es dort weiter. Sonst öffnet sich die Einstellungsseite.
+		time.AfterFunc(5*time.Second, func() {
+			if !w.besucht.Load() {
+				oeffne(einstellungen)
+			}
+		})
+	}
+	if err := (&http.Server{Handler: w, ReadHeaderTimeout: 10 * time.Second}).Serve(l); err != nil {
 		ende(err.Error())
+	}
+}
+
+func oeffne(adresse string) {
+	switch runtime.GOOS {
+	case "windows":
+		exec.Command("rundll32", "url.dll,FileProtocolHandler", adresse).Start()
+	case "darwin":
+		exec.Command("open", adresse).Start()
+	default:
+		exec.Command("xdg-open", adresse).Start()
 	}
 }
 
@@ -50,38 +64,4 @@ func ende(t string) {
 	fmt.Println("\n" + t + "\n\nWeiter mit Enter.")
 	bufio.NewReader(os.Stdin).ReadString('\n')
 	os.Exit(1)
-}
-
-// eingaben liest das Fenster: Proxy von Hand und die Anmeldung, wenn der Proxy sie verlangt.
-func eingaben(g *wege, ein io.Reader) {
-	b := bufio.NewReader(ein)
-	for {
-		z, err := b.ReadString('\n')
-		if err != nil {
-			return
-		}
-		z = strings.TrimSpace(z)
-		if host := g.wartetAufAnmeldung(); host != "" && z != "" && !strings.HasPrefix(z, "proxy ") {
-			fmt.Print("Passwort (wird nicht angezeigt): ")
-			var p string
-			if f, ok := ein.(*os.File); ok && term.IsTerminal(int(f.Fd())) {
-				x, _ := term.ReadPassword(int(f.Fd()))
-				p = string(x)
-			} else {
-				p, _ = b.ReadString('\n')
-			}
-			g.anmelden(host, z, strings.TrimRight(p, "\r\n"))
-			fmt.Println("\nDanke. Versuche es auf der Website noch einmal. Die Anmeldung gilt, bis du das Fenster schließt.")
-			continue
-		}
-		if a, ok := strings.CutPrefix(z, "proxy "); ok {
-			if err := g.vonHand(strings.TrimSpace(a)); err != nil {
-				fmt.Println(err)
-			} else {
-				fmt.Println("Internet: " + g.beschreibung())
-			}
-		} else if z != "" {
-			fmt.Println("Das kenne ich nicht. Möglich sind:  proxy ADRESSE:PORT   oder   proxy aus")
-		}
-	}
 }
