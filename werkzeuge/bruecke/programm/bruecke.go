@@ -17,7 +17,7 @@ import (
 
 const (
 	grenze  = 40_000_000
-	version = "1.0"
+	version = "1.1"
 )
 
 type nein struct {
@@ -32,6 +32,7 @@ type bruecke struct {
 	lauf    context.Context // endet mit der Brücke
 	beende  context.CancelFunc
 	wege    *wege
+	netz    *netz
 	besucht atomic.Bool                                 // hat die Website schon angefragt?
 	hole    func(*http.Request) (*http.Response, error) // für Tests austauschbar
 }
@@ -39,7 +40,7 @@ type bruecke struct {
 func neueBruecke(seiten []string) *bruecke {
 	g := neueWege()
 	lauf, beende := context.WithCancel(context.Background())
-	return &bruecke{lauf: lauf, beende: beende, seiten: seiten, wege: g, hole: g.hole}
+	return &bruecke{lauf: lauf, beende: beende, netz: neuesNetz(lauf), seiten: seiten, wege: g, hole: g.hole}
 }
 
 func (w *bruecke) ServeHTTP(r http.ResponseWriter, q *http.Request) {
@@ -86,6 +87,18 @@ func (w *bruecke) ServeHTTP(r http.ResponseWriter, q *http.Request) {
 		}
 		sag(200, "Die Brücke ist beendet")
 		w.beende()
+		return
+	}
+	if q.URL.Path == "/netz" || strings.HasPrefix(q.URL.Path, "/netz/") {
+		a, err := w.netz.bediene(q)
+		if err != nil {
+			n := nein{500, "Das hat nicht geklappt: " + err.Error()}
+			errors.As(err, &n)
+			sag(n.code, n.text)
+			return
+		}
+		h.Set("Content-Type", "application/json")
+		json.NewEncoder(r).Encode(a)
 		return
 	}
 	a, art, err := w.weiter(q)

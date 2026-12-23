@@ -16,3 +16,5 @@ func systemProxy(u *url.URL) (*url.URL, error) {
 	}
 	return ausGnome(lauf("gsettings", "list-recursively", "org.gnome.system.proxy"), u.Hostname(), holePac), nil
 }
+
+func versteckt(*exec.Cmd) {}

@@ -42,7 +42,7 @@ func (g *wege) zustand() zustand {
 	g.suchMu.Unlock()
 	g.mu.Lock()
 	defer g.mu.Unlock()
-	z := zustand{Name: "blattwerk-bruecke", Version: version, Dienste: slices.Sorted(maps.Keys(dienste)), Art: g.art, Anmeldung: g.wartet, Falsch: g.falsch}
+	z := zustand{Name: "blattwerk-bruecke", Version: version, Dienste: append(slices.Sorted(maps.Keys(dienste)), "netz"), Art: g.art, Anmeldung: g.wartet, Falsch: g.falsch}
 	if g.hand != nil {
 		z.Adresse = strings.TrimPrefix(g.hand.String(), "http://")
 	}

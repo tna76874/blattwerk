@@ -1,7 +1,8 @@
 // Blattwerk-Brücke: kleines Programm für den eigenen Rechner. Es verbindet Blattwerk mit dem Internet, wo der Browser
 // allein nicht hinkommt, auch durch einen Schul-Proxy. Was durchgelassen wird, legt je Aufgabe ein Dienst fest (dienste.go).
 // Man startet es nur, ein Fenster zeigt, dass es läuft (fenster.go); alle Einstellungen stehen auf der Website unter #/bruecke (einstellungen.go).
-// Es ist nur von diesem Rechner aus erreichbar und antwortet nur der eigenen Website.
+// Es ist nur von diesem Rechner aus erreichbar und antwortet nur der eigenen Website. Einzige Ausnahme: Wer im Klassennetz
+// einen Raum öffnet (raum.go), ist so lange für andere Brücken im lokalen Netz erreichbar.
 package main
 
 import (
@@ -14,11 +15,10 @@ import (
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strconv"
 	"strings"
 	"time"
 )
-
-const port = "8765"
 
 // webseiten dürfen die Brücke benutzen: Blattwerk selbst und sein Entwicklungsserver (./dmake dev) auf diesem Rechner.
 const webseiten = "https://s.hilberg.eu,http://localhost:5173,http://127.0.0.1:5173"
@@ -26,7 +26,9 @@ const webseiten = "https://s.hilberg.eu,http://localhost:5173,http://127.0.0.1:5
 func main() {
 	seite := flag.String("webseite", webseiten, "Website, die die Brücke benutzen darf (mehrere mit Komma)")
 	still := flag.Bool("still", false, "die Website nicht von selbst öffnen")
+	anschluss := flag.Int("port", 8765, "Port auf diesem Rechner (die Website erwartet 8765)")
 	flag.Parse()
+	port := strconv.Itoa(*anschluss)
 	w := neueBruecke(strings.Split(*seite, ","))
 	if d, err := os.UserConfigDir(); err == nil {
 		w.wege.datei = filepath.Join(d, "blattwerk-bruecke", "einstellungen.json")
@@ -70,7 +72,7 @@ func main() {
 	srv := &http.Server{Handler: w, ReadHeaderTimeout: 10 * time.Second}
 	go func() {
 		<-w.lauf.Done()
-		time.Sleep(300 * time.Millisecond) // die Antwort an die Website noch ausliefern, das Dialogfenster schließen
+		time.Sleep(400 * time.Millisecond) // die Antwort an die Website noch ausliefern, das Dialogfenster schließen
 		srv.Close()
 	}()
 	if err := srv.Serve(l); err != nil && !errors.Is(err, http.ErrServerClosed) {

@@ -122,7 +122,7 @@ func TestBruecke(t *testing.T) {
 	}
 	if r := frag(w, "GET", "/", seite); r.Code != 200 || r.Header().Get("Access-Control-Allow-Origin") != seite {
 		t.Error("nicht bereit", r.Code)
-	} else if !strings.Contains(r.Body.String(), `"dienste":["git"]`) {
+	} else if !strings.Contains(r.Body.String(), `"dienste":["git","netz"]`) {
 		t.Error(r.Body)
 	}
 	if r := frag(w, "GET", "/web/github.com/a"+refs, seite); r.Code != 404 {

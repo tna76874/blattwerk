@@ -1,12 +1,12 @@
 /// <reference lib="webworker" />
-import turtlePy from './turtle_modul.py?raw'; import { type Aenderung, type Inhalt, type Stand, unterschied, wende, WURZEL } from './ablage';
+import turtlePy from './turtle_modul.py?raw'; import netzPy from './klassennetz_modul.py?raw'; import { type Aenderung, type Inhalt, type Stand, unterschied, wende, WURZEL } from './ablage';
 type Py = { runPythonAsync(c: string, o?: object): Promise<unknown>; loadPackagesFromImports(c: string): Promise<unknown>; FS: { writeFile(p: string, t: string | Uint8Array): void; readFile(p: string): Uint8Array; mkdirTree(p: string): void; readdir(p: string): string[]; stat(p: string): { mode: number }; isDir(m: number): boolean; unlink(p: string): void; rmdir(p: string): void }; globals: { get(n: string): any; set(n: string, w: unknown): void }; setStdout(o: object): void; setStderr(o: object): void; version: string; toPy(w: unknown): unknown };
 let py: Promise<Py> | null = null;
 const sende = (m: object) => self.postMessage(m);
 async function start(basis: string): Promise<Py> {
   const { loadPyodide } = await import(/* @vite-ignore */ basis + 'pyodide.mjs'), v = (await (await fetch(basis + 'pyodide-lock.json')).json()).info.version;
   const p: Py = await loadPyodide({ indexURL: basis, packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${v}/full/` });
-  p.FS.mkdirTree('/home/pyodide/infomodules'); p.FS.writeFile('/home/pyodide/turtle.py', turtlePy); p.FS.writeFile('/home/pyodide/infomodules/__init__.py', ''); p.FS.writeFile('/home/pyodide/infomodules/turtleinit.py', 'from turtle import *\nfrom turtle import newturtle\n');
+  p.FS.mkdirTree('/home/pyodide/infomodules'); p.FS.writeFile('/home/pyodide/turtle.py', turtlePy); p.FS.writeFile('/home/pyodide/klassennetz.py', netzPy); p.FS.writeFile('/home/pyodide/infomodules/__init__.py', ''); p.FS.writeFile('/home/pyodide/infomodules/turtleinit.py', 'from turtle import *\nfrom turtle import newturtle\n');
   p.FS.mkdirTree(WURZEL);
   p.globals.set('_frage', (t: string) => new Promise<string>(r => { warte = r; sende({ t: 'frage', text: t }); }));
   await p.runPythonAsync(`
