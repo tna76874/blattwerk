@@ -17,14 +17,13 @@ export async function weg(dienst = 'git'): Promise<{ http: HttpClient; basis: st
 }
 /** Hat gerade etwas nicht geklappt, was man auf der Einstellungsseite lösen kann? */
 export const brauchtHilfe = async () => { const f = netzweg.fehlt; netzweg.fehlt = false; if (treff.internet) return false; const z = await zustand(); return f || !!z?.anmeldung || !!z?.gesperrt; };
-export type System = 'windows' | 'mac' | 'linux' | 'linux-arm' | ''; type Rechner = Exclude<System, ''>;
-/** Welches Programm passt? '' heißt: auf diesem Gerät gibt es keines (Tablet, Handy, Chromebook). */
-export function system(ua: string, finger = 0): System { if (/Android|iPhone|iPad|CrOS/.test(ua) || /Mac/.test(ua) && finger > 1) return ''; return /Windows/.test(ua) ? 'windows' : /Mac/.test(ua) ? 'mac' : /Linux/.test(ua) ? /aarch64|arm/i.test(ua) ? 'linux-arm' : 'linux' : ''; }
-const DATEI: Record<Rechner, [string, string]> = { windows: ['blattwerk-treffpunkt.exe', 'Windows'], mac: ['blattwerk-treffpunkt-mac.zip', 'Mac'], linux: ['blattwerk-treffpunkt-linux.zip', 'Linux'], 'linux-arm': ['blattwerk-treffpunkt-linux-arm.zip', 'Raspberry Pi'] };
+export type System = 'windows' | 'linux' | 'linux-arm' | ''; type Rechner = Exclude<System, ''>;
+/** Welches Programm passt? '' heißt: auf diesem Gerät gibt es keines (Mac, Tablet, Handy, Chromebook). */
+export function system(ua: string): System { if (/Android|iPhone|iPad|CrOS|Mac/.test(ua)) return ''; return /Windows/.test(ua) ? 'windows' : /Linux/.test(ua) ? /aarch64|arm/i.test(ua) ? 'linux-arm' : 'linux' : ''; }
+const DATEI: Record<Rechner, [string, string]> = { windows: ['blattwerk-treffpunkt.exe', 'Windows'], linux: ['blattwerk-treffpunkt-linux.zip', 'Linux'], 'linux-arm': ['blattwerk-treffpunkt-linux-arm.zip', 'Raspberry Pi'] };
 const LINUX = ['ZIP entpacken, dann Doppelklick auf blattwerk-treffpunkt.', 'Passiert nichts: Rechtsklick auf die Datei, dann „Als Programm ausführen“.'];
 const START: Record<Rechner, string[]> = {
   windows: ['Doppelklick auf blattwerk-treffpunkt.exe.', 'Warnt Windows: „Weitere Informationen“, dann „Trotzdem ausführen“.'],
-  mac: ['ZIP öffnen, dann Doppelklick auf blattwerk-treffpunkt.', 'Warnt der Mac: Systemeinstellungen → Datenschutz & Sicherheit → „Dennoch öffnen“.'],
   linux: LINUX, 'linux-arm': LINUX,
 };
 const LADEN = 'https://github.com/tna76874/blattwerk-treffpunkt/releases/latest/download/';
@@ -32,10 +31,10 @@ const PROBE = 'github.com/octocat/Hello-World/info/refs?service=git-upload-pack'
 
 const laden = (s: Rechner, k = '') => h('a', { class: k, href: LADEN + DATEI[s][0] }, k ? `Für ${DATEI[s][1]} laden` : DATEI[s][1]);
 /** Das Programm laden und starten, passend zum System. */
-export const programmLaden = (sys: System = system(navigator.userAgent, navigator.maxTouchPoints)): HTMLElement => h('div', {}, ...(sys ? [h('p', {}, 'Dafür braucht dieser Computer ein kleines Programm. Du startest es nur, installiert wird nichts.'), h('ol', {}, h('li', {}, laden(sys, 'knopf haupt')), ...START[sys].map(t => h('li', {}, t)), h('li', {}, 'Es erscheint ein Fenster „Blattwerk-Treffpunkt“. Lass es offen, hier geht es von selbst weiter. Fragt der Browser nach Zugriff auf Geräte oder Apps im lokalen Netz: erlauben.')), h('p', { class: 'leise' }, 'Anderes System? ', ...(Object.keys(DATEI) as Rechner[]).filter(s => s !== sys).flatMap((s, i) => [i ? ', ' : '', laden(s)]))] : [h('p', {}, 'Das Programm gibt es nur für Computer mit Windows, Mac oder Linux.')]));
+export const programmLaden = (sys: System = system(navigator.userAgent)): HTMLElement => h('div', {}, ...(sys ? [h('p', {}, 'Dafür braucht dieser Computer ein kleines Programm. Du startest es nur, installiert wird nichts.'), h('ol', {}, h('li', {}, laden(sys, 'knopf haupt')), ...START[sys].map(t => h('li', {}, t)), h('li', {}, 'Es erscheint ein Fenster „Blattwerk-Treffpunkt“. Lass es offen, hier geht es von selbst weiter. Fragt der Browser nach Zugriff auf Geräte oder Apps im lokalen Netz: erlauben.')), h('p', { class: 'leise' }, 'Anderes System? ', ...(Object.keys(DATEI) as Rechner[]).filter(s => s !== sys).flatMap((s, i) => [i ? ', ' : '', laden(s)]))] : [h('p', {}, 'Das Programm gibt es nur für Computer mit Windows oder Linux. Mitmachen und einen Treffpunkt auf einem Server leiten geht auch hier.')]));
 
 /** Laden, Zustand, Weg ins Internet, Anmeldung und Probe. weiter() läuft einmal, sobald alles bereit ist (für das Terminal). */
-export function brueckeFeld(weiter?: () => void, sys: System = system(navigator.userAgent, navigator.maxTouchPoints)): HTMLElement {
+export function brueckeFeld(weiter?: () => void, sys: System = system(navigator.userAgent)): HTMLElement {
   const licht = h('p', { class: 'wstand', role: 'status' }, '○ Suche das Programm …'), inhalt = h('div'), el = h('section', { class: 'bruecke', 'aria-label': 'Weg ins Internet' }, h('div', { class: 'leiste' }, h('b', {}, 'Weg ins Internet'), h('span', { class: 'luft' }), licht), inhalt) as HTMLElement;
   if (weiter) el.firstElementChild!.append(h('button', { type: 'button', class: 'klein', 'aria-label': 'Schließen', onclick: () => el.remove() }, '✕'));
   let bild = '', war = false; const zeige = (t: string, da = false) => { licht.textContent = t; licht.classList.toggle('da', da); };

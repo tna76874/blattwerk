@@ -5,7 +5,7 @@ describe('Weg ins Internet', () => {
   it('formt Adressen um', () => { expect(httpsAdresse('git@codeberg.org:a/b.git')).toBe('https://codeberg.org/a/b.git'); expect(httpsAdresse('ssh://git@gitlab.com/a/b')).toBe('https://gitlab.com/a/b'); });
 });
 /** Ein echter Git-Server im Kleinen: Statt des Programms antwortet git upload-pack auf der Platte. */
-describe('Welches Programm', () => it('erkennt das System', () => { const w = (ua: string, f = 0) => system(ua, f); expect(w('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('windows'); expect(w('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)')).toBe('mac'); expect(w('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)', 5)).toBe(''); expect(w('Mozilla/5.0 (X11; Linux x86_64)')).toBe('linux'); expect(w('Mozilla/5.0 (X11; Linux aarch64)')).toBe('linux-arm'); expect(w('Mozilla/5.0 (Linux; Android 15)')).toBe(''); expect(w('Mozilla/5.0 (X11; CrOS x86_64)')).toBe(''); }));
+describe('Welches Programm', () => it('erkennt das System', () => { const w = (ua: string) => system(ua); expect(w('Mozilla/5.0 (Windows NT 10.0; Win64; x64)')).toBe('windows'); expect(w('Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7)')).toBe(''); expect(w('Mozilla/5.0 (X11; Linux x86_64)')).toBe('linux'); expect(w('Mozilla/5.0 (X11; Linux aarch64)')).toBe('linux-arm'); expect(w('Mozilla/5.0 (Linux; Android 15)')).toBe(''); expect(w('Mozilla/5.0 (X11; CrOS x86_64)')).toBe(''); }));
 describe('git über das Programm', () => {
   let ort = ''; const g = (...a: string[]) => execFileSync('git', ['-c', 'user.name=T', '-c', 'user.email=t@t', '-c', 'commit.gpgsign=false', ...a], { cwd: ort, stdio: 'pipe' }), alt = { ...netzweg };
   beforeAll(() => {
