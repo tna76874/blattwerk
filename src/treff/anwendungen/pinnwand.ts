@@ -1,0 +1,7 @@
+/** Pinnwand: Zettel für alle. Zugleich das kürzeste Beispiel für eine Anwendung auf der gemeinsamen Datenbank. */
+import { h } from '../../dom'; import { knopf, melder, type Teil } from '../../netz/seite'; import { b64url, wuerfle } from '../krypto'; import { treff } from '../treff';
+export function pinnwand(): Teil {
+  const db = treff.db<{ text: string }>('pinnwand'), m = melder(), wand = h('div', { class: 'pinnwand' }), t = h('textarea', { rows: 2, maxlength: 1000, required: true, 'aria-label': 'Neuer Zettel', placeholder: 'Was soll an die Wand?' });
+  const male = () => { const l = db.alle().reverse(); wand.replaceChildren(...(l.length ? l.map(e => h('article', {}, h('p', {}, e.w.text), h('small', {}, `${e.von}, ${new Date(e.zeit).toLocaleString('de-DE', { day: 'numeric', month: 'numeric', hour: '2-digit', minute: '2-digit' })}`), e.von === treff.name || treff.leitung ? knopf('Abnehmen', () => m.tu(() => db.loesche(e.k)), 'klein') : null)) : [h('p', { class: 'leise' }, 'Noch hängt hier nichts.')])); };
+  const el = h('div', {}, h('form', { class: 'pinneu', onsubmit: (e: Event) => { e.preventDefault(); void m.tu(async () => { if (!t.value.trim()) return; await db.setze(db.eigen(b64url(wuerfle(6))), { text: t.value.trim() }); t.value = ''; }); } }, t, h('button', { class: 'haupt' }, 'Anheften')), m.el, wand); let war = false; const ab = db.hoere(() => { if (el.isConnected) war = true; else if (war) { ab(); return; } male(); }); male(); return { el, neu: () => 0 };
+}

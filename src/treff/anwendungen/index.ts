@@ -1,0 +1,18 @@
+/** Alles, was man in einer Gruppe tun kann. Eine neue Anwendung ist eine Datei in diesem Ordner und eine Zeile in dieser Liste: Dann hat sie einen Reiter in
+ *  jeder Gruppe und einen Schalter unter „Regeln“. Ihre Daten legt sie mit treff.db(id) in die gemeinsame Datenbank (../gruppe/datenbank.ts). */
+import { chat, geraete, post, reise, spiel, type Teil, web } from '../../netz/seite'; import type { Eintrag } from '../../main'; import { runden } from '../runde'; import { pinnwand } from './pinnwand';
+export interface Anwendung { /** Zugleich der Name des Fachs in der Datenbank und des Schalters. */ id: string; titel: string; /** Erklärung am Schalter. */ text?: string; /** Ohne Schalter, immer da. */ immer?: true; baue(liste: Eintrag[]): Teil & { auf?: (id: string) => void } }
+export const ANWENDUNGEN: Anwendung[] = [
+  { id: 'runden', titel: 'Zusammen üben', immer: true, baue: l => { const r = runden(l); return { el: r.el, neu: r.neu, zahl: r.zahl, auf: r.auf }; } },
+  { id: 'chat', titel: 'Chat', baue: chat },
+  { id: 'mail', titel: 'E-Mail', baue: post },
+  { id: 'pinnwand', titel: 'Pinnwand', text: 'Zettel für die ganze Gruppe', baue: pinnwand },
+  { id: 'spiel', titel: 'Spiel', text: 'Vier gewinnt', baue: spiel },
+  { id: 'web', titel: 'Webseiten', text: 'Jedes Gerät kann Webserver sein.', baue: web },
+  { id: 'reise', titel: 'Was reist durchs Netz?', immer: true, baue: () => reise() },
+  { id: 'geraete', titel: 'Geräte', immer: true, baue: geraete },
+];
+/** Schalter, zu denen kein eigener Reiter gehört. */
+export const WEITERE: [string, string, string][] = [['duell', 'Duelle', 'Schülerinnen und Schüler fordern sich gegenseitig heraus.'], ['text', 'Python und Terminal', 'Texte zwischen eigenen Programmen schicken'], ['internet', 'Weg ins Internet', 'git-Projekte laden über deinen Computer. Dafür müssen das Treffpunkt-Programm und diese Seite bei dir offen sein.']];
+/** Was nicht ausdrücklich ausgeschaltet ist, geht. Nur den Weg ins Internet muss man einschalten. */
+export const erlaubt = (dienste: Record<string, boolean>, id: string) => id === 'internet' ? !!dienste[id] : dienste[id] !== false;

@@ -1,32 +1,33 @@
-/** Verwaltung eines Treffpunkts: dieselben Aufträge an das Programm auf diesem Rechner (localhost) und an einen Server (mit OIDC angemeldet). */
-import { netzweg } from '../notizbuch/bruecke'; import { serverAdresse, type Ziel } from './leitung'; import { sha, b64url, wuerfle } from './krypto'; import type { Runde } from './treff'; import type { Nachricht } from '../netz/netz';
-export interface Nutzer { name: string; echt: string; geprueft: number; wie: string; da: boolean; seit: number; wo: string; woher: string; abfrage: string; zuletzt: number; bytes: number; aus: boolean; leitung?: boolean }
-export interface Zettel { code: string; name: string; konto?: string; zeit?: number }
-export interface Regeln { nurGeprueft: boolean; neue: boolean; dienste: Record<string, boolean> }
-export interface Sicht { id: string; name: string; offen: boolean; pin: string; pinAb: number; link: string; linkAb: number; regeln: Regeln; topologie: string; stand: number; pause: boolean; nutzer: Nutzer[]; zettel: Zettel[]; runden: Runde[]; zeit: number; kannInternet: boolean }
-export interface Verwalter { art: 'host' | 'server'; name: string; ziel: () => Ziel; tu(was: string, d?: object): Promise<Sicht>; dabei(d: { raum: string; pub?: string; buendel?: string }): Promise<{ buendel?: string; schein?: string }>; raeume(): Promise<Sicht[]>; warte(raum: string, ab: number, halt: AbortSignal): Promise<Sicht>; pakete(raum: string, ab: number): Promise<Nachricht[]> }
+/** Zugang zu einem Server für die Lehrkraft: Gruppen öffnen, auflisten, löschen. Mehr gibt es dort nicht zu verwalten. Ob der Server auf diesem Computer
+ *  läuft (Zugang hat, wer davor sitzt) oder im Internet (Anmeldung mit OIDC), ist danach gleich. */
+import { netzweg } from '../notizbuch/bruecke'; import { schreibeServer, webAdresse } from './adresse'; import { b64, b64url, sha, wuerfle } from './krypto'; import type { Wurzel } from './gruppe/schluessel';
+export const PROTOKOLL = 2;
+export interface Zugang { /** Siehe adresse.ts. */ server: string; wer: string; ruf<T>(was: 'auf' | 'weg' | 'liste', d?: object): Promise<T> }
 export class Abgemeldet extends Error {}
-function verwalter(basis: string, token: () => string, art: Verwalter['art'], name: string, ziel: () => Ziel): Verwalter {
-  const ruf = async <T>(pfad: string, body?: object, signal?: AbortSignal): Promise<T> => { let a: Response; const kopf: Record<string, string> = body ? { 'Content-Type': 'application/json' } : {}, t = token(); if (t) kopf.Authorization = 'Bearer ' + t; try { a = await fetch(basis + pfad, { method: body ? 'POST' : 'GET', headers: kopf, body: body && JSON.stringify(body), signal }); } catch (e) { if (signal?.aborted) throw e; throw new Error(art === 'host' ? 'Das Treffpunkt-Programm antwortet nicht. Ist sein Fenster noch offen?' : 'Der Server antwortet nicht.'); } if (a.status === 401 || a.status === 409) throw new Abgemeldet(await a.text()); if (!a.ok) throw new Error(await a.text()); return await a.json() as T; };
-  return { art, name, ziel, tu: (w, d = {}) => ruf('/v/' + w, d), dabei: d => ruf('/v/dabei', d), raeume: () => ruf('/v/raeume', {}), warte: (r, ab, halt) => ruf(`/warte?raum=${r}&ab=${ab}`, undefined, halt), pakete: (r, ab) => ruf(`/pakete?raum=${r}&ab=${ab}`) };
-}
-// ---- Programm auf diesem Rechner
-export interface HostStand { name: string; version: string; protokoll: number; treff: boolean; datenbank: boolean; finger: string; adressen: { name: string; adresse: string }[]; port: string; datei: string }
-export const hostStand = async (): Promise<HostStand | null> => { try { const a = await fetch(netzweg.bruecke + '/'); const z = await a.json() as HostStand; return a.ok ? z : null; } catch { return null; } };
-export async function hostTu(was: 'oeffne' | 'schliesse' | 'loesche', d: object = {}): Promise<HostStand> { const a = await fetch(`${netzweg.bruecke}/${was}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(d) }); if (!a.ok) throw new Error(await a.text()); return await a.json() as HostStand; }
-export const hostVerwalter = (h: HostStand) => verwalter(netzweg.bruecke, () => '', 'host', 'dieser Computer', () => ({ art: 'host', adressen: h.adressen.slice(0, 6).map(a => `${a.adresse}:${h.port}`), finger: h.finger }));
-// ---- Server
+const zugang = (basis: string, server: string, wer: string, token = ''): Zugang => ({ server, wer, async ruf<T>(was: string, d: object = {}) {
+  let a: Response; try { a = await fetch(`${basis}/gruppen/${was}`, { method: 'POST', headers: { 'Content-Type': 'application/json', ...(token ? { Authorization: 'Bearer ' + token } : {}) }, body: JSON.stringify(d) }); } catch { throw new Error('Der Server antwortet nicht.'); }
+  if (a.status === 401) throw new Abgemeldet('Deine Anmeldung ist abgelaufen. Melde dich noch einmal an.'); if (!a.ok) throw new Error(await a.text()); return await a.json() as T;
+} });
+/** Öffnet eine Gruppe an diesem Server. Schon offen ist auch gut. */
+export async function oeffneAm(z: Zugang, w: Wurzel): Promise<void> { const { serverName } = await import('./adresse'); if (await z.ruf<string>('auf', { pub: b64(w.pub), zeichen: w.server('auf', serverName(z.server)) }) !== w.gruppe) throw new Error('Der Server hat unerwartet geantwortet.'); }
+
+// ---- auf diesem Computer
+export interface HostStand { name: string; version: string; protokoll: number; server: string; adressen: { name: string; adresse: string }[]; port: string }
+export const hostStand = async (): Promise<HostStand | null> => { try { const a = await fetch(netzweg.bruecke + '/'); return a.ok ? await a.json() as HostStand : null; } catch { return null; } };
+export async function hostTu(was: 'starte' | 'schliesse'): Promise<HostStand> { const a = await fetch(`${netzweg.bruecke}/${was}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); if (!a.ok) throw new Error(await a.text()); return await a.json() as HostStand; }
+export const hostZugang = (h: HostStand): Zugang | null => h.server && h.adressen.length ? zugang(netzweg.bruecke, schreibeServer(h.adressen.map(a => `${a.adresse}:${h.port}`), h.server), 'dieser Computer') : null;
+// ---- im Internet
 interface Anmeldung { server: string; token: string; wer: string; bis: number }
 const MERK = 'treffserver', LAUF = 'treffserver:lauf';
-export const angemeldet = (): Anmeldung | null => { try { const a = JSON.parse(sessionStorage.getItem(MERK) ?? '') as Anmeldung; return a.bis > Date.now() ? a : null; } catch { return null; } };
-export const serverVerwalter = (a: Anmeldung) => verwalter(serverAdresse(a.server), () => a.token, 'server', a.server, () => ({ art: 'server', adressen: [a.server], finger: '' }));
-/** Zur Anmeldung beim Server: Nur diese Seite kennt das Geheimnis, mit dem sich der Schein nachher einlösen lässt. */
+const anmeldung = (): Anmeldung | null => { try { const a = JSON.parse(sessionStorage.getItem(MERK) ?? '') as Anmeldung; return a.bis > Date.now() ? a : null; } catch { return null; } };
+export const netzZugang = (): Zugang | null => { const a = anmeldung(); return a && zugang(webAdresse(a.server), a.server, a.wer, a.token); };
+/** Nur diese Seite kennt das Geheimnis, mit dem sich der Schein nach der Anmeldung einlösen lässt. */
 export async function geheZurAnmeldung(server: string) {
-  let a: Response; try { a = await fetch(serverAdresse(server) + '/'); } catch { throw new Error('Dieser Server antwortet nicht, oder er lässt diese Webseite nicht zu.'); } const z = a.ok ? await a.json() as { name: string; server?: boolean } : null; if (z?.name !== 'blattwerk-treffpunkt' || !z.server) throw new Error('Unter dieser Adresse läuft kein Treffpunkt.');
-  const geheim = b64url(wuerfle(32)); sessionStorage.setItem(LAUF, JSON.stringify({ server, geheim })); location.href = `${serverAdresse(server)}/anmelden?zurueck=${encodeURIComponent(location.href.split('#')[0].split('?')[0])}&pruef=${await sha(geheim)}`;
+  let a: Response; try { a = await fetch(webAdresse(server) + '/'); } catch { throw new Error('Dieser Server antwortet nicht, oder er lässt diese Webseite nicht zu.'); } const z = a.ok ? await a.json() as { name: string; server?: string; protokoll?: number } : null; if (z?.name !== 'blattwerk-treffpunkt') throw new Error('Unter dieser Adresse läuft kein Blattwerk-Server.'); if (z.protokoll !== PROTOKOLL) throw new Error('Server und Website passen nicht zusammen. Bring den Server auf den neuesten Stand.'); if (z.server !== server) throw new Error(`Dieser Server heißt ${z.server}. Gib genau diese Adresse ein.`);
+  const geheim = b64url(wuerfle(32)); sessionStorage.setItem(LAUF, JSON.stringify({ server, geheim })); location.href = `${webAdresse(server)}/anmelden?zurueck=${encodeURIComponent(location.href.split('#')[0].split('?')[0])}&pruef=${await sha(geheim)}`;
 }
 export async function loeseEin(schein: string): Promise<void> {
   let l: { server: string; geheim: string }; try { l = JSON.parse(sessionStorage.getItem(LAUF) ?? '') as typeof l; } catch { throw new Error('Diese Anmeldung gehört nicht zu diesem Tab. Melde dich noch einmal an.'); } sessionStorage.removeItem(LAUF);
-  const a = await fetch(serverAdresse(l.server) + '/schein', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ schein, geheim: l.geheim }) }); if (!a.ok) throw new Error(await a.text()); sessionStorage.setItem(MERK, JSON.stringify({ server: l.server, ...await a.json() as object }));
+  const a = await fetch(webAdresse(l.server) + '/schein', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ schein, geheim: l.geheim }) }); if (!a.ok) throw new Error(await a.text()); sessionStorage.setItem(MERK, JSON.stringify({ server: l.server, ...await a.json() as object }));
 }
-export async function meldeAb() { const a = angemeldet(); sessionStorage.removeItem(MERK); if (a) await fetch(serverAdresse(a.server) + '/abmelden', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.token }, body: '{}' }).catch(() => 0); }
+export async function meldeAb() { const a = anmeldung(); sessionStorage.removeItem(MERK); if (a) await fetch(webAdresse(a.server) + '/abmelden', { method: 'POST', headers: { 'Content-Type': 'application/json', Authorization: 'Bearer ' + a.token }, body: '{}' }).catch(() => 0); }

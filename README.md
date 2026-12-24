@@ -4,17 +4,17 @@
 
 **https://s.hilberg.eu**
 
-Digitale Begleitung für den Unterricht in Mathe, Informatik und Physik. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
+Digitale Begleitung für den Unterricht in Mathe, Informatik, Physik, Biologie und Chemie. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
 
 - **Katalog:** alle Übungen und Labore durchsuchen, sammeln und als Link teilen. Jede hat eine eigene Nummer, zum Beispiel `M7-3.2-2`.
-- **Labore:** 25 für Mathe, 18 für Physik und 26 für Informatik. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
+- **Labore:** 25 für Mathe, 24 für Physik, 26 für Informatik, 12 für Biologie und 12 für Chemie. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
 - **Rechnen mit wechselnden Zahlen, Zeichnen im Koordinatensystem**, Auswahl, Lücken, Zuordnen und mehr.
 - **Programmieren** mit Blöcken, Python und Struktogramm nebeneinander, dazu ein Python-Notizbuch (`.ipynb`).
 - **Eigenes Material und Tests** im Browser schreiben, über Moodle verteilen, auswerten.
 
 - **Treffpunkt:** Eine Klasse verbindet sich zum gemeinsamen Üben, für Duelle, Chat und Netzwerk-Versuche, siehe [docs/TREFFPUNKT.md](docs/TREFFPUNKT.md).
 
-Alles läuft im Browser, ohne Anmeldung und ohne eigenen Server. Nur ein Treffpunkt braucht bei einer Person ein kleines Programm oder einen Server.
+Alles läuft im Browser, ohne Anmeldung und ohne eigenen Server. Nur ein Treffpunkt braucht einen Server: ein kleines Programm auf dem Rechner der Lehrkraft oder denselben Server im Internet.
 
 ## Lokal starten
 
@@ -82,7 +82,7 @@ Eine Website ohne Server kann andere Fenster oder veränderte Dateien nicht verh
 
 ## Datenschutz
 
-Eingaben bleiben im Browser. Wer sich in einem Treffpunkt anmeldet, speichert seinen Stand dort verschlüsselt. Nur das Notizbuch lädt Zusatzpakete wie `matplotlib` von jsDelivr, und zwar erst, wenn ein Programm sie importiert.
+Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt seinen Stand verschlüsselt in den Browsern der Gruppe auf. Nur das Notizbuch lädt Zusatzpakete wie `matplotlib` von jsDelivr, und zwar erst, wenn ein Programm sie importiert.
 
 ## Lizenz
 
@@ -91,7 +91,7 @@ Eingaben bleiben im Browser. Wer sich in einem Treffpunkt anmeldet, speichert se
 
 Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT) und die Schrift Atkinson Hyperlegible (OFL).
 
-- `git clone` von beliebigen Git-Servern und die Netzwerk-Befehle laufen über das Treffpunkt-Programm oder den Treffpunkt, siehe [docs/TREFFPUNKT.md](docs/TREFFPUNKT.md).
+- `git clone` von beliebigen Git-Servern und die Netzwerk-Befehle laufen über das Treffpunkt-Programm auf dem eigenen Rechner oder auf dem der Lehrkraft, siehe [docs/TREFFPUNKT.md](docs/TREFFPUNKT.md).
 - Notizbuch und Terminal teilen sich eine Dateiablage (`src/notizbuch/ablage.ts`), sie liegt nur im Browser. Das Terminal nutzt [just-bash](https://github.com/vercel-labs/just-bash) (Apache-2.0), ohne Netzzugriff außer über den Treffpunkt. Weitere Befehle (`bc`, `cal`, `shuf`, `factor`, `xxd`, `man` …) stehen in `src/notizbuch/befehle.ts`, der Editor `nano` in `src/notizbuch/nano.ts`.
 
 ## Mehr üben

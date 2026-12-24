@@ -4,6 +4,8 @@ export const FAECHER: Fach[] = [
   { id: 'mathe', kuerzel: 'M', name: 'Mathe', werkstatt: 'Mathe-Werkstatt', satz: 'Graphen bewegen, Zahlen üben, Figuren ziehen', symbol: '<path d="M7 41V7M7 41h34" /><path d="M11 34C18 34 19 12 27 12s8 14 14 14" class="dick"/><circle cx="27" cy="12" r="3.6" class="voll"/>' },
   { id: 'informatik', kuerzel: '', name: 'Informatik', werkstatt: 'Informatik-Werkstatt', satz: 'Programmieren, Codes knacken, sicher im Netz', symbol: '<rect x="7" y="8" width="26" height="9" rx="3" class="voll"/><rect x="14" y="20" width="27" height="9" rx="3"/><rect x="7" y="32" width="20" height="9" rx="3" class="voll"/>' },
   { id: 'physik', kuerzel: 'P', name: 'Physik', werkstatt: 'Physik-Werkstatt', satz: 'Versuche am Bildschirm wiederholen', symbol: '<path d="M12 8v17a12 12 0 0 0 24 0V8h-8v17a4 4 0 0 1-8 0V8z"/><path d="M12 15h8M28 15h8" class="dick"/>' },
+  { id: 'biologie', kuerzel: 'B', name: 'Biologie', werkstatt: 'Biologie-Werkstatt', satz: 'Lebewesen erkunden, Daten auswerten', symbol: '<path d="M8 40C8 20 20 8 40 8c0 20-12 32-32 32z"/><path d="M8 40 28 20M18 30v-9M18 30h9" class="dick"/>' },
+  { id: 'chemie', kuerzel: 'C', name: 'Chemie', werkstatt: 'Chemie-Werkstatt', satz: 'Stoffe, Teilchen und Reaktionen verstehen', symbol: '<path d="M19 7v13L8 38a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L29 20V7"/><path d="M16 7h16M14 31h20" class="dick"/><circle cx="24" cy="36" r="2.4" class="voll"/>' },
 ];
 export const fach = (id: string) => FAECHER.find(f => f.id === id);
 export interface Ort { fach: string; klasse: string; nr: string; teil?: number }

@@ -212,7 +212,7 @@ bewegung:
     - ['Stelle $a = 0$ ein. Wie sehen beide Diagramme aus?', 'Das $t$-$s$-Diagramm ist eine steigende Gerade, das $t$-$v$-Diagramm eine waagerechte.']
     - ['Wähle $v_0 = 12$ m/s und $a = -2$ m/s². Wann steht der Wagen?', 'Nach 6 s ist $v = 0$. Danach würde er rückwärts fahren.']
     - ['Verdopple die Startgeschwindigkeit beim Bremsen. Wie weit rollt der Wagen?', 'Viermal so weit. Der Bremsweg wächst quadratisch.']
-  aus: ['physik/11:1.1']
+  aus: ['physik/8:3.3', 'physik/11:1.1']
   aufgaben:
     - {s: 1, t: Diagramm und Bewegung, paare: [['waagerechte Linie im $t$-$s$-Diagramm', der Wagen steht], ['waagerechte Linie im $t$-$v$-Diagramm', gleich bleibende Geschwindigkeit], ['steigende Gerade im $t$-$v$-Diagramm', gleichmäßiges Anfahren], ['fallende Gerade im $t$-$v$-Diagramm bis 0', gleichmäßiges Bremsen]]}
     - {s: 2, t: Fläche im Diagramm, text: 'Ein Wagen fährt {t} s lang mit {v} m/s und bremst dann in {b} s gleichmäßig bis zum Stand. Berechne den gesamten Weg.', zahlen: {t: 2..10, v: 4..20/2, b: 2..8}, loesung: v*t+v*b/2, einheit: m, tipp: 'Rechteck und Dreieck unter dem Graphen', weg: '${v} \cdot {t} + \frac{{v} \cdot {b}}{2} = {=v*t+v*b/2}$'}
@@ -221,7 +221,7 @@ stromkreis:
   probiere:
     - ['Vergrößere in der Reihenschaltung $R_1$. Was passiert mit dem Strom?', 'Er wird im ganzen Kreis kleiner, denn der Gesamtwiderstand wächst.']
     - ['Vergleiche den Gesamtwiderstand parallel mit dem kleineren der beiden Widerstände.', 'Er ist immer kleiner. Der zweite Weg erleichtert den Strom.']
-  aus: ['physik/9:1.1']
+  aus: ['physik/9:2.3', 'physik/10:1.3']
   aufgaben:
     - {s: 1, t: Reihe oder parallel?, sorten: {Reihenschaltung: [überall gleiche Stromstärke, Spannungen teilen sich auf, 'eine Lampe kaputt, alle aus'], Parallelschaltung: [überall gleiche Spannung, Ströme teilen sich auf, Steckdosen in der Wohnung]}}
     - {s: 2, t: Drei in Reihe, text: 'Drei Widerstände mit {a} Ω, {b} Ω und {c} Ω liegen in Reihe an {U} V. Berechne die Stromstärke.', zahlen: {a: 10..50/10, b: 10..50/10, c: 10..50/10, I: [0.1, 0.2, 0.5]}, dazu: {U: (a+b+c)*I}, loesung: I, einheit: A, weg: '$R = {=a+b+c}\,\Omega$, $I = {U} : {=a+b+c} = {I}$ A'}
@@ -241,6 +241,7 @@ feder:
   probiere:
     - ['Verdopple die Masse. Was macht die Dehnung?', 'Sie verdoppelt sich. Kraft und Dehnung sind proportional.']
     - ['Vergleiche eine weiche Feder (D = 10 N/m) mit einer harten (D = 50 N/m).', 'Die harte Feder dehnt sich bei gleicher Kraft nur ein Fünftel so weit. Im Diagramm ist ihre Gerade steiler.']
+  aus: ['physik/8:4.2']
   aufgaben:
     - {s: 1, t: Kraft berechnen, text: 'Eine Feder mit $D = {D}\,\frac{\text{N}}{\text{m}}$ wird um {s} cm gedehnt. Berechne die Kraft.', zahlen: {D: 10..200/10, s: 2..20}, loesung: D*s/100, einheit: N, weg: '$F = {D} \cdot {=s/100} = {=D*s/100}$'}
     - {s: 1, t: Proportional, text: 'Bei {F} N dehnt sich eine Feder um {s} cm. Berechne die Dehnung bei {=F*k} N.', zahlen: {F: 1..5, s: 1..6, k: 2..5}, loesung: s*k, einheit: cm, weg: '{k}-fache Kraft, {k}-fache Dehnung: ${k} \cdot {s} = {=s*k}$'}
@@ -253,6 +254,7 @@ brechung:
     - ['Lass Licht von Luft in Glas und von Glas in Luft laufen. Wann geht es zum Lot hin?', 'Beim Übergang in den optisch dichteren Stoff (größeres $n$) zum Lot hin, sonst vom Lot weg.']
     - ['Stelle Glas nach Luft ein und vergrößere den Winkel. Was passiert ab etwa 42°?', 'Es tritt kein Licht mehr aus: Totalreflexion. So bleibt Licht in Glasfasern gefangen.']
     - ['Was passiert bei 0°?', 'Das Licht läuft gerade weiter, ohne Knick.']
+  aus: ['physik/8:2.2']
   aufgaben:
     - {s: 1, t: Zum Lot oder vom Lot?, sorten: {zum Lot hin: [Luft nach Wasser, Luft nach Glas, Wasser nach Glas], vom Lot weg: [Wasser nach Luft, Glas nach Wasser, Diamant nach Luft]}}
     - {s: 1, t: Reflexion, text: 'Ein Lichtstrahl trifft mit dem Einfallswinkel {a}° auf einen Spiegel. Gib den Winkel zwischen einfallendem und reflektiertem Strahl an.', zahlen: {a: 5..80}, loesung: 2*a, einheit: °, weg: 'Einfallswinkel gleich Reflexionswinkel: $2 \cdot {a}° = {=2*a}°$'}
@@ -277,7 +279,7 @@ zerfall:
     - ['Sage voraus, wie viele von 400 Kernen beim Würfel nach einem Schritt zerfallen. Probiere es mehrmals.', 'Im Mittel $400 : 6 \approx 67$, aber jedes Mal ein bisschen anders. Der einzelne Kern ist unberechenbar.']
     - ['Zähle bei der Münze, nach wie vielen Schritten nur noch etwa 100 da sind.', 'Nach 2 Schritten. Pro Schritt halbiert sich die Anzahl ungefähr.']
     - ['Wird die Zahl jemals genau null?', 'In der Rechnung nie, im Versuch schon: Irgendwann ist auch der letzte Kern zerfallen.']
-  aus: ['mathe/10:3.2']
+  aus: ['physik/10:4.3', 'mathe/10:3.2']
   aufgaben:
     - {s: 1, t: Halbwertszeiten zählen, text: 'Von {N} Kernen zerfällt in jeder Halbwertszeit die Hälfte. Berechne den Rest nach {n} Halbwertszeiten.', zahlen: {k: 1..9, n: 2..5}, dazu: {N: k*100*2^n}, loesung: 100*k, weg: '${N:x} : 2^{{n}} = {=100*k}$'}
     - {s: 2, t: Halbwertszeit finden, text: 'Nach {t} Tagen ist nur noch ein {q}-tel der Kerne da. Berechne die Halbwertszeit.', zahlen: {n: 2..5, T: 2..20}, dazu: {q: 2^n, t: n*T}, loesung: T, einheit: Tage, tipp: 'Wie oft wurde halbiert?', weg: '${q} = 2^{{n}}$, also ${t} : {n} = {T}$'}
@@ -590,7 +592,7 @@ induktion:
   probiere:
     - ['Lass das Feld langsamer ansteigen. Was macht die Spannung?', 'Sie wird kleiner, dauert aber länger.']
     - ['Wann ist die Spannung null, obwohl ein Feld da ist?', 'Solange das Feld gleich bleibt.']
-  aus: ['physik/J1:4.2']
+  aus: ['physik/10:2.1', 'physik/J1:4.2']
   aufgaben:
     - {s: 1, t: 'Spannung vergleichen', text: 'Die Spule bekommt {a}-mal so viele Windungen, der Anstieg dauert {b}-mal so lange. Mit welchem Faktor ändert sich die Spannung?', zahlen: {a: '2..12', b: [2, 4, 5, 8]}, wenn: 'a != b', loesung: 'a/b', weg: '$\frac{{a}}{{b}} = {=a/b}$'}
     - {s: 2, t: 'Windungen gesucht', text: 'Der Fluss steigt in {t} ms um {p} µVs. Die Spannung beträgt {=n*p/t/1000} V. Berechne die Windungszahl.', zahlen: {t: [1, 2, 4, 5], p: '10..100/10', n: '100..900/100'}, loesung: 'n', weg: '$n = \frac{U \cdot \Delta t}{\Delta\Phi} = {n}$'}
@@ -650,3 +652,278 @@ niveaus:
     - {s: 1, t: 'Energie des Photons', text: 'Ein Atom fällt von −{a} eV auf −{b} eV. Berechne die Energie des Photons in eV.', zahlen: {a: '0.5..3/0.5', b: '3.5..10/0.5'}, loesung: 'b-a', einheit: 'eV', weg: '${b} - {a} = {=b-a}$ eV'}
     - {s: 2, t: 'Wellenlänge', text: 'Ein Atom gibt {E} eV als Photon ab. Berechne die Wellenlänge in nm. Verwende $h \cdot c = 1243$ eV · nm und runde auf ganze nm.', zahlen: {E: '1.5..12/0.5'}, loesung: '1243/E', einheit: 'nm', toleranz: 0.6, weg: '$1243 : {E} \approx {=round(1243/E)}$ nm'}
     - {s: 3, t: 'Mögliche Linien', text: 'Ein Atom ist auf dem {n}. Niveau. Wie viele verschiedene Sprünge nach unten sind insgesamt möglich, wenn es auch in mehreren Schritten fallen darf?', zahlen: {n: '3..12'}, loesung: 'n*(n-1)/2', weg: 'Jedes Paar von Niveaus ergibt eine Linie: $\frac{{n} \cdot {=n-1}}{2} = {=n*(n-1)/2}$'}
+schwingung:
+  probiere:
+    - ['Verdopple nur die Amplitude. Was hörst du?', 'Der Ton wird lauter, die Tonhöhe bleibt gleich.']
+    - ['Verdopple nur die Frequenz. Was ändert sich im Bild?', 'Eine Schwingung dauert halb so lange, der Ton klingt eine Oktave höher.']
+  aus: ['physik/7:1.2']
+  aufgaben:
+    - {s: 1, t: Bild und Klang, paare: [[hohe Berge, laut], [flache Berge, leise], [Berge eng beieinander, hoher Ton], [Berge weit auseinander, tiefer Ton]]}
+    - {s: 2, t: Schwingungen zählen, text: 'Im Bild sind in 20 ms genau {n} Schwingungen zu sehen. Berechne die Frequenz.', zahlen: {n: 2..20}, loesung: 50*n, einheit: Hz, weg: '${n} : 0{,}02 = {=50*n}$'}
+    - {s: 3, t: Zwei Töne, text: 'Ein Ton hat {f} Hz, ein zweiter klingt {n} Oktaven höher. Berechne, wie lange eine Schwingung des zweiten dauert, in ms.', zahlen: {f: [50, 100, 125, 200, 250], n: 1..3}, loesung: 1000/(f*2^n), einheit: ms, weg: '$1000 : {=f*2^n} = {=1000/(f*2^n)}$'}
+schatten:
+  probiere:
+    - ['Schiebe den Gegenstand näher an die Lampe. Was macht der Schatten?', 'Er wird größer.']
+    - ['Nimm zwei Lampen. Wo entsteht Halbschatten?', 'Dort, wo nur das Licht einer der beiden Lampen hinkommt.']
+  aus: ['physik/7:3.3']
+  aufgaben:
+    - {s: 1, t: Was passiert?, sorten: {Schatten wird größer: [Lampe näher an den Gegenstand, Wand weiter weg], Schatten wird kleiner: [Gegenstand näher an die Wand, Lampe weiter weg]}}
+    - {s: 2, t: Schattengröße, text: 'Eine {g} cm große Figur steht {a} cm vor einer kleinen Lampe, die Wand ist {w} cm von der Lampe entfernt. Berechne die Schattengröße.', zahlen: {g: 10..60/10, a: [50, 100, 125, 200], x: [2, 2.5, 3, 4]}, dazu: {w: a*x}, loesung: g*x, einheit: cm, weg: '${w} : {a} = {x}$ und ${g} \cdot {x} = {=g*x}$'}
+    - {s: 3, t: Abstand gesucht, text: 'Eine {g} cm große Figur soll einen {S} cm großen Schatten werfen. Die Wand ist {w} cm von der Lampe entfernt. Berechne den Abstand der Figur zur Lampe.', zahlen: {g: 10..40/10, x: 2..5, a: 40..120/20}, dazu: {S: g*x, w: a*x}, loesung: a, einheit: cm, weg: '${S} : {g} = {x}$ und ${w} : {x} = {a}$'}
+mondphasen:
+  probiere:
+    - ['Stelle Vollmond ein. Wo steht der Mond?', 'Die Erde steht zwischen Sonne und Mond. Wir sehen die ganze beleuchtete Hälfte.']
+    - ['Welche Seite des Mondes leuchtet beim zunehmenden Mond?', 'Bei uns auf der Nordhalbkugel die rechte.']
+  aus: ['physik/7:3.4']
+  aufgaben:
+    - {s: 1, t: Phasen ordnen, reihen: [['Ordne, beginne mit Neumond.', Neumond, zunehmende Sichel, zunehmender Halbmond, Vollmond, abnehmender Halbmond, abnehmende Sichel]]}
+    - {s: 2, t: Stellung und Phase, paare: [[Mond zwischen Sonne und Erde, Neumond], [Erde zwischen Sonne und Mond, Vollmond], [rechter Winkel bei der Erde, Halbmond]]}
+    - {s: 3, t: Wer hat recht?, aussagen: ['+ Vom Mond aus sieht man ebenfalls Phasen der Erde. | Auch die Erde ist halb beleuchtet.', '- Bei Neumond liegt der Mond im Schatten der Erde. | Das ist die Mondfinsternis, und zwar bei Vollmond.', '+ Der Vollmond geht ungefähr bei Sonnenuntergang auf. | Er steht der Sonne gegenüber.', '- Der Mond leuchtet bei Vollmond stärker von selbst. | Er wirft nur Sonnenlicht zurück.']}
+linse:
+  probiere:
+    - ['Stelle die Kerze in die doppelte Brennweite. Wo ist das Bild scharf?', 'Ebenfalls in der doppelten Brennweite. Es ist gleich groß.']
+    - ['Schiebe die Kerze innerhalb der Brennweite. Findest du ein scharfes Bild?', 'Nein, auf dem Schirm entsteht keines. Die Linse wirkt jetzt als Lupe.']
+  aus: ['physik/8:2.2']
+  aufgaben:
+    - {s: 1, t: Wo steht die Kerze?, paare: [[weiter weg als die doppelte Brennweite, kleineres Bild], [genau in der doppelten Brennweite, gleich großes Bild], [zwischen einfacher und doppelter Brennweite, größeres Bild], [innerhalb der Brennweite, kein Bild auf dem Schirm]]}
+    - {s: 2, t: Bild vergrößern, text: 'Eine {G} cm große Kerze steht {g} cm vor der Linse, das scharfe Bild {b} cm dahinter. Berechne die Bildgröße.', zahlen: {G: 2..10, g: [12, 15, 20, 30], x: [0.5, 1, 2, 3]}, dazu: {b: g*x}, loesung: G*x, einheit: cm, weg: '${b} : {g} = {x}$ und ${G} \cdot {x} = {=G*x}$'}
+    - {s: 3, t: Linse beurteilen, aussagen: ['+ Rückt die Kerze näher, muss der Schirm weiter weg. | Solange sie außerhalb der Brennweite steht.', '- Der Schirm muss immer genau im Brennpunkt stehen. | Nur bei sehr weit entfernten Gegenständen ungefähr.', '+ Das Bild auf dem Schirm steht auf dem Kopf. | Die Strahlen kreuzen sich.', '- Eine Linse mit kleiner Brennweite bricht schwächer. | Sie bricht stärker.']}
+kennlinie:
+  probiere:
+    - ['Miss bei der Diode zwischen 0 V und 1 V in kleinen Schritten. Was fällt auf?', 'Erst fließt gar kein Strom, dann steigt er plötzlich steil an.']
+    - ['Berechne den Widerstand der Glühlampe bei 1 V und bei 4 V.', 'Er verdoppelt sich ungefähr. Der Draht wird heiß.']
+  aus: ['physik/10:1.2']
+  aufgaben:
+    - {s: 1, t: Form erkennen, paare: [[Gerade durch den Ursprung, fester Widerstand], [wird immer flacher, Glühlampe], ['erst null, dann sehr steil', Diode]]}
+    - {s: 2, t: Widerstand aus Messpunkt, text: 'Bei {U} V misst man {m} mA. Berechne den Widerstand.', zahlen: {U: 1..6, R: [20, 25, 40, 50, 100]}, dazu: {m: 1000*U/R}, loesung: R, einheit: Ω, weg: '${U} : {=m/1000} = {R}$'}
+    - {s: 3, t: Strom vorhersagen, text: 'Ein fester Widerstand lässt bei {U} V genau {m} mA fließen. Berechne die Stromstärke bei {V} V in mA.', zahlen: {U: 1..4, y: 10..40/5, V: 5..9}, dazu: {m: U*y}, loesung: V*y, einheit: mA, weg: '${m} : {U} \cdot {V} = {=V*y}$'}
+klima:
+  probiere:
+    - ['Erhöhe nur die Albedo. Was geschieht?', 'Es wird kälter. Mehr Sonnenlicht wird zurückgeworfen.']
+    - ['Stelle das aufgenommene Infrarot auf 0 %.', 'Dann wird es im Modell rund −18 °C kalt. Der natürliche Treibhauseffekt fehlt.']
+  aus: ['physik/10:3.2']
+  aufgaben:
+    - {s: 1, t: Wärmer oder kälter?, sorten: {wird wärmer: [mehr CO₂ in der Luft, weniger Schnee und Eis, mehr Methan], wird kälter: [mehr helle Flächen, weniger Treibhausgase]}}
+    - {s: 2, t: Aufgenommene Strahlung, text: 'Von {S} W/m² Sonnenlicht wirft eine Fläche {p} % zurück. Berechne, wie viel sie aufnimmt, in W/m².', zahlen: {S: 200..1000/100, p: 10..80/10}, loesung: S*(100-p)/100, einheit: W/m², weg: '${S} \cdot {=(100-p)/100} = {=S*(100-p)/100}$'}
+    - {s: 3, t: Modell beurteilen, aussagen: ['+ Das Labor rechnet nur mit einer mittleren Temperatur. | Regionen und Jahreszeiten fehlen.', '- Weil das Modell einfach ist, kann man nichts daraus lernen. | Die Richtung der Änderung stimmt.', '+ Ändert man zwei Größen zugleich, weiß man nicht, woran es lag. | Darum immer nur eine.', '- Mehr Treibhausgase kühlen den Boden, weil sie Strahlung aufnehmen. | Sie senden einen Teil zum Boden zurück.']}
+fotosyntheserate:
+  probiere:
+    - ['Stelle Licht auf 100 %. Welchen Faktor musst du jetzt ändern, damit die Rate steigt?', 'Beim normalen Gehalt von 0,04 % begrenzt meist das Kohlenstoffdioxid. Deshalb düngt man Gewächshäuser damit.']
+    - [Verändere nur die Temperatur. Bei welchem Wert ist die Rate am höchsten?, 'Im Modell bei etwa 30 °C, wenn genug Licht und Kohlenstoffdioxid da sind. Darüber arbeiten die Enzyme schlechter.']
+    - ['Finde eine Einstellung, bei der zwei Faktoren zugleich begrenzen.', 'Zum Beispiel 30 % Licht und 0,05 % Kohlenstoffdioxid bei 30 °C. Hier muss man beide erhöhen, damit die Rate steigt.']
+  aus: [biologie/7:3.2, biologie/J1:2.3]
+  aufgaben:
+    - {s: 1, t: Was begrenzt?, sorten: {Licht begrenzt: [dunkler Waldboden im Sommer, Zimmerpflanze weit weg vom Fenster], Temperatur begrenzt: ['sonniger, eiskalter Wintertag', kaltes Gewächshaus bei voller Beleuchtung]}}
+    - {s: 2, t: Blasen zählen, text: 'Eine Wasserpest gibt in {m} Minuten {b} Blasen ab. Berechne die Blasen je Minute.', zahlen: {m: 2..6, r: 8..30}, dazu: {b: m*r}, loesung: r, weg: '${b} : {m} = {r}$'}
+    - {s: 3, t: Kurven deuten, fragen: [[Mehr Licht bringt nichts mehr. Was heißt das?, Ein anderer Faktor begrenzt., Die Pflanze ist krank., Das Licht ist zu schwach., '!Der waagerechte Teil der Kurve zeigt die Sättigung.'], [Bei 45 °C sinkt die Rate auf null. Warum?, Enzyme verlieren ihre Form., Es fehlt Wasser in der Luft., Das Licht wird schwächer., '!Eiweiße werden durch Hitze zerstört.']]}
+energiepyramide:
+  probiere:
+    - [Verdopple die Energie der Pflanzen. Was geschieht mit den Endkonsumenten?, Auch ihre Energie verdoppelt sich. Jede Stufe erhält immer denselben Anteil.]
+    - [Verdopple die Weitergabe von 5 % auf 10 %. Wie viel mehr kommt ganz oben an?, 'Das 8-Fache, denn der Anteil wirkt auf drei Stufen: $2 \cdot 2 \cdot 2 = 8$.']
+    - [Warum gibt es selten eine fünfte oder sechste Stufe?, Bei 10 % bliebe nur noch ein Zehntausendstel der Energie übrig. Davon kann kaum ein Tier leben.]
+  aus: [biologie/8:1.4, biologie/J2:2.3]
+  aufgaben:
+    - {s: 1, t: Eine Stufe weiter, text: 'Pflanzen speichern {e} kJ. Davon gelangen 10 % zu den Pflanzenfressern. Berechne ihre Energie.', zahlen: {e: 1000..9000/500}, loesung: e/10, einheit: kJ, weg: '${e} : 10 = {=e/10}$'}
+    - {s: 2, t: Zwei Stufen weiter, text: 'Pflanzen speichern {e} kJ. Je Stufe gelangen {p} % weiter. Berechne die Energie der Fleischfresser.', zahlen: {e: 10000..90000/10000, p: [5, 10, 20]}, loesung: e*p*p/10000, einheit: kJ, weg: '${e} \cdot {=p/100} \cdot {=p/100} = {=e*p*p/10000}$'}
+    - {s: 3, t: Rückwärts, text: 'Ein Raubfisch nimmt {k} kg zu. Je Stufe gelangen 10 % weiter. Zwischen Algen und Raubfisch liegen zwei Stufen. Berechne die nötige Masse an Algen.', zahlen: {k: 1..12}, loesung: 1000*k, einheit: kg, weg: '${k} \cdot 10 \cdot 10 \cdot 10 = {=1000*k}$'}
+herdenschutz:
+  probiere:
+    - [Starte bei gleicher Einstellung fünf Ausbrüche. Wie sehr unterscheiden sie sich?, 'Oft stark. Bei kleinen Gruppen entscheidet auch der Zufall, ob ein Ausbruch früh endet.']
+    - [Erhöhe den Anteil der Immunen in Schritten. Ab wann bleiben große Ausbrüche aus?, Ungefähr ab dem berechneten Anteil. Einzelne Fälle gibt es weiterhin.]
+    - ['Wer hat etwas davon, ohne selbst immun zu sein?', 'Zum Beispiel Säuglinge und Menschen, die nicht geimpft werden können.']
+  aus: [biologie/8:2.4, biologie/11:3.4]
+  aufgaben:
+    - {s: 1, t: Anteil in Prozent, text: 'Von {n} Personen sind {i} immun. Berechne den Anteil in Prozent.', zahlen: {'n': [100, 200, 500], p: 20..95/5}, dazu: {i: n*p/100}, loesung: p, einheit: '%', weg: '${i} : {n} = {=p/100} = {=p}\,\%$'}
+    - {s: 2, t: Nötiger Schutz, text: 'Eine kranke Person steckt ohne Schutz {r} andere an. Berechne, wie viel Prozent immun sein müssen (auf ganze Prozent runden).', zahlen: {r: 2..12}, loesung: 100-100/r, toleranz: 0.6, einheit: '%', weg: '$1 - \frac{1}{{r}} \approx {=100-100/r}\,\%$'}
+    - {s: 3, t: Aussagen prüfen, aussagen: ['+ Wer geimpft ist, hilft auch anderen. | Die Krankheit findet weniger Wege.', '- Bei Masern reicht es, wenn die Hälfte immun ist. | Masern sind sehr ansteckend, nötig sind etwa 95 %.', '- Ein Ausbruch verläuft jedes Mal gleich. | Der Zufall spielt mit.', '+ Je ansteckender die Krankheit, desto mehr Immune braucht man. | Das zeigt die Formel.']}
+raeuberbeute:
+  probiere:
+    - [Vergleiche die Gipfel beider Kurven. Welche Art folgt der anderen?, Die Räuber folgen der Beute mit Verzögerung. Erst viel Beute ermöglicht viele Junge.]
+    - [Entnimm 20 % beider Arten. Was ändert sich im Mittel?, 'Im Modell gibt es im Mittel mehr Beute und weniger Räuber. Das passiert auch, wenn ein Gift beide Arten trifft.']
+    - ['Was fehlt dem Modell, damit es zur Natur passt?', 'Zum Beispiel Futtermangel der Beute, andere Räuber, Verstecke, Wetter und Krankheiten.']
+  aus: [biologie/8:1.2, biologie/J2:2.2]
+  aufgaben:
+    - {s: 1, t: Der Reihe nach, reihen: [[Ordne in der richtigen Reihenfolge., viel Beute, mehr junge Räuber, viele Räuber fressen viel Beute, wenig Beute, weniger Räuber]]}
+    - {s: 2, t: Verzögerung, text: 'Die Beute hat Gipfel in den Jahren {a} und {=a+p}. Berechne den Abstand der Gipfel.', zahlen: {a: 2..9, p: 7..12}, loesung: p, einheit: Jahre, weg: '${=a+p} - {a} = {p}$'}
+    - {s: 3, t: Eingriffe beurteilen, aussagen: ['+ Ein Gift, das Schädling und Nützling tötet, kann dem Schädling am Ende helfen. | Seine Feinde erholen sich langsamer.', '- Räuber rotten ihre Beute im Modell immer aus. | Beide schwanken um einen Mittelwert.', + Ohne Räuber wächst die Beute im Modell unbegrenzt. | Futtermangel ist nicht eingebaut.]}
+kreuzung:
+  probiere:
+    - ['Kreuze Rr mit Rr und ziehe zuerst 4, dann 400 Nachkommen. Was fällt auf?', Bei 4 Nachkommen weicht das Ergebnis oft stark ab. Bei 400 liegt der Anteil nahe bei 25 %.]
+    - ['Eine Pflanze blüht rot. Mit welchem Partner findest du heraus, ob sie RR oder Rr ist?', 'Mit rr. Tauchen weiße Nachkommen auf, ist sie Rr. Das heißt Rückkreuzung.']
+    - [Können zwei rot blühende Eltern weiße Nachkommen haben?, 'Ja, wenn beide Rr sind.']
+  aus: [biologie/10:2.4]
+  aufgaben:
+    - {s: 1, t: Reinerbig oder mischerbig?, sorten: {reinerbig: [RR, rr, GG], mischerbig: [Rr, Gg]}}
+    - {s: 2, t: Erwartete Zahl, text: 'Zwei Pflanzen Rr haben {n} Nachkommen. Berechne, wie viele weiß blühende (rr) man erwartet.', zahlen: {'n': 40..800/40}, loesung: n/4, weg: '${n} \cdot \frac{1}{4} = {=n/4}$'}
+    - {s: 3, t: Eltern gesucht, fragen: [[Die Hälfte der Nachkommen blüht weiß. Welche Eltern passen?, Rr und rr, Rr und Rr, RR und rr, '!Von Rr kommt zur Hälfte r, von rr immer.'], ['Alle Nachkommen blühen rot, eine Elternpflanze ist weiß. Was ist die andere?', RR, Rr, rr, '!Bei Rr müsste man weiße Nachkommen erwarten.']]}
+selektion:
+  probiere:
+    - [Lass helle und dunkle Mäuse gleich oft gefressen werden. Was geschieht mit dem Anteil?, Er bleibt gleich. Es zählt nur der Unterschied zwischen beiden Formen.]
+    - [Beginne mit 5 % und mit 50 % hellen Mäusen. Wo ändert sich der Anteil anfangs schneller?, 'Bei 50 %. Ist eine Form sehr selten, verändert sich der Anteil zunächst nur wenig.']
+    - [Verschwindet die dunkle Form im Modell jemals ganz?, 'Ihr Anteil wird immer kleiner, rechnerisch aber nie null. In einer echten kleinen Gruppe kann sie durch Zufall aussterben.']
+  aus: [biologie/10:3.1, biologie/J2:1.1]
+  aufgaben:
+    - {s: 1, t: Überlebende, text: 'Von {n} Mäusen werden {p} % gefressen. Berechne die Zahl der Überlebenden.', zahlen: {'n': 100..900/100, p: 10..90/10}, loesung: n*(100-p)/100, weg: '${n} \cdot {=(100-p)/100} = {=n*(100-p)/100}$'}
+    - {s: 2, t: Neuer Anteil, text: 'Nach der Jagd leben noch {h} helle und {d} dunkle Mäuse. Berechne den Anteil der hellen in Prozent.', zahlen: {p: 10..90/10, g: [50, 100, 200]}, dazu: {h: p*g/100, d: g-p*g/100}, loesung: p, einheit: '%', weg: '${h} : {=h+d} = {=p/100} = {=p}\,\%$'}
+    - {s: 3, t: Genau formuliert, aussagen: ['- Die Mäuse werden hell, weil sie sich verstecken wollen. | Helle Mäuse überleben öfter und haben mehr Nachkommen.', + Auf dunklem Boden kann die dunkle Form im Vorteil sein. | Der Vorteil hängt von der Umwelt ab., + Ohne Unterschiede in der Gruppe gibt es keine Auslese. | Selektion braucht Variabilität.]}
+proteinbau:
+  probiere:
+    - [Tausche mehrmals eine Base aus. Wie oft bleibt das Protein gleich?, 'Recht oft, vor allem beim Tausch der dritten Base eines Codons. Mehrere Codons stehen für dieselbe Aminosäure.']
+    - [Warum beginnt jedes Gen hier mit TAC?, TAC ergibt in der mRNA das Startcodon AUG.]
+    - ['Welche Mutation wäre schlimmer: ein Stopp am Anfang oder am Ende des Gens?', Am Anfang. Dann fehlt fast das ganze Protein.]
+  aus: [biologie/J1:1.2, biologie/J1:1.3]
+  aufgaben:
+    - {s: 1, t: Vom Codogen zum Codon, paare: [[TAC, AUG], [GGA, CCU], [CTT, GAA], [ATC, UAG]]}
+    - {s: 2, t: Länge der mRNA, text: 'Ein Protein besteht aus {n} Aminosäuren. Berechne die Zahl der Basen, die dafür in der mRNA abgelesen werden, mit Stoppcodon.', zahlen: {'n': 20..400/10}, loesung: 3*n+3, weg: '$3 \cdot {n} + 3 = {=3*n+3}$'}
+    - {s: 3, t: Folgen von Mutationen, fragen: [[Eine Base geht verloren. Was folgt?, Das Leseraster verschiebt sich., Nur eine Aminosäure ändert sich., Nichts ändert sich., '!Ab dieser Stelle sind alle Codons anders.'], [Aus GAA wird GAG (beide Glu). Wie heißt die Mutation?, stumm, missense, nonsense, '!Die Aminosäure bleibt gleich.']]}
+osmose:
+  probiere:
+    - [Lege beide Zellen in reines Wasser (0 mol/l). Warum platzt nur eine?, Die Zellwand der Pflanzenzelle hält dem Druck stand. Dem Blutkörperchen fehlt sie.]
+    - [Welche Lösung darf man in eine Vene geben?, 'Eine mit gleicher Teilchenkonzentration wie im Blut, hier 0,3 mol/l. Sonst schrumpfen oder platzen Zellen.']
+    - [Warum wird gesalzener Salat schlapp?, 'Außen sind mehr gelöste Teilchen. Wasser strömt aus den Zellen, der Druck auf die Zellwand sinkt.']
+  aus: [biologie/11:1.5]
+  aufgaben:
+    - {s: 1, t: Wohin strömt das Wasser?, sorten: {hinein: [Zelle in Regenwasser, Kirsche im Regen], heraus: [Gurke im Salz, Zelle in starker Zuckerlösung]}}
+    - {s: 2, t: Kartoffelstücke, text: 'Ein Kartoffelstück wiegt vorher {m} g, nachher {n} g. Berechne die Änderung in Prozent. Setze bei Abnahme ein Minus.', zahlen: {m: [10, 20, 25, 40, 50], p: [-20, -12, -8, -4, 4, 8, 12, 20]}, dazu: {'n': m+m*p/100}, loesung: p, einheit: '%', weg: '$({n} - {m}) : {m} = {=p/100} = {=p}\,\%$'}
+    - {s: 3, t: Zustände, paare: [[Pflanzenzelle in reinem Wasser, prall], [Pflanzenzelle in starker Salzlösung, Plasmolyse], [Blutkörperchen in reinem Wasser, geplatzt], [Blutkörperchen in starker Salzlösung, geschrumpft]]}
+enzymkurve:
+  probiere:
+    - [Wähle den Hemmstoff „kompetitiv“. Was geschieht bei sehr viel Substrat?, Die Kurven nähern sich an. Viel Substrat verdrängt den Hemmstoff aus dem aktiven Zentrum.]
+    - [Wähle „allosterisch“. Warum hilft hier mehr Substrat nicht?, Der Hemmstoff bindet an einer anderen Stelle und verändert die Form des Enzyms.]
+    - [Verkleinere das Substrat für halbe Geschwindigkeit. Was sagt das über das Enzym?, Es arbeitet schon bei wenig Substrat schnell. Es bindet sein Substrat besonders gut.]
+  aus: [biologie/11:2.3, biologie/11:2.4]
+  aufgaben:
+    - {s: 1, t: Zwei Arten der Hemmung, sorten: {kompetitiv: [ähnelt dem Substrat, sitzt im aktiven Zentrum, viel Substrat hebt die Wirkung auf], allosterisch: [bindet an anderer Stelle, verändert die Form des Enzyms]}}
+    - {s: 2, t: Halber Wert, text: 'Ein Enzym erreicht höchstens {v} µmol/min. Berechne die Geschwindigkeit, bei der man den Km-Wert abliest.', zahlen: {v: 20..160/10}, loesung: v/2, einheit: µmol/min, weg: '${v} : 2 = {=v/2}$'}
+    - {s: 3, t: Umsatz, text: 'Ein Enzymmolekül setzt {k} Teilchen je Sekunde um. Berechne den Umsatz von {n} Molekülen in einer Minute.', zahlen: {k: 100..900/100, 'n': 2..9}, loesung: 60*k*n, weg: '${k} \cdot {n} \cdot 60 = {=60*k*n}$'}
+gel:
+  probiere:
+    - [Verdecke das Gel und sage die Banden voraus. Welche liegt am weitesten unten?, Die mit den wenigsten Basenpaaren. Kurze Stücke wandern schneller durch die Poren.]
+    - ['Stelle beide Schnittstellen so ein, dass nur zwei Banden zu sehen sind.', Dafür müssen zwei Stücke gleich lang sein oder beide Schnitte an derselben Stelle liegen.]
+    - [Warum steht neben der Probe eine Leiter?, Ihre Stücke haben bekannte Längen. So liest man die Länge der Probe ab.]
+  aus: [biologie/J1:3.1, biologie/J1:3.4]
+  aufgaben:
+    - {s: 1, t: Wie viele Stücke?, text: 'Ein ringförmiges Plasmid wird an {n} Stellen geschnitten. Gib die Zahl der Stücke an.', zahlen: {'n': 1..9}, loesung: 'n', weg: 'Beim Ring entstehen so viele Stücke wie Schnitte: {n}.'}
+    - {s: 2, t: Fehlendes Stück, text: 'Eine DNA mit {g} bp wird einmal geschnitten. Ein Stück hat {a} bp. Berechne das andere.', zahlen: {g: 1000..3000/500, a: 100..900/50}, loesung: g-a, einheit: bp, weg: '${g} - {a} = {=g-a}$'}
+    - {s: 3, t: Kopien bei der PCR, text: 'Eine PCR beginnt mit {k} Molekülen. Berechne die Zahl nach {n} Runden.', zahlen: {k: 1..9, 'n': 3..10}, loesung: k*2**n, weg: '${k} \cdot 2^{{n}} = {=k*2**n}$'}
+gendrift:
+  probiere:
+    - [Vergleiche 10 und 200 Tiere. Wo schwanken die Linien stärker?, Bei 10 Tieren. In kleinen Populationen wirkt der Zufall viel stärker.]
+    - [Starte mit 20 % Allel A und kleinen Populationen. Kann A trotzdem das einzige Allel werden?, 'Ja, aber selten. Ohne Vorteil geschieht das ungefähr in 20 % der Fälle.']
+    - [Was bedeutet das für den Schutz seltener Tiere?, Kleine Bestände verlieren genetische Vielfalt. Man verbindet Gebiete oder tauscht Tiere aus.]
+  aus: [biologie/J2:1.1]
+  aufgaben:
+    - {s: 1, t: Zufall oder Auslese?, sorten: {Gendrift: [Ein Sturm trifft zufällig ein Drittel der Vögel., Nur drei Käfer erreichen eine Insel.], Selektion: [Helle Falter werden öfter gefressen., Schnelle Hasen entkommen häufiger.]}}
+    - {s: 2, t: Häufigkeit eines Allels, text: 'In einer Gruppe von {n} Tieren gibt es {a} Kopien von Allel A. Berechne die Häufigkeit in Prozent.', zahlen: {'n': [10, 20, 25, 50], p: 10..90/10}, dazu: {a: 2*n*p/100}, loesung: p, einheit: '%', weg: '${a} : (2 \cdot {n}) = {=p/100} = {=p}\,\%$'}
+    - {s: 3, t: Aussagen prüfen, aussagen: ['- Gendrift verbessert die Anpassung. | Sie ist nicht gerichtet.', '+ Auch ein vorteilhaftes Allel kann durch Zufall verloren gehen. | Vor allem, solange es selten ist.', + In sehr großen Populationen ist Gendrift schwach. | Zufälle gleichen sich aus.]}
+aktionspotenzial:
+  probiere:
+    - [Erhöhe den Reiz langsam. Was geschieht bei −50 mV?, Ab der Schwelle entsteht ein vollständiges Aktionspotenzial. Darunter gibt es nur eine kleine Schwankung.]
+    - [Verdopple einen überschwelligen Reiz. Wird der Gipfel höher?, Nein. Es gilt das Alles-oder-Nichts-Prinzip. Stärkere Reize lösen häufigere Aktionspotenziale aus.]
+    - [Halbiere das Natrium außen. Was ändert sich und was nicht?, 'Der Gipfel sinkt, das Ruhepotenzial bleibt fast gleich. Den Anstieg verursacht also Natrium.']
+  aus: [biologie/J2:3.1, biologie/J2:3.5]
+  aufgaben:
+    - {s: 1, t: Phasen, reihen: [[Ordne in der richtigen Reihenfolge., Ruhepotenzial, Schwelle erreicht, Natrium strömt ein, Kalium strömt aus, Hyperpolarisation, wieder Ruhepotenzial]]}
+    - {s: 2, t: Abstand zur Schwelle, text: 'Das Ruhepotenzial beträgt −{r} mV, die Schwelle −{s0} mV. Berechne die nötige Änderung in mV.', zahlen: {r: 65..80/5, s0: 45..60/5}, loesung: r-s0, einheit: mV, weg: '$-{s0} - (-{r}) = {=r-s0}$'}
+    - {s: 3, t: Störungen, fragen: [[Natriumkanäle sind blockiert. Was misst man nach einem starken Reiz?, kein Aktionspotenzial, ein doppeltes Aktionspotenzial, ein höheres Aktionspotenzial, '!Der Einstrom von Natrium fehlt.'], [Kaliumkanäle öffnen langsamer. Was ändert sich?, Die Repolarisation dauert länger., Der Anstieg wird steiler., Die Schwelle verschwindet., '!Kalium strömt später aus.']]}
+dichte:
+  probiere:
+    - ['Schätze vor dem Eintauchen, um welchen Stoff es sich handelt. Wie oft liegst du richtig?', 'Die Farbe allein genügt oft nicht. Zink, Eisen und Blei sind alle grau.']
+    - ['Bestimme drei Proben hintereinander. Welche ist die schwerste, welche hat die größte Dichte?', 'Das muss nicht dieselbe sein. Eine große Probe aus Aluminium kann mehr wiegen als eine kleine aus Blei.']
+    - ['Würde die Probe aus PVC in Wasser schwimmen?', 'Nein. Ihre Dichte ist mit 1,4 g/cm³ größer als die von Wasser (1,0 g/cm³).']
+  aus: ['chemie/8:1.3', 'chemie/8:1.4']
+  aufgaben:
+    - {s: 1, t: 'Wasserstände', text: 'Der Wasserstand steigt von {a} mL auf {b} mL. Gib das Volumen der Probe in cm³ an.', zahlen: {a: '40..60/5', V: '4..24'}, dazu: {b: 'a+V'}, loesung: 'V', einheit: 'cm³'}
+    - {s: 2, t: 'Dichte der Probe', text: 'Eine Probe wiegt {m} g und verdrängt {V} mL Wasser. Berechne die Dichte in g/cm³.', zahlen: {V: '4..24', r: [2.7, 7.1, 7.9, 8.9]}, dazu: {m: 'V*r'}, loesung: 'r', einheit: 'g/cm³', weg: '${m} : {V} = {r}$'}
+    - {s: 3, t: 'Gleiche Masse', text: 'Ein Würfel aus Aluminium (2,7 g/cm³) hat {V} cm³. Berechne das Volumen von Blei (11,3 g/cm³) mit derselben Masse. Runde auf eine Nachkommastelle.', zahlen: {V: '20..90/5'}, loesung: '2.7*V/11.3', einheit: 'cm³', toleranz: 0.06, weg: 'Masse: $2{,}7 \cdot {V} = {=2.7*V}$ g. Blei: ${=2.7*V} : 11{,}3 \approx {=round(2.7*V/11.3,1)}$ cm³'}
+teilchenmodell:
+  probiere:
+    - ['Erhöhe die Temperatur von −20 °C langsam auf 120 °C. Bei welchen Werten ändert sich die Ordnung?', 'Bei 0 °C und bei 100 °C, den Übergangstemperaturen von Wasser.']
+    - ['Vergleiche 105 °C und 140 °C. Was ändert sich, was nicht?', 'Die Teilchen werden schneller. Ihre Größe und Anzahl bleiben gleich.']
+    - ['Nenne zwei Dinge, die dieses Modell nicht richtig zeigt.', 'Zum Beispiel die wahre Größe der Teilchen, ihre Form und wie viel größer die Abstände im Gas sind.']
+  aus: ['chemie/8:2.1']
+  aufgaben:
+    - {s: 1, t: 'Zustand erkennen', paare: [['schwingen am Platz', 'fest'], ['verschieben sich', 'flüssig'], ['fliegen frei', 'gasförmig']]}
+    - {s: 2, t: 'Was ändert sich beim Erwärmen?', sorten: {'ändert sich': ['Geschwindigkeit der Teilchen', 'Abstand der Teilchen'], 'bleibt gleich': ['Anzahl der Teilchen', 'Masse eines Teilchens', 'Art der Teilchen']}}
+    - {s: 3, t: 'Modell und Wirklichkeit', aussagen: ['+ Zwischen den Teilchen eines Gases ist nichts. | Der Raum dazwischen ist leer.', '- Die Teilchen sind in Wirklichkeit blau. | Die Farbe gehört nur zum Modell.', '+ Im Gas sind die Abstände viel größer als hier gezeichnet. | Etwa zehnmal so groß wie die Teilchen.', '- Beim Verdampfen werden die Teilchen größer. | Nur ihr Abstand wächst.']}
+energieberg:
+  probiere:
+    - ['Stelle eine exotherme Reaktion ein. Verändere nur den höchsten Punkt. Ändert sich die abgegebene Energie?', 'Nein. Sie hängt nur von Edukten und Produkten ab.']
+    - ['Kann die Aktivierungsenergie einer endothermen Reaktion kleiner sein als die aufgenommene Energie?', 'Nein. Der Gipfel liegt immer mindestens so hoch wie die Produkte.']
+  aus: ['chemie/8:3.2']
+  aufgaben:
+    - {s: 1, t: 'Welcher Typ?', fragen: [['Edukte bei 60, Produkte bei 20', 'exotherm', 'endotherm', '!Die Produkte sind energieärmer.'], ['Edukte bei 30, Produkte bei 70', 'endotherm', 'exotherm', '!Die Produkte sind energiereicher.']], text: 'Bestimme den Reaktionstyp.'}
+    - {s: 2, t: 'Aktivierungsenergie', text: 'Edukte bei {e}, höchster Punkt bei {g}. Berechne die Aktivierungsenergie.', zahlen: {e: '10..60/5', a: '10..50/5'}, dazu: {g: 'e+a'}, loesung: 'a', weg: '${g} - {e} = {a}$'}
+    - {s: 3, t: 'Rückwärts', text: 'Eine exotherme Reaktion hat die Aktivierungsenergie {a} und gibt {d} Einheiten Energie ab. Berechne die Aktivierungsenergie der Rückreaktion.', zahlen: {a: '10..40/5', d: '10..60/5'}, loesung: 'a+d', tipp: 'Jetzt startest du bei den Produkten.', weg: '${a} + {d} = {=a+d}$'}
+ausgleichen:
+  probiere:
+    - ['Warum darf man die kleinen Zahlen in den Formeln nicht ändern?', 'Dann wäre es ein anderer Stoff. H₂O₂ ist kein Wasser.']
+    - ['Gleiche die Verbrennung von Propan aus. Mit welchem Element fängst du am besten an?', 'Mit Kohlenstoff, dann Wasserstoff. Sauerstoff kommt zuletzt, weil er allein als O₂ vorliegt.']
+  aufgaben:
+    - {s: 1, t: 'Atome zählen', fragen: [['Wie viele Sauerstoff-Atome sind in 3 CO₂?', '6', '3', '2', '!$3 \cdot 2 = 6$'], ['Wie viele Wasserstoff-Atome sind in 2 CH₄?', '8', '4', '6', '!$2 \cdot 4 = 8$'], ['Wie viele Sauerstoff-Atome sind in 2 Al₂O₃?', '6', '5', '3', '!$2 \cdot 3 = 6$']]}
+    - {s: 2, t: 'Zahlen einsetzen', fragen: [['4 Al + ? O₂ → 2 Al₂O₃', '3', '2', '6', '!Rechts sind 6 Sauerstoff-Atome.'], ['N₂ + ? H₂ → 2 NH₃', '3', '2', '6', '!Rechts sind 6 Wasserstoff-Atome.'], ['CH₄ + ? O₂ → CO₂ + 2 H₂O', '2', '1', '4', '!Rechts sind 4 Sauerstoff-Atome.']], text: 'Welche Zahl gehört an die Stelle des Fragezeichens?'}
+    - {s: 3, t: 'Fehler finden', aussagen: ['- 2 Mg + O₂ → 2 MgO₂ ist richtig ausgeglichen. | Links sind 2, rechts 4 Sauerstoff-Atome. Magnesiumoxid ist MgO.', '+ 2 Na + Cl₂ → 2 NaCl ist richtig. | Je 2 Atome auf beiden Seiten.', '- H₂ + O₂ → H₂O ist ausgeglichen. | Rechts fehlt ein Sauerstoff-Atom.', '+ Eine Gleichung mit 4, 2 und 4 kann man durch 2 kürzen. | Man gibt die kleinsten ganzen Zahlen an.']}
+schalenmodell:
+  probiere:
+    - ['Baue Lithium, Natrium und Kalium. Was haben sie gemeinsam?', 'Jeweils ein Elektron auf der äußersten Schale. Sie stehen in der ersten Hauptgruppe.']
+    - ['Baue Neon und Argon. Warum reagieren sie kaum?', 'Ihre äußerste Schale hat acht Elektronen. Dieser Zustand ist besonders stabil.']
+  aufgaben:
+    - {s: 1, t: 'Außenelektronen', paare: [['Natrium', '1 Außenelektron'], ['Magnesium', '2 Außenelektronen'], ['Sauerstoff', '6 Außenelektronen'], ['Chlor', '7 Außenelektronen'], ['Neon', '8 Außenelektronen']]}
+    - {s: 2, t: 'Welches Element?', fragen: [['K 2, L 8, M 3', 'Aluminium', 'Bor', 'Phosphor', '!$2 + 8 + 3 = 13$'], ['K 2, L 4', 'Kohlenstoff', 'Beryllium', 'Sauerstoff', '!$2 + 4 = 6$'], ['K 2, L 8, M 6', 'Schwefel', 'Sauerstoff', 'Argon', '!$2 + 8 + 6 = 16$']], text: 'Bestimme das Element zur Elektronenverteilung.'}
+    - {s: 3, t: 'Ionen', aussagen: ['+ Ein Natrium-Ion hat dieselbe Elektronenverteilung wie Neon. | Es hat 10 Elektronen.', '- Ein Chlorid-Ion hat 17 Elektronen. | Es hat ein Elektron aufgenommen, also 18.', '+ Beim Magnesium-Ion fehlen zwei Elektronen. | Es ist zweifach positiv geladen.', '- Bei der Bildung von Ionen ändert sich der Kern. | Nur die Elektronenhülle ändert sich.']}
+bindung:
+  probiere:
+    - ['Finde das Atompaar mit der stärksten Polarität unter den Nichtmetallen.', 'Wasserstoff und Fluor mit einer Differenz von 1,8.']
+    - ['Verbinde Chlor nacheinander mit Natrium, Wasserstoff und Chlor. Wie ändert sich das Bild?', 'Von getrennten Ionen über die verschobene Wolke bis zur gleichmäßigen Verteilung.']
+  aufgaben:
+    - {s: 1, t: 'Bindungsart', sorten: {unpolar: ['H–H', 'Cl–Cl', 'C–H'], polar: ['H–O', 'H–Cl', 'C–O'], Ionenbindung: ['NaCl', 'MgO', 'KBr']}}
+    - {s: 2, t: 'Differenz berechnen', fragen: [['H (2,2) und O (3,4)', '1,2', '5,6', '0,8', '!$3{,}4 - 2{,}2$'], ['C (2,6) und H (2,2)', '0,4', '4,8', '0,2', '!$2{,}6 - 2{,}2$'], ['H (2,2) und N (3,0)', '0,8', '5,2', '1,8', '!$3{,}0 - 2{,}2$']], text: 'Berechne die Differenz der Elektronegativitäten.'}
+    - {s: 3, t: 'Dipol oder nicht?', aussagen: ['+ Wasser ist ein Dipol-Molekül. | Es ist gewinkelt, die Ladungsschwerpunkte fallen nicht zusammen.', '- Kohlenstoffdioxid ist ein Dipol-Molekül. | Die Bindungen sind polar, das Molekül ist aber linear und symmetrisch.', '+ Ammoniak ist ein Dipol-Molekül. | Das Stickstoff-Atom ist die negative Seite.', '- Methan ist ein Dipol-Molekül. | Die Bindungen sind kaum polar und tetraedrisch angeordnet.']}
+titration:
+  probiere:
+    - ['Titriere zuerst grob in 1-mL-Schritten, dann mit Tropfen. Warum macht man das zweimal?', 'Die erste Titration zeigt den ungefähren Verbrauch. In der zweiten arbeitet man nur kurz vor dem Umschlag langsam.']
+    - ['Welche Farbe siehst du bei einem einzigen Tropfen zu viel?', 'Blau. Kurz nach dem Umschlag ist die Lösung schon alkalisch.']
+  aufgaben:
+    - {s: 1, t: 'Farbe und Lösung', paare: [['gelb', 'sauer'], ['grün', 'neutral'], ['blau', 'alkalisch']]}
+    - {s: 2, t: 'Konzentration', text: '20 mL Salzsäure verbrauchen {V} mL Natronlauge mit 0,1 mol/L. Berechne die Konzentration der Salzsäure in mol/L.', zahlen: {V: '4..40'}, loesung: 'V*0.1/20', einheit: 'mol/L', toleranz: 0.0001, weg: '$\frac{0{,}1 \cdot {V}}{20} = {=V*0.1/20}$ mol/L'}
+    - {s: 3, t: 'Zweiprotonige Säure', text: '10 mL Schwefelsäure (gibt zwei Protonen je Molekül ab) verbrauchen {V} mL Natronlauge mit 0,1 mol/L. Berechne die Konzentration der Säure in mol/L.', zahlen: {V: '4..40/2'}, loesung: 'V*0.1/20', einheit: 'mol/L', toleranz: 0.0001, tipp: 'Auf ein Säure-Molekül kommen zwei Hydroxid-Ionen.', weg: '$\frac{0{,}1 \cdot {V}}{2 \cdot 10} = {=V*0.1/20}$ mol/L'}
+alkane:
+  probiere:
+    - ['Zeichne alle Isomere mit der Formel C₅H₁₂ auf und suche sie im Labor.', 'Es gibt drei: Pentan, 2-Methylbutan und 2,2-Dimethylpropan. Das Letzte zeigt das Labor nicht, weil die Hauptkette hier mindestens vier Kohlenstoff-Atome hat.']
+    - ['Warum gibt es kein 4-Methylpentan?', 'Man zählt von der anderen Seite, dann ist es 2-Methylpentan.']
+  aufgaben:
+    - {s: 1, t: 'Namen der Alkane', paare: [['CH₄', 'Methan'], ['C₃H₈', 'Propan'], ['C₄H₁₀', 'Butan'], ['C₆H₁₄', 'Hexan'], ['C₈H₁₈', 'Octan']]}
+    - {s: 2, t: 'Wasserstoff-Atome', text: 'Ein Alkan hat {n} Kohlenstoff-Atome. Gib die Anzahl der Wasserstoff-Atome an.', zahlen: {n: '1..20'}, loesung: '2*n+2', weg: '$2 \cdot {n} + 2 = {=2*n+2}$'}
+    - {s: 3, t: 'Richtig benannt?', aussagen: ['- 3-Methylbutan ist ein richtiger Name. | Von der anderen Seite gezählt heißt es 2-Methylbutan.', '- 2-Ethylpropan ist ein richtiger Name. | Die längste Kette hat vier Kohlenstoff-Atome: 2-Methylbutan.', '+ 2,3-Dimethylbutan und Hexan sind Isomere. | Beide haben die Formel C₆H₁₄.', '- 2,2-Dimethylbutan hat sieben Kohlenstoff-Atome. | Es sind vier in der Kette und zwei Methylgruppen.']}
+kalorimeter:
+  probiere:
+    - ['Stelle den Wärmeverlust auf 0 % und dann auf 50 %. Wie ändert sich das Ergebnis?', 'Der Betrag der gemessenen Verbrennungsenthalpie halbiert sich.']
+    - ['Verdopple die Wassermenge. Bleibt die berechnete Enthalpie gleich?', 'Ja, abgesehen vom Runden. Die Temperatur steigt dafür nur halb so stark.']
+  aufgaben:
+    - {s: 1, t: 'Wärme berechnen', text: '{m} g Wasser werden um {T} K erwärmt. Berechne die Wärme in kJ mit $c = 4{,}19\,\frac{\text{kJ}}{\text{kg} \cdot \text{K}}$. Runde auf eine Nachkommastelle.', zahlen: {m: '100..500/50', T: '5..40/5'}, loesung: '4.19*m*T/1000', einheit: 'kJ', toleranz: 0.06, weg: '$4{,}19 \cdot {=m/1000} \cdot {T} \approx {=round(4.19*m*T/1000,1)}$ kJ'}
+    - {s: 2, t: 'Molare Enthalpie', text: 'Beim Verbrennen von {n} mmol Ethanol werden {Q} kJ frei. Berechne den Betrag der Verbrennungsenthalpie in kJ/mol.', zahlen: {n: '5..40/5', H: '800..1300/50'}, dazu: {Q: 'n*H/1000'}, loesung: 'H', einheit: 'kJ/mol', weg: '${Q} : {=n/1000} = {H:x}$ kJ/mol'}
+    - {s: 3, t: 'Wirkungsgrad', text: 'Gemessen wurden {g:x} kJ/mol, der Literaturwert für Ethanol beträgt 1367 kJ/mol (Beträge). Berechne den Verlust in Prozent. Runde auf ganze Prozent.', zahlen: {g: '500..1300/50'}, loesung: '100*(1-g/1367)', einheit: '%', toleranz: 0.6, weg: '$1 - \frac{{g:x}}{1367} \approx {=round(100*(1-g/1367),0)}$ %'}
+estergleichgewicht:
+  probiere:
+    - ['Verändere nur die Katalysatormenge. Was ändert sich an den Kurven?', 'Das Gleichgewicht ist früher erreicht. Die Endwerte bleiben gleich.']
+    - ['Verdopple die Menge an Alkohol. Was passiert mit der Ausbeute?', 'Sie steigt von 67 % auf etwa 85 %, bezogen auf die Säure.']
+  aufgaben:
+    - {s: 1, t: 'Kennzeichen des Gleichgewichts', aussagen: ['+ Die Stoffmengen ändern sich nicht mehr. | Hin- und Rückreaktion laufen gleich schnell.', '- Die Reaktion ist stehen geblieben. | Beide Reaktionen laufen weiter.', '- Von allen Stoffen liegt gleich viel vor. | Das ist nur Zufall.', '+ Es lässt sich von beiden Seiten erreichen. | Auch aus Ester und Wasser entsteht dasselbe Gemisch.']}
+    - {s: 2, t: 'Massenwirkungsgesetz', text: 'Im Gleichgewicht liegen je {x} mol Ester und Wasser und je {y} mol Säure und Alkohol vor. Berechne $K_\mathrm{c}$. Runde auf eine Nachkommastelle.', zahlen: {x: [0.5, 0.6, 0.7, 0.8], y: [0.2, 0.25, 0.3, 0.4]}, loesung: '(x/y)^2', toleranz: 0.06, weg: '$\frac{{x}^2}{{y}^2} \approx {=round((x/y)^2,1)}$'}
+    - {s: 3, t: 'Gleichgewicht verschieben', sorten: {'mehr Ester': ['Wasser entfernen', 'mehr Säure zugeben', 'Ester abdestillieren'], 'gleich viel Ester': ['Katalysator zugeben', 'länger warten'], 'weniger Ester': ['Wasser zugeben']}}
+phwert:
+  probiere:
+    - ['Verdünne Salzsäure dreimal 1 : 10. Wie ändert sich der pH-Wert?', 'Bei jedem Schritt um 1.']
+    - ['Mache dasselbe mit Essigsäure. Vergleiche.', 'Der pH-Wert steigt nur um etwa 0,5 je Schritt.']
+  aufgaben:
+    - {s: 1, t: 'Starke Säuren', fragen: [['Salzsäure mit 0,1 mol/L', 'pH 1', 'pH 0,1', 'pH 10', '!$-\lg 0{,}1 = 1$'], ['Salzsäure mit 0,001 mol/L', 'pH 3', 'pH 1', 'pH 0,3', '!$-\lg 0{,}001 = 3$']], text: 'Bestimme den pH-Wert.'}
+    - {s: 2, t: 'pH berechnen', text: 'Berechne den pH-Wert von Salzsäure mit {c} mol/L. Runde auf zwei Nachkommastellen.', zahlen: {c: [0.02, 0.03, 0.04, 0.05, 0.06, 0.2, 0.25, 0.3, 0.4, 0.5, 0.005, 0.002]}, loesung: '-lg(c)', toleranz: 0.006, weg: '$-\lg {c} \approx {=round(-lg(c),2)}$'}
+    - {s: 3, t: 'Schwache Säure', text: 'Essigsäure hat $\mathrm{p}K_\mathrm{S} = 4{,}75$. Berechne den pH-Wert für {c} mol/L mit der Näherung. Runde auf zwei Nachkommastellen.', zahlen: {c: [0.01, 0.02, 0.04, 0.05, 0.1, 0.2, 0.25, 0.4, 0.5, 1]}, loesung: '(4.75-lg(c))/2', toleranz: 0.006, weg: '$\frac12 \cdot (4{,}75 - \lg {c}) \approx {=round((4.75-lg(c))/2,2)}$'}
+galvanisch:
+  probiere:
+    - ['Baue die Zelle mit der größten Spannung. Welche Metalle brauchst du?', 'Magnesium und Silber mit 3,17 V.']
+    - ['Tausche die beiden Halbzellen. Was ändert sich?', 'Nur die Seite des Minuspols. Der Betrag der Spannung bleibt gleich.']
+  aufgaben:
+    - {s: 1, t: 'Welche Elektrode ist der Minuspol?', fragen: [['Zink und Kupfer', 'Zink', 'Kupfer', '!Zink hat das kleinere Potenzial.'], ['Silber und Kupfer', 'Kupfer', 'Silber', '!Kupfer hat das kleinere Potenzial.'], ['Eisen und Zink', 'Zink', 'Eisen', '!Zink hat das kleinere Potenzial.']], text: 'Bestimme den Minuspol.'}
+    - {s: 2, t: 'Spannung berechnen', fragen: [['Zn (−0,76 V) und Cu (+0,34 V)', '1,10 V', '0,42 V', '0,26 V', '!$0{,}34 - (-0{,}76)$'], ['Zn (−0,76 V) und Ag (+0,80 V)', '1,56 V', '0,04 V', '0,61 V', '!$0{,}80 - (-0{,}76)$'], ['Cu (+0,34 V) und Ag (+0,80 V)', '0,46 V', '1,14 V', '0,27 V', '!$0{,}80 - 0{,}34$']], text: 'Berechne die Zellspannung unter Standardbedingungen.'}
+    - {s: 3, t: 'Läuft es freiwillig ab?', aussagen: ['+ Zink reagiert mit Kupfer-Ionen. | Zink gibt Elektronen ab, sein Potenzial ist kleiner.', '- Silber reagiert mit Zink-Ionen. | Silber ist das edlere Metall.', '+ Eisen reagiert mit Silber-Ionen. | −0,44 V ist kleiner als 0,80 V.', '- Kupfer reagiert mit Magnesium-Ionen. | Kupfer hat das größere Potenzial.']}
