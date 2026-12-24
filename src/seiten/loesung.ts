@@ -1,8 +1,13 @@
-import { h } from '../dom'; import { setzeFormeln } from '../md'; import { oeffne, saubererCode, type Inhalt, type Tresor } from '../tresor';
+import { h } from '../dom'; import { FAECHER, liesNummer } from '../faecher'; import { setzeFormeln } from '../md'; import { oeffne, saubererCode, type Inhalt, type Tresor } from '../tresor';
 /** Nummern der Blätter, zu denen es verschlüsselte Lösungen gibt. */
 const DA = import.meta.glob<string>('../../loesungen/*.json', { query: '?url', import: 'default' });
 /** „7-2.3“, „M7-3.1a“. Ein Übungsteil dahinter („7-2.3-1“) wird überlesen. */
-export const liesBlatt = (s: string) => { const m = s.replace(/\s/g, '').replace(',', '.').match(/^([a-z]?)(j?\d+)-(\d+\.\d+)([ab]?)(?:-\d+)?$/i); return m ? `${m[1].toUpperCase().replace(/^I$/, '')}${m[2].toUpperCase()}-${m[3]}${m[4].toLowerCase()}` : null; };
+export const liesBlatt = (s: string) => { const m = s.replace(/\s/g, '').replace(/^blatt/i, '').replace(',', '.').match(/^([a-z]?)(j?\d+)-(\d+\.\d+)([ab]?)(?:-\d+)?$/i); return m ? `${m[1].toUpperCase().replace(/^I$/, '')}${m[2].toUpperCase()}-${m[3]}${m[4].toLowerCase()}` : null; };
+/** Ältere Ausdrucke tragen nur „1.1a“. Dann kommen mehrere Blätter in Frage: eins je Fach und Klasse. */
+export const kurzeNummer = (s: string) => s.replace(/\s/g, '').replace(/^blatt/i, '').replace(',', '.').match(/^\d+\.\d+[ab]?$/i)?.[0].toLowerCase() ?? null;
+export const passende = (s: string) => { const k = kurzeNummer(s); return k ? Object.keys(DA).map(p => p.replace(/^.*\/|\.json$/g, '')).filter(b => [k, k + 'a', k + 'b'].includes(b.slice(b.indexOf('-') + 1))).sort((x, y) => x.localeCompare(y, 'de', { numeric: true })) : []; };
+/** Wohin die Eingabe führt: die Nummer selbst, die kurze Nummer (dann wird gefragt) oder nirgendwohin. */
+export const zielZu = (s: string) => { const n = liesBlatt(s); return n && blaetterZu(n).length ? n : passende(s).length ? kurzeNummer(s) : null; };
 export const gibtEs = (b: string) => `../../loesungen/${b}.json` in DA;
 export const blaetterZu = (nr: string) => [nr, nr + 'a', nr + 'b'].filter(gibtEs);
 const merke = { lies: (b: string): string[] => { try { return JSON.parse(sessionStorage.getItem('bw:codes:' + b) ?? '[]'); } catch { return []; } }, setze: (b: string, c: string[]) => { try { sessionStorage.setItem('bw:codes:' + b, JSON.stringify(c)); } catch { /* egal */ } } };
@@ -21,10 +26,11 @@ export async function tresor(b: string): Promise<HTMLElement> {
     knopf.disabled = true; info.textContent = 'Einen Moment …';
     try { const n = await nimm(c); if (!n.length) info.textContent = 'Dieser Code passt nicht zu diesem Blatt. Schau noch einmal genau hin.'; else { codes.push(c); merke.setze(b, [...new Set(codes)]); male(); wo.querySelectorAll('details').forEach((d, i) => { d.open = n.includes(t.aufgaben[i].n); }); info.textContent = n.length === t.aufgaben.length && n.length > 1 ? 'Das ganze Blatt ist offen.' : `Aufgabe ${n[0]} ist offen.`; feld.value = ''; } } finally { knopf.disabled = false; }
   } }, h('label', {}, 'Welchen Code hast du bekommen?'), h('div', {}, feld, knopf), info);
-  return h('section', {}, h('h2', {}, `${b} · ${t.titel}`), form, wo);
+  return h('section', { class: 'f-' + (liesNummer(b)?.fach ?? '') }, h('h2', {}, `${b} · ${t.titel}`), form, wo);
 }
 export async function loesungSeite(b: string): Promise<HTMLElement> {
   const nr = liesBlatt(b), da = nr ? blaetterZu(nr) : []; if (da.length) { const el = h('div', {}, h('h1', {}, 'Lösungen vergleichen')); for (const x of da) el.append(await tresor(x)); el.append(h('p', {}, h('a', { class: 'knopf haupt', href: '#/ueben/' + nr!.replace(/[ab]$/, '') }, 'Mehr üben'))); return el; }
-  const i = h('input', { placeholder: 'z. B. 7-2.3', 'aria-label': 'Nummer vom Arbeitsblatt', autocomplete: 'off', value: b }), info = h('p', { class: 'suchinfo', role: 'status' }, b ? `Zu „${b}“ gibt es keine Lösungen.` : '');
-  return h('div', {}, h('h1', {}, 'Lösungen vergleichen'), h('form', { class: 'suche', onsubmit: (e: Event) => { e.preventDefault(); const n = liesBlatt(i.value); if (n && blaetterZu(n).length) location.hash = '#/loesung/' + n; else info.textContent = `Zu „${i.value}“ gibt es keine Lösungen.`; } }, h('label', {}, 'Welche Nummer hat dein Blatt?'), h('div', {}, i, h('button', { class: 'haupt' }, 'Weiter')), info));
+  const wahl = passende(b); if (wahl.length) return h('div', {}, h('h1', {}, 'Welches Blatt hast du?'), h('p', {}, `Blatt ${kurzeNummer(b)} gibt es in mehreren Fächern und Klassen. Oben auf deinem Blatt stehen Fach und Klasse.`), ...FAECHER.map(f => { const x = wahl.filter(n => liesNummer(n)?.fach === f.id); return x.length ? h('section', { class: 'f-' + f.id }, h('h2', {}, f.name), h('p', { class: 'knoepfe umbruch' }, ...x.map(n => { const k = liesNummer(n)!.klasse; return h('a', { class: 'knopf', href: '#/loesung/' + n }, `${/^J/.test(k) ? k : 'Klasse ' + k} · ${n}`); }))) : null; }));
+  const i = h('input', { placeholder: 'z. B. M7-2.3a', 'aria-label': 'Nummer vom Arbeitsblatt', autocomplete: 'off', value: b }), info = h('p', { class: 'suchinfo', role: 'status' }, b ? `Zu „${b}“ gibt es keine Lösungen.` : '');
+  return h('div', {}, h('h1', {}, 'Lösungen vergleichen'), h('form', { class: 'suche', onsubmit: (e: Event) => { e.preventDefault(); const n = zielZu(i.value); if (n) location.hash = '#/loesung/' + n; else info.textContent = `Zu „${i.value}“ gibt es keine Lösungen.`; } }, h('label', {}, 'Welche Nummer hat dein Blatt?'), h('div', {}, i, h('button', { class: 'haupt' }, 'Weiter')), info));
 }

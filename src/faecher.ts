@@ -11,7 +11,7 @@ export const fach = (id: string) => FAECHER.find(f => f.id === id);
 export interface Ort { fach: string; klasse: string; nr: string; teil?: number }
 /** „7-2.3“, „M7-3.1“, „PJ1-2.1“ und mit Übung „7-2.3-4“. Ohne Buchstabe: Informatik (so steht es auf den Blättern). */
 export function liesNummer(s: string): Ort | null {
-  const m = s.trim().replace(/\s/g, '').toUpperCase().replace(',', '.').match(/^([A-IK-Z]?)(J?\d+)-(\d+\.\d+)[AB]?(?:-(\d+))?$/); if (!m) return null;
+  const m = s.trim().replace(/\s/g, '').toUpperCase().replace(/^BLATT/, '').replace(',', '.').match(/^([A-IK-Z]?)(J?\d+)-(\d+\.\d+)[AB]?(?:-(\d+))?$/); if (!m) return null;
   const f = FAECHER.find(x => x.kuerzel === (m[1] === 'I' ? '' : m[1])); return f ? { fach: f.id, klasse: m[2], nr: m[3], teil: m[4] ? Number(m[4]) : undefined } : null;
 }
 export const nummer = (o: Ort) => `${fach(o.fach)?.kuerzel ?? ''}${o.klasse}-${o.nr}${o.teil ? '-' + o.teil : ''}`;

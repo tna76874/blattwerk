@@ -1,6 +1,6 @@
 import '@fontsource/atkinson-hyperlegible/latin-400.css'; import '@fontsource/atkinson-hyperlegible/latin-700.css'; import '@fontsource/atkinson-hyperlegible/latin-ext-400.css'; import './stil.css';
 import { vollbildKnopf } from './vollbild'; import { eigen, h, lade, speicher, TREFF, TREFF_LEITUNG } from './dom'; import { liesLektion } from './uebungen/lektion'; import type { Lektion, Programm } from './uebungen/typen';
-import { FAECHER, fach, liesNummer, nummer, type Ort } from './faecher'; import { LEITSATZ, NAME } from './marke'; import { robo, symbol, zeichen } from './bilder'; import { LABORE } from './labor/liste'; import { blaetterZu, liesBlatt } from './seiten/loesung';
+import { FAECHER, fach, liesNummer, nummer, type Ort } from './faecher'; import { LEITSATZ, NAME } from './marke'; import { robo, symbol, zeichen } from './bilder'; import { LABORE } from './labor/liste'; import { blaetterZu, zielZu } from './seiten/loesung';
 /** Neue Lektion = neue Datei katalog/<fach>/<klasse>/<nr>.md (erzeugt aus der Lehrkraftfassung). */
 interface Kurz { titel: string; einheit?: string; ziele?: string[]; nummern: number[] }
 const DATEIEN = import.meta.glob<string>('../katalog/*/*/*.md', { query: '?raw', import: 'default' }), KOEPFE = import.meta.glob<Kurz>('../katalog/*/*/*.md', { query: '?kopf', import: 'default', eager: true });
@@ -15,8 +15,8 @@ const kachel = (z: string, bild: HTMLElement | null, t: string, u: string, k = '
 
 /** Eine Nummer, zwei Ziele: die Lösungen vom Blatt (Eingabetaste) oder die Übungen dazu. */
 function suche() {
-  const i = h('input', { placeholder: 'z. B. 7-2.3', 'aria-label': 'Nummer vom Arbeitsblatt', autocomplete: 'off', enterkeyhint: 'go' }), info = h('p', { class: 'suchinfo', role: 'status' }), sag = (t: string) => { info.textContent = i.value.trim() ? `Zu „${i.value}“ ${t}` : 'Tippe zuerst die Nummer von deinem Blatt ein.'; if (!i.value.trim()) i.focus(); };
-  const loesungen = () => { const n = liesBlatt(i.value); if (n && blaetterZu(n).length) location.hash = '#/loesung/' + n; else sag('gibt es keine Lösungen. Schau noch einmal auf dein Blatt.'); };
+  const i = h('input', { placeholder: 'z. B. M7-2.3a', 'aria-label': 'Nummer vom Arbeitsblatt', autocomplete: 'off', enterkeyhint: 'go' }), info = h('p', { class: 'suchinfo', role: 'status' }), sag = (t: string) => { info.textContent = i.value.trim() ? `Zu „${i.value}“ ${t}` : 'Tippe zuerst die Nummer von deinem Blatt ein.'; if (!i.value.trim()) i.focus(); };
+  const loesungen = () => { const n = zielZu(i.value); if (n) location.hash = '#/loesung/' + n; else sag('gibt es keine Lösungen. Schau noch einmal auf dein Blatt.'); };
   const ueben = () => { const o = liesNummer(i.value.trim().replace(/[ab]$/i, '')); if (finde(o)) location.hash = zu(o!); else sag('finde ich keine Übungen. Schau noch einmal auf dein Blatt.'); };
   return h('form', { class: 'suche doppelt', onsubmit: (e: Event) => { e.preventDefault(); loesungen(); } }, h('label', {}, 'Welche Nummer steht auf deinem Blatt?'), i, h('div', {}, h('button', { class: 'haupt' }, 'Lösungen vergleichen'), h('button', { type: 'button', onclick: ueben }, 'Weitere Übungen')), info, h('a', { class: 'zeichenhilfe', href: '#/zeichen' }, 'Was bedeuten die Zeichen auf dem Blatt?'));
 }
