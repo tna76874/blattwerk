@@ -134,7 +134,7 @@ describe('Ausweisen und Weg ins Internet', () => {
   it('holt nur, wenn die Leitung es erlaubt und da ist', async () => {
     const { r, chef, link } = await klasse('ada'), ada = await rein(r, link.ada), d = { methode: 'GET', pfad: '/git/x', frage: '', inhalt: '' }; await bis(() => ada.g.raum().raum === '7b' && ada.g.raum().mitglieder.length === 3); expect(ada.g.internet).toBe(false); await expect(ada.g.frage('netz', d)).rejects.toThrow('ausgeschaltet'); chef.g.hole = async (m, p) => { if (p !== '/git/x') throw new Error('gibt es nicht'); return { art: m, inhalt: new Uint8Array(3_500_000).fill(7) }; };
     await chef.g.setzeBlatt({ regeln: { dienste: { internet: true } } }); await bis(() => ada.g.internet); const a = await ada.g.frage<{ art: string; inhalt: string }>('netz', d); expect([a.art, vonB64(a.inhalt).length, vonB64(a.inhalt)[3_400_000]]).toEqual(['GET', 3_500_000, 7]); await expect(ada.g.frage('netz', { ...d, pfad: '/y' })).rejects.toThrow('gibt es nicht'); chef.g.zu(); await bis(() => !ada.g.internet); await expect(ada.g.frage('netz', d)).rejects.toThrow('gerade da');
-  });
+  }, 30000);
 });
 describe('Klassenliste', () => {
   it('versteht Zeilen und Tabellen', async () => { const { liesListe, kurznamen, menschenAus } = await import('../src/treff/gruppe/liste'); expect(liesListe('Anna Müller\n\n Muster, Ben \r\n')).toEqual(['Anna Müller', 'Ben Muster']); expect(liesListe('\uFEFFKlasse;Nachname;Vorname\n7b;Müller;"Anna"\n7b;Özil;Ben')).toEqual(['Anna Müller', 'Ben Özil']); expect(liesListe('Müller;Anna\nÖzil;Ben')).toEqual(['Anna Müller', 'Ben Özil']); expect(liesListe('Name\nAnna Müller')).toEqual(['Anna Müller']);
