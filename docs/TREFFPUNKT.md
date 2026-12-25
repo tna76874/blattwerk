@@ -20,12 +20,17 @@ Die Leitung ist selbst Mitglied, als `lehrkraft`. Mit „Selbst mitmachen“ kom
 | Name, ob jemand da ist, welche Seite offen ist | Inhalt von Nachrichten zwischen anderen |
 | Nachrichten an alle und an sie selbst | Übungen, Programme, Notizbuch, Dateien |
 | Punkte in gemeinsamen Runden | |
+| Wer im virtuellen Netzwerk steckt, Name und Adresse der Geräte an der Dose | Was dort zwischen anderen läuft |
 
 Das gilt für die Oberfläche. Die Leitung hat alle Schlüssel ausgegeben und könnte technisch alles lesen.
 
 ## Zusammen üben
 
 **Live-Runde** (alle zugleich), **Battle** (über Tage) und **Duell** (zwei Personen). Alle bekommen dieselben Aufgaben: Verteilt wird nur eine Zufallszahl, die Aufgaben entstehen daraus in jedem Browser. Ob eine Antwort stimmt, prüft der Browser der Person. Wer programmieren kann, kann also schummeln. Für Noten sind Runden nicht gedacht.
+
+## Netzwerk
+
+Unter **Netzwerk** baut jede Person ein eigenes virtuelles Netz und steckt es in die Gruppendose. Dann können sich alle anpingen, Webseiten besuchen und Dienste füreinander anbieten. Bedienung, Aufbau und Grenzen: [NETZWERK.md](NETZWERK.md).
 
 ## Weg ins Internet
 
@@ -47,12 +52,22 @@ const aus = db.hoere(() => male());                            // bei jeder Änd
 
 Schreiben zwei denselben Schlüssel, gilt überall das Neuere. Ein Eintrag fasst 900 000 Zeichen, je Person sind es insgesamt etwa 10 MB. Kleinstes Beispiel: `pinnwand.ts`.
 
+Für Flüchtiges, das niemand aufheben soll, gibt es einen Kanal. Er ist genauso verschlüsselt und folgt denselben Regeln, speichert aber nichts und darf bei Stau etwas verlieren:
+
+```ts
+const k = treff.kanal('netzwerk');
+k.an('alle', daten);                    // an alle, die da sind; sonst ein Name wie 'anna'
+const aus = k.hoere((von, daten) => …); // fremde Daten: immer prüfen
+```
+
+Ein Paket fasst 8000 Zeichen, von jeder Person kommen höchstens 200 je Sekunde an (kurz bis 600).
+
 ## Technik
 
 - `src/treff/adresse.ts`: wo ein Server steht. `leitung.ts`: Verbindung, WebRTC im selben Netz oder WebSocket ins Internet.
 - `src/treff/gruppe/`: `gruppe.ts` (Abgleich über alle Server, Regeln, Leitung), `datenbank.ts` (Fächer der Anwendungen), `schluessel.ts` (Schlüssel, Einladungen, versiegelte Einträge), `einwahl.ts` (PIN), `lager.ts` (IndexedDB), `funk.ts` (Protokoll des Servers), `aufraeumen.ts` (löscht beim Start, was inzwischen gelöscht wurde).
 - `src/treff/treff.ts`: der eigene Platz für die Oberfläche. Solange man in einer Gruppe ist, liegt der Arbeitsstand unverschlüsselt nur im `sessionStorage` dieses Tabs.
 - `src/treff/seite.ts`, `leiten.ts`, `verwaltung.ts`: Seiten für Klasse und Leitung, Zugang zum Server.
-- `src/treff/runde.ts`: Aufgaben und Punkte. `src/netz/`: Chat, E-Mail, Spiel, Webserver, Befehle, Python-Modul.
+- `src/treff/runde.ts`: Aufgaben und Punkte. `src/netz/`: Chat, E-Mail, Spiel, Webserver, Befehle, Python-Modul. `src/netzwerk/`: virtuelles Netzwerk.
 
 Wer den Quelltext der Website verändert, kann Schlüssel abfangen. Die Verschlüsselung schützt vor dem Server und seinem Betreiber, nicht vor dem Betreiber der Website.

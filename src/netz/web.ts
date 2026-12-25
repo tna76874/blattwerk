@@ -39,18 +39,19 @@ export function teile(adresse: string): [string, string] | null { const m = adre
 /** Löst einen Verweis auf einer Seite auf; null heißt: führt aus dem Treffpunkt hinaus. */
 export function ziel(name: string, wo: string, verweis: string): [string, string] | null { try { const u = new URL(verweis, `http://${name}${wo}`), v = teile(`http://${decodeURIComponent(u.hostname)}${u.pathname}`); return u.protocol === 'http:' && !u.port ? u.hostname === new URL(`http://${name}`).hostname ? [name, u.pathname] : v : null; } catch { return null; } }
 const CSP = "default-src 'none'; style-src 'unsafe-inline'; img-src data:";
-/** Macht aus einer fremden Seite eine harmlose: ohne Skripte, Formulare und Nachladen. Bilder und Stile aus dem Raum werden eingesetzt. */
-export async function harmlos(a: Antwort, name: string, wo: string, holeTeil = hole): Promise<{ html: string; links: { text: string; ziel: [string, string] | null }[] }> {
+/** Macht aus einer fremden Seite eine harmlose: ohne Skripte, Formulare und Nachladen. Bilder und Stile aus dem Raum werden eingesetzt.
+ *  Das virtuelle Netzwerk (src/netzwerk) holt und löst Verweise auf eigene Weise auf. */
+export async function harmlos(a: Antwort, name: string, wo: string, holeTeil = hole, loese = ziel): Promise<{ html: string; links: { text: string; ziel: [string, string] | null }[] }> {
   const leer = document.implementation.createHTMLDocument('');
   if (a.art !== 'text/html') { if (a.b64 && /^image\/(png|jpeg|gif|webp)$/.test(a.art)) { const b = leer.createElement('img'); b.src = `data:${a.art};base64,${a.text}`; leer.body.append(b); } else { const p = leer.createElement('pre'); p.textContent = a.b64 ? 'Diese Datei lässt sich nicht anzeigen.' : a.text; leer.body.append(p); } }
   else {
-    const d = new DOMParser().parseFromString(a.text, 'text/html'); let n = 0; const innen = async (v: string | null) => { const z = v && ziel(name, wo, v); if (!z || n++ > 7) return null; try { const r = await holeTeil(...z); return r.status === 200 ? r : null; } catch { return null; } };
+    const d = new DOMParser().parseFromString(a.text, 'text/html'); let n = 0; const innen = async (v: string | null) => { const z = v && loese(name, wo, v); if (!z || n++ > 7) return null; try { const r = await holeTeil(...z); return r.status === 200 ? r : null; } catch { return null; } };
     for (const l of d.querySelectorAll('link[rel=stylesheet]')) { const r = await innen(l.getAttribute('href')), s = d.createElement('style'); s.textContent = r && !r.b64 ? r.text : ''; l.replaceWith(s); }
     for (const b of d.querySelectorAll('img')) { const v = b.getAttribute('src'); b.removeAttribute('srcset'); if (v?.startsWith('data:image/')) continue; const r = await innen(v); if (r?.b64 && r.art.startsWith('image/')) b.setAttribute('src', `data:${r.art};base64,${r.text}`); else b.removeAttribute('src'); }
     d.querySelectorAll('script,base,meta,link,iframe,frame,object,embed,form,animate,set,noscript,template,portal').forEach(e => { if (e.matches('form')) e.replaceWith(...e.childNodes); else e.remove(); });
     leer.head.innerHTML = d.head.innerHTML; leer.body.innerHTML = d.body.innerHTML;
   }
-  const links = [...leer.querySelectorAll('a,area')].flatMap(l => { const v = l.getAttribute('href') ?? l.getAttribute('xlink:href'); l.removeAttribute('href'); l.removeAttribute('xlink:href'); l.removeAttribute('target'); l.removeAttribute('ping'); return v && !v.startsWith('#') ? [{ text: l.textContent?.trim().slice(0, 40) || v.slice(0, 40), ziel: ziel(name, wo, v) }] : []; }).slice(0, 20);
+  const links = [...leer.querySelectorAll('a,area')].flatMap(l => { const v = l.getAttribute('href') ?? l.getAttribute('xlink:href'); l.removeAttribute('href'); l.removeAttribute('xlink:href'); l.removeAttribute('target'); l.removeAttribute('ping'); return v && !v.startsWith('#') ? [{ text: l.textContent?.trim().slice(0, 40) || v.slice(0, 40), ziel: loese(name, wo, v) }] : []; }).slice(0, 20);
   leer.querySelectorAll('a').forEach(l => { (l as HTMLElement).style.textDecoration = 'underline'; });
   const m = leer.createElement('meta'); m.httpEquiv = 'Content-Security-Policy'; m.content = CSP; leer.head.prepend(m); return { html: '<!doctype html>' + leer.documentElement.outerHTML, links };
 }

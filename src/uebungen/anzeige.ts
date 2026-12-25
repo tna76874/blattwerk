@@ -6,8 +6,8 @@ const zeileEl = (z: string) => /\$[^$]+\$/.test(z) ? mdEl(z, true) : z;
 export interface Rahmen { schluessel: string; test?: boolean; vorschau?: boolean; kennung?: string; nur?: number[]; fertig?: () => Node | null; /** Lösung sofort anbieten, mit Lösungsweg (Mehr üben) */ sofort?: boolean; weg?: () => Node; geloest?: () => void; stand?: (nr: number, a: Antwort, e?: Ergebnis) => void }
 const mische = <T>(a: T[], saat: string) => { let s = [...saat].reduce((x, c) => (x * 31 + c.charCodeAt(0)) >>> 0, 7); const r = [...a]; for (let i = r.length - 1; i > 0; i--) { s = (s * 1103515245 + 12345) >>> 0; const j = (s >>> 8) % (i + 1);[r[i], r[j]] = [r[j], r[i]]; } return r; };
 
-interface Feld { el: HTMLElement; antwort(): Antwort; setze(a: Antwort): void; markiere?(e?: Ergebnis): void; loesung?(): Node | null }
-function feld(u: Uebung, saat: string, melde: () => void, test: boolean): Feld {
+export interface Feld { el: HTMLElement; antwort(): Antwort; setze(a: Antwort): void; markiere?(e?: Ergebnis): void; loesung?(): Node | null }
+export function feld(u: Uebung, saat: string, melde: () => void, test: boolean): Feld {
   const marke = (els: HTMLElement[]) => (e?: Ergebnis) => els.forEach((x, i) => { x.classList.toggle('gut', !!e?.einzeln?.[i]); x.classList.toggle('schlecht', !!e?.einzeln && !e.einzeln[i]); });
   switch (u.typ) {
     case 'programm': { let um: Umgebung | null = new Umgebung(u, undefined, { aenderung: melde }); return { el: um.el, antwort: () => um!.code(), setze: a => { if (typeof a === 'string') um!.neuerCode(a); }, loesung: () => u.loesung ? zeigeCode(u.loesung, u.ansicht?.length === 1 ? u.ansicht[0] : 'text', u.welt) : null, markiere: e => { if (e) um!.sage(e.meldung, e.ok ? 'gut' : 'schlecht'); } }; }

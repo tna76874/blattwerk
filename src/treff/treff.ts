@@ -1,7 +1,7 @@
 /** Der eigene Platz in einer Gruppe: Hineinkommen, Arbeitsstand, Nachrichten und Runden, für die Oberfläche aufbereitet. Alles liegt verschlüsselt in
  *  den Browsern der Gruppe (gruppe/gruppe.ts). Eigene Anwendungen bekommen mit treff.db('name') ihr Fach darin (gruppe/datenbank.ts). */
 import { eigen, TREFF, TREFF_LEITUNG } from '../dom'; import { ablage, type Inhalt } from '../notizbuch/ablage';
-import { b64, bytes, Schluessel, text, vonB64 } from './krypto'; import type { Gruppe } from './gruppe/gruppe'; import type { Einladung } from './gruppe/schluessel'; import type { Sammlung } from './gruppe/datenbank';
+import { b64, bytes, Schluessel, text, vonB64 } from './krypto'; import type { Gruppe, Kanal } from './gruppe/gruppe'; import type { Einladung } from './gruppe/schluessel'; import type { Sammlung } from './gruppe/datenbank';
 export interface Mitglied { name: string; adresse: string; aus?: boolean; pub?: string; leitung?: boolean }
 export interface Raum { raum: string; leitung: string; topologie: string; pause: boolean; regeln: { dienste: Record<string, boolean> }; mitglieder: Mitglied[]; kanten: [string, string][]; alle: Mitglied[] }
 export interface Post { nr: number; zeit: number; von: string; an: string; dienst: string; inhalt?: string; geheim: Record<string, string>; weg?: string[]; verpasst?: string[] }
@@ -33,6 +33,8 @@ class Treff {
 
   /** Ein Fach der gemeinsamen Datenbank, siehe gruppe/datenbank.ts. */
   db<T>(app: string): Sammlung<T> { if (!this.gruppe) throw new Error('Du bist in keiner Gruppe.'); return this.gruppe.db<T>(app); }
+  /** Flüchtige Pakete einer Anwendung an die, die gerade da sind, siehe gruppe/gruppe.ts. Aufbewahrt wird davon nichts. */
+  kanal(app: string): Kanal { if (!this.gruppe) throw new Error('Du bist in keiner Gruppe.'); return this.gruppe.kanal(app); }
 
   // ---- Hineinkommen
   async inGruppe(g: Gruppe, mitnehmen = false) {

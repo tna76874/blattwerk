@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest'; import { readdirSync, readFileSync } from 'node:fs'; import katex from 'katex'; import { liesHeft, type Vorlage } from '../src/ueben/ziehen'; import { liesLaborhefte, liesQuelle } from '../src/ueben/labore'; import { LABORE } from '../src/labor/liste'; import { LABORNAMEN } from '../src/labor/index'; import { binom } from '../src/labor/mathe_mehr'; import { laengen, vigenere } from '../src/labor/informatik_mehr'; import { validiere, zieheSicher } from '../src/ueben/pruefer'; import { wuerfel } from '../src/uebungen/siegel';
 const formel = (t: string) => { try { katex.renderToString(t); return ''; } catch (e) { return (e as Error).message; } };
-const hefte = readdirSync('training', { recursive: true }).map(String).filter(f => /^\w+\/\w+\.yaml$/.test(f));
+const hefte = readdirSync('training', { recursive: true }).map(String).filter(f => /^\w+\/\w+\.yaml$/.test(f) && !f.startsWith('diagnose/'));
 describe.each(hefte)('Mehr üben %s', f => {
   const heft = liesHeft(readFileSync('training/' + f, 'utf8')), [fach, k] = f.replace('.yaml', '').split('/'), da = readdirSync(`katalog/${fach}/${k}`).map(x => x.replace('.md', ''));
   it('gibt es zu jeder Lektion', () => { expect(Object.keys(heft).sort()).toEqual(da.sort()); });

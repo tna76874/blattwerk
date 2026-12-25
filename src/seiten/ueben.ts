@@ -3,7 +3,7 @@ const HEFTE = import.meta.glob<string>('../../training/*/*.yaml', { query: '?raw
 const STUFEN = [[1, 'Einstieg'], [2, 'Training'], [3, 'Knobelei']] as const;
 const pfad = (f: string, k: string) => `../../training/${f}/${k}.yaml`;
 export const heft = async (f: string, k: string): Promise<Heft> => { const l = HEFTE[pfad(f, k)]; return l ? liesHeft(await l()) : {}; };
-export const klassenMitHeft = () => Object.keys(HEFTE).map(p => p.match(/training\/([^/]+)\/([^/]+)\.yaml$/)!.slice(1) as [string, string]);
+export const klassenMitHeft = () => Object.keys(HEFTE).filter(p => !/\/diagnose\b/.test(p)).map(p => p.match(/training\/([^/]+)\/([^/]+)\.yaml$/)!.slice(1) as [string, string]);
 const sterne = (s: number) => h('span', { class: 'sterne', 'aria-hidden': 'true' }, '★'.repeat(s), h('i', {}, '★'.repeat(3 - s)));
 
 /** Übungsrunde: immer eine Aufgabe, immer neue Zahlen, Lösung jederzeit. */

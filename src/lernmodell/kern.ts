@@ -1,0 +1,62 @@
+/** Lernmodell. Je Fach liegt der Rechenkern mit dem Wissen zum Fach fertig übersetzt in <fach>.wasm, sein Quelltext gehört nicht zu diesem Projekt.
+ *  Er wählt Aufgaben aus und deutet Antworten. Fehlt er oder passt die Adresse der Seite nicht, liefert lade() null, und Blattwerk läuft ohne ihn weiter. */
+const DATEI = import.meta.glob<string>('./lernmodell.wasm', { query: '?url', import: 'default' });
+const QUELLE = DATEI['./lernmodell.wasm'];
+let rohP: Promise<ArrayBuffer | null> | undefined;
+/** Die eine Wasm-Datei, einmal geladen (oder null, wenn es sie nicht gibt). */
+function roh(): Promise<ArrayBuffer | null> { return (rohP ??= (async () => { try { if (!QUELLE) return null; const a = await fetch(await QUELLE()); return a.ok ? await a.arrayBuffer() : null; } catch (e) { console.warn('Lernmodell nicht geladen', e); return null; } })()); }
+/** Fächer, für die es ein Lernmodell gibt. */
+/** Fächer, die die eine Wasm hier öffnen kann. Erst nach bereiteModelle() gefüllt. */
+export const MODELLE: string[] = [];
+const KANDIDATEN = ['mathe', 'deutsch', 'informatik', 'physik', 'biologie', 'chemie'];
+let modelleP: Promise<void> | undefined;
+/** Bestimmt einmal, welche Fächer verfügbar sind: Die Wasm einmal übersetzen, je Fach öffnen. */
+export function bereiteModelle(host: string = location.hostname): Promise<void> { return (modelleP ??= (async () => { const b = await roh(); if (!b) return; const mod = await WebAssembly.compile(b); const enc = new TextEncoder(); for (const f of KANDIDATEN) { const r = (await WebAssembly.instantiate(mod, {})).exports as unknown as Roh; const s = enc.encode(host + '\t' + f); const o = r.platz(s.length); new Uint8Array(r.memory.buffer, o, s.length).set(s); if (r.oeffne(s.length)) MODELLE.push(f); } })()); }
+/** 0 zu wenig Aufgaben, 1 noch nicht, 2 wird, 3 klappt, 4 sitzt, 5 auffrischen */
+export type Stufe = 0 | 1 | 2 | 3 | 4 | 5;
+/** 1 kennenlernen, 2 Grundlage, 3 Fehlermuster, 4 auffrischen, 5 weiter, 6 neu, 7 knobeln */
+export type Grund = 1 | 2 | 3 | 4 | 5 | 6 | 7;
+/** v: Kennung der Vorlage, „10:1.2:3“ oder „d7:3.2:0“. summe: Prüfsumme der Vorlage, siehe summe(). */
+export interface Naechste { v: string; saat: number; phase: 'einstieg' | 'ueben'; grund: Grund; summe: number }
+/** Zeiten in Millisekunden. erste: bis zur ersten Eingabe, wechsel: wie oft die Antwort geändert wurde, weg: Zeit in einem anderen Tab, optionen: Verweildauer je Antwort vor dem Mischen, Stelle 0 ist die richtige. */
+export interface Signale { ms: number; erste: number; tasten: number; geloescht: number; wechsel: number; weg: number; optionen: number[] }
+/** eingaben: getippte Texte je Feld; sonst „r“ richtig (genauer „r2“ mit Nummer der Frage, Aussage oder Variante), „q2.1“ Frage und falsche Antwort, „a4“ falsch beurteilte Aussage, „f1“ Fehlervariante, „x“ sonst falsch. werte: zahlen und dazu. */
+export interface Antwort { v: string; anteil: number; angesehen: boolean; werte: Record<string, number | string>; eingaben: string[]; signale: Signale }
+export interface Rueckmeldung { /** 0 bis 1000: wie gut das Bild vom Lernstand schon ist. Zählt ernsthafte Antworten, egal ob richtig. */ punkte: number; /** Wahrscheinlichkeit, dass die letzte Antwort ernst gemeint war */ ernst: number; satz?: string; hilfe?: string; /** Wie weit die Einstiegsdiagnose ist, 0 bis 1. */ fortschritt: number }
+export interface Thema { name: string; stand: Stufe; /** erwartete Lösungsquote in Prozent */ quote: number; n: number }
+export interface Stand { punkte: number; /** zufällige Nummer dieses Durchgangs, bestimmt die Farben der Flagge */ karte: number; klasse: number; /** 0 bis 1 */ klasse_sicher: number; /** −1 bis 1, 0 ist mittel für die Klasse */ niveau: number; antworten: number; themen: (Thema & { klasse: number })[]; bereiche: (Thema & { nr: string })[]; kompetenzen: { nr: string; stand: Stufe; n: number }[]; muster: { name: string; satz: string; hilfe: string }[]; /** Verdichtung fürs Kind: höchstens drei und zwei Einträge, Namen und fertige Sätze. */ kind: { kann: { name: string; satz: string }[]; naechstes: { name: string; satz: string; schritt: string }[] } }
+/** anteil: geschätzter Anteil der Klasse, der es verstanden hat, in Prozent, auf Fünfer gerundet. von, bis: In diesem Bereich liegt er in etwa vier von fünf Fällen. n: Berichte mit eigenen Aufgaben dazu, nie unter 5. */
+export interface Klassenzeile { n: number; anteil: number; von: number; bis: number }
+export interface Klassenbild { /** Brauchbare Berichte. Unter 5 bleiben alle Listen leer. */ anzahl: number; /** Genau gleiche Berichte, zählen nur einmal. */ doppelt: number; /** Beschädigt oder aus einer anderen Fassung. */ unlesbar: number; /** Berichte mit weniger als fünf ernsthaften Antworten, zählen nicht. */ wenig: number; /** Berichte, bei denen die Flagge oben war. Der Rest sind Zwischenstände. */ fertig: number; /** gewählte oder gemeinsam geschätzte Klassenstufe */ klasse: number; /** 0 bis 1: wie viele Themen der letzten zwei Jahre schon genug Kinder bearbeitet haben */ schaerfe: number; themen: (Klassenzeile & { name: string; klasse: number })[]; kompetenzen: (Klassenzeile & { nr: string })[]; /** Inhaltsbereiche des Fachs, in Mathe die Leitideen */ leitideen: (Klassenzeile & { name: string })[]; /** Prozessbezogene Bereiche. anteil: Lösungsquote bei mittelschweren Aufgaben, wenn der Stoff verstanden ist. Hängt daher nicht von der Klassenstufe ab. */ bereiche: (Klassenzeile & { nr: string; name: string })[]; muster: { name: string; anzahl: number }[] }
+export interface Kern {
+  /** Prüfsumme der Moduldatei, damit man Ergebnisse einer Fassung zuordnen kann */
+  fassung: string;
+  /** klasse: aus dem Link der Lehrkraft, sonst findet das Lernmodell sie selbst heraus. */
+  neu(saat: number, klasse?: number): void;
+  /** Der ganze Verlauf als Bytes, zum Speichern im Browser. */
+  sichern(): Uint8Array<ArrayBuffer>;
+  laden(b: Uint8Array): boolean;
+  /** tag: Tage seit 1970 */
+  naechste(tag: number): Naechste;
+  antwort(tag: number, a: Antwort): Rueckmeldung;
+  stand(tag: number): Stand;
+  /** Anonymer Bericht für PDF und QR-Code. */
+  bericht(tag: number, antworten?: number): Uint8Array<ArrayBuffer>;
+  klasse(berichte: Uint8Array[], klasse?: number, tag?: number): Klassenbild;
+}
+/** Prüfsumme (FNV-1a) einer Vorlage aus der YAML-Datei. */
+export function summe(v: unknown): number { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(JSON.stringify(v))) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x; }
+/** Tage seit 1970 nach der Uhr im Gerät. */
+export const heute = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
+interface Roh { memory: WebAssembly.Memory; platz(n: number): number; ort(): number; oeffne(n: number): number; neu(s: number, k: number): void; sichern(): number; laden(n: number): number; naechste(t: number): number; antwort(t: number, n: number): number; stand(t: number): number; bericht(t: number, n: number): number; klasse(n: number, k: number, t: number): number }
+export async function lade(fach = 'mathe', host: string = location.hostname): Promise<Kern | null> { const b = await roh(); return b ? ausBytes(b, host, fach) : null; }
+export async function ausBytes(wasm: BufferSource, host: string, fach = 'mathe'): Promise<Kern | null> {
+  const r = (await WebAssembly.instantiate(wasm, {})).instance.exports as unknown as Roh, rein = (b: Uint8Array) => { const o = r.platz(b.length); new Uint8Array(r.memory.buffer, o, b.length).set(b); return b.length; }, raus = (n: number) => new Uint8Array(r.memory.buffer, r.ort(), n).slice(), json = <T>(n: number) => JSON.parse(new TextDecoder().decode(raus(n))) as T, text = (s: string) => rein(new TextEncoder().encode(s)), sauber = (s: unknown) => String(s).replace(/[\t\n]/g, ' ');
+  if (!r.oeffne(text(host + '\t' + fach))) return null;
+  const B = new Uint8Array(ArrayBuffer.isView(wasm) ? wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength) : wasm); let pz = 0x811c9dc5; for (let i = 0; i < B.length; i++) pz = Math.imul(pz ^ B[i], 0x01000193) >>> 0;
+  return {
+    fassung: pz.toString(16).padStart(8, '0'), neu: (s, k = 0) => r.neu(s >>> 0, k), sichern: () => raus(r.sichern()), laden: b => !!r.laden(rein(b)), naechste: t => json(r.naechste(t)), stand: t => json(r.stand(t)), bericht: (t, n = 60) => raus(r.bericht(t, n)),
+    antwort: (t, a) => { const s = a.signale; return json(r.antwort(t, text([a.v, a.anteil, a.angesehen ? 1 : 0, [s.ms, s.erste, s.tasten, s.geloescht, s.wechsel, s.weg].map(x => Math.round(x) || 0).join('\t'), s.optionen.map(x => Math.round(x) || 0).join('\t'), Object.entries(a.werte).map(([k, w]) => `${k}=${sauber(w)}`).join('\t'), a.eingaben.map(sauber).join('\t')].join('\n')))); },
+    klasse: (B, k = 0, t = heute()) => { const g = new Uint8Array(B.reduce((n, b) => n + 2 + b.length, 0)); let o = 0; for (const b of B) { g[o] = b.length & 255; g[o + 1] = b.length >> 8; g.set(b, o + 2); o += 2 + b.length; } return json(r.klasse(rein(g), k, t)); },
+  };
+}

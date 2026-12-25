@@ -56,3 +56,26 @@ Der Generator würfelt Zahlen aus `zahlen`, rechnet die Lösung mit denselben Za
 | Auswahl | zwei Antworten gleich sind |
 | Vielfalt | es weniger als 8 Zahlenvarianten gibt |
 | Hinweis: Lösungsweg | das Ergebnis nicht im Lösungsweg steht, zum Beispiel weil dort eine andere Zahl herauskommt |
+
+## „Einfach loslegen“, Test und Klassenbild
+
+Es gibt sie je Fach getrennt, mit eigenem Stand, eigenem Code und eigenem Klassenbild:
+
+| Adresse | Zweck |
+|---|---|
+| `#/los/mathe`, `#/los/deutsch` | endlos üben, Klasse und Niveau findet das Lernmodell selbst |
+| `#/los/9`, `#/los/deutsch/9` | Test für Klasse 9, ohne Zwischenseiten |
+| `#/los/0`, `#/los/deutsch/0` | Test ohne feste Klassenstufe |
+| `#/klassenbild/mathe`, `#/klassenbild/deutsch` | Testlink zeigen, Codes scannen, auswerten |
+
+Ein Fach erscheint, sobald es `src/lernmodell/<fach>.wasm` gibt. Diese Dateien liegen nur übersetzt vor, ihr Quelltext gehört nicht zu diesem Projekt, und sie laufen nur auf der Originalseite und auf `localhost`. Sie wählen jede einzelne Aufgabe aus. Ohne sie gibt es die Seiten nicht.
+
+**Flagge.** Jede ernsthafte Antwort zieht eine Flagge höher, egal ob richtig oder falsch. „Weiß ich nicht“ zählt auch, solange es nicht die Regel ist. Passen Antworten nicht zusammen oder sieht es nach wahllosem Klicken aus, sinkt sie wieder. Oben (nach etwa 40 Aufgaben) ist das Bild vom Lernstand genau genug, und alle wichtigen Kompetenzbereiche kamen vor. Einen Code gibt es schon ab 5 Aufgaben als Zwischenstand. Gibt dasselbe Kind später noch einmal ab, ersetzt der neue Stand den alten.
+
+**Daten.** Stand, Zeiten und Eingaben bleiben im Browser. Der QR-Code enthält die letzten 60 Aufgaben mit Ergebnis, ohne Namen und Zeiten. Das PDF enthält bis zu 300 (`Keywords`). `#/klassenbild` liest Codes mit der Kamera und PDFs als Dateien, ebenfalls nur im Browser. Ein Bild entsteht ab fünf Berichten.
+
+**Auswertung.** Prozessbezogene Bereiche: wie gut mittelschwere Aufgaben gelingen, wenn der Stoff darin verstanden ist, deshalb unabhängig von der Klassenstufe. Inhaltsbereiche, inhaltsbezogene Kompetenzen und Themen: welcher Anteil der Klasse sie wahrscheinlich verstanden hat. Überall steht dabei, wie unsicher die Schätzung ist.
+
+Im PDF steckt außerdem der Aufgabenverlauf als Anlage `verlauf.csv` (`src/los/verlauf.ts`): je Aufgabe Kennung, Prüfsumme der Vorlage, Zufallszahl, Ergebnis, Antwort, Zeiten und Fassung des Lernmodells. Aus Kennung und Zufallszahl entsteht genau dieselbe Aufgabe noch einmal. Der Tag zählt ab der ersten Aufgabe, Name, Datum und Uhrzeit fehlen, Buchstaben in getippten Antworten werden ersetzt. Gespeichert werden höchstens die letzten 5000 Aufgaben. Das Klassenbild schreibt alle Verläufe mit Aufgabentext in eine Tabelle. Der QR-Code ist dafür zu klein und enthält nur den Datensatz.
+
+Die kurzen Aufgaben dafür stehen in `training/diagnose/<klasse>.yaml` (Mathe) und `training/diagnose-<fach>/<klasse>.yaml`. Diese Dateien werden erzeugt und nicht von Hand geändert. Prüfen: `make generator NUR=diagnose`.

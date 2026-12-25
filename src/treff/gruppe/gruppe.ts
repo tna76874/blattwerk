@@ -12,11 +12,13 @@ export interface Raumblatt { name: string; server: string[]; topologie: string; 
 export interface Mensch { id: string; name: string; echt: string; person: string; gesperrt?: number; da?: number; pin?: boolean; geprueft?: number }
 /** Verbindung zu einem Server. ich: eigene Nummer dort. */
 interface Weg { server: string; funk: Funk | null; laeuft: boolean; an: boolean; ich: number; sitzung: Fluechtig; uhr?: ReturnType<typeof setTimeout>; fehl: number; tuer: string }
-interface Gegenueber { v: Weg; nr: number; id: string; karte?: Karte; schl?: CryptoKey; reihe: Promise<unknown>; raus: number; rein: number; teile: B[]; summe: number; holt: string[]; wo: string; eph: string }
+interface Gegenueber { v: Weg; nr: number; id: string; karte?: Karte; schl?: CryptoKey; reihe: Promise<unknown>; raus: number; rein: number; teile: B[]; summe: number; holt: string[]; wo: string; eph: string; /** Wie viele Pakete im flüchtigen Kanal noch erlaubt sind. */ eimer?: { n: number; z: number } }
+/** wem: Name oder „alle“. */
+export interface Kanal { an(wem: string, d: unknown): number; hoere(f: (von: string, d: unknown) => void): () => void }
 type Fassung = [p: string, z: number, s: string];
 const LEER: Raumblatt = { name: '', server: [], topologie: 'stern', pause: false, aus: [], regeln: { dienste: { chat: true, mail: true, spiel: true, web: true, text: true, duell: true } }, karten: [], gesperrt: {}, e: 0 };
 /** Grenzen, damit niemand den anderen den Speicher füllt. */
-export const JE_MITGLIED = 15_000_000, JE_STUECK = 4_500_000, STUECKE = 4000; const POST = 200, SCHUB = 700_000, HOECHST = 9_000_000, VORAUS = 10 * 60_000, KLEIN = 4000;
+export const JE_MITGLIED = 15_000_000, JE_STUECK = 4_500_000, STUECKE = 4000; const POST = 200, SCHUB = 700_000, HOECHST = 9_000_000, VORAUS = 10 * 60_000, KLEIN = 4000; /** Je Person im flüchtigen Kanal: Zeichen je Paket, Pakete auf einmal und je Sekunde. */ const KANALPAKET = 8000, KANALSTOSS = 600, KANALRATE = 200;
 const neuer = (a: Pick<Stueck, 'z' | 's'>, b: Pick<Stueck, 'z' | 's'>) => a.z !== b.z ? a.z > b.z : a.s.slice(0, 12) > b.s.slice(0, 12), PLATZ = /^[\w:~=-]{1,90}$/, laenge = (x: Stueck) => (x.c?.length ?? 0) + x.w.length * 80 + 300;
 class Nein extends Error {}
 
@@ -131,6 +133,18 @@ export class Gruppe {
   /** Webseiten und Text aus Programmen gelten nur im Augenblick und werden nirgends abgelegt. */
   private rufe(von: Karte, d: Record<string, never>) { if (!['web', 'text'].includes(d.dienst) || typeof d.inhalt !== 'string' || !this.blatt.regeln.dienste[d.dienst] || this.blatt.pause && !von.l || d.an !== 'alle' && d.an !== this.name && von.i !== this.ich.id) return; this.melde('post', { nr: ++this.nr, zeit: this.jetzt(), von: von.n, an: d.an, dienst: d.dienst, inhalt: d.inhalt, geheim: {}, ...(Array.isArray(d.weg) ? { weg: d.weg } : {}) } as never); }
 
+  /** Flüchtiger Kanal einer Anwendung, zum Beispiel für die Pakete im virtuellen Netzwerk. Ende zu Ende verschlüsselt wie alles, aber nirgends abgelegt,
+   *  nicht wiederholt und bei Stau verworfen. Wer zu viel schickt, wird gedrosselt. an() sagt, an wie viele es ging. */
+  kanal(app: string): Kanal {
+    const da = (von: Karte) => von.l || this.blatt.regeln.dienste[app] !== false && !this.blatt.pause;
+    return { an: (wem, d) => { if (!da(this.e.karte) || JSON.stringify(d).length > KANALPAKET) return 0; const i = b64(wuerfle(9)); let n = 0; for (const g of this.da.values()) if (g.schl && g.karte!.n !== this.name && (wem === 'alle' || g.karte!.n === wem) && (g.v.funk?.stau() ?? 0) < 1_000_000) { n++; void this.schicke(g, { m: 'kanal', i, a: app, d }); } return n; }, hoere: f => { const s = this.kanaele.get(app) ?? new Set(); this.kanaele.set(app, s); s.add(f); return () => { s.delete(f); }; } };
+  }
+  private kanaele = new Map<string, Set<(von: string, d: unknown) => void>>(); private gesehen = new Set<string>();
+  private nimmKanal(g: Gegenueber, x: Record<string, never>) {
+    const f = this.kanaele.get(String(x.a)), von = g.karte!, i = String(x.i).slice(0, 20), j = Date.now(), e = g.eimer ??= { n: KANALSTOSS, z: j }; e.n = Math.min(KANALSTOSS, e.n + Math.max(0, j - e.z) * KANALRATE / 1000); e.z = j; if (e.n < 1) return; e.n--;
+    if (!f?.size || von.n === this.name || !von.l && (this.blatt.regeln.dienste[x.a] === false || this.blatt.pause) || JSON.stringify(x.d ?? null).length > KANALPAKET || this.gesehen.has(i)) return; this.gesehen.add(i); if (this.gesehen.size > 3000) this.gesehen.delete(this.gesehen.values().next().value!); for (const h of [...f]) try { h(von.n, x.d); } catch (e) { console.error(e); }
+  }
+
   // ---- Anwesende
   private knoten() { const l = [LEITSTELLE, this.name]; for (const g of this.da.values()) if (g.schl && !l.includes(g.karte!.n)) l.push(g.karte!.n); return [l[0], ...l.slice(1).sort()]; }
   raum(): Raum {
@@ -206,6 +220,7 @@ export class Gruppe {
     else if (m === 'will') { let l: Stueck[] = [], n = 0; for (const k of (x.l as string[]).slice(0, 200)) { const y = this.finde(k), v = y && await this.ganz(y); if (!v) continue; const { a, p, z, e, an, w, c, s } = v; if (n && n + c.length > SCHUB) { await this.schicke(g, { m: 'stuecke', l, k: this.kartenZu(l.map(q => q.a)) }); l = []; n = 0; } l.push({ a, p, z, e, an, w, c, s }); n += c.length; } await this.schicke(g, { m: 'stuecke', l, k: this.kartenZu(l.map(q => q.a)), fertig: 1 }); }
     else if (m === 'stuecke') { for (const y of x.l as Stueck[]) await this.nimm(y); if (x.fertig) { const n = g.holt.splice(0, 40); n.forEach(k => this.unterwegs.delete(k)); this.fordere(g); } }
     else if (m === 'ruf') { const i = String(x.i); if (this.gerufen.has(i)) return; this.gerufen.add(i); if (this.gerufen.size > 500) this.gerufen.delete(this.gerufen.values().next().value!); this.rufe(g.karte!, x.d); }
+    else if (m === 'kanal') this.nimmKanal(g, x);
     else if (m === 'pruef' && g.karte!.l) this.melde('pruef', null as never); else if (m === 'code' && this.wurzel) await this.pruefeCode(g, String(x.c)); else if (m === 'codeda' && g.karte!.l) { this.codeWartet?.(x.f ? new Nein(String(x.f)) : String(x.echt)); this.codeWartet = null; }
     else if (m === 'netz' && this.wurzel) void this.holeFuer(g, x); else if (m === 'netzda' && g.karte!.l) { const w = this.holt.get(String(x.i)); if (w) { if (x.f) w.nein(new Nein(String(x.f))); else { w.teile.push(vonB64(x.d)); if (x.fertig) w.ja({ art: String(x.art), inhalt: b64(verbinde(...w.teile)) }); } } }
     else if (m === 'wo' && this.leitung) { g.wo = String(x.t).slice(0, 60); this.geregt(); }

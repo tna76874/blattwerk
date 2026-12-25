@@ -10,3 +10,6 @@ codes.tex
 Abgabe_*.json
 *.pdf
 *.docx
+
+# Lernmodell: eigenes Werk, kommt als Release aus dem privaten Repo (docs/LERNMODELL.md)
+src/lernmodell/*.wasm

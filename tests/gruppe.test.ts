@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest'; import { b64, RUFZEICHEN, vonB64 } from '../src/treff/krypto'; import { type Einladung, Ich, kennung, liesEinladung, serverZeichen, schreibeEinladung, tuerPub, versiegle, Wurzel, aes } from '../src/treff/gruppe/schluessel';
 import { gruende, Gruppe, type Mensch, oeffneAlsLeitung } from '../src/treff/gruppe/gruppe'; import { Kurzlager } from '../src/treff/gruppe/lager'; import type { Funker, Ohr } from '../src/treff/gruppe/funk'; import type { Post, Runde } from '../src/treff/treff'; import { waehleEin } from '../src/treff/gruppe/einwahl'; import type { Kanal } from '../src/treff/leitung'; import { serverName } from '../src/treff/adresse';
+import { Netz } from '../src/netzwerk/netz'; import { Gruppendose, KANAL } from '../src/netzwerk/gruppe'; import { holeSeite, liesUrl } from '../src/netzwerk/dienste';
 /** Nachgestellte Server: reichen weiter und merken sich alles, was sie zu sehen bekommen. Welcher gemeint ist, sagt die Adresse. */
 class Server {
   gesehen: string[] = []; weg = false; gesperrt: string[] = []; aus = new Set<string>(); private nr = 0; private da = new Map<number, { id: string; server: string; ohr: Ohr }>(); private tuer = new Map<string, Ohr>(); private gast = new Map<number, Kanal>();
@@ -139,4 +140,32 @@ describe('Klassenliste', () => {
   it('versteht Zeilen und Tabellen', async () => { const { liesListe, kurznamen, menschenAus } = await import('../src/treff/gruppe/liste'); expect(liesListe('Anna Müller\n\n Muster, Ben \r\n')).toEqual(['Anna Müller', 'Ben Muster']); expect(liesListe('\uFEFFKlasse;Nachname;Vorname\n7b;Müller;"Anna"\n7b;Özil;Ben')).toEqual(['Anna Müller', 'Ben Özil']); expect(liesListe('Müller;Anna\nÖzil;Ben')).toEqual(['Anna Müller', 'Ben Özil']); expect(liesListe('Name\nAnna Müller')).toEqual(['Anna Müller']);
     expect(kurznamen(['Anna Müller', 'Anna Schmidt', 'Jürgen Groß', 'Anna Maler', 'Alle'], ['juergen'])).toEqual(['anna-m', 'anna-s', 'juergen-g', 'anna-ma', 'alle2']); const m = menschenAus(['A B', 'C D']); expect(new Set(m.map(x => x.id)).size).toBe(2); });
   it('Leitungsschlüssel als Text', async () => { const { liesLeitung, schreibeLeitung } = await import('../src/treff/gruppe/verwalter'), w = crypto.getRandomValues(new Uint8Array(32)); expect(liesLeitung('Datei: ' + schreibeLeitung(['treff.example', `h~10.1.2.3:8766~${'A'.repeat(43)}`], '7b ü', w) + '\n')).toEqual({ server: ['treff.example', `h~10.1.2.3:8766~${'A'.repeat(43)}`], name: '7b ü', wurzel: w }); expect(liesLeitung('blattwerk-leitung!boese/x!!' + 'A'.repeat(43))).toBeNull(); });
+});
+
+describe('Virtuelles Netzwerk in der Gruppe', () => {
+  const rahmen = (i: number) => ({ id: 'z' + i, von: '02:00:00:00:00:01', an: 'ff:ff:ff:ff:ff:ff', typ: 'arp', d: { op: 1, vonMac: '02:00:00:00:00:01', vonIp: '10.9.9.9', anMac: '00:00:00:00:00:00', anIp: '10.9.9.8' } });
+  /** Ein Rechner an der Dose. */
+  const anschluss = (d: Dabei, ip: string) => { const netz = new Netz({ kabelzeit: 0 }), dose = netz.neu('dose', 50, 50), pc = netz.neu('rechner', 90, 90, 'PC von ' + d.g.name); pc.karten[0].ip = ip; netz.neustart(pc.id); netz.verbinde(dose.id, pc.id); const stecker = new Gruppendose(netz, d.g.kanal(KANAL)); return { netz, stecker, pc: netz.rechner(pc.id)! }; };
+  it('zwei Personen pingen sich an und öffnen die Webseite der anderen', async () => {
+    const { r, link } = await klasse('ada', 'ben', 'cem'), [ada, ben, cem] = [await rein(r, link.ada), await rein(r, link.ben), await rein(r, link.cem)]; await bis(() => [ada, ben, cem].every(x => x.g.raum().mitglieder.length === 5)); const a = anschluss(ada, '10.0.0.1'), b = anschluss(ben, '10.0.0.2'); let fremd = 0; cem.g.kanal(KANAL).hoere((_, x) => { if ((x as { t: string }).t === 'r') fremd++; });
+    await bis(() => a.stecker.anwesend.leute.get('ben')?.geraete.length && b.stecker.anwesend.leute.has('ada')); expect(a.stecker.anwesend.leute.get('ben')!.geraete).toEqual([['PC von ben', '10.0.0.2']]);
+    expect(await a.pc.ping('10.0.0.2')).toMatchObject({ art: 'antwort', von: '10.0.0.2', ttl: 64 }); expect(await b.pc.ping('10.0.0.1')).toMatchObject({ art: 'antwort' }); expect(a.pc.arp[0].get('10.0.0.2')?.mac).toBe(b.pc.plan.karten[0].mac); expect(a.stecker.macs.get(b.pc.plan.karten[0].mac)).toBe('ben');
+    b.pc.plan.dienste.web = { an: true, seiten: { 'index.html': '<h1>Ben war hier</h1>' } }; b.netz.neustart(b.pc.plan.id); expect((await holeSeite(a.pc, liesUrl('http://10.0.0.2/')!)).text).toBe('<h1>Ben war hier</h1>');
+    expect(r.gesehen.join('')).not.toMatch(/10\.0\.0\.|Ben war hier|netzwerk/); expect(fremd).toBe(0); expect((await ben.l.stuecke(ben.g.id)).length).toBeLessThan(8); // Cem hat keine Dose, und nichts davon landet in der Datenbank
+    a.netz.trenne(a.netz.plan.kabel[0]); await bis(() => !b.stecker.anwesend.leute.has('ada')); expect((await b.pc.ping('10.0.0.1')).art).toBe('weg');
+  }, 20_000);
+  it('doppelte Adressen fallen über die Gruppe hinweg auf, DHCP versorgt andere', async () => {
+    const { r, link } = await klasse('ada', 'ben'), ada = await rein(r, link.ada), ben = await rein(r, link.ben); await bis(() => [ada, ben].every(x => x.g.raum().mitglieder.length === 4)); const a = anschluss(ada, '10.0.0.1'), b = anschluss(ben, '10.0.0.1'); await bis(() => a.stecker.anwesend.leute.has('ben') && b.stecker.anwesend.leute.has('ada')); b.pc.stelleVor(0); await bis(() => a.pc.doppelt && b.pc.doppelt);
+    a.pc.plan.dienste.dhcp = { an: true, von: '10.0.0.50', bis: '10.0.0.60', maske: '255.255.255.0', gateway: '', dns: '' }; a.netz.neustart(a.pc.plan.id); b.pc.plan.karten[0].dhcp = true; b.netz.neustart(b.pc.plan.id); await bis(() => b.netz.rechner(b.pc.plan.id)!.adresse(0)?.ip === '10.0.0.50', 'Adresse per DHCP');
+  }, 20_000);
+  it('Schalter der Leitung, Pause, Übergrößen und Fluten', async () => {
+    const { r, chef, link } = await klasse('ada', 'ben'), ada = await rein(r, link.ada), ben = await rein(r, link.ben); await bis(() => ben.g.raum().mitglieder.length === 4 && ada.g.raum().raum === '7b'); const k = ada.g.kanal(KANAL), da: unknown[] = []; ben.g.kanal(KANAL).hoere((von, d) => { da.push([von, d]); });
+    expect(k.an('ben', { t: 'x' })).toBe(1); await bis(() => da.length === 1); expect(da[0]).toEqual(['ada', { t: 'x' }]); expect(k.an('ben', 'x'.repeat(9000))).toBe(0); expect(k.an('niemand', 1)).toBe(0); da.length = 0; for (let i = 0; i < 1500; i++) k.an('ben', { t: 'r', r: rahmen(i) }); await new Promise(f => setTimeout(f, 600)); expect(da.length).toBeGreaterThan(500); expect(da.length).toBeLessThan(1400);
+    await chef.g.setzeBlatt({ regeln: { dienste: { [KANAL]: false } } }); await bis(() => ada.g.blatt.regeln.dienste[KANAL] === false && ben.g.blatt.regeln.dienste[KANAL] === false); expect(k.an('ben', 1)).toBe(0);
+    ada.g.blatt = { ...ada.g.blatt, regeln: { dienste: {} } }; da.length = 0; k.an('ben', 1); await new Promise(f => setTimeout(f, 50)); expect(da).toEqual([]); // Ada hat ihr Programm verändert, Ben nimmt trotzdem nichts an
+  }, 20_000);
+  it('Gefälschte und halbe Rahmen kommen nicht ins Netz', async () => {
+    const { r, link } = await klasse('ada', 'ben'), ada = await rein(r, link.ada), ben = await rein(r, link.ben), b = anschluss(ben, '10.0.0.2'); await bis(() => ada.g.raum().mitglieder.length === 4); const k = ada.g.kanal(KANAL); k.an('ben', { t: 'da', g: [['x'.repeat(99), '10.0.0.5'], ['y', '<b>'], 5], k: 1e9 }); await bis(() => b.stecker.anwesend.leute.has('ada')); expect(b.stecker.anwesend.leute.get('ada')).toEqual({ name: 'ada', geraete: [['x'.repeat(24), '10.0.0.5']], kabelzeit: 1200 });
+    b.netz.mitschnitt = []; for (const x of [null, 1, {}, { ...rahmen(1), von: 'x' }, { ...rahmen(2), d: { op: 9 } }, { ...rahmen(3), typ: 'ip' }]) k.an('ben', { t: 'r', r: x }); k.an('ben', { t: 'r', r: rahmen(4) }); await bis(() => b.netz.mitschnitt.length >= 2); expect(new Set(b.netz.mitschnitt.map(m => m.r.id))).toEqual(new Set(['z4']));
+  }, 20_000);
 });

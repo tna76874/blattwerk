@@ -1,0 +1,57 @@
+/* Virtuelles Netzwerk (src/netzwerk) */
+.nw{--arp:#f2c230;--ping:#1c7a46;--rot:#b3261e;--dhcp:#d9640a;--dns:#7a3fa0;--udp:#55677a;--tcp:#1f5fa8}
+.nwoben select{min-height:2.75rem}
+.nwkasten:not([hidden]){border:1px solid var(--li);border-radius:14px;padding:.6rem 1rem 1rem;margin:.6rem 0;background:var(--hell)}
+.nwkasten .kachel{justify-content:flex-start;font:inherit;text-align:left;cursor:pointer}
+.nwauftrag{background:#fff7dc;border-radius:14px;padding:.6rem 1rem;margin:.6rem 0}
+.nwauftrag .leiste{margin:.2rem 0}.nwauftrag .leiste:empty{display:none}
+.nwauftrag ol{margin:.3rem 0;padding-left:1.4rem}.nwauftrag summary{cursor:pointer}
+.nwtipps{border-top:1px dashed #d9b94a;padding:.5rem 0 0 1.4rem;margin:.4rem 0}
+.nwstand{font-weight:700;color:var(--gr)}
+.nwhaupt{display:grid;grid-template-columns:minmax(0,1fr) minmax(290px,24rem);grid-template-rows:auto 1fr;gap:.8rem;align-items:start}.nwhaupt>.nwtafel{grid-row:1/3;grid-column:2}.nwhaupt>.nwmitschnitt{margin:0;min-width:0}
+.nwteile{display:flex;flex-wrap:wrap;gap:.35rem;margin-bottom:.4rem}.nwteile[hidden]{display:none}
+button.nwteil{flex:1 1 5.4rem;flex-direction:column;gap:.1rem;padding:.3rem .4rem;font-size:.85rem;touch-action:none;user-select:none;-webkit-user-select:none}
+button.nwteil[aria-pressed=true]{background:var(--gelb);border-color:#b98500}
+.nwteil .nwsymbol{width:2.9rem;height:2.4rem}
+.nwkabelbild{width:2.6rem;height:2.4rem;background:linear-gradient(to top right,#0000 calc(50% - 3px),#52687c calc(50% - 2px) calc(50% + 2px),#0000 calc(50% + 3px))}
+.nwgeist{position:fixed;left:0;top:0;z-index:200;pointer-events:none}.nwgeist svg{width:5rem;height:4rem;margin:-2rem 0 0 -2.5rem;opacity:.85}
+.nwrahmen{border:1px solid var(--li);border-radius:14px;overflow:auto;background:#fbfdff}
+.nwflaeche{display:block;width:100%;min-width:34rem;user-select:none;-webkit-user-select:none}
+.nwflaeche.bauen{background-image:radial-gradient(#c9d6e1 1px,#0000 1.4px);background-size:20px 20px}
+.nwkabel .k{stroke:#6d8194;stroke-width:4}.nwkabel .m{stroke:#0000;stroke-width:14}.nwkabel.voll .k{stroke:#e08a00}.nwkabel.wackelt .k{stroke-dasharray:9 5}
+.nwspur{stroke:#e08a00;stroke-width:4;stroke-dasharray:6 5;pointer-events:none}
+.nwgeraet{cursor:pointer;outline:0}.bauen .nwgeraet{cursor:grab;touch-action:none}.nwgeraet.stecken{cursor:crosshair;touch-action:none}
+.nwgeraet .flaeche{fill:#fff;fill-opacity:.9;stroke:#0000;stroke-width:3}
+.nwgeraet:hover .flaeche{stroke:#b4c5d4}.nwgeraet.wahl .flaeche{stroke:var(--fach);fill:var(--fachhell)}.nwgeraet:focus-visible .flaeche{stroke:#e08a00}.nwgeraet.erstes .flaeche{stroke:var(--gelb);fill:#fff7dc}
+.nwgeraet text{text-anchor:middle;paint-order:stroke;stroke:#fbfdff;stroke-width:4px;fill:var(--dk)}.nwgeraet .name{font-weight:700;font-size:19px}.nwgeraet .ip{font:16.5px ui-monospace,Consolas,monospace}.nwgeraet .fehlt{fill:#8c4a00}
+.nwgeraet.dose .ip{font-family:inherit}.warnung circle{fill:var(--ro)}.nwgeraet .warnung text{fill:#fff;stroke:none;font-weight:700;font-size:16px}
+.nwart{fill:none;stroke:var(--dk);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}.nwart .g{fill:#e3ebf2}.nwart .s{fill:#fff}.nwart .a{fill:var(--gr);stroke:none}.nwart .d{stroke:#6d8194;stroke-width:2}
+.nwart.router .g{fill:#ffe39a}.nwart.switch .g{fill:#cfe3f5}.nwart.dose .g{fill:#d7eedd}.nwgeraet.dose:not(.an) .g{fill:#e6e6e6}
+.nwpaket{pointer-events:none}.nwpaket rect{stroke:#fff;stroke-width:1.5}.nwpaket text{text-anchor:middle;font-weight:700;font-size:16px;fill:#fff}
+.nwpaket.arp rect{fill:var(--arp)}.nwpaket.arp text{fill:var(--dk)}.nwpaket.icmp rect{fill:var(--ping)}.nwpaket.fehler rect{fill:var(--rot)}.nwpaket.dhcp rect{fill:var(--dhcp)}.nwpaket.dns rect{fill:var(--dns)}.nwpaket.udp rect{fill:var(--udp)}.nwpaket.tcp rect{fill:var(--tcp)}.nwpaket.tot{opacity:.25}
+.nwtafel{border:1px solid var(--li);border-radius:14px;padding:.7rem .9rem;background:#fff;min-width:0}
+.nwtafel h4{margin:.8rem 0 .2rem}.nwtafel>p:first-child{margin-top:0}
+.nwkopf{display:flex;gap:.6rem;align-items:center}.nwkopf h3{margin:0}.nwkopf small{font-weight:400}.nwkopf .nwsymbol{width:3.2rem;height:2.7rem;flex:none}
+.nwein .nfeld{margin:.4rem 0 .1rem}.nwein fieldset{border:1px solid var(--li);border-radius:12px;margin:.6rem 0;padding:.2rem .7rem .6rem;min-width:0}.nwein legend{font-weight:700}.nwein legend small{font-weight:400}
+.nwpaar{display:grid;grid-template-columns:1fr 1fr;gap:0 .6rem}.nwfalsch{color:var(--ro);display:block}.nw [aria-invalid=true]{border-color:var(--ro)}
+.nwmac{font:.88rem ui-monospace,Consolas,monospace;color:var(--grau);margin:.3rem 0}
+.nwliste{list-style:none;padding:0;margin:.3rem 0}.nwliste li{display:flex;flex-wrap:wrap;gap:.3rem .5rem;align-items:center;padding:.25rem 0;border-bottom:1px solid var(--li)}.nwliste li>span:first-child{flex:1 1 9rem;overflow-wrap:anywhere}.nwliste select{min-height:2.2rem!important;padding:.1rem .4rem!important;font-size:.9rem!important}
+.nw .reiter.klein{flex:0 1 auto;padding:.1rem .45rem;font-size:.88rem}.nwgeraetfenster .reiterleiste{gap:.25rem;margin:.5rem 0}
+.nw .tfenster{height:19rem;font-size:.8rem}.nw .tfenster input[type=text]{background:none;border:0;border-radius:0;color:#fff;padding:0;min-height:0;font:inherit}.nw .tzeile.wartet{opacity:.35}
+.nw .tfenster pre{background:none;border:0;border-radius:0;padding:0;margin:0;color:#e8eef4;font:inherit;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}.nw .tfenster pre.tein{color:#8fd19e}.nw .tfenster pre.tleise{color:#a9bccd}.nw .tfenster pre.tfehler{color:#ffb4a8}
+.nwschnell{margin:.4rem 0}
+.nwbrowser iframe{width:100%;height:17rem;border:1px solid var(--li);border-radius:10px;background:#fff}
+.nw .nsenden{flex-wrap:nowrap}.nw .nsenden input{flex:1 1 6rem;min-width:0}
+.nwtexte{height:9rem;overflow:auto;border:1px solid var(--li);border-radius:10px;padding:.4rem .6rem;margin:.4rem 0;overflow-wrap:anywhere}.nwtexte p{margin:.1rem 0}.nwtexte .hier{text-align:right;color:var(--tcp)}
+.nwserver section{border:1px solid var(--li);border-radius:12px;padding:.1rem .7rem .3rem;margin:.45rem 0!important}.nwserver section.an{border-color:var(--gr);background:#f4fbf6}.nwserver summary{cursor:pointer;padding:.2rem 0}
+.nwcode{width:100%;font:.85rem/1.4 ui-monospace,Consolas,monospace!important;white-space:pre;overflow:auto}
+.nwzweier input{flex:1 1 7rem;min-width:0}.nwbesuche{list-style:none;padding:0;overflow-wrap:anywhere}
+.nwtab{border-collapse:collapse;font-size:.88rem;display:table!important;width:100%;margin:0!important}.nwtab th,.nwtab td{text-align:left!important;padding:.2rem .45rem!important;border:0!important;border-bottom:1px solid var(--li)!important;overflow-wrap:anywhere}.nwtab th{position:sticky;top:0;background:var(--hell);white-space:nowrap}
+.nwmitschnitt{margin-top:.8rem}.nwmitschnitt tbody tr{cursor:pointer}.nwmitschnitt tbody tr:is(:hover,:focus-visible){background:var(--hell)}.nwmitschnitt tr.wahl{background:#fff0b8!important}
+.nwzwei{display:grid;gap:.6rem}.nwschichten{display:grid;grid-template-columns:repeat(auto-fit,minmax(16rem,1fr));gap:.4rem}.nwpakete{max-height:21rem;overflow:auto;border:1px solid var(--li);border-radius:10px}
+.nwmarke{display:inline-block;border-radius:6px;padding:0 .4rem;color:#fff;font-size:.8rem}.nwmarke.arp{background:var(--arp);color:var(--dk)}.nwmarke.icmp{background:var(--ping)}.nwmarke.fehler{background:var(--rot)}.nwmarke.dhcp{background:var(--dhcp)}.nwmarke.dns{background:var(--dns)}.nwmarke.udp{background:var(--udp)}.nwmarke.tcp{background:var(--tcp)}
+.nwschichten section{border:1px solid var(--li);border-left:6px solid var(--grau);border-radius:10px;padding:.3rem .7rem;margin:0!important}.nwschichten h4{margin:0}.nwschichten h4 small{display:block;font-weight:400;color:var(--grau)}
+.nwschichten .s-anwendung{border-left-color:var(--dns)}.nwschichten .s-transport{border-left-color:var(--tcp)}.nwschichten .s-vermittlung{border-left-color:var(--ping)}.nwschichten .s-netzzugang{border-left-color:var(--dhcp)}
+.nwschichten dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 .7rem;margin:.2rem 0;font-size:.9rem}.nwschichten dt{color:var(--grau)}.nwschichten dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap;max-height:9rem;overflow-y:auto}
+@media(max-width:900px){.nwhaupt{grid-template:none/minmax(0,1fr)}.nwhaupt>.nwtafel{grid-area:auto}}
+.nw>.nmelde{min-height:1.6rem;margin:.2rem 0}

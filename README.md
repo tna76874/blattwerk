@@ -4,7 +4,7 @@
 
 **https://s.hilberg.eu**
 
-Digitale Begleitung für den Unterricht in Mathe, Informatik, Physik, Biologie und Chemie. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
+Digitale Begleitung für den Unterricht in Mathe, Informatik, Physik, Biologie, Chemie und Deutsch. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
 
 - **Katalog:** alle Übungen und Labore durchsuchen, sammeln und als Link teilen. Jede hat eine eigene Nummer, zum Beispiel `M7-3.2-2`.
 - **Labore:** 25 für Mathe, 24 für Physik, 26 für Informatik, 12 für Biologie und 12 für Chemie. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
@@ -61,7 +61,7 @@ Zu jedem Blatt gibt es einen Code fürs ganze Blatt und einen je Aufgabe, zum Be
 Das legt `../blattwerk-inhalt/katalog/mathe/8/1.1.md` an. Das Format steht in [docs/MATERIAL.md](docs/MATERIAL.md).
 
 - **Fach:** ein Eintrag in `src/faecher.ts` und eine Farbe in `src/stil.css`.
-- **Labor:** eine Funktion in `src/labor/`, eine Zeile in `src/labor/liste.ts` und ein Eintrag in `training/labore.yaml` (Aufträge und Übungen, siehe [docs/UEBEN.md](docs/UEBEN.md)).
+- **Labor:** eine Funktion in `src/labor/`, eine Zeile in `src/labor/liste.ts` und ein Eintrag in `training/labore.yaml` (Aufträge und Übungen, siehe [docs/UEBEN.md](docs/UEBEN.md)). Gezeichnete Szenen (Verläufe, Kugeln, Messgeräte, Griffe, Abspielleiste) baut man mit `Szene` aus `src/labor/szene.ts`; `kasten` ordnet Bild und Steuerpult. Die Kachel in der Übersicht zeigt das erste Bild des Labors; Labore ohne Bild bekommen eines in `src/labor/kachelbilder.ts`.
 - **Befehl beim Programmieren:** `src/umgebung/befehle.ts`.
 - **Übungstyp:** `typen.ts`, `lektion.ts`, `pruefen.ts` und `anzeige.ts` in `src/uebungen/`.
 - **Name der Plattform:** `src/marke.ts`, dazu der Titel in `index.html`.
@@ -86,8 +86,9 @@ Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt sein
 
 ## Lizenz
 
-- **Programm** (alles außer den Inhalten): [AGPL 3.0 oder später](LICENSE). Jede und jeder darf die Seite selbst betreiben und verändern, muss den geänderten Quelltext aber offenlegen.
+- **Programm** (alles außer den Inhalten und dem Lernmodell): [AGPL 3.0 oder später](LICENSE). Jede und jeder darf die Seite selbst betreiben und verändern, muss den geänderten Quelltext aber offenlegen.
 - **Aufgaben und Inhalte** (`katalog/`, `training/`, `loesungen/`): [CC BY-NC-SA 4.0](LICENSE-INHALTE), Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk, s.hilberg.eu“.
+- **Lernmodell** (`src/lernmodell/*.wasm`): [alle Rechte vorbehalten](src/lernmodell/LIZENZ.md). Diese Dateien dürfen nicht weitergegeben, anderswo eingesetzt oder entschlüsselt werden.
 
 Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT) und die Schrift Atkinson Hyperlegible (OFL).
 

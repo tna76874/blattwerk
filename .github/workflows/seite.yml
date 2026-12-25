@@ -10,10 +10,18 @@ concurrency:
 jobs:
   bau:
     runs-on: ubuntu-latest
+    env:
+      LM_TOKEN: ${{ secrets.LERNMODELL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
+      # Das Lernmodell (src/lernmodell/*.wasm) liegt nicht in diesem Repo, sondern als Release im
+      # privaten Repo blattwerk-lernmodell. Nur beim Bau von main wird es geholt (docs/LERNMODELL.md).
+      - name: Lernmodell holen
+        if: ${{ env.LM_TOKEN != '' && github.ref == 'refs/heads/main' }}
+        env: { GH_TOKEN: "${{ env.LM_TOKEN }}" }
+        run: gh release download --repo tna76874/blattwerk-lernmodell --pattern '*.wasm' --dir src/lernmodell --clobber
       - run: make bau
       - uses: actions/upload-pages-artifact@v3
         if: github.ref == 'refs/heads/main'

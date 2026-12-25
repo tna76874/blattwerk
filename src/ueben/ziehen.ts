@@ -15,7 +15,7 @@ export interface Vorlage {
 }
 export type Heft = Record<string, Vorlage[]>;
 export type Zufall = () => number;
-export interface Gezogen { u: Uebung; weg?: string; v: Vorlage }
+export interface Gezogen { u: Uebung; weg?: string; v: Vorlage; /** gezogene Zahlen */ werte?: Werte; /** Nummer der gezogenen Frage oder Fehlerfassung */ fall?: number; /** Platz jeder angezeigten Antwort in der Vorlage: bei Fragen 0 = richtig, dann die falschen; bei Aussagen die Nummer der Aussage */ folge?: number[] }
 export const liesHeft = (roh: string) => load(roh) as Heft;
 const einer = <T>(a: T[], z: Zufall): T => a[Math.floor(z() * a.length)];
 export const mische = <T>(a: T[], z: Zufall): T[] => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1));[r[i], r[j]] = [r[j], r[i]]; } return r; };
@@ -49,35 +49,35 @@ function gang(strecken: number, z: Zufall): { karte: string; loesung: string } {
   throw new Error('Kein Roboterfeld gefunden.');
 }
 /** Lösungsweg mit einem Fehler. null: Mit diesen Zahlen ist die falsche Zeile zufällig richtig. */
-function fehlerweg(v: Vorlage, f: (s: string) => string, z: Zufall): { u: object; weg: string } | null {
-  const [nr, ...rest] = einer(v.falsch!, z), i = Number(nr) - 1, neu = rest.map(String), warum = neu.find(x => x[0] === '!') ?? '', falsch = neu.filter(x => x[0] !== '!').map(f), gut = v.fehler!.map(x => f(String(x))), o = gut.map((x, k) => falsch[k - i] ?? x);
+function fehlerweg(v: Vorlage, f: (s: string) => string, z: Zufall): { u: object; weg: string; fall: number } | null {
+  const fall = Math.floor(z() * v.falsch!.length), [nr, ...rest] = v.falsch![fall], i = Number(nr) - 1, neu = rest.map(String), warum = neu.find(x => x[0] === '!') ?? '', falsch = neu.filter(x => x[0] !== '!').map(f), gut = v.fehler!.map(x => f(String(x))), o = gut.map((x, k) => falsch[k - i] ?? x);
   if (o[i] === gut[i] || new Set(o).size < o.length) return null;
-  return { u: { typ: 'auswahl', optionen: o, richtig: i }, weg: `Der Fehler steckt in Zeile ${i + 1}. ${f(warum.slice(1))} Richtig ist: ${gut[i]}` };
+  return { u: { typ: 'auswahl', optionen: o, richtig: i }, weg: `Der Fehler steckt in Zeile ${i + 1}. ${f(warum.slice(1))} Richtig ist: ${gut[i]}`, fall };
 }
 const FEHLERFRAGE = 'In welcher Zeile passiert der **erste Fehler**?', ORDNEN = 'Ordne der Größe nach. Oben steht der kleinste Wert.';
 export function ziehe(v: Vorlage, z: Zufall = Math.random): Gezogen {
-  const kern = { titel: v.t, stufe: v.s }, tipps = v.tipp ? [v.tipp].flat() : [], mit = (u: object, weg?: string): Gezogen => ({ u: { ...kern, ...(tipps.length ? { hilfe: tipps } : {}), ...u, ...v.extra } as Uebung, weg, v });
+  const kern = { titel: v.t, stufe: v.s }, tipps = v.tipp ? [v.tipp].flat() : [], mit = (u: object, weg?: string, dazu?: Partial<Gezogen>): Gezogen => ({ u: { ...kern, ...(tipps.length ? { hilfe: tipps } : {}), ...u, ...v.extra } as Uebung, weg, v, ...dazu });
   let text = Array.isArray(v.text) ? einer(v.text, z) : v.text ?? '';
   if (v.zahlen) {
     const B = Object.entries(v.zahlen).map(([n, b]) => [n, bereich(b)] as const), ok = v.wenn ? term(v.wenn) : null;
     for (let i = 0; i < 3000; i++) {
       const w: Werte = {}; for (const [n, b] of B) w[n] = einer(b, z); for (const [n, t] of Object.entries(v.dazu ?? {})) w[n] = term(t)(w); if (ok && !ok(w)) continue;
       const f = (s: string) => fuelle(s, w), hilfe = tipps.length ? { hilfe: tipps.map(f) } : {}, weg = v.weg && f(v.weg);
-      if (v.fehler) { const e = fehlerweg(v, f, z); if (!e) continue; return mit({ ...e.u, text: `${f(text)}\n\n${FEHLERFRAGE}`, ...hilfe }, e.weg); }
-      if (v.ordne) { const o = v.ordne.map(([a, b]) => [f(String(a)), term(String(b))(w)] as const).sort((a, b) => a[1] - b[1]); if (o.some((x, k) => k && x[1] - o[k - 1][1] < 1e-9) || new Set(o.map(x => x[0])).size < o.length) continue; return mit({ typ: 'reihenfolge', text: f(text || ORDNEN), zeilen: o.map(x => x[0]), ...hilfe }, weg); }
+      if (v.fehler) { const e = fehlerweg(v, f, z); if (!e) continue; return mit({ ...e.u, text: `${f(text)}\n\n${FEHLERFRAGE}`, ...hilfe }, e.weg, { werte: w, fall: e.fall }); }
+      if (v.ordne) { const o = v.ordne.map(([a, b]) => [f(String(a)), term(String(b))(w)] as const).sort((a, b) => a[1] - b[1]); if (o.some((x, k) => k && x[1] - o[k - 1][1] < 1e-9) || new Set(o.map(x => x[0])).size < o.length) continue; return mit({ typ: 'reihenfolge', text: f(text || ORDNEN), zeilen: o.map(x => x[0]), ...hilfe }, weg, { werte: w }); }
       if (v.programm) return mit({ typ: 'programm', welt: /turtle/.test(v.programm) ? 'turtle' : 'konsole', text: f(text), loesung: f(v.programm), ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}), ...(v.eingaben ? { eingaben: v.eingaben.map(e => e.map(f)) } : {}), ...hilfe }, weg);
       if (v.code) return mit({ typ: 'ausgabe', text: f(text || 'Gib an, was dieses Programm ausgibt.'), code: f(v.code), ...(v.ansicht ? { ansicht: v.ansicht } : {}), ...hilfe }, weg);
-      if (v.fragen) { const [q, r, ...x] = einer(v.fragen, z).map(f), e = x.find(y => y[0] === '!'), o = mische([...new Set([r, ...x.filter(y => y[0] !== '!')])], z); return mit({ typ: 'auswahl', text: q, optionen: o, richtig: o.indexOf(r), ...hilfe }, weg ?? e?.slice(1)); }
-      return mit({ typ: 'rechnen', text, zahlen: Object.fromEntries(Object.entries(w).filter(([n]) => n in v.zahlen!).map(([n, x]) => [n, [x]])), dazu: v.dazu, ...(v.felder ? { felder: v.felder.map(x => x.name ? { ...x, name: f(x.name) } : x) } : { loesung: v.loesung, einheit: v.einheit, toleranz: v.toleranz }), ...hilfe }, weg);
+      if (v.fragen) { const roh = einer(v.fragen, z), [q, r, ...x] = roh.map(f), e = x.find(y => y[0] === '!'), alle = [r, ...x.filter(y => y[0] !== '!')], o = mische([...new Set(alle)], z); return mit({ typ: 'auswahl', text: q, optionen: o, richtig: o.indexOf(r), ...hilfe }, weg ?? e?.slice(1), { werte: w, fall: v.fragen.indexOf(roh), folge: o.map(y => alle.indexOf(y)) }); }
+      return mit({ typ: 'rechnen', text, zahlen: Object.fromEntries(Object.entries(w).filter(([n]) => n in v.zahlen!).map(([n, x]) => [n, [x]])), dazu: v.dazu, ...(v.felder ? { felder: v.felder.map(x => x.name ? { ...x, name: f(x.name) } : x) } : { loesung: v.loesung, einheit: v.einheit, toleranz: v.toleranz }), ...hilfe }, weg, { werte: w });
     }
     throw new Error(`„${v.t}“: keine passenden Zahlen gefunden.`);
   }
-  if (v.fehler) { const e = fehlerweg(v, s => s, z)!; return mit({ ...e.u, text: `${text}\n\n${FEHLERFRAGE}` }, e.weg); }
+  if (v.fehler) { const e = fehlerweg(v, s => s, z)!; return mit({ ...e.u, text: `${text}\n\n${FEHLERFRAGE}` }, e.weg, { fall: e.fall }); }
   if (v.sorten) { const G = Object.entries(v.sorten).map(([g, l]) => mische(l, z).map(x => [String(x), g] as [string, string])), erst = G.map(l => l[0]), mehr = mische(G.flatMap(l => l.slice(1)), z); return mit({ typ: 'zuordnen', text: text || 'Sortiere ein.', paare: mische([...erst, ...mehr.slice(0, Math.max(0, 5 - erst.length))], z), rechts: Object.keys(v.sorten) }, v.weg); }
   if (v.gitter) { const g = gang(v.gitter, z); return mit({ typ: 'programm', welt: 'gitter', text, karten: [g.karte], start: '', loesung: g.loesung, ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}) }); }
   if (v.macher) { const [q, l, weg] = MACHER[v.macher](einer(v.woerter ?? ['X'], z), v.schluessel ? einer(bereich(v.schluessel), z) : 0, z); return mit({ typ: 'eingabe', text: q, loesung: l }, weg); }
-  if (v.aussagen) return mit({ typ: 'wahrfalsch', text, aussagen: mische(v.aussagen, z).slice(0, 4).map(a => { const m = a.match(/^([+-]) (.*?)(?: \| (.*))?$/)!; return { a: m[2], w: m[1] === '+', b: m[3] }; }) });
-  if (v.fragen) { const [q, r, ...x] = einer(v.fragen, z), e = x.find(y => String(y)[0] === '!'), o = mische([r, ...x.filter(y => String(y)[0] !== '!')], z); return mit({ typ: 'auswahl', text: (text ? text + '\n\n' : '') + q, optionen: o, richtig: o.indexOf(r) }, e?.slice(1)); }
+  if (v.aussagen) { const A = mische(v.aussagen, z).slice(0, 4); return mit({ typ: 'wahrfalsch', text, aussagen: A.map(a => { const m = a.match(/^([+-]) (.*?)(?: \| (.*))?$/)!; return { a: m[2], w: m[1] === '+', b: m[3] }; }) }, undefined, { folge: A.map(a => v.aussagen!.indexOf(a)) }); }
+  if (v.fragen) { const roh = einer(v.fragen, z), [q, r, ...x] = roh, e = x.find(y => String(y)[0] === '!'), alle = [r, ...x.filter(y => String(y)[0] !== '!')], o = mische(alle, z); return mit({ typ: 'auswahl', text: (text ? text + '\n\n' : '') + q, optionen: o, richtig: o.indexOf(r) }, e?.slice(1), { fall: v.fragen.indexOf(roh), folge: o.map(y => alle.indexOf(y)) }); }
   if (v.karten) { const [q, l, e] = einer(v.karten, z).map(String); return mit({ typ: 'eingabe', text: (text ? text + '\n\n' : '') + q, loesung: l.split('/') }, e?.replace(/^!/, '')); }
   if (v.paare) { const p = mische(v.paare, z), da = new Set<string>(), q = p.filter(x => !da.has(x[1]) && da.add(x[1])).slice(0, 4); return mit({ typ: 'zuordnen', text, paare: q }); }
   if (v.reihen) { const [q, ...r] = einer(v.reihen, z); return mit({ typ: 'reihenfolge', text: q, zeilen: r }); }

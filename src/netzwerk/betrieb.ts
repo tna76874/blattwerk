@@ -1,0 +1,32 @@
+/** Das eine Netz dieses Tabs: Es läuft weiter, auch wenn man eine andere Seite ansieht, wird gemerkt und steckt sich in die Gruppe ein, sobald man in einer ist. */
+import { eigen, speicher } from '../dom'; import { treff } from '../treff/treff'; import { fuehre } from './befehle'; import { GRUPPENNETZ, type Uebung } from './beispiele'; import { Gruppendose, KANAL } from './gruppe'; import { laufend } from './laufend'; import { Netz } from './netz'; import { leer, liesPlan, type Plan } from './plan';
+export const TEMPO: [number, string][] = [[1000, 'Zeitlupe'], [400, 'langsam'], [120, 'normal'], [10, 'schnell']], PLATZ = 'netzwerk', LISTE = 'netzwerk:liste', MAX_LISTE = 20;
+export interface Gemerkt { name: string; zeit: number; plan: Plan }
+class Betrieb {
+  readonly netz = new Netz({ kabelzeit: 120 }); dose: Gruppendose | null = null; private wo = ''; private hoerer = new Set<() => void>(); private uhr = 0;
+  constructor() {
+    this.netz.eilig = () => document.hidden; this.netz.kabelzeit = TEMPO.find(([t]) => t === speicher.lies('netzwerk:tempo', 120))?.[0] ?? 120; this.netz.hoere(a => { if (a === 'plan') this.merke(); });
+    laufend.zugang = () => { const n = this.netz, an = this.dose?.geraete().map(g => g[1]) ?? [], l = n.plan.geraete.filter(g => g.art !== 'router').map(g => n.rechner(g.id)).filter(r => r?.ips.length), r = l.find(x => x!.ips.some(ip => an.includes(ip))) ?? l[0]; return r ? { name: r.plan.name, fuehre: async z => { let t = ''; await fuehre(r, z, x => { t += x; }); return t; } } : null; };
+    treff.hoere(a => { if (a === 'zustand' || a === 'raum') this.passe(); else if (a === 'stand' && !this.netz.plan.geraete.length) this.lade(); }); this.passe();
+  }
+  /** Jede Gruppe und das Üben allein haben ihren eigenen Speicher. */
+  private passe() { const wo = `${eigen.an} ${treff.gruppe?.id ?? ''}`; if (wo !== this.wo) { clearTimeout(this.uhr); this.uhr = 0; this.dose?.zu(); this.dose = null; this.wo = wo; this.lade(); } this.stecke(); }
+  /** Darf man gerade ins Gruppennetz? Leer: ja. */
+  get gesperrt() { const r = treff.raum; return !treff.verbunden || !r ? 'Du bist in keiner Gruppe.' : r.regeln.dienste[KANAL] === false && !treff.leitung ? 'Deine Lehrkraft hat das Gruppennetz ausgeschaltet.' : r.pause && !treff.leitung ? 'Gerade ist Pause.' : ''; }
+  private stecke() { if (this.gesperrt) { if (this.dose) { this.dose.zu(); this.dose = null; this.sag(); } return; } if (!this.dose) { this.dose = new Gruppendose(this.netz, treff.kanal(KANAL), () => this.sag()); this.sag(); } this.dose.mitglieder(treff.raum!.mitglieder.map(m => m.name).filter(n => n !== treff.name)); }
+  /** Meldet, wenn sich an der Gruppe etwas ändert. */
+  hoere(f: () => void) { this.hoerer.add(f); return () => { this.hoerer.delete(f); }; }
+  private sag() { for (const f of [...this.hoerer]) f(); }
+  private lade() { let p = leer(); try { const x = speicher.lies<unknown>(PLATZ, null); if (x) p = liesPlan(x); } catch { /* unlesbar, dann leer */ } this.netz.lade(p); }
+  private merke() { clearTimeout(this.uhr); this.uhr = window.setTimeout(() => this.sichere(), 600); }
+  sichere() { clearTimeout(this.uhr); this.uhr = 0; if (!speicher.lies(PLATZ, null) && !this.netz.plan.geraete.length) return; speicher.setze(PLATZ, this.netz.plan); }
+  tempo(t: number) { this.netz.kabelzeit = t; speicher.setze('netzwerk:tempo', t); this.dose?.pruefe(); }
+  get liste(): Gemerkt[] { return speicher.lies<Gemerkt[]>(LISTE, []); }
+  sichereAls(name: string) { const l = this.liste.filter(x => x.name !== name); if (l.length >= MAX_LISTE) throw new Error(`Mehr als ${MAX_LISTE} Netze passen nicht. Lösche eins oder speichere als Datei.`); speicher.setze(LISTE, [{ name, zeit: Date.now(), plan: this.netz.plan }, ...l]); }
+  vergiss(name: string) { speicher.setze(LISTE, this.liste.filter(x => x.name !== name)); }
+  /** Freie Nummer im Gruppennetz: der eigene Platz in der Mitgliederliste, außer jemand benutzt die Adresse schon. */
+  get nummer() { const l = (treff.raum?.alle ?? []).map(m => m.name).sort(), belegt = new Set([...this.dose?.anwesend.leute.values() ?? []].flatMap(p => p.geraete.map(g => g[1]))); let n = 10 + Math.max(0, l.indexOf(treff.name)) % 200; for (let i = 0; i < 200 && belegt.has(GRUPPENNETZ + n); i++) n = n >= 209 ? 10 : n + 1; return n; }
+  starte(u: Uebung) { this.netz.lade(u.baue(this.nummer)); }
+}
+let b: Betrieb | null = null; export const betrieb = () => b ??= new Betrieb();
+if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden) b?.sichere(); });
