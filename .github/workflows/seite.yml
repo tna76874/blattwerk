@@ -10,24 +10,37 @@ concurrency:
 jobs:
   bau:
     runs-on: ubuntu-latest
+    outputs: { fertig: "${{ steps.modell.outputs.fertig }}" }
     env:
       LM_TOKEN: ${{ secrets.LERNMODELL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
-      # Das Lernmodell (src/lernmodell/*.wasm) liegt nicht in diesem Repo, sondern als Release im
-      # privaten Repo blattwerk-lernmodell. Nur beim Bau von main wird es geholt (docs/LERNMODELL.md).
-      - name: Lernmodell holen
-        if: ${{ env.LM_TOKEN != '' && github.ref == 'refs/heads/main' }}
+      # Das Lernmodell (src/lernmodell/*.wasm) liegt als Release im privaten Repo blattwerk-lernmodell (docs/LERNMODELL.md).
+      # Genommen wird nur ein Release mit dem Schlüssel dieser Aufgaben. Gibt es noch keins, wird es dort bestellt. Bis es
+      # da ist, bleibt die bisherige Website stehen; der Lauf dort startet diesen hier danach neu.
+      - name: Passendes Lernmodell holen
+        id: modell
+        if: github.ref == 'refs/heads/main'
         env: { GH_TOKEN: "${{ env.LM_TOKEN }}" }
-        run: gh release download --repo tna76874/blattwerk-lernmodell --pattern '*.wasm' --dir src/lernmodell --clobber || echo '::warning::Kein Release des Lernmodells gefunden, die Seite wird ohne gebaut.'
+        run: |
+          if [ -z "$LM_TOKEN" ]; then echo '::warning::LERNMODELL_TOKEN fehlt, die Seite wird ohne Lernmodell gebaut.'; echo 'fertig=ja' >> "$GITHUB_OUTPUT"; exit 0; fi
+          repo=tna76874/blattwerk-lernmodell; key=$(sh werkzeuge/modell-schluessel.sh)
+          tag=$(gh release list --repo $repo --limit 200 --json tagName --jq "[.[].tagName | select(endswith(\"-$key\"))][0] // \"\"")
+          if [ -n "$tag" ]; then
+            gh release download "$tag" --repo $repo --pattern lernmodell.wasm --dir src/lernmodell --clobber
+            echo "::notice::Lernmodell $tag"; echo 'fertig=ja' >> "$GITHUB_OUTPUT"
+          else
+            gh workflow run release.yml --repo $repo --ref main
+            echo "::notice::Noch kein Lernmodell für $key. Es ist bestellt, die Website wird danach veröffentlicht."; echo 'fertig=nein' >> "$GITHUB_OUTPUT"
+          fi
       - run: make bau
       - uses: actions/upload-pages-artifact@v3
-        if: github.ref == 'refs/heads/main'
+        if: steps.modell.outputs.fertig == 'ja'
         with: { path: dist }
   veroeffentlichen:
-    if: github.ref == 'refs/heads/main'
+    if: needs.bau.outputs.fertig == 'ja'
     needs: bau
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }

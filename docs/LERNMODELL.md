@@ -6,12 +6,16 @@ Quelltext und Bau: privates Repo `blattwerk-lernmodell`.
 
 ## Ablauf, ganz von selbst
 
-1. Ein Push auf `main` im privaten Repo baut alle Fächer, testet sie gegen die Aufgaben in diesem Repo und legt
-   `lernmodell.wasm` als neuestes Release dort ab.
-2. Danach stößt es hier den Bau der Website an.
-3. Jeder Bau von `main` holt die Datei aus dem neuesten Release (`.github/workflows/seite.yml`).
+Beide Repos dürfen in beliebiger Reihenfolge oder gleichzeitig gepusht werden. `werkzeuge/modell-schluessel.sh` berechnet aus
+`training/` und `src/lernmodell/kern.ts` einen Schlüssel. Er steht im Namen jedes Releases, und die Website nimmt nur ein
+Release mit genau ihrem Schlüssel.
 
-Ändern sich Diagnoseaufgaben und Modell gemeinsam, muss dieses Repo zuerst gepusht sein.
+1. **Push im privaten Repo:** Es baut und testet das Modell und legt es als Release ab. Sind die Aufgaben dazu schon hier
+   auf `main`, startet es danach den Bau der Website.
+2. **Push hier:** Gibt es ein passendes Release, geht die Website damit online. Gibt es keins, bestellt sie es im privaten
+   Repo. Bis es fertig ist, bleibt die bisherige Website unverändert stehen.
+
+Bleibt die Website auf dem alten Stand, ist der Lauf im privaten Repo rot oder dort fehlt ein Push.
 
 ## Einmalig auf GitHub einrichten
 
@@ -20,11 +24,11 @@ Unter Settings → Secrets and variables → Actions eintragen:
 
 | Repo | Secret | wofür |
 |---|---|---|
-| `blattwerk` | `LERNMODELL_TOKEN` | Release aus dem privaten Repo holen |
+| `blattwerk` | `LERNMODELL_TOKEN` | Release aus dem privaten Repo holen, fehlendes dort bestellen |
 | `blattwerk-lernmodell` | `BLATTWERK_TOKEN` | Website nach einem neuen Release neu bauen |
 
 Fehlt `BLATTWERK_TOKEN`, kommt ein neues Modell erst beim nächsten Push hierher auf die Seite.
-Fehlt `LERNMODELL_TOKEN` oder ein Release, baut die Seite trotzdem, nur ohne „Einfach loslegen“, Test und
+Fehlt `LERNMODELL_TOKEN`, baut die Seite trotzdem, nur ohne „Einfach loslegen“, Test und
 Klassenbild. Pull Requests bauen immer ohne das Lernmodell.
 
 ## Ein Netz über alle Fächer
