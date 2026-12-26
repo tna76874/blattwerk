@@ -63,6 +63,7 @@ Ein Selbsttest in Mathe, Physik und Deutsch. Jede Antwort bestimmt, welche Frage
 ![Übersicht der Fächer mit Stand und nächsten Schritten](bilder/stand.webp)
 
 - Jede ernsthafte Antwort zieht die Flagge höher, egal ob richtig oder falsch. Nur schnelles Klicken bringt nichts.
+- Nach einer falschen Antwort bleiben die richtige Lösung und die Erklärung stehen, bis man „Weiter“ drückt.
 - Zwischendurch kommt absichtlich etwas Schwereres, damit niemand auf einer Stufe festhängt.
 - Unter der Flagge steht, wie weit sie ist: bei Regen und grau am Anfang, immer fröhlicher nach oben, bei 100 % mit Party.
 - Ein kurzer Lesecheck prüft, ob das Lesen selbst die Hürde ist. Er zählt nicht für das Fach. [Was genau geprüft wird, mit Quellen](LESECHECK.md), steht auch in Blattwerk selbst.
