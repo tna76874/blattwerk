@@ -16,6 +16,7 @@ Jedes Fach hat eine eigene Farbe und eine Übersicht nach Klassen und Themen.
 
 ## Üben
 
+- Auswahl: erst das Fach, dann die Klasse, dann das Thema oder „Bunt gemischt“. Mit der Nummer vom Blatt geht es direkt.
 - Drei Stufen: Einstieg, Training, Knobelei. Die Zahlen wechseln bei jeder Runde.
 - Tipps, Lösungsweg und sofortige Rückmeldung.
 - „Einfach loslegen“ stellt in Mathe, Physik und Deutsch eine Aufgabe nach der anderen, passend zum eigenen Stand.
