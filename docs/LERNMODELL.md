@@ -63,3 +63,5 @@ reicht dafür die gesicherten Stände der anderen Fächer weiter. Das passiert n
 
 - **Einfach üben** (`#/los/<fach>`) und **Wo stehe ich?** (`#/stand`) nutzen das Wissen aus allen Fächern.
 - **Tests** (`#/los/<fach>/<stufe>`) und das Klassenbild rechnen immer nur mit den Antworten aus diesem Test.
+
+Die veröffentlichte Datei öffnet nicht auf `localhost`, das prüft die CI. Lokal fehlt „Wo stehe ich?“ deshalb. Zum Entwickeln und für `werkzeuge/bilder.mjs` baut man im privaten Repo eine eigene Fassung mit `LOKAL=1 sh werkzeug/bauen.sh`.

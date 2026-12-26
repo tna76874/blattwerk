@@ -39,7 +39,7 @@ Beenden mit Strg + C, anderer Port mit `PORT=8080`. Mit Node ab Version 22 geht 
 docker run -d -p 8080:8080 ghcr.io/tna76874/blattwerk    # http://localhost:8080
 ```
 
-„Wo stehe ich?“ läuft nur auf freigegebenen Adressen und auf localhost. Auf anderen Adressen ist der Abschnitt nicht zu sehen, alles andere geht. Mehr: [docs/DOCKER.md](docs/DOCKER.md)
+„Wo stehe ich?“ läuft nur auf freigegebenen Adressen, nicht auf localhost. Auf anderen Adressen ist der Abschnitt nicht zu sehen, alles andere geht. Mehr: [docs/DOCKER.md](docs/DOCKER.md)
 
 ## Was öffentlich ist und was nicht
 

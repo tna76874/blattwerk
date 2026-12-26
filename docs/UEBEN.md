@@ -94,7 +94,7 @@ Es gibt sie je Fach getrennt, mit eigenem Stand, eigenem Code und eigenem Klasse
 | `#/klassenbild/mathe`, `#/klassenbild/deutsch` | Testlink zeigen, Codes scannen, auswerten |
 | `#/fachbericht/mathe`, `#/fachbericht/deutsch` | Fachvorsitz: Klassenberichte und Einzelblätter zusammenführen |
 
-Ein Fach erscheint, sobald es `src/lernmodell/<fach>.wasm` gibt. Diese Dateien liegen nur übersetzt vor, ihr Quelltext gehört nicht zu diesem Projekt, und sie laufen nur auf freigegebenen Adressen und auf `localhost`. Sie wählen jede einzelne Aufgabe aus. Ohne sie gibt es die Seiten nicht.
+Ein Fach erscheint, sobald es `src/lernmodell/<fach>.wasm` gibt. Diese Dateien liegen nur übersetzt vor, ihr Quelltext gehört nicht zu diesem Projekt, und sie laufen nur auf freigegebenen Adressen, nicht auf `localhost`. Sie wählen jede einzelne Aufgabe aus. Ohne sie gibt es die Seiten nicht.
 
 **Flagge.** Jede ernsthafte Antwort zieht eine Flagge höher, egal ob richtig oder falsch. „Weiß ich nicht“ zählt auch, solange es nicht die Regel ist. Passen Antworten nicht zusammen oder sieht es nach wahllosem Klicken aus, sinkt sie wieder. Oben (nach etwa 40 Aufgaben) ist das Bild vom Lernstand genau genug, und alle wichtigen Kompetenzbereiche kamen vor. Einen Code gibt es schon ab 5 Aufgaben als Zwischenstand. Gibt dieselbe Person später noch einmal ab, ersetzt der neue Stand den alten. Das erkennt Blattwerk an der zufälligen ID des Durchgangs.
 

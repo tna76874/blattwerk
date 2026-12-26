@@ -1,5 +1,5 @@
 /** Lernmodell. Der Rechenkern mit dem Wissen zu allen Fächern liegt fertig übersetzt in lernmodell.wasm, sein Quelltext gehört nicht zu diesem Projekt.
- *  Er wählt Aufgaben aus und deutet Antworten. Fehlt er oder passt die Adresse der Seite nicht, liefert lade() null, und Blattwerk läuft ohne ihn weiter. */
+ *  Er wählt Aufgaben aus und deutet Antworten. Fehlt er oder ist die Adresse der Seite nicht freigegeben (localhost ist es nicht), liefert lade() null, und Blattwerk läuft ohne ihn weiter. */
 const DATEI = import.meta.glob<string>('./lernmodell.wasm', { query: '?url', import: 'default' });
 const QUELLE = DATEI['./lernmodell.wasm'];
 let rohP: Promise<ArrayBuffer | null> | undefined;

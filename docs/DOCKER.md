@@ -25,7 +25,7 @@ Statt `latest` kannst du die Kennung eines bestimmten Commits angeben, dann änd
 | | localhost | eigene, nicht freigegebene Adresse |
 |---|---|---|
 | Lösungen, Üben, Labore, Programmieren | ja | ja |
-| „Wo stehe ich?“, Klassenbild | ja | **nein, nicht zu sehen** |
+| „Wo stehe ich?“, Klassenbild | **nein, nicht zu sehen** | **nein, nicht zu sehen** |
 | Kamera (QR-Code scannen), Lösungen entschlüsseln, Treffpunkt | ja | nur mit HTTPS |
 
 - Das Lernmodell hinter „Wo stehe ich?“ ist nicht frei lizenziert und startet nur auf freigegebenen Adressen, siehe [LIZENZ](../src/lernmodell/LIZENZ.md).

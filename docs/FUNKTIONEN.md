@@ -143,4 +143,4 @@ Der Fachvorsitz führt die Berichte mehrerer Klassen zusammen und druckt daraus 
 
 ## Selbst betreiben
 
-Blattwerk gibt es als Docker-Image, siehe [DOCKER.md](DOCKER.md). „Wo stehe ich?“ ist nur auf freigegebenen Adressen und auf localhost zu sehen.
+Blattwerk gibt es als Docker-Image, siehe [DOCKER.md](DOCKER.md). „Wo stehe ich?“ ist nur auf freigegebenen Adressen zu sehen, nicht auf localhost.
