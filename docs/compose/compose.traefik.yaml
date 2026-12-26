@@ -1,0 +1,53 @@
+# Dasselbe wie compose.yaml, aber hinter einem Traefik, das auf dem Server schon läuft. Die beiden Dienste stehen nur in compose.yaml.
+#
+#   cp .env.beispiel .env      # ausfüllen, auch den Teil zu Traefik
+#   docker compose -f compose.traefik.yaml up -d
+
+name: blattwerk
+
+services:
+  blattwerk:
+    extends: { file: compose.yaml, service: blattwerk }
+    networks: [default, traefik]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik_default_network}"
+      - "traefik.http.routers.blattwerk.rule=Host(`${BLATT_HOST:?BLATT_HOST fehlt in der .env}`)"
+      - "traefik.http.routers.blattwerk.entrypoints=${TRAEFIK_ENTRYPOINT_HTTPS:-web-secure}"
+      - "traefik.http.routers.blattwerk.tls.certresolver=${TRAEFIK_CERTRESOLVER:-default}"
+      - "traefik.http.routers.blattwerk.service=blattwerk"
+      - "traefik.http.routers.blattwerk-http.rule=Host(`${BLATT_HOST}`)"
+      - "traefik.http.routers.blattwerk-http.entrypoints=${TRAEFIK_ENTRYPOINT_HTTP:-web}"
+      - "traefik.http.routers.blattwerk-http.service=blattwerk"
+      - "traefik.http.routers.blattwerk-http.middlewares=blattwerk-https"
+      - "traefik.http.middlewares.blattwerk-https.redirectscheme.scheme=https"
+      - "traefik.http.services.blattwerk.loadbalancer.server.port=8080"
+
+  treffpunkt:
+    extends: { file: compose.yaml, service: treffpunkt }
+    networks: [default, traefik]
+    labels:
+      - "traefik.enable=true"
+      - "traefik.docker.network=${TRAEFIK_NETWORK:-traefik_default_network}"
+      - "traefik.http.routers.treffpunkt.rule=Host(`${TREFF_HOST:?TREFF_HOST fehlt in der .env}`)"
+      - "traefik.http.routers.treffpunkt.entrypoints=${TRAEFIK_ENTRYPOINT_HTTPS:-web-secure}"
+      - "traefik.http.routers.treffpunkt.tls.certresolver=${TRAEFIK_CERTRESOLVER:-default}"
+      - "traefik.http.routers.treffpunkt.service=treffpunkt"
+      - "traefik.http.routers.treffpunkt.middlewares=treffpunkt-limit"
+      - "traefik.http.routers.treffpunkt-http.rule=Host(`${TREFF_HOST}`)"
+      - "traefik.http.routers.treffpunkt-http.entrypoints=${TRAEFIK_ENTRYPOINT_HTTP:-web}"
+      - "traefik.http.routers.treffpunkt-http.service=treffpunkt"
+      - "traefik.http.routers.treffpunkt-http.middlewares=treffpunkt-https"
+      - "traefik.http.middlewares.treffpunkt-https.redirectscheme.scheme=https"
+      # Großzügig, weil sich eine ganze Klasse hinter einer Schuladresse zugleich verbindet.
+      - "traefik.http.middlewares.treffpunkt-limit.ratelimit.average=50"
+      - "traefik.http.middlewares.treffpunkt-limit.ratelimit.burst=300"
+      - "traefik.http.services.treffpunkt.loadbalancer.server.port=8080"
+
+volumes:
+  treffpunkt:
+
+networks:
+  traefik:
+    external: true
+    name: ${TRAEFIK_NETWORK:-traefik_default_network}

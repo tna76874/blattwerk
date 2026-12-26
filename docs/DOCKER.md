@@ -31,24 +31,51 @@ In der Registry liegt immer nur das neueste Image, ältere löscht die Pipeline.
 - Das Lernmodell hinter „Wo stehe ich?“ ist nicht frei lizenziert und startet nur auf freigegebenen Adressen, siehe [LIZENZ](../src/lernmodell/LIZENZ.md).
 - Browser erlauben Kamera und Verschlüsselung nur über HTTPS oder auf `localhost`. Im Netz gehört deshalb ein Proxy mit Zertifikat davor, zum Beispiel Caddy oder Traefik.
 - Der Server speichert nichts und führt kein Zugriffsprotokoll. Alles, was Lernende tun, bleibt in ihrem Browser.
-- Für einen Treffpunkt braucht es zusätzlich einen Server, siehe unten.
+- Mit Anmeldung und Treffpunkt: fertiges Beispiel für beides zusammen, siehe unten.
 
 ## Mit Treffpunkt und Arbeitsblättern
 
-```yaml
-services:
-  blattwerk:
-    image: ghcr.io/tna76874/blattwerk:latest
-    restart: unless-stopped
-    read_only: true
-    tmpfs: [/tmp]
-    environment:
-      BLATTWERK_TREFFPUNKT: treff.example.org
+Im Ordner [`compose/`](compose/) liegt ein fertiges Beispiel. Es startet Blattwerk und den Treffpunkt zusammen, verknüpft beide und benutzt für die Anmeldung einen Dienst, den es schon gibt (Keycloak, Authentik, Nextcloud, IServ oder ein anderer mit OpenID Connect).
+
+| Datei | wofür |
+|---|---|
+| [`.env.beispiel`](compose/.env.beispiel) | alle Einstellungen, nach `.env` kopieren und ausfüllen |
+| [`compose.yaml`](compose/compose.yaml) mit [`Caddyfile`](compose/Caddyfile) | Server ohne eigenen Proxy. Caddy holt die Zertifikate selbst |
+| [`compose.traefik.yaml`](compose/compose.traefik.yaml) | Server, auf dem schon Traefik läuft. Braucht `compose.yaml` im selben Ordner |
+
+**1. Zwei Namen anlegen**, zum Beispiel `blattwerk.example.org` und `treff.example.org`. Beide zeigen auf den Server, Port 80 und 443 sind offen.
+
+**2. Beim Anmeldedienst einen Client anlegen:** OpenID Connect, Ablauf „Authorization Code“ mit PKCE, Rückkehradresse `https://treff.example.org/rueckkehr`, Scopes `openid profile email`.
+
+**3. Starten:**
+
+```sh
+cd docs/compose
+cp .env.beispiel .env                              # ausfüllen
+docker compose up -d                               # mit Caddy
+docker compose -f compose.traefik.yaml up -d       # oder hinter Traefik
 ```
 
-Dann steht oben rechts **Anmelden**. Lehrkräfte melden sich beim Treffpunkt an, kommen auf dieselbe Seite zurück und sehen dort die Arbeitsblätter mit Lösungen, siehe [TREFFPUNKT.md](TREFFPUNKT.md#arbeitsblätter-für-lehrkräfte). Im Image selbst sind keine Blätter.
+**4. Prüfen:** `https://blattwerk.example.org` zeigt oben rechts **Anmelden**. Lehrkräfte melden sich an und kommen auf dieselbe Seite zurück.
 
-Der Treffpunkt ist ein eigener Container. Bei ihm muss `TREFF_WEBSEITEN` die Adresse dieser Website enthalten: [SERVER.md](https://github.com/tna76874/blattwerk-treffpunkt/blob/main/docs/SERVER.md). Beide brauchen HTTPS. Ist der Name falsch geschrieben, startet der Container nicht und nennt den Grund.
+So hängt es zusammen. Beide Richtungen setzt das Beispiel aus denselben zwei Namen in der `.env`:
+
+| Einstellung | bei | bewirkt |
+|---|---|---|
+| `BLATTWERK_TREFFPUNKT` = `TREFF_HOST` | Blattwerk | Die Website kennt ihren Treffpunkt |
+| `TREFF_WEBSEITEN` = `https://BLATT_HOST` | Treffpunkt | Nur diese Website darf ihn benutzen |
+| `TREFF_OIDC_…` | Treffpunkt | Anmeldung. Die Website selbst spricht nicht mit dem Anmeldedienst |
+
+**Arbeitsblätter mit Lösungen** sehen Lehrkräfte erst, wenn `material.json` neben der `compose.yaml` liegt und dort die drei Zeilen dazu eingeschaltet sind. Woher die Datei kommt und wer sie lesen darf, steht in [SERVER.md](https://github.com/tna76874/blattwerk-treffpunkt/blob/main/docs/SERVER.md#arbeitsblätter-für-lehrkräfte). Im Image selbst sind keine Blätter. Was auf der Website erscheint, zeigt [TREFFPUNKT.md](TREFFPUNKT.md#arbeitsblätter-für-lehrkräfte).
+
+**Wenn es nicht klappt:** `docker compose logs treffpunkt blattwerk` nennt den Grund.
+
+| Meldung oder Verhalten | Ursache |
+|---|---|
+| „Der Anmeldedienst antwortet nicht“ | `OIDC_ISSUER` stimmt nicht genau mit `issuer` des Dienstes überein, oder der Server erreicht ihn nicht |
+| Der Anmeldedienst lehnt die Rückkehradresse ab | Dort fehlt `https://TREFF_HOST/rueckkehr` |
+| „Mit diesem Konto kannst du hier keine Gruppen öffnen“ | Adresse fehlt in `TREFF_LEITUNG`, oder der Dienst meldet sie als ungeprüft |
+| Kein Knopf „Anmelden“ | `TREFF_HOST` leer oder die Seite noch im Zwischenspeicher, neu laden |
 
 ## Selbst bauen
 

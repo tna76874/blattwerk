@@ -1,0 +1,61 @@
+# Blattwerk und Treffpunkt zusammen auf einem Server, mit Zertifikaten (Caddy) und einem Anmeldedienst, den es schon gibt (OIDC).
+# Anleitung: docs/DOCKER.md, Abschnitt „Mit Treffpunkt und Arbeitsblättern“.
+#
+#   cp .env.beispiel .env      # ausfüllen
+#   docker compose up -d
+#
+# Läuft auf dem Server schon Traefik, dann stattdessen compose.traefik.yaml nehmen.
+
+name: blattwerk
+
+services:
+  # Die Website. Sie erfährt hier, welcher Treffpunkt zu ihr gehört, und zeigt dann oben rechts „Anmelden“.
+  blattwerk:
+    image: ghcr.io/tna76874/blattwerk:latest
+    restart: unless-stopped
+    environment:
+      BLATTWERK_TREFFPUNKT: ${TREFF_HOST:?TREFF_HOST fehlt in der .env}
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Der Treffpunkt. Er lässt nur diese eine Website zu und schickt Lehrkräfte zum Anmeldedienst.
+  treffpunkt:
+    image: ghcr.io/tna76874/blattwerk-treffpunkt:latest
+    restart: unless-stopped
+    environment:
+      TREFF_LAUSCHE: ":8080"
+      TREFF_DOMAIN: ${TREFF_HOST:?TREFF_HOST fehlt in der .env}
+      TREFF_WEBSEITEN: https://${BLATT_HOST:?BLATT_HOST fehlt in der .env}
+      TREFF_LEITUNG: ${TREFF_LEITUNG:?TREFF_LEITUNG fehlt in der .env}
+      TREFF_AUFSICHT: ${TREFF_AUFSICHT:-}
+      TREFF_OIDC_AUSSTELLER: ${OIDC_ISSUER:?OIDC_ISSUER fehlt in der .env}
+      TREFF_OIDC_ID: ${OIDC_CLIENT_ID:?OIDC_CLIENT_ID fehlt in der .env}
+      TREFF_OIDC_GEHEIM: ${OIDC_CLIENT_SECRET:-}
+      # Arbeitsblätter und Lösungen für Lehrkräfte: diese zwei Zeilen und unten die bei volumes einschalten.
+      # TREFF_MATERIAL: /material.json
+      # TREFF_MATERIAL_FUER: ${TREFF_MATERIAL_FUER:-}
+    volumes:
+      - treffpunkt:/daten
+      # - ./material.json:/material.json:ro
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+  # Der einzige Container, der von außen erreichbar ist. Er holt die Zertifikate selbst und erneuert sie.
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on: [blattwerk, treffpunkt]
+    environment:
+      BLATT_HOST: ${BLATT_HOST:?BLATT_HOST fehlt in der .env}
+      TREFF_HOST: ${TREFF_HOST:?TREFF_HOST fehlt in der .env}
+    ports: ["80:80", "443:443", "443:443/udp"]
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - zertifikate:/data
+
+volumes:
+  treffpunkt:
+  zertifikate:

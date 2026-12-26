@@ -6,6 +6,8 @@ dist/
 blattwerk-inhalt/
 .blattwerk-schluessel*
 codes.tex
+material.json
+.env
 *_Lehrkraft.md
 Abgabe_*.json
 *.pdf

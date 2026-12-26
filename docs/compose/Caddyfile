@@ -1,0 +1,8 @@
+# Die beiden Namen kommen aus der .env.
+{$BLATT_HOST} {
+	reverse_proxy blattwerk:8080
+}
+
+{$TREFF_HOST} {
+	reverse_proxy treffpunkt:8080
+}
