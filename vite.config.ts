@@ -31,6 +31,9 @@ const quellen = (): Plugin => ({
     s.watcher.add(q); s.watcher.on('all', (_, f) => { if (f.startsWith(q) && f.endsWith('.md')) { clearTimeout(uhr); uhr = setTimeout(() => void baue(), 150); } }); return () => { void baue(); };
   },
 });
+/** Nur der Entwicklungsserver nimmt die Fassung des Lernmodells, die auch auf localhost läuft. Ein Bau kennt diese Datei nicht. */
+const LOKAL = resolve('src/lernmodell/lernmodell.lokal.wasm');
+const lokal = (): Plugin => ({ name: 'lernmodell-lokal', apply: 'serve', enforce: 'pre', resolveId: q => !process.env.VITEST && /lernmodell\/lernmodell\.wasm\?url$|^\.\/lernmodell\.wasm\?url$/.test(q) && existsSync(LOKAL) ? LOKAL + '?url' : null });
 /** Adresse der Website, nur an einer Stelle: public/CNAME, die GitHub Pages ohnehin braucht. */
 const SEITE = `https://${(process.env.BLATTWERK_SEITE || readFileSync('public/CNAME', 'utf8')).trim().replace(/^https?:\/\/|\/+$/g, '')}/`;
-export default defineConfig({ define: { __SEITE__: JSON.stringify(SEITE) }, base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });
+export default defineConfig({ define: { __SEITE__: JSON.stringify(SEITE) }, base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen(), lokal()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });

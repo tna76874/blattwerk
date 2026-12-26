@@ -7,8 +7,8 @@ const zeichen = (x: unknown): number => Array.isArray(x) ? x.reduce((n: number, 
 const lang = (v: string) => { const x = texte.get(v); return !!x && (x.loesung !== undefined || x.felder !== undefined ? je(x.text) >= 100 : !!x.fragen && Math.round(je(x.text) + je(x.fragen)) >= 240); };
 const uebe = (k: Kern, n: number, richtig: (v: string, i: number) => boolean) => { for (let i = 0; i < n; i++) { const v = k.naechste(tag).v; k.antwort(tag, { v, anteil: richtig(v, i) ? 1 : 0, angesehen: false, werte: {}, eingaben: [], signale: { ms: 25000 + 900 * (i % 7), erste: 8000, tasten: 3, geloescht: 0, wechsel: 0, weg: 0, optionen: [] } }); } };
 describe.skipIf(!existsSync(WASM))('Ein Netz über alle Fächer', () => {
-  /* Nur in der CI: Ein eigener Bau zum Ausprobieren darf auf localhost laufen, der veröffentlichte nicht. */
-  it.skipIf(!process.env.CI)('öffnet nicht auf localhost', async () => { for (const o of ['localhost', '127.0.0.1', '']) for (const f of ['mathe', 'deutsch', 'physik']) expect(await ausBytes(readFileSync(WASM), o, f)).toBeNull(); expect(await auf('mathe')).toBeTruthy(); });
+  /* Auf localhost läuft nur lernmodell.lokal.wasm, und die lädt allein der Entwicklungsserver. */
+  it('öffnet nicht auf localhost', async () => { for (const o of ['localhost', '127.0.0.1', '']) for (const f of ['mathe', 'deutsch', 'physik']) expect(await ausBytes(readFileSync(WASM), o, f)).toBeNull(); expect(await auf('mathe')).toBeTruthy(); });
   it('Scheitern nur an langen Aufgaben führt zum Lesen in Deutsch, allgemeine Schwäche nicht', async () => {
     let gut = 0, falsch = 0; const alle: string[] = [];
     for (let s = 1; s <= 8; s++) { const a = await auf('mathe'), b = await auf('mathe'); a.neu(s); b.neu(s); uebe(a, 45, (v, i) => !lang(v) && i % 9 !== 4); uebe(b, 45, (_, i) => (i * 7 + s) % 5 < 2); const x = a.stand(tag).anderswo; if (x.some(y => y.fach === 'deutsch')) { gut++; alle.push(alsText(a.sichern())); } falsch += b.stand(tag).anderswo.length; }
