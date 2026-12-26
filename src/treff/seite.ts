@@ -52,7 +52,7 @@ function meinPlatz(m: ReturnType<typeof melder>): Teil {
 }
 export async function treffpunktSeite(b: string, liste: Eintrag[]): Promise<HTMLElement> {
   const [wo, frage = ''] = b.split('?'), f = new URLSearchParams(frage); let kopf = 'Treffpunkt', inhalt: HTMLElement, fehler = f.get('fehler') ?? '';
-  if (f.get('schein')) { try { await (await import('./verwaltung')).loeseEin(f.get('schein')!); } catch (e) { fehler = (e as Error).message; } } if (frage) history.replaceState(null, '', '#/treffpunkt/leiten');
+  let zurueck = ''; if (f.get('schein')) { try { zurueck = await (await import('./verwaltung')).loeseEin(f.get('schein')!); } catch (e) { fehler = (e as Error).message; } } if (zurueck) { location.replace(zurueck); return h('div'); } if (frage) history.replaceState(null, '', '#/treffpunkt/leiten');
   const leiten = wo === 'leiten' || !!frage; if (leiten) { kopf = 'Treffpunkt aufmachen'; inhalt = (await import('./leiten')).leitenSeite(liste, fehler); } else if (wo === 'internet') { kopf = 'Weg ins Internet'; inhalt = (await import('../notizbuch/bruecke')).brueckeSeite(); }
   else { inhalt = h('div'); let bild = ''; const el = inhalt, male = () => { const n = `${treff.zustand}|${treff.grund}|${treff.gruss?.id}|${treff.einladung?.id}`; if (n === bild) return; bild = n; el.replaceChildren(treff.zustand === 'drin' ? drin(liste) : treff.einladung ? gruppentuer() : einwahl()); }; let war = false; const ab = treff.hoere(a => { if (!el.isConnected && war) { ab(); return; } if (a === 'zustand' || a === 'grund') male(); }); male(); setTimeout(() => { war = true; }, 0); }
   return h('div', { class: 'klassennetz treffpunkt' }, h('h1', {}, kopf), reiter(leiten ? 'leiten' : wo), inhalt);

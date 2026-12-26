@@ -1,0 +1,27 @@
+import type { Einzelfrage, Hinweise, Kern } from '../lernmodell/kern'; import type { Antwort } from '../uebungen/typen'; import { pruefe } from '../uebungen/pruefen'; import { karte, vorlage } from './stapel'; import { antwortAus, anteilVon, frageVon, zeilen, type Zeile } from './antworten'; import { nummerVon } from './bericht'; import { lies, type Zeile as Spur } from './verlauf'; import { packeCode } from './kodierung'; import { zeigeId, type Sitzung } from './sitzung';
+/** Einzelbericht: aus einem anonymen Ergebnis jede gestellte Frage mit Kompetenzen, Antwort und Einordnung. Aufgabe und richtige Antwort entstehen neu aus Kennung und Startwert. */
+export type Urteil = 'richtig' | 'teilweise' | 'falsch' | 'uebersprungen' | 'fluechtig';
+export interface Posten {
+  nr: number; v: string; /** Prüfsumme und Startwert der Aufgabe: Damit entsteht genau diese Frage wieder. */ fassung: number; saat?: number; /** 1 leicht, 2 mittel, 3 schwer. 0: unbekannt */ stufe: number; titel: string; /** null: Die Aufgabe lässt sich nicht nachbilden, etwa aus einem alten Code */ frage: string | null; /** leer, wenn frage null ist */ zeilen: Zeile[];
+  urteil: Urteil; /** zählt in Zusammenfassung und Statistik mit */ zaehlt: boolean; /** Antwort liegt nicht vor */ unbekannt: boolean; komp: string[]; /** Plätze in Ergebnis.bereiche */ bereiche: number[]; fehler?: Einzelfrage['fehler']; weg?: string; /** ungefähre Lesemenge in Zeichen */ zeichen?: number; /** gehört zum Lesecheck */ probe?: boolean; /** Leitperspektive, Kürzel */ leit?: string; /** in dieser Sprache gezeigt, fehlt bei Deutsch */ sprache?: number; /** siehe Einzelfrage.wie */ wie?: number;
+}
+export interface Ergebnis { karte: number; /** fehlt bei alten Codes */ sitzung?: Sitzung; nummer: string; klasse: number; punkte: number; /** alle Aufgaben des Durchgangs, posten sind höchstens die letzten davon */ gesamt: number; /** prozess: prozessbezogen, sonst Inhaltsbereich */ bereiche: { name: string; nr: string; prozess: boolean }[]; posten: Posten[]; /** Aufgaben, die es nicht mehr gibt */ weg: number; hinweise?: Hinweise; /** zuletzt gewählte andere Sprache */ sprache?: number }
+/** Ordnet Zeilen des Verlaufs den Fragen eines Berichts zu, von hinten her. */
+function paare(F: (Einzelfrage | null)[], S: Spur[]): (Spur | undefined)[] { const aus: (Spur | undefined)[] = Array(F.length); let j = S.length - 1; for (let i = F.length - 1; i >= 0 && j >= 0; i--) { const f = F[i]; if (!f) { j--; continue; } let k = j; while (k >= 0 && j - k < 5 && S[k].aufgabe !== f.v) k--; if (k >= 0 && S[k].aufgabe === f.v) { aus[i] = S[k]; j = k - 1; } } return aus; }
+/** Code zum Einsammeln: die letzten Fragen mit den Antworten aus dem Verlauf dieses Geräts. */
+export function codeMitAntworten(kern: Kern, tag: number, verlauf: string, n = 60, s?: Sitzung): string { const b = kern.bericht(tag, n), F = kern.einzel(b)?.fragen ?? [], S = paare(F, lies(verlauf)); return packeCode(b, F.map((f, i) => S[i] && (f?.saat === undefined || Number(S[i]!.zufallszahl) === f.saat) ? S[i]!.antwort : ''), s); }
+export function urteile(weiss: boolean, ernst: number, anteil: number): Urteil { return weiss ? 'uebersprungen' : !ernst ? 'fluechtig' : anteil >= .999 ? 'richtig' : anteil > 0 ? 'teilweise' : 'falsch'; }
+/** antworten: aus dem Code, zu den letzten Fragen. verlauf: Tabelle aus dem PDF oder von diesem Gerät, geht vor. null: kein lesbarer Bericht. */
+export async function liesErgebnis(kern: Kern, fach: string, bericht: Uint8Array, antworten: string[] | null, verlauf?: string | null, sitzung?: Sitzung): Promise<Ergebnis | null> {
+  const E = kern.einzel(bericht); if (!E) return null; const S = verlauf ? paare(E.fragen, lies(verlauf)) : [], ab = E.fragen.length - (antworten?.length ?? 0), posten: Posten[] = []; let weg = 0;
+  for (const [i, f] of E.fragen.entries()) {
+    if (!f) { weg++; continue; } const spur = S[i], saat = spur ? Number(spur.zufallszahl) : f.saat, roh = spur ? spur.antwort : antworten?.[i - ab] ?? '';
+    const p: Posten = { nr: E.gesamt - E.fragen.length + i + 1, v: f.v, fassung: f.summe, saat, stufe: 0, titel: '', frage: null, zeilen: [], urteil: 'falsch', zaehlt: f.ernst > 0 && !f.probe, unbekannt: true, zeichen: f.zeichen, ...(f.probe ? { probe: true } : {}), ...(f.leit ? { leit: f.leit } : {}), ...(f.sprache ? { sprache: f.sprache } : {}), ...(f.wie ? { wie: f.wie } : {}), komp: f.komp, bereiche: f.bereiche, fehler: f.fehler }; let anteil = spur ? Number(spur.ergebnis) / 100 : f.y;
+    try {
+      const V = await vorlage(f.v, fach); p.titel = V.t; p.stufe = Number(V.s) || 0;
+      if (saat !== undefined && (!spur || parseInt(spur.fassung, 16) === f.summe)) { const { g, passt } = await karte({ v: f.v, saat, summe: f.summe, phase: 'ueben', grund: 5 }, fach); if (passt) { const a: Antwort | undefined = f.weiss ? null : antwortAus(roh, g); p.zeilen = zeilen(g, a); p.frage = frageVon(g.u); p.weg = g.weg; p.unbekannt = a === undefined; if (a) anteil = anteilVon(g.u, pruefe(g.u, a)); } }
+    } catch (e) { console.warn(e); }
+    p.urteil = urteile(f.weiss, f.probe ? 3 : f.ernst, anteil); if (p.urteil !== 'falsch' && p.urteil !== 'teilweise') delete p.fehler; posten.push(p);
+  }
+  return { karte: E.karte, ...(sitzung ? { sitzung } : {}), nummer: sitzung ? zeigeId(sitzung.id) : nummerVon(E.karte), klasse: E.klasse, punkte: E.punkte, gesamt: E.gesamt, bereiche: E.bereiche.map(b => ({ ...b, prozess: !!b.nr })), posten, weg, ...(E.hinweise ? { hinweise: E.hinweise } : {}), ...(E.sprache ? { sprache: E.sprache } : {}) };
+}

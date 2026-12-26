@@ -15,7 +15,7 @@ function pruefeZiehung(g: Gezogen): string[] {
   const m: string[] = [], { u } = g, T = sichtbar(g), s = T.join('\n');
   if (/NaN|undefined|Infinity|∞\d|\{=|\{\w+:[+kbzx]\}/.test(s) || /\{\w*\}/.test(s.replace(/\$[^$]*\$|`[^`]*`/g, ''))) m.push('Platzhalter oder ungültige Zahl im Text');
   for (const t of T) if ((t.match(/\$/g) ?? []).length % 2) m.push('Formel nicht geschlossen: ' + t.slice(0, 80));
-  if (g.v.zahlen && /[+−-] ?[+−](?=[ \d])/.test(s.replace(/\$[^$]*\$/g, f => f.replace(/\\[a-z]+/g, '')))) m.push('zwei Vorzeichen hintereinander');
+  if (g.v.zahlen && /[+−-] ?[+−](?=[ \d])/.test(s.replace(/\(skizze:\S*\)/g, '').replace(/\$[^$]*\$/g, f => f.replace(/\\[a-z]+/g, '')))) m.push('zwei Vorzeichen hintereinander');
   if (u.typ === 'auswahl') { const o = u.optionen.map(x => String(x).trim()); if (o.length < 2) m.push('nur eine Antwort zur Auswahl'); if (new Set(o).size < o.length) m.push('gleiche Antworten zur Auswahl'); }
   if (u.typ === 'rechnen') for (const x of fassungen(u)[0].l) if (!Number.isFinite(x) || Math.abs(x) > 1e15) m.push('Lösung ist keine brauchbare Zahl');
   if (!m.length) try { const e = pruefe(u, musterantwort(u)); if (!e.ok) m.push('Die richtige Antwort wird abgelehnt: ' + e.meldung); } catch (e) { m.push('Fehler beim Prüfen: ' + (e as Error).message); }

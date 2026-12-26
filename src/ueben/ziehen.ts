@@ -16,6 +16,8 @@ export interface Vorlage {
 export type Heft = Record<string, Vorlage[]>;
 export type Zufall = () => number;
 export interface Gezogen { u: Uebung; weg?: string; v: Vorlage; /** gezogene Zahlen */ werte?: Werte; /** Nummer der gezogenen Frage oder Fehlerfassung */ fall?: number; /** Platz jeder angezeigten Antwort in der Vorlage: bei Fragen 0 = richtig, dann die falschen; bei Aussagen die Nummer der Aussage */ folge?: number[] }
+/** „!…“ ist die Erklärung, „![…](skizze:…)“ dagegen eine Antwort als Bild. */
+const erklaert = (y: unknown) => /^!(?!\[)/.test(String(y));
 export const liesHeft = (roh: string) => load(roh) as Heft;
 const einer = <T>(a: T[], z: Zufall): T => a[Math.floor(z() * a.length)];
 export const mische = <T>(a: T[], z: Zufall): T[] => { const r = [...a]; for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(z() * (i + 1));[r[i], r[j]] = [r[j], r[i]]; } return r; };
@@ -67,7 +69,7 @@ export function ziehe(v: Vorlage, z: Zufall = Math.random): Gezogen {
       if (v.ordne) { const o = v.ordne.map(([a, b]) => [f(String(a)), term(String(b))(w)] as const).sort((a, b) => a[1] - b[1]); if (o.some((x, k) => k && x[1] - o[k - 1][1] < 1e-9) || new Set(o.map(x => x[0])).size < o.length) continue; return mit({ typ: 'reihenfolge', text: f(text || ORDNEN), zeilen: o.map(x => x[0]), ...hilfe }, weg, { werte: w }); }
       if (v.programm) return mit({ typ: 'programm', welt: /turtle/.test(v.programm) ? 'turtle' : 'konsole', text: f(text), loesung: f(v.programm), ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}), ...(v.eingaben ? { eingaben: v.eingaben.map(e => e.map(f)) } : {}), ...hilfe }, weg);
       if (v.code) return mit({ typ: 'ausgabe', text: f(text || 'Gib an, was dieses Programm ausgibt.'), code: f(v.code), ...(v.ansicht ? { ansicht: v.ansicht } : {}), ...hilfe }, weg);
-      if (v.fragen) { const roh = einer(v.fragen, z), [q, r, ...x] = roh.map(f), e = x.find(y => y[0] === '!'), alle = [r, ...x.filter(y => y[0] !== '!')], o = mische([...new Set(alle)], z); return mit({ typ: 'auswahl', text: q, optionen: o, richtig: o.indexOf(r), ...hilfe }, weg ?? e?.slice(1), { werte: w, fall: v.fragen.indexOf(roh), folge: o.map(y => alle.indexOf(y)) }); }
+      if (v.fragen) { const roh = einer(v.fragen, z), [q, r, ...x] = roh.map(f), e = x.find(erklaert), alle = [r, ...x.filter(y => !erklaert(y))], o = mische([...new Set(alle)], z); return mit({ typ: 'auswahl', text: q, optionen: o, richtig: o.indexOf(r), ...hilfe }, weg ?? e?.slice(1), { werte: w, fall: v.fragen.indexOf(roh), folge: o.map(y => alle.indexOf(y)) }); }
       return mit({ typ: 'rechnen', text, zahlen: Object.fromEntries(Object.entries(w).filter(([n]) => n in v.zahlen!).map(([n, x]) => [n, [x]])), dazu: v.dazu, ...(v.felder ? { felder: v.felder.map(x => x.name ? { ...x, name: f(x.name) } : x) } : { loesung: v.loesung, einheit: v.einheit, toleranz: v.toleranz }), ...hilfe }, weg, { werte: w });
     }
     throw new Error(`„${v.t}“: keine passenden Zahlen gefunden.`);
@@ -77,7 +79,7 @@ export function ziehe(v: Vorlage, z: Zufall = Math.random): Gezogen {
   if (v.gitter) { const g = gang(v.gitter, z); return mit({ typ: 'programm', welt: 'gitter', text, karten: [g.karte], start: '', loesung: g.loesung, ...(v.ansicht ? { ansicht: [v.ansicht].flat() } : {}) }); }
   if (v.macher) { const [q, l, weg] = MACHER[v.macher](einer(v.woerter ?? ['X'], z), v.schluessel ? einer(bereich(v.schluessel), z) : 0, z); return mit({ typ: 'eingabe', text: q, loesung: l }, weg); }
   if (v.aussagen) { const A = mische(v.aussagen, z).slice(0, 4); return mit({ typ: 'wahrfalsch', text, aussagen: A.map(a => { const m = a.match(/^([+-]) (.*?)(?: \| (.*))?$/)!; return { a: m[2], w: m[1] === '+', b: m[3] }; }) }, undefined, { folge: A.map(a => v.aussagen!.indexOf(a)) }); }
-  if (v.fragen) { const roh = einer(v.fragen, z), [q, r, ...x] = roh, e = x.find(y => String(y)[0] === '!'), alle = [r, ...x.filter(y => String(y)[0] !== '!')], o = mische(alle, z); return mit({ typ: 'auswahl', text: (text ? text + '\n\n' : '') + q, optionen: o, richtig: o.indexOf(r) }, e?.slice(1), { fall: v.fragen.indexOf(roh), folge: o.map(y => alle.indexOf(y)) }); }
+  if (v.fragen) { const roh = einer(v.fragen, z), [q, r, ...x] = roh, e = x.find(erklaert), alle = [r, ...x.filter(y => !erklaert(y))], o = mische(alle, z); return mit({ typ: 'auswahl', text: (text ? text + '\n\n' : '') + q, optionen: o, richtig: o.indexOf(r) }, e?.slice(1), { fall: v.fragen.indexOf(roh), folge: o.map(y => alle.indexOf(y)) }); }
   if (v.karten) { const [q, l, e] = einer(v.karten, z).map(String); return mit({ typ: 'eingabe', text: (text ? text + '\n\n' : '') + q, loesung: l.split('/') }, e?.replace(/^!/, '')); }
   if (v.paare) { const p = mische(v.paare, z), da = new Set<string>(), q = p.filter(x => !da.has(x[1]) && da.add(x[1])).slice(0, 4); return mit({ typ: 'zuordnen', text, paare: q }); }
   if (v.reihen) { const [q, ...r] = einer(v.reihen, z); return mit({ typ: 'reihenfolge', text: q, zeilen: r }); }

@@ -1,0 +1,42 @@
+# Feste Texte der Testseite, einer je Zeile. Übersetzungen: training/sprachen/<kürzel>/oberflaeche.txt
+Weiß ich nicht
+Fertig
+Weiter
+Noch nicht.
+Kein Problem. So geht es:
+Da fehlt noch etwas.
+Ergebnis
+Antwort
+Antwort abgeben
+löschen
+Minus
+Komma
+stimmt
+stimmt nicht
+Stimmt
+Stimmt nicht
+Mehrere Antworten können stimmen.
+Sortiere ein.
+Ordne der Größe nach. Oben steht der kleinste Wert.
+In welcher Zeile passiert der **erste Fehler**?
+In welcher Zeile passiert der
+erste Fehler
+Bitte wählen
+wähle
+nach oben
+nach unten
+Kurzer Lesecheck auf Deutsch. Er zählt nicht für das Fach.
+Diese Aufgabe kommt auf Deutsch. So sehen wir, was dir hilft.
+Die Kurbel klemmt, das ging sehr schnell. Lies in Ruhe. Wenn du es nicht weißt, tippe auf „Weiß ich nicht“.
+Richtig!
+Genau.
+Stimmt.
+Sitzt.
+Ja!
+Grundlage, die dir weiterhilft
+Hier lauert ein typischer Fehler
+Zum Auffrischen
+Neues Thema
+Knobelei. Es macht nichts, wenn sie nicht gleich klappt.
+Kurzer Lesecheck. Er zählt nicht für das Fach.
+Diese Aufgabe gibt es noch nicht in deiner Sprache.

@@ -1,0 +1,17 @@
+import { describe, expect, it } from 'vitest'; import { existsSync, readdirSync, readFileSync } from 'node:fs'; import { load } from 'js-yaml';
+import { hatWorte, kern, liesTafel, schluessel, texte, uebersetze } from '../src/lernmodell/tafel'; import { SPRACHEN, sprachenFuer } from '../src/lernmodell/sprachen'; import { zieheSicher } from '../src/ueben/pruefer'; import { wuerfel } from '../src/uebungen/siegel'; import { halteRichtung } from '../src/los/sprachwahl'; import type { Vorlage } from '../src/ueben/ziehen';
+const alle = (o: string): Vorlage[] => readdirSync('training/' + o).filter(f => f.endsWith('.yaml')).flatMap(f => Object.values(load(readFileSync(`training/${o}/${f}`, 'utf8')) as Record<string, Vorlage[]>).flat());
+const j = (x: { werte?: unknown; fall?: unknown; folge?: unknown }) => JSON.stringify([x.werte, x.fall, x.folge]), gezogen = new Map<string, string>();
+/** Die deutsche Ziehung ist für alle Sprachen dieselbe, einmal genügt. */
+const deutsch = (o: string, v: Vorlage, i: number) => { const k = o + JSON.stringify(v) + i; if (!gezogen.has(k)) gezogen.set(k, j(zieheSicher(v, wuerfel('los' + i)))); return gezogen.get(k)!; };
+describe('Übersetzungen', () => {
+  it('zerlegt jeden Text so, dass er wieder genau zusammenpasst', () => { for (const o of ['diagnose', 'diagnose-physik']) for (const v of alle(o)) for (const t of texte(v)) { const k = kern(t); expect(k.text.replace(/<(\d+)>/g, (_, i) => k.fest[Number(i) - 1])).toBe(t); } });
+  it('trennt Marke und Ziffer, erkennt Klammern in Zeichnungen, übergeht reine Formeln', () => { expect(kern('0,{a}1 und $x$')).toEqual({ text: '0,<1>1 und <2>', fest: ['{a}', '$x$'] }); expect(kern('Bild ![Kreis {r}](skizze:kreis?r={r}&f=2*(x-1)) hier').text).toBe('Bild ![Kreis <1>]<2> hier'); expect(hatWorte('$a+b$ = {c} cm')).toBe(false); expect(hatWorte('Berechne: {a}')).toBe(true); });
+  it('lässt eine unvollständig übersetzte Aufgabe deutsch', () => { const v = { t: 'x', text: 'Welche Zahl?', weg: 'So geht es.', l: ['1'] } as unknown as Vorlage, T = new Map([[schluessel('Welche Zahl?'), 'Which number?']]); expect(uebersetze(v, T)).toBeNull(); T.set(schluessel('So geht es.'), 'Like this.'); expect(uebersetze(v, T)).toMatchObject({ text: 'Which number?', weg: 'Like this.' }); });
+  it('hält Vorzeichen und Rechnungen auch im Arabischen in ihrer Richtung', () => { const f = (t: string) => halteRichtung(t).replace(/\u2066/g, '⟨').replace(/\u2069/g, '⟩'); expect(f('الناتج: −8')).toBe('الناتج: ⟨−8⟩'); expect(f('احسب: 5 − (−3)')).toBe('احسب: ⟨5 − (−3)⟩'); expect(f('الأصل (0 | 0). ثم')).toBe('الأصل ⟨(0 | 0)⟩. ثم'); expect(f('(العدد 5) هنا')).toBe('(العدد ⟨5⟩) هنا'); expect(f('طوله 3 cm وعرضه 4 cm.')).toBe('طوله ⟨3 cm⟩ وعرضه ⟨4 cm⟩.'); });
+  it('gibt es nie für Deutsch als Fach, und Nummern sind fest', () => { expect(sprachenFuer('deutsch')).toEqual([]); expect(SPRACHEN.map(s => s.nr + s.kurz)).toEqual(['1en', '2tr', '3uk', '4ar', '5ru', '6ro']); });
+  for (const s of SPRACHEN) for (const [fach, o] of [['mathe', 'diagnose'], ['physik', 'diagnose-physik']]) { const w = `training/sprachen/${s.kurz}/${fach}.txt`; if (existsSync(w)) it(`${s.kurz} ${fach}: dieselben Zahlen, dieselbe Frage, dieselbe Reihenfolge`, () => {
+    const T = liesTafel(readFileSync(w, 'utf8')); let n = 0;
+    for (const v of alle(o)) { const u = uebersetze(v, T); if (!u) continue; n++; for (let i = 0; i < 12; i++) expect(j(zieheSicher(u, wuerfel('los' + i))), `${v.t} (${i})`).toBe(deutsch(o, v, i)); } expect(n).toBeGreaterThan(0);
+  }, 60000); }
+});

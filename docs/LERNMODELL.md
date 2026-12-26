@@ -17,6 +17,30 @@ Release mit genau ihrem Schlüssel.
 
 Bleibt die Website auf dem alten Stand, ist der Lauf im privaten Repo rot oder dort fehlt ein Push.
 
+## Der Bericht zu jeder Frage
+
+- Kinder: `#/stand` → „Mein Bericht“ (`#/stand/mathe`, zu einem Test `#/stand/mathe/7`). Lehrkraft: `#/klassenbild/mathe` mit den Reitern
+  „Fragen und Kompetenzen“, „Einzelne Berichte“ und „Für den Fachvorsitz“. Fachvorsitz: `#/fachbericht/mathe`.
+- Der Code im QR-Bild beginnt mit `*` und enthält das Ergebnis und die letzten 60 Antworten (`src/los/kodierung.ts`): Platznummern, Zahlen und
+  nur solche Wörter, die zur Aufgabe gehören. Die Aufgaben selbst entstehen bei der Lehrkraft aus dem Startwert neu. Ältere Codes ohne Antworten
+  bleiben lesbar.
+- **Bestehende Vorlagen nie umsortieren, neue immer hinten anhängen.** Eine geänderte Vorlage erkennt der Bericht an der Prüfsumme und zeigt dann
+  keine Antworten dazu.
+- **Weitergabe:** Lehrkraft → Fachvorsitz → Schulleitung. Der Fachvorsitz bekommt entweder die Einzelblätter oder den Klassenbericht mit QR-Codes
+  (`src/los/gruppe.ts`), auch gemischt. Der gedruckte `#/fachbericht` ist der Bericht für die Schulleitung.
+- **ID und Zeit:** Jeder Durchgang hat eine zufällige ID (`src/los/sitzung.ts`). Sie steht mit der Zeit auf dem Blatt und im Code. Jede ID zählt nur
+  einmal, mit dem neuesten Stand. Wer innerhalb von 90 Minuten nach der letzten Antwort neu anfängt, behält seine ID, auch bei einer anderen Klassenstufe
+  oder nach geschlossenem Tab. Das Kind wird dabei nichts gefragt. Beim Einsammeln zählt der letzte brauchbare Durchgang (ab 300 von 1000 Punkten,
+  sonst der mit den meisten ernsthaften Antworten). Das Klassenbild meldet solche Fälle mit der ID. Haben zwei Personen kurz nacheinander am selben
+  Rechner gearbeitet, trennt die Lehrkraft sie dort mit einem Knopf. **Grenze:** Ein anderer Browser, ein anderes Gerät oder ein privates Fenster ergibt
+  immer eine neue ID. Das lässt sich ohne Anmeldung nicht erkennen.
+- **Lesecheck:** In jedem Fach kommen zwei kurze Proben, bei Auffälligkeiten mehr. Sie zählen nicht für das Fach. Einen starken Hinweis
+  sehen das Kind und die Lehrkraft, nicht aber Fachvorsitz und Schulleitung. Was geprüft wird, mit Quellen: [LESECHECK.md](LESECHECK.md).
+- **Sprache:** Mathe und Physik sind auf eine andere Sprache umstellbar, mit Gegenprobe auf Deutsch, siehe [SPRACHEN.md](SPRACHEN.md).
+- **Maus und Pausen:** `src/los/signale.ts` zählt Umwege, Kehrtwenden, Klicks ins Leere und Leerlauf. Der Weg selbst wird nicht gespeichert.
+- **Dateien:** `src/los/einlesen.ts` liest Original-PDFs, eingescannte Stapel und Fotos. Scans brauchen etwa 2 Sekunden je Seite und mindestens 150 dpi.
+- Bericht für die Schulleitung: Werte erst ab 5 Ergebnissen, auf Fünfer gerundet (`src/los/statistik.ts`), ohne IDs und ohne einzelne Klassen.
+
 ## Einmalig auf GitHub einrichten
 
 Ein fein abgestimmter Token mit Zugriff nur auf diese beiden Repos reicht für alles: *Contents: read* und *Actions: read and write*.

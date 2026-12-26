@@ -1,0 +1,8 @@
+import { h } from '../dom'; import type { Ergebnis } from './einzel';
+/** Eine Gruppe auf einen Blick: Zeilen sind Berichte, Spalten Kompetenzbereiche. In jedem Feld stehen gelöste und gewertete Fragen, die Tönung zeigt den Anteil. */
+const TON = ['#eef4fd', '#d3e3fa', '#aecbf4', '#7faae9', '#1f5fc4'];
+export function streuBild(E: Ergebnis[]): HTMLElement | null {
+  if (E.length < 2) return null; const B = E[0].bereiche, zelle = (e: Ergebnis, i: number) => { const p = e.posten.filter(p => p.zaehlt && p.bereiche.includes(i)), r = p.filter(p => p.urteil === 'richtig').length; if (!p.length) return h('td', { class: 'grau' }, '–'); const a = r / p.length, k = Math.min(4, Math.floor(a * 5)); return h('td', { style: `background:${TON[k]};color:${k === 4 ? '#fff' : '#17324d'}`, title: `${Math.round(100 * a)} % gelöst` }, `${r}/${p.length}`); };
+  const teil = (titel: string, I: number[]) => I.length ? h('div', { class: 'tabelle' }, h('table', { class: 'streubild' }, h('caption', {}, titel), h('thead', {}, h('tr', {}, h('th', { scope: 'col' }, 'Bericht'), ...I.map(i => h('th', { scope: 'col' }, `${B[i].nr} ${B[i].name}`.trim().replace(/^Leitidee /, ''))))), h('tbody', {}, ...E.map(e => h('tr', {}, h('th', { scope: 'row' }, e.nummer), ...I.map(i => zelle(e, i))))))) : null, I = B.map((_, i) => i);
+  return h('section', { class: 'bstreu' }, h('h2', {}, 'Alle Berichte im Überblick'), h('p', {}, 'Gelöste von gewerteten Fragen. Je dunkler, desto größer der Anteil. Jede Person hatte andere Fragen, deshalb ist das keine Rangliste.'), teil('Prozessbezogene Kompetenzen', I.filter(i => B[i].prozess)), teil('Inhaltsbezogene Kompetenzen', I.filter(i => !B[i].prozess)));
+}

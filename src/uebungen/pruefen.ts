@@ -52,7 +52,11 @@ export function punkteVon(u: Uebung): number {
   if (u.punkte !== undefined) return u.punkte;
   switch (u.typ) { case 'programm': return 3; case 'ausgabe': return 2; case 'auswahl': return Array.isArray(u.richtig) || (u as { mehrere?: boolean }).mehrere ? 2 : 1; case 'wahrfalsch': return u.aussagen.length; case 'luecken': return [...u.inhalt.matchAll(LUECKE)].length; case 'zuordnen': return u.paare.length; case 'reihenfolge': case 'offen': case 'punkte': return 2; case 'rechnen': return felderVon(u).length; case 'labor': return 0; default: return 1; }
 }
-export const norm = (s: unknown, gross = false) => { const t = String(s ?? '').trim().replace(/\s+/g, ' ').replace(/[„“”"'‚‘’]/g, ''); return gross ? t : t.toLowerCase(); };
+/** Anführungszeichen zählen nicht. Apostrophe im Wort zählen, gleich in welcher Schreibweise: it's ist nicht its, my parents' room ist nicht my parents room. */
+export const norm = (s: unknown, gross = false) => {
+  let t = String(s ?? '').trim().replace(/\s+/g, ' ').replace(/(\p{L})['’‘´`](?=\p{L})/gu, '$1\uE000'); if (!/(^|\s)['‚‘]/.test(t)) t = t.replace(/s['’](?=[\s.,!?]|$)/g, 's\uE000');
+  t = t.replace(/[„“”"'‚‘’]/g, '').replace(/\uE000/g, "'"); return gross ? t : t.toLowerCase();
+};
 export const alsZahl = (s: unknown) => { const t = String(s ?? '').trim().replace(/[\s\u202f]/g, '').replace('−', '-'), b = t.match(/^(-?\d+)\/([1-9]\d*)$/); if (b) return Number(b[1]) / Number(b[2]); return /^-?\d{1,3}(\.\d{3})+(,\d+)?$/.test(t) ? Number(t.replace(/\./g, '').replace(',', '.')) : /^-?\d+([.,]\d+)?$/.test(t) ? Number(t.replace(',', '.')) : NaN; };
 
 /** Zeichen, das für die Antwort eines Felds versiegelt wird. Reihenfolge = Felder der Übung. */
@@ -96,7 +100,7 @@ export function pruefe(u: Uebung, a: Antwort): Ergebnis {
     case 'auswahl': { const r = [u.richtig ?? []].flat(), w = (Array.isArray(a) ? a : []) as number[]; if (!Array.isArray(u.richtig)) return erg([w.length === 1 && w[0] === r[0]]); const e = u.optionen.map((_, i) => r.includes(i) === w.includes(i)); return { ...erg(e), punkte: e.every(Boolean) ? max : e.filter(Boolean).length === e.length - 1 && w.length ? max / 2 : 0, meldung: e.every(Boolean) ? 'Richtig!' : 'Noch nicht ganz. Es können mehrere Antworten stimmen.' }; }
     case 'wahrfalsch': return erg(u.aussagen.map((x, i) => (a as (boolean | null)[] | null)?.[i] === x.w), '');
     case 'luecken': return erg([...u.inhalt.matchAll(LUECKE)].map((m, i) => m[1].split('/').some(x => norm(x) === norm((a as string[] | null)?.[i]))));
-    case 'eingabe': return erg([[u.loesung ?? []].flat().some(l => typeof l === 'number' ? Math.abs(alsZahl(a) - l) <= (u.toleranz ?? 1e-9) : norm(l, u.gross) === norm(a, u.gross))]);
+    case 'eingabe': { const L = [u.loesung ?? []].flat(), ok = L.some(l => typeof l === 'number' ? Math.abs(alsZahl(a) - l) <= (u.toleranz ?? 1e-9) : norm(l, u.gross) === norm(a, u.gross)), ohne = (x: unknown) => norm(x, u.gross).replace(/'/g, ''); return erg([ok], !ok && ohne(a) && L.some(l => typeof l === 'string' && ohne(l) === ohne(a)) ? 'Fast! Achte auf den Apostroph.' : ''); }
     case 'zuordnen': return erg(u.paare.map((p, i) => (a as string[] | null)?.[i] === p[1]));
     case 'reihenfolge': { const w = (a ?? []) as string[]; return erg([u.zeilen.every((z, i) => w[i] === z)]); }
     case 'offen': return { punkte: 0, max, ok: false, offen: true, meldung: '' };

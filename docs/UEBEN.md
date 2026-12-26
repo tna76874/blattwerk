@@ -27,6 +27,30 @@ In Texten: `{a}` Zahl, `{a:+}` mit Rechenzeichen, `{a:k}` mit Klammer bei negati
 
 In Formeln ersetzt `{a}` auch dann eine Zahl, wenn LaTeX gemeint ist. Heißt eine Zahl `a`, schreibe deshalb `\vec a` statt `\vec{a}` und `\frac U I` statt `\frac{U}{I}`.
 
+## Zeichnungen in Aufgaben
+
+`![Beschreibung](skizze:art?angabe=wert&angabe=wert)` zeichnet ein Bild aus den gezogenen Zahlen. Es geht in Fragen, Antworten, Aussagen und Erklärungen, also auch „Welcher Graph passt?“ mit Bildern als Antworten. Die Beschreibung liest der Bildschirmleser vor. Sie sagt, was zu sehen ist, aber nicht die Lösung. Bei einem Fehler in den Angaben erscheint statt des Bildes nur die Beschreibung, und `tests/skizze.test.ts` schlägt an.
+
+Listen trennt `;`, ein Leerzeichen schreibt man als `_`. `{a}` und `{=2*a}` gehen überall.
+
+| Art | Angaben |
+|---|---|
+| `strahl` | `x=von;bis`, `s` Zahlenschritt, `t` Teilstriche, `n` beschriftete Zahlen, `p=Name:Stelle`, `i=von:bis:Enden` gefärbter Bereich (`o` offen, `z` geschlossen) |
+| `saeulen` | `d=Name:Wert;…`, `y` Achsenname, `von` unterer Rand, `s` Schritt, `werte=1` Zahlen über den Säulen |
+| `kreis` | `n` Teile und `k` gefärbte Teile oder `d=Name:Anteil;…` |
+| `raster` | `b` Spalten, `h` Zeilen, `k` gefärbte Felder |
+| `graph` | `x=von;bis`, `y=von;bis`, `f=Term;Term`, `n` Namen, `z=x:y;…` Linienzug, `p=Name:x:y;…`, `xn`, `yn` Achsennamen, `sx`, `sy` Schritte |
+| `dreieck` | `w=Winkel A;Winkel B`, `wt` Winkelnamen, `st` Seiten AB;BC;CA, `e` Ecken |
+| `rechteck`, `lform`, `hoehe` | Maße `b`, `h` (dazu `c`, `d`; `g`, `v`, `o`), Beschriftung `st`, Höhe `ht` |
+| `geraden` | `w` Winkel, `t=Platz:Name;…`, `p=1` zweite Parallele |
+| `strahlensatz` | `a`, `b` Längen, `t` vier Beschriftungen |
+| `box` | `x=von;bis`, `d=Name:min:q1:median:q3:max;…` |
+| `urne` | `d=blau:3;orange:5` Kugeln in einem Gefäß (blau, orange, grün, lila, grau, gelb) |
+| `feld` | Vierfeldertafel: `z=Zeile;Zeile`, `s=Spalte;Spalte`, `d=a;b\|c;d`, `summe=1` mit Summen |
+| `baum` | `a=Name:Zahl;…`, `b=Äste zum ersten Ausgang\|Äste zum zweiten` |
+
+Einen kurzen Lesetext mit mehreren unabhängigen Fragen schreibt man als `aussagen` mit dem Text als Auftrag. Gezogen werden vier Aussagen, jede hat ihre eigene Begründung.
+
 ## Aufträge und Übungen zu den Laboren
 
 `training/labore.yaml` hat zu jedem Labor einen Eintrag. Er erscheint auf der Seite `#/labor/<Name>`.
@@ -66,16 +90,18 @@ Es gibt sie je Fach getrennt, mit eigenem Stand, eigenem Code und eigenem Klasse
 | `#/los/mathe`, `#/los/deutsch` | endlos üben, Klasse und Niveau findet das Lernmodell selbst |
 | `#/los/9`, `#/los/deutsch/9` | Test für Klasse 9, ohne Zwischenseiten |
 | `#/los/0`, `#/los/deutsch/0` | Test ohne feste Klassenstufe |
+| `#/stand/mathe`, `#/stand/mathe/9` | eigener Bericht zu jeder Frage, auch zum Drucken |
 | `#/klassenbild/mathe`, `#/klassenbild/deutsch` | Testlink zeigen, Codes scannen, auswerten |
+| `#/fachbericht/mathe`, `#/fachbericht/deutsch` | Fachvorsitz: Klassenberichte und Einzelblätter zusammenführen |
 
-Ein Fach erscheint, sobald es `src/lernmodell/<fach>.wasm` gibt. Diese Dateien liegen nur übersetzt vor, ihr Quelltext gehört nicht zu diesem Projekt, und sie laufen nur auf der Originalseite und auf `localhost`. Sie wählen jede einzelne Aufgabe aus. Ohne sie gibt es die Seiten nicht.
+Ein Fach erscheint, sobald es `src/lernmodell/<fach>.wasm` gibt. Diese Dateien liegen nur übersetzt vor, ihr Quelltext gehört nicht zu diesem Projekt, und sie laufen nur auf freigegebenen Adressen und auf `localhost`. Sie wählen jede einzelne Aufgabe aus. Ohne sie gibt es die Seiten nicht.
 
-**Flagge.** Jede ernsthafte Antwort zieht eine Flagge höher, egal ob richtig oder falsch. „Weiß ich nicht“ zählt auch, solange es nicht die Regel ist. Passen Antworten nicht zusammen oder sieht es nach wahllosem Klicken aus, sinkt sie wieder. Oben (nach etwa 40 Aufgaben) ist das Bild vom Lernstand genau genug, und alle wichtigen Kompetenzbereiche kamen vor. Einen Code gibt es schon ab 5 Aufgaben als Zwischenstand. Gibt dasselbe Kind später noch einmal ab, ersetzt der neue Stand den alten.
+**Flagge.** Jede ernsthafte Antwort zieht eine Flagge höher, egal ob richtig oder falsch. „Weiß ich nicht“ zählt auch, solange es nicht die Regel ist. Passen Antworten nicht zusammen oder sieht es nach wahllosem Klicken aus, sinkt sie wieder. Oben (nach etwa 40 Aufgaben) ist das Bild vom Lernstand genau genug, und alle wichtigen Kompetenzbereiche kamen vor. Einen Code gibt es schon ab 5 Aufgaben als Zwischenstand. Gibt dieselbe Person später noch einmal ab, ersetzt der neue Stand den alten. Das erkennt Blattwerk an der zufälligen ID des Durchgangs.
 
-**Daten.** Stand, Zeiten und Eingaben bleiben im Browser. Der QR-Code enthält die letzten 60 Aufgaben mit Ergebnis, ohne Namen und Zeiten. Das PDF enthält bis zu 300 (`Keywords`). `#/klassenbild` liest Codes mit der Kamera und PDFs als Dateien, ebenfalls nur im Browser. Ein Bild entsteht ab fünf Berichten.
+**Daten.** Stand, Zeiten und Eingaben bleiben im Browser. Der QR-Code enthält die letzten 60 Aufgaben mit Antwort und Ergebnis, ohne Namen und Bearbeitungszeiten, dazu die ID und den Zeitpunkt des Codes. Das PDF enthält bis zu 300 (`Keywords`). `#/klassenbild` liest Codes mit der Kamera und Dateien (Original-PDFs, Scans, Fotos), ebenfalls nur im Browser. Ein Bild entsteht ab fünf Berichten.
 
 **Auswertung.** Prozessbezogene Bereiche: wie gut mittelschwere Aufgaben gelingen, wenn der Stoff darin verstanden ist, deshalb unabhängig von der Klassenstufe. Inhaltsbereiche, inhaltsbezogene Kompetenzen und Themen: welcher Anteil der Klasse sie wahrscheinlich verstanden hat. Überall steht dabei, wie unsicher die Schätzung ist.
 
-Im PDF steckt außerdem der Aufgabenverlauf als Anlage `verlauf.csv` (`src/los/verlauf.ts`): je Aufgabe Kennung, Prüfsumme der Vorlage, Zufallszahl, Ergebnis, Antwort, Zeiten und Fassung des Lernmodells. Aus Kennung und Zufallszahl entsteht genau dieselbe Aufgabe noch einmal. Der Tag zählt ab der ersten Aufgabe, Name, Datum und Uhrzeit fehlen, Buchstaben in getippten Antworten werden ersetzt. Gespeichert werden höchstens die letzten 5000 Aufgaben. Das Klassenbild schreibt alle Verläufe mit Aufgabentext in eine Tabelle. Der QR-Code ist dafür zu klein und enthält nur den Datensatz.
+Im PDF steckt außerdem der Aufgabenverlauf als Anlage `verlauf.csv` (`src/los/verlauf.ts`): je Aufgabe Kennung, Prüfsumme der Vorlage, Zufallszahl, Ergebnis, Antwort, Zeiten und Fassung des Lernmodells. Aus Kennung und Zufallszahl entsteht genau dieselbe Aufgabe noch einmal. Der Tag zählt ab der ersten Aufgabe, Name, Datum und Uhrzeit fehlen im Verlauf, getippte Wörter bleiben nur, wenn sie zur Aufgabe gehören, sonst werden die Buchstaben ersetzt. Gespeichert werden höchstens die letzten 5000 Aufgaben. Das Klassenbild schreibt alle Verläufe mit Aufgabentext in eine Tabelle. Der QR-Code ist dafür zu klein und enthält nur den Datensatz.
 
 Die kurzen Aufgaben dafür stehen in `training/diagnose/<klasse>.yaml` (Mathe) und `training/diagnose-<fach>/<klasse>.yaml`. Diese Dateien werden erzeugt und nicht von Hand geändert. Prüfen: `make generator NUR=diagnose`.

@@ -4,7 +4,9 @@ const ORDNER = 'training/diagnose-physik', WASM = 'src/lernmodell/lernmodell.was
 describe('Kurze Aufgaben Physik', () => {
   it('gibt es für alle Klassen', () => { expect(Object.keys(hefte).sort((a, b) => +a - +b)).toEqual(['7', '8', '9', '10', '11']); });
   it.each(alle)('%s', (_id, v) => { expect(validiere(v, wuerfel(v.t), 60).fehler).toEqual([]); });
-  it('jede Vorlage hat mindestens drei Fassungen', () => { const arm: string[] = []; for (const [id, v] of alle) { const da = new Set<string>(); for (let i = 0; i < 60; i++) { const g = zieheSicher(v, wuerfel(id + i)), u = g.u as { text?: string; optionen?: string[]; zeilen?: string[]; aussagen?: { a: string }[]; paare?: [string, string][] }; da.add(JSON.stringify([u.text, (g as { werte?: unknown }).werte, [...(u.optionen ?? [])].sort(), u.zeilen, u.aussagen?.map(a => a.a).sort(), u.paare?.map(p => p[0]).sort()])); } if (da.size < 3) arm.push(id); } expect(arm).toEqual([]); });
+  /* Die kurzen Lesetexte des Lesechecks sind fest: Abwechslung entsteht durch vier verschiedene Texte. */
+  it('der Lesecheck hat vier verschiedene kurze Texte', () => { expect(new Set(alle.filter(([, v]) => v.t.startsWith('Kurzer Text')).map(([, v]) => JSON.stringify(v))).size).toBe(4); });
+  it('jede Vorlage hat mindestens drei Fassungen', () => { const arm: string[] = []; for (const [id, v] of alle) { if (v.t.startsWith('Kurzer Text')) continue; const da = new Set<string>(); for (let i = 0; i < 60; i++) { const g = zieheSicher(v, wuerfel(id + i)), u = g.u as { text?: string; optionen?: string[]; zeilen?: string[]; aussagen?: { a: string }[]; paare?: [string, string][] }; da.add(JSON.stringify([u.text, (g as { werte?: unknown }).werte, [...(u.optionen ?? [])].sort(), u.zeilen, u.aussagen?.map(a => a.a).sort(), u.paare?.map(p => p[0]).sort()])); } if (da.size < 3) arm.push(id); } expect(arm).toEqual([]); }, 60000);
 });
 describe.skipIf(!existsSync(WASM))('Lernmodell Physik', () => {
   it.each([7, 8, 9, 10, 11])('Klasse %i: 45 Aufgaben', async klasse => {

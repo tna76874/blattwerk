@@ -7,10 +7,11 @@ export const FAECHER: Fach[] = [
   { id: 'biologie', kuerzel: 'B', name: 'Biologie', werkstatt: 'Biologie-Werkstatt', satz: 'Lebewesen erkunden, Daten auswerten', symbol: '<path d="M8 40C8 20 20 8 40 8c0 20-12 32-32 32z"/><path d="M8 40 28 20M18 30v-9M18 30h9" class="dick"/>' },
   { id: 'chemie', kuerzel: 'C', name: 'Chemie', werkstatt: 'Chemie-Werkstatt', satz: 'Stoffe, Teilchen und Reaktionen verstehen', symbol: '<path d="M19 7v13L8 38a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L29 20V7"/><path d="M16 7h16M14 31h20" class="dick"/><circle cx="24" cy="36" r="2.4" class="voll"/>' },
   { id: 'deutsch', kuerzel: 'D', name: 'Deutsch', werkstatt: 'Deutsch-Werkstatt', satz: 'Texte verstehen, Sätze bauen, richtig schreiben', symbol: '<path d="M24 13C19 9 12 8 6 9v28c6-1 13 0 18 4 5-4 12-5 18-4V9c-6-1-13 0-18 4z"/><path d="M24 13v28M12 18h6M12 26h6M30 18h6M30 26h6" class="dick"/>' },
+  { id: 'englisch', kuerzel: 'E', name: 'Englisch', werkstatt: 'Englisch-Werkstatt', satz: 'Lesen, sprechen, schreiben, die Welt verstehen', symbol: '<path d="M9 8h22a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H20l-8 7v-7H9a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M13 15h14M13 20h9" class="dick"/><path d="M40 19a4 4 0 0 1 3 4v10a4 4 0 0 1-4 4h-1v5l-6-5h-8"/>' },
 ];
 export const fach = (id: string) => FAECHER.find(f => f.id === id);
 export interface Ort { fach: string; klasse: string; nr: string; teil?: number }
-/** „7-2.3“, „M7-3.1“, „PJ1-2.1“ und mit Übung „7-2.3-4“. Ohne Buchstabe: Informatik (so steht es auf den Blättern). */
+/** „7-2.3“, „M7-3.1“, „E8-2.1“, „PJ1-2.1“ und mit Übung „7-2.3-4“. Ohne Buchstabe: Informatik (so steht es auf den Blättern). */
 export function liesNummer(s: string): Ort | null {
   const m = s.trim().replace(/\s/g, '').toUpperCase().replace(/^BLATT/, '').replace(',', '.').match(/^([A-IK-Z]?)(J?\d+)-(\d+\.\d+)[AB]?(?:-(\d+))?$/); if (!m) return null;
   const f = FAECHER.find(x => x.kuerzel === (m[1] === 'I' ? '' : m[1])); return f ? { fach: f.id, klasse: m[2], nr: m[3], teil: m[4] ? Number(m[4]) : undefined } : null;

@@ -4,13 +4,13 @@ import { load } from 'js-yaml';
 import { join, resolve } from 'node:path';
 // @ts-expect-error reines JavaScript, damit es auch ohne Vite läuft
 import { baueKatalog } from './werkzeuge/katalog.mjs';
-/** Stellt Dateien aus node_modules (Pyodide, Blockly-Symbole) unter festen Adressen bereit: ohne fremde Server. */
-const ORDNER: Record<string, { von: string; nur?: RegExp }> = { pyodide: { von: 'node_modules/pyodide', nur: /^(pyodide\.mjs|pyodide\.asm\.(mjs|js|wasm)|python_stdlib\.zip|pyodide-lock\.json)$/ }, blockly: { von: 'node_modules/blockly/media' } };
+/** Stellt Dateien aus node_modules (Pyodide, Blockly-Symbole, Bildformate für pdf.js) unter festen Adressen bereit: ohne fremde Server. */
+const ORDNER: Record<string, { von: string; nur?: RegExp }> = { pyodide: { von: 'node_modules/pyodide', nur: /^(pyodide\.mjs|pyodide\.asm\.(mjs|js|wasm)|python_stdlib\.zip|pyodide-lock\.json)$/ }, blockly: { von: 'node_modules/blockly/media' }, pdfjs: { von: 'node_modules/pdfjs-dist/wasm' } };
 const ART: Record<string, string> = { mjs: 'text/javascript', js: 'text/javascript', wasm: 'application/wasm', json: 'application/json', zip: 'application/zip', svg: 'image/svg+xml', png: 'image/png' };
 function beilagen(): Plugin {
   return {
     name: 'beilagen',
-    configureServer(s) { s.middlewares.use((q, r, weiter) => { const m = (q.url ?? '').split('?')[0].match(/\/(pyodide|blockly)\/([\w.-]+)$/), f = m && join(ORDNER[m[1]].von, m[2]); if (!f || !existsSync(f) || !statSync(f).isFile()) return weiter(); r.setHeader('Content-Type', ART[f.split('.').pop()!] ?? 'application/octet-stream'); createReadStream(f).pipe(r); }); },
+    configureServer(s) { s.middlewares.use((q, r, weiter) => { const m = (q.url ?? '').split('?')[0].match(/\/(pyodide|blockly|pdfjs)\/([\w.-]+)$/), f = m && join(ORDNER[m[1]].von, m[2]); if (!f || !existsSync(f) || !statSync(f).isFile()) return weiter(); r.setHeader('Content-Type', ART[f.split('.').pop()!] ?? 'application/octet-stream'); createReadStream(f).pipe(r); }); },
     generateBundle() { for (const [ziel, o] of Object.entries(ORDNER)) for (const n of readdirSync(o.von)) if (!o.nur || o.nur.test(n)) this.emitFile({ type: 'asset', fileName: `${ziel}/${n}`, source: readFileSync(join(o.von, n)) }); },
   };
 }
@@ -31,4 +31,6 @@ const quellen = (): Plugin => ({
     s.watcher.add(q); s.watcher.on('all', (_, f) => { if (f.startsWith(q) && f.endsWith('.md')) { clearTimeout(uhr); uhr = setTimeout(() => void baue(), 150); } }); return () => { void baue(); };
   },
 });
-export default defineConfig({ base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });
+/** Adresse der Website, nur an einer Stelle: public/CNAME, die GitHub Pages ohnehin braucht. */
+const SEITE = `https://${(process.env.BLATTWERK_SEITE || readFileSync('public/CNAME', 'utf8')).trim().replace(/^https?:\/\/|\/+$/g, '')}/`;
+export default defineConfig({ define: { __SEITE__: JSON.stringify(SEITE) }, base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500 } });

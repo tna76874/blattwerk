@@ -6,6 +6,10 @@
 
 Digitale Begleitung für den Unterricht in Mathe, Informatik, Physik, Biologie, Chemie und Deutsch. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
 
+**Was Blattwerk alles kann, mit Bildern: [docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)**
+
+[![Startseite von Blattwerk](docs/bilder/start.webp)](docs/FUNKTIONEN.md)
+
 - **Katalog:** alle Übungen und Labore durchsuchen, sammeln und als Link teilen. Jede hat eine eigene Nummer, zum Beispiel `M7-3.2-2`.
 - **Labore:** 25 für Mathe, 24 für Physik, 26 für Informatik, 12 für Biologie und 12 für Chemie. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
 - **Rechnen mit wechselnden Zahlen, Zeichnen im Koordinatensystem**, Auswahl, Lücken, Zuordnen und mehr.
@@ -28,6 +32,14 @@ Du brauchst nur Docker oder Podman:
 ```
 
 Beenden mit Strg + C, anderer Port mit `PORT=8080`. Mit Node ab Version 22 geht dasselbe mit `make`.
+
+## Selbst betreiben
+
+```sh
+docker run -d -p 8080:8080 ghcr.io/tna76874/blattwerk    # http://localhost:8080
+```
+
+„Wo stehe ich?“ läuft nur auf freigegebenen Adressen und auf localhost. Auf anderen Adressen ist der Abschnitt nicht zu sehen, alles andere geht. Mehr: [docs/DOCKER.md](docs/DOCKER.md)
 
 ## Was öffentlich ist und was nicht
 
@@ -78,7 +90,7 @@ Eine Website ohne Server kann andere Fenster oder veränderte Dateien nicht verh
 ## Veröffentlichen auf GitHub Pages
 
 - Jeder Push auf `main` prüft alles und veröffentlicht die Seite (`.github/workflows/seite.yml`). Pull Requests werden nur geprüft.
-- Einmalig: *Settings → Pages*, Quelle *GitHub Actions*, Domain `s.hilberg.eu`, *Enforce HTTPS*. Für eine eigene Adresse `public/CNAME` und `SEITE` in `src/marke.ts` ändern und beim Treffpunkt-Programm `-webseite https://…` angeben. Ohne HTTPS lassen sich Lösungen nicht öffnen.
+- Einmalig: *Settings → Pages*, Quelle *GitHub Actions*, Domain `s.hilberg.eu`, *Enforce HTTPS*. Für eine eigene Adresse `public/CNAME` ändern und beim Treffpunkt-Programm `-webseite https://…` angeben. Ohne HTTPS lassen sich Lösungen nicht öffnen.
 
 ## Datenschutz
 
@@ -87,10 +99,10 @@ Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt sein
 ## Lizenz
 
 - **Programm** (alles außer den Inhalten und dem Lernmodell): [AGPL 3.0 oder später](LICENSE). Jede und jeder darf die Seite selbst betreiben und verändern, muss den geänderten Quelltext aber offenlegen.
-- **Aufgaben und Inhalte** (`katalog/`, `training/`, `loesungen/`): [CC BY-NC-SA 4.0](LICENSE-INHALTE), Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk, s.hilberg.eu“.
+- **Aufgaben und Inhalte** (`katalog/`, `training/`, `loesungen/`): [CC BY-NC-SA 4.0](LICENSE-INHALTE), Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk“.
 - **Lernmodell** (`src/lernmodell/*.wasm`): [alle Rechte vorbehalten](src/lernmodell/LIZENZ.md). Diese Dateien dürfen nicht weitergegeben, anderswo eingesetzt oder entschlüsselt werden.
 
-Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT) und die Schrift Atkinson Hyperlegible (OFL).
+Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly und pdf.js (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT) und die Schrift Atkinson Hyperlegible (OFL).
 
 - `git clone` von beliebigen Git-Servern und die Netzwerk-Befehle laufen über das Treffpunkt-Programm auf dem eigenen Rechner oder auf dem der Lehrkraft, siehe [docs/TREFFPUNKT.md](docs/TREFFPUNKT.md).
 - Notizbuch und Terminal teilen sich eine Dateiablage (`src/notizbuch/ablage.ts`), sie liegt nur im Browser. Das Terminal nutzt [just-bash](https://github.com/vercel-labs/just-bash) (Apache-2.0), ohne Netzzugriff außer über den Treffpunkt. Weitere Befehle (`bc`, `cal`, `shuf`, `factor`, `xxd`, `man` …) stehen in `src/notizbuch/befehle.ts`, der Editor `nano` in `src/notizbuch/nano.ts`.

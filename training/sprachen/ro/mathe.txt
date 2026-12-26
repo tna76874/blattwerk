@@ -1,0 +1,1127 @@
+# ro, mathe. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+1bk109o	Care număr este cel mai mare?
+1b7q0fn	Întâi contează miile, apoi sutele.
+1lfccvz	Scrie ca număr: **<1> mii și <2> unități**
+0jhcub7	Lipsesc sutele și zecile. În locul lor se scrie câte un 0: <1>.
+11457gy	Câte zerouri are numărul **<1> milioane**?
+0vhcykh	Un milion este 1 000 000. Adică șase zerouri.
+1z01uhb	Rotunjește **<1>** la sute.
+1p0i1zc	Cifra zecilor este <1>. De la 5 în sus se rotunjește în plus: <2>.
+0eamf02	Contează doar cifra zecilor, 4. Deci se rotunjește în minus: <1>.
+1owl9hu	Care număr devine **<1>** prin rotunjire la zeci?
+1poczle	De la 5 se rotunjește în plus: <1> devine <2>.
+1en4y2p	Ce număr este la A? ![Axa numerelor de la 0 la <1>, sunt notate 0 și <2>, între ele 9 gradații. A este la gradația <3>.]<4>
+1mvfu07	10 pași egali până la <1>: un pas este <2>. Rezultat: <3>
+0oxh23d	Un număr a fost rotunjit la sute și acum este <1>. Care număr **nu** putea fi?
+17id31i	De la <1> se rotunjește deja la <2>.
+0bswzrw	Ce număr este **XIV**?
+1ms10iw	X = 10 și IV = 5 − 1 = 4. Împreună 14.
+1axd9pa	Ce număr este **XXIX**?
+1vq0fl2	XX = 20 și IX = 10 − 1 = 9. Împreună 29.
+0139yqn	Ce număr este **XLII**?
+1vpwn23	XL = 50 − 10 = 40 și II = 2.
+07zsm2l	Ce număr este **CXC**?
+17rop8r	C = 100 și XC = 100 − 10 = 90.
+1mcgly8	Ce număr este **LXIV**?
+1hjnehf	LX = 60 și IV = 4.
+1oa3qn3	Ce număr este **<1>** în sistemul binar?
+1bfp973	De la dreapta, pozițiile valorează 1, 2, 4, 8 și 16. Rezultat: <1>
+1srxqqo	Calculează: <1> − <2>
+1566dqy	Calculează în pași: întâi scazi <1>, apoi încă <2>. Rezultat: <3>
+1s2qlba	Cât lipsește de la <1> până la <2>?
+06tv9kt	Calculează: <1> + <2>
+15k5ht9	Întâi sutele și zecile, apoi unitățile: <1>.
+0c71nvq	Ce număr lipsește? **□ − <1> = <2>**
+0tcfxye	Înapoi, minus devine plus: <1> + <2> = <3>.
+0yth7j3	Mă gândesc la un număr, îl înmulțesc cu <1> și obțin <2>. Ce număr este?
+1evffba	Înapoi, înmulțirea devine împărțire: <1> : <2> = <3>. Rezultat: <4>
+15ftdww	Mă gândesc la un număr, îl înmulțesc cu <1> și adun <2>. Obțin <3>. Ce număr este?
+07o29g0	Întâi scazi <1>, apoi împarți la <2>: <3>. Rezultat: <4>
+1jw940c	Ida calculează <1> + <2> = <3>. Cum observi repede că e greșit?
+0pohxdl	Estimare: <1> + <2> = <3>
+0yh4zfk	Ultima cifră nu poate fi niciodată 5.
+102ce6q	Adunarea dă mereu un număr par.
+13pzycx	Rezultatul trebuie să fie aproape de <1>.
+06o3hlh	<1> Cum calculezi înapoi?
+1dp6lcw	<1> − <2>, apoi : <3>
+1belg68	<1> : <2>, apoi − <3>
+12ghh8k	<1> + <2>, apoi · <3>
+1ebgmry	Înapoi, anulezi întâi ultimul pas: minus <1>, apoi împărțit la <2>.
+1m5lonj	Calculează: <1> · <2>
+1g7p2lo	Descompune <1> în zeci și unități și înmulțește ambele cu <2>: <3>.
+080hppa	Calculează: <1> : <2>
+03o18d1	În rezultat, la zeci este un 0: <1>.
+066jzai	<1> · <2> = <3>, apoi se adaugă trei zerouri la sfârșit.
+1v0cscc	Merg <1> copii. Într-o mașină încap 4 copii. De câte mașini e nevoie cel puțin?
+1eiq10z	<1> : 4 nu se împarte exact. Pentru rest mai trebuie o mașină. Rezultat: <2>
+00c30we	Ce calcul se potrivește cu imaginea? ![Grilă cu <1> rânduri a câte <2> pătrățele]<3>
+06ls7vb	<1> rânduri a câte <2> pătrățele.
+1ati54i	Ce poveste se potrivește cu <1> : <2>?
+0o6nx5z	<1> cartonașe se împart la <2> copii.
+0h4r825	Fiecare dintre cei <2> copii are <1> cartonașe.
+03kwn4m	Din <1> cartonașe un copil ia <2>.
+00omnhj	A împărți înseamnă aici: a distribui în mod egal.
+09hxi5x	Câți centimetri sunt **<1> m <2> cm**?
+1e1cqr4	1 m = 100 cm, deci <1> cm + <2> cm.
+02a3ukr	Ce lungime este **<1> m <2> cm**?
+0h5uw5m	<1> cm sunt <2> m, pentru că 1 m are 100 cm.
+0xy5iyj	Scrie **<1> g** în kg.
+1oybys4	1 kg = 1000 g, deci împarți la 1000.
+0yo9dli	Calculează: <1> m + <2> cm
+0pp4omt	Întâi aceeași unitate: <1> m = <2> cm.
+1ttw157	O sfoară are <1> m. Se taie în bucăți de <2> cm. Câte bucăți rezultă?
+0ziadst	<1> m = <2> cm și <3> : <4> = <5>. Rezultat: <6>
+0gttfbq	Tom calculează: „<1> pași a câte 60 cm fac <2> m.” Ce e greșit?
+09gmeqo	Sunt <1> cm, deci <2> m.
+1fdscxy	Trebuie calculat <1> + 60.
+0oejw5f	Nimic, calculul e corect.
+0plp8ze	<1> · 60 cm = <2> cm. <3> m ar fi un drum lung.
+1u05m6m	Un film începe la <1>:<2> și durează <3> minute. Când se termină?
+1ytl8fj	ora <1>:<2>
+1fsjuui	O oră are 60 de minute.
+1vx845f	Câte minute sunt **<1>,5 ore**?
+0ibpqp4	O jumătate de oră are 30 de minute: <1> + 30.
+0ybtouh	Cumperi <1> caiete a câte <2> cenți și plătești cu 10 €. Câți euro primești rest?
+1hqmukn	<1> · <2> cenți = <3> €. Apoi 10 € − <4> €. Rezultat: <5> €
+1samixj	Autobuzul pleacă la 7:<1>, apoi la fiecare <2> minute. Este ora 8:00. Câte minute aștepți următorul autobuz?
+1xjodnm	De la 7:<1> adaugă mereu <2> minute până ajungi la 8:00 sau mai târziu. Rezultat: <3>
+0cywpea	Axa unei diagrame cu coloane începe la <1> în loc de 0. Coloana B este de două ori mai înaltă decât A. Ce știi sigur?
+1jzfww3	B este mai mare decât A.
+1fysmn1	B este de două ori mai mare decât A.
+1k8mvpf	A și B sunt egale.
+1a7w6sr	Dacă tai axa, diferența doar pare mai mare.
+05em9n1	<1> copii din clubul de fotbal își spun sportul preferat. <2> spun „fotbal”. Ce rezultă pentru toată școala?
+1lctg08	Aproape nimic, selecția este unilaterală.
+0uj2j9h	Aproape toți din școală preferă fotbalul.
+0xaihcw	Exact doi copii din școală preferă alt sport.
+1hk0r2t	Au fost întrebați doar copii care joacă deja fotbal.
+1y1kib9	Cu câți copii vin **mai mulți** cu autobuzul decât cu bicicleta? ![Coloane: autobuz <1>, bicicletă <2>, pe jos <3>]<4>
+1ei7xgg	Autobuz <1>, bicicletă <2>: se cere diferența. Rezultat: <3>
+1npszr3	O clasă și-a numărat animalele de companie. ![Coloane: câine 6, pisică 9, iepure 4, niciunul 5 copii]<1>
+0qls3bm	Cel mai des s-a spus „pisică”.
+17dy0kx	Este cea mai înaltă coloană: 9 copii.
+1sdytt5	În total sunt 24 de răspunsuri.
+0h8hqut	Cinci copii nu au animal de companie.
+0osf2pk	Coloana „niciunul” este la 5.
+0ry3rwk	Mai mult de jumătate au spus „pisică”.
+1n8n4d3	9 din 24 este mai puțin de 12.
+0vue8ft	Pisicile sunt animalul de companie preferat în toată Germania.
+15ki0ct	A fost întrebată o singură clasă.
+0vpj756	Câinii sunt de două ori mai mulți decât iepurii.
+03u8ds9	6 nu este dublul lui 4.
+1i308lp	Nimănui din clasă nu-i plac peștii.
+1mwdgtf	S-a întrebat despre animale de companie, nu despre ce place.
+1mnacml	„Vânzările noastre s-au dublat!” Este adevărat? ![Diagramă cu axa de la <1>: mai <2>, iunie <3>]<4>
+05tf753	Nu, axa începe abia la <1>.
+002vyom	Da, coloana este de două ori mai înaltă.
+1bm7f46	Nu, vânzările chiar au scăzut.
+17fypu4	De la <1> la <2> este doar puțin mai mult.
+0k4c4ca	Clasa 5b votează pentru excursie. Ce este adevărat? ![Coloane: zoo <1>, ștrand <2>, muzeu <3> voturi]<4>
+10dwnnz	Mai puțin de jumătate au vrut la zoo.
+0465v68	Majoritatea clasei a vrut la zoo.
+0uhcod3	Muzeul a avut cele mai multe voturi.
+01fh127	Zoo: <1>. Celelalte împreună: <2>. Cele mai multe voturi nu înseamnă încă majoritate.
+1glvkn9	Câți litri economisești la **duș** față de **baie în cadă**? ![Coloane: duș <1> litri, cadă <2> litri]<3>
+1b4sb93	Cadă <1>, duș <2>: se cere diferența. Rezultat: <3> litri
+1mhlald	litri
+0vggwfe	Scara 1 : <1>. Pe hartă sunt <2> cm. Câți metri sunt în realitate?
+06tjc1t	O machetă de mașină are scara **1 : <1>**. Ce înseamnă asta?
+0abhoa1	Mașina reală este de <1> ori mai lungă.
+12p1b08	Macheta este cu <1> cm mai scurtă.
+0y6ex9i	Macheta este de <1> ori mai lungă decât cea reală.
+1emh32h	1 cm pe machetă înseamnă <1> cm în realitate.
+0ogrtee	Harta are scara 1 : <1>. Două locuri sunt pe ea la <2> cm. Câți **kilometri** sunt în realitate?
+0u7ryn9	Un punct se află la <1> cm de axa de simetrie. Cât de departe este de imaginea lui?
+15enr0s	De ambele părți ale axei sunt <1> cm, împreună <2> cm.
+156stbs	Câte axe de simetrie are un dreptunghi care nu este pătrat?
+0zkvoae	Doar cele două linii de mijloc. La plierea pe diagonală colțurile nu se suprapun.
+0co0l1h	Câte axe de simetrie are un paralelogram care nu este nici dreptunghi, nici romb?
+1fyy56l	Plierea nu se potrivește niciodată. Are doar simetrie centrală.
+1hwqo8a	Câte axe de simetrie are un pătrat?
+1iuco7y	Două linii de mijloc și două diagonale.
+1fy7dn3	Câte axe de simetrie are un romb care nu este pătrat?
+01w4s7h	Doar cele două diagonale.
+0udx1n1	Câte axe de simetrie are litera **S**?
+0opcxxo	O poți roti, dar nu se suprapune prin pliere.
+1imob1z	Dreptele g și h sunt ambele perpendiculare pe dreapta k. Cum sunt g și h una față de alta?
+1o6cboy	paralele
+000o6dg	perpendiculare
+0z4g6cy	Nu se poate ști.
+1rovtkm	Ambele au aceeași direcție, deci sunt paralele.
+0gijs5p	g este paralelă cu h, iar h este perpendiculară pe k. Cum sunt g și k una față de alta?
+0iwbkxn	g are aceeași direcție ca h.
+1yiuydo	g este paralelă cu h, iar h este paralelă cu k. Cum sunt g și k una față de alta?
+0xh7k1w	Toate trei au aceeași direcție.
+0ej7syb	g este perpendiculară pe h, iar h este paralelă cu k. Cum sunt g și k una față de alta?
+0yhz4b8	Nu se ating niciodată.
+0s44bey	h și k au aceeași direcție, g este perpendiculară pe ambele.
+0z8g5b7	Cum se măsoară distanța de la un punct la o dreaptă?
+1ewi8e1	perpendicular pe dreaptă
+1h22oi2	pe orice drum până la dreaptă
+045exab	paralel cu dreapta
+1opmzxg	Cel mai scurt drum este perpendicular pe dreaptă.
+00pq47t	De la P la dreapta g duc trei segmente de <1> cm, <2> cm și <3> cm. Cel mai scurt este perpendicular pe g. Care este distanța de la P la g?
+1x11958	Distanța este lungimea segmentului perpendicular.
+1yg6ui0	Vrei să traversezi pe drumul cel mai scurt o stradă dreaptă, lată de <1> m. Cum mergi?
+1ge0co7	perpendicular pe margine
+11r71e2	oblic față de margine
+1158e0v	Toate drumurile sunt la fel de lungi.
+1uvr1ss	Perpendicular sunt exact <1> m, oblic mai mult.
+0wu6doq	Punctul P se reflectă față de **axa y**. Unde se află imaginea? ![Sistem de coordonate cu punctul P(<1>|<2>)]<3>
+06u17c4	Înălțimea rămâne aceeași, dreapta devine stânga.
+1xwywmn	Dreapta trece prin A (0 | 1) și B (<1> | <2>). Care punct se află pe **paralela** prin origine? ![Sistem de coordonate cu dreapta prin A și B]<3>
+0vj6a6a	Paralel înseamnă: aceeași direcție, deci mereu 1 la dreapta și 1 în sus.
+1aa7yjw	De la zero mergi <1> la dreapta și <2> în sus. În ce punct ești?
+147cpx2	Întâi vine valoarea la dreapta, apoi cea în sus.
+0md6k4g	Unde se află punctul (0 | <1>)?
+0q86klu	pe axa y
+0lv2lep	pe axa x
+00ebg17	în origine
+1ughk1n	Zero la dreapta, <1> în sus: este pe axa y.
+0q9a95p	Care afirmație este adevărată?
+0ozohfh	Orice pătrat este un dreptunghi.
+1oc4ep9	Orice dreptunghi este un pătrat.
+0tuxfd2	Un pătrat nu este niciodată dreptunghi.
+1clak8j	Un pătrat are patru unghiuri drepte. Un dreptunghi nu are nevoie de mai mult.
+02kpdkc	Orice pătrat este un romb.
+1871q7k	Orice romb este un pătrat.
+1gwmo0j	Un romb are mereu unghiuri drepte.
+1twjmze	Un pătrat are patru laturi egale. Un romb nu are nevoie de mai mult.
+1i1x4er	Orice dreptunghi este un paralelogram.
+0pnrm0t	Orice paralelogram este un dreptunghi.
+1btnefy	Un dreptunghi nu este niciodată paralelogram.
+08hmtxl	Laturile opuse ale dreptunghiului sunt paralele.
+0syz3eo	Orice romb este un paralelogram.
+0hmm298	Orice paralelogram este un romb.
+19w4vw5	Un romb nu este niciodată paralelogram.
+01hm7n3	Laturile opuse ale rombului sunt paralele.
+1tnlqx8	Ce au **toate** romburile?
+0li1xe2	patru laturi egale
+0qs7wvq	patru unghiuri drepte
+08q888u	un vârf îndreptat în sus
+1bvo9ni	Laturile egale sunt de ajuns. Nu contează cum este rotit rombul.
+1cedrfn	Ce au **toate** dreptunghiurile?
+1hbfsju	două laturi lungi și două scurte
+1qnha5j	o latură lungă jos
+1j2vzg2	Și pătratul este un dreptunghi, iar poziția nu contează.
+15v4klu	Ce au **toate** paralelogramele?
+1yikq37	Laturile opuse sunt paralele.
+152usms	Laturile sunt oblice.
+0no2x2x	Toate laturile sunt egale.
+0veu5aq	Și dreptunghiurile și pătratele fac parte de aici.
+1new3uc	Ce au **toate** trapezele?
+051ehii	cel puțin două laturi paralele
+1b7a5vs	două laturi neparalele egale
+0xjof9e	niciun unghi drept
+1vki44k	Doar trapezul simetric are laturile neparalele egale.
+1rqex55	Ce coordonate are punctul P? ![Sistem de coordonate cu un punct P]<1>
+0d47laf	Întâi la dreapta, apoi în sus.
+0f9izt1	A, B și C sunt vârfuri ale unui dreptunghi. Unde se află al patrulea vârf D? ![Punctele A(<1>|<2>), B(<3>|<4>) și C(<5>|<6>)]<7>
+1o1ctfr	D se află deasupra lui A și la înălțimea lui C.
+1lf222f	„Un patrulater cu patru laturi egale este mereu un pătrat.” Ce este corect?
+0w82y4i	Fals, poate fi și un romb.
+1mzuphl	Corect, laturile determină totul.
+0mxvfrk	Fals, un pătrat are laturi de lungimi diferite.
+0btww9j	Pentru un pătrat trebuie și unghiuri drepte.
+1u22a5b	„Un patrulater cu patru unghiuri drepte este mereu un pătrat.” Ce este corect?
+0bm85jl	Fals, poate fi și un dreptunghi.
+05yuz15	Corect, unghiurile determină totul.
+1ogkv9y	Fals, un pătrat nu are unghiuri drepte.
+083mxjn	Pentru un pătrat trebuie și laturi egale.
+1hjw4go	„Orice dreptunghi este și un paralelogram.” Ce este corect?
+1ke3chj	Corect, laturile opuse sunt paralele.
+16j3tn2	Fals, un paralelogram este mereu oblic.
+1pyyw7q	Fals, cele două nu au nimic în comun.
+1x04bel	Dreptunghiurile sunt paralelograme speciale.
+1jy4p9s	Cu câte grade trebuie să rotești o figură cu simetrie centrală ca să se suprapună cu ea însăși?
+0zovb8s	Trebuie pliată, nu rotită.
+0aax77j	Ajunge o jumătate de rotație în jurul centrului.
+18d2elz	Care literă are **simetrie centrală**?
+0puulmf	Z se suprapune cu ea însăși după o jumătate de rotație. A și M se pot doar plia.
+082t9cn	N se suprapune cu ea însăși după o jumătate de rotație.
+0ydbhad	Care literă are **simetrie axială**?
+1stag38	W se poate plia la mijloc. S și N se pot doar roti.
+0zzis3n	Un paralelogram nu este nici dreptunghi, nici romb. Ce simetrie are?
+0w0l2pb	doar simetrie centrală
+1xugyrh	doar simetrie axială
+0sydo08	ambele
+1xskh9l	niciuna
+1b9jxn7	O jumătate de rotație se potrivește, plierea nu.
+1shua9j	Ce simetrie are un dreptunghi?
+0umubew	simetrie axială și centrală
+0tlsiot	Plierea pe liniile de mijloc se potrivește, la fel și o jumătate de rotație.
+19wagek	Ce simetrie are un triunghi echilateral?
+0n8kizu	Are trei axe. După o jumătate de rotație stă cu vârful în jos.
+07y7a2c	Un cerc are raza de <1> cm. Cât este diametrul?
+1r7ccer	Diametrul este dublul razei. Rezultat: <1> cm
+1h9xuhg	Un cerc trebuie să aibă lățimea de <1> cm. Cât deschizi compasul?
+193c2vy	Compasul arată raza, adică jumătate din lățime.
+1kfnp92	Punctul P este rotit cu 180° în jurul originii (0 | 0). ![Sistem de coordonate cu punctul P la <1> și <2>]<3> Unde se află imaginea lui?
+0vmsbip	Originea se află exact la mijloc între punct și imaginea lui.
+1ynbqsp	Trei cercuri egale stau exact unul lângă altul într-un dreptunghi lung de <1> cm. Cât este **raza** unui cerc?
+0xoornx	Trei diametre fac <1> cm, unul <2> cm, iar raza este jumătate. Rezultat: <3> cm
+153a64w	Câte muchii are un paralelipiped dreptunghic?
+0lzaqli	4 sus, 4 jos și 4 pe laterale.
+0t34pko	Câte vârfuri are un cub?
+1bzdvc6	4 sus și 4 jos.
+1ypkvd4	Câte fețe are un paralelipiped dreptunghic?
+10aemml	Sus, jos, față, spate, stânga și dreapta.
+0afnzaz	Câte muchii are o piramidă cu baza pătrat?
+0d78oyy	4 jos și 4 spre vârf.
+17jqjwi	Din sârmă se construiește un cub cu muchia de <1> cm. Câtă sârmă este necesară?
+08a04oc	Un cub are 12 muchii egale: 12 · <1> cm. Rezultat: <2> cm
+0zhztkb	O desfășurare este formată din <1> pătrate egale. Se poate face din ea un cub închis?
+13zd6bg	Nu, un cub are exact 6 fețe.
+0bkpdkm	Da, trebuie doar să fie pătrate.
+0g55ozy	Nu, un cub are exact 8 fețe.
+1jodulj	Fiecare față are nevoie de exact un pătrat.
+0r27ndl	Calculează: <1> + <2> · <3>
+04ldphb	Întâi <1> · <2> = <3>, apoi + <4>. Rezultat: <5>
+0jryg0c	Calculează: <1> − <2> + <3>
+0ev9pgs	Adunarea și scăderea se fac pe rând, de la stânga: <1> + <2>. Rezultat: <3>
+1wsq2oo	Calculează: <1> − (<2> + <3>) · 2
+1g9b3cg	Paranteza <1>, apoi · 2 = <2>, apoi <3> − <4>. Rezultat: <5>
+085apvs	Cumperi <1> pixuri a câte <2> € și un caiet de <3> €. Ce expresie se potrivește?
+0flukqt	Doar pixurile se înmulțesc cu <1>.
+1ka2ugx	Ce calcul are același rezultat ca <1> · 98?
+0k1bxea	98 este 100 − 2. Ambele se înmulțesc cu <1>.
+12qq51i	La ce operație **nu** ai voie să schimbi numerele între ele?
+0hsvsd8	La împărțire contează ordinea.
+1f5pgvy	Calculează în minte: 4 · (<1> · 25)
+17j0vzg	4 · 25 = 100, apoi ori <1>. Numărul 4 se folosește o singură dată.
+1wyqkyv	De ce este <1> · (<2> + <3>) = <4> · <5> + <6> · <7>?
+1n60gz7	Un câmp cu <1> rânduri poate fi împărțit în două părți.
+0xkwt1l	Pentru că parantezele pot fi mereu lăsate deoparte.
+1reqjlc	Pentru că adunarea se face înaintea înmulțirii.
+0vf3x1f	Fiecare dintre cele <1> rânduri are <2> și încă <3> locuri.
+1qre3yc	Calculează: <1>
+0vyxvn5	<1> se înmulțește cu el însuși, în total <2> factori. Rezultat: <3>
+1pb7x8k	Ce înseamnă <1>?
+0nsmpji	La puterea 2 înseamnă: numărul ori el însuși.
+1jei3zt	Care număr este prim?
+1sefhk4	<1> are și alți divizori, iar 1 are un singur divizor. <2> are exact doi.
+0scaax3	Care număr este divizibil cu 3?
+0sbfkyp	Contează suma cifrelor, nu ultima cifră.
+112b016	Care număr este un **divizor** al lui <1>?
+1udkder	<1> : 12 se împarte exact. <2> este un multiplu.
+04vncor	„Toate numerele impare sunt prime.” Care număr contrazice asta?
+0dfliyd	<1> este impar și are și alți divizori.
+1mh7u2j	O foaie de hârtie se pliază la mijloc de <1> ori. Câte straturi se suprapun?
+1jp7o68	Fiecare pliere dublează: 2 la puterea <1>
+0t1gy63	Unde este cel mai frig?
+0egucx8	Cu cât mai la stânga de zero, cu atât mai mic: −<1> este cel mai la stânga.
+0ds2bz5	Pe axa numerelor, −<1> este mai la stânga decât −<2>.
+0sal8ln	Care număr este la aceeași distanță de zero ca −<1>?
+0jphzcg	<1> și −<2> sunt ambele la <3> pași de zero.
+0pptw4u	Ce număr este la A? ![Axa numerelor de la minus 10 la 10, cu o săgeată A la stânga lui zero]<1>
+1ii62jh	De la zero sunt <1> pași spre stânga. Rezultat: <2>
+1ql4osc	De la <1> mergem <2> pași la stânga, deci sub zero. Rezultat: <3>
+0os2lx2	Sunt −<1> °C. Se încălzește cu <2> grade. Câte grade sunt atunci?
+0m86ct2	De la −<1> mergem <2> pași la dreapta. Rezultat: <3> °C
+0z427kr	Calculează: <1> − (−<2>)
+1ckasw1	Să scazi un număr negativ e ca și cum ai aduna: <1> + <2>. Rezultat: <3>
+1qpx9xl	În cont sunt <1> €. Se retrag <2> €. Ce înseamnă rezultatul −<3> €?
+0vp80o2	Este o datorie de <1> €.
+0gb2d7z	Au mai rămas <1> €.
+078po8h	S-a greșit calculul, banii nu sunt niciodată negativi.
+0qjycrn	<1> − <2> = −<3>: contul este pe minus.
+1mknp1m	Un dreptunghi are lungimea <1> cm și lățimea <2> cm. Cât este **aria** lui?
+0xnscb1	Lungimea ori lățimea: <1> · <2>.
+1wb24ss	Toate laturile unui pătrat devin de <1> ori mai lungi. Ce se întâmplă cu aria?
+0k6a1fg	Devine de <1> ori mai mare.
+1yf76lc	Se schimbă și lungimea, și lățimea: <1> · <2> = <3>.
+1eiso7m	Un dreptunghi are aria <1> cm² și lungimea <2> cm. Cât este lățimea?
+1j5lb89	<1> : <2> = <3>. Rezultat: <4> cm
+1ww3jzr	Câți decimetri pătrați sunt **<1> m²**?
+17brs3r	1 m² este un pătrat din 10 ori 10 decimetri pătrați.
+1hfsupj	O pajiște are <1> m². Câte hectare sunt?
+13wh9ge	Lena obține pentru camera ei <1> m². Camera are <2> m lungime și <3> m lățime. Ce spui?
+173lcwu	Este mult prea mult, sunt <1> m².
+1le2gym	Este corect, camerele sunt atât de mari.
+0y58o1g	Este prea mult, sunt <1> m².
+0uljnw2	<1> · <2> = <3>. <4> m² este cât câteva case mari.
+0d3wadk	Un pătrat are 1 dm lungime și lățime. ![Pătrat cu latura de 1 dm]<1> Câți **centimetri pătrați** încap în <2> astfel de pătrate?
+11h5zkn	10 rânduri a câte 10 centimetri pătrați: 100 în fiecare pătrat
+1ns7dz5	O grădină are <1> m lungime și <2> m lățime. Câți metri de gard trebuie de jur împrejur?
+1g7ckku	Toate cele patru laturi: 2 · <1> + 2 · <2>. Rezultat: <3> m
+0cg0xdx	Un pătrat are perimetrul <1> cm. Cât are o latură?
+1sg4cmz	Patru laturi egale: <1> : 4.
+0vnxfyi	Două dreptunghiuri au același perimetru, <1> cm. Au și aceeași arie?
+0srezis	Nu, de exemplu 1 · <1> și 2 · <2> cm²
+0cibpwt	Da, același perimetru înseamnă aceeași arie.
+0epa5bp	Da, dacă ambele sunt dreptunghiuri.
+10vrf4d	<1> cm² și <2> cm² sunt diferite.
+1jpoibt	Dintr-un dreptunghi se taie **un colț**. Cum se schimbă **perimetrul**? ![Formă de L: dreptunghiului îi lipsește un colț dreptunghiular în dreapta sus]<1>
+17i6q9w	Rămâne la fel.
+0kbh268	Se micșorează.
+0tktkb5	Se mărește.
+1q0f9de	Cele două margini noi sunt împreună cât cele două bucăți lipsă.
+01squ5y	Într-un dreptunghi se taie o crestătură dreptunghiulară **în mijlocul unei laturi**. Cum se schimbă **perimetrul**?
+08e1r8j	Fundul crestăturii înlocuiește bucata lipsă. Se adaugă cei doi pereți laterali.
+1p0eruj	Două pătrate egale se **lipesc** pe o latură. Cât este perimetrul noii figuri?
+0hrs21l	mai mic decât ambele perimetre la un loc
+1rf64tp	exact cât ambele perimetre la un loc
+0izwwa8	mai mare decât ambele perimetre la un loc
+0157sih	Latura comună este în interior și nu se mai socotește.
+1xnuvv8	Un paralelipiped are lungimea <1> cm, lățimea <2> cm și înălțimea <3> cm. Cât este volumul?
+0ddbtwq	Muchiile unui cub devin de <1> ori mai lungi. De câte ori încape cubul vechi în cel nou?
+0rvklfn	de <1> ori
+0k63k4e	În fiecare direcție încap <1>: <2> · <3> · <4> = <5>.
+0pexw63	Câți litri sunt **<1> m³**?
+0nw9saa	<1> litri
+1s4fzc5	1 m³ are 1000 dm³, iar 1 dm³ este 1 litru.
+0g7w6s3	O cutie are în interior <1> cm lungime, <2> cm lățime și <3> cm înălțime. Câte cuburi cu muchia de **2 cm** încap?
+1n7uesv	<1> · <2> · <3> cuburi. Rezultat: <4>
+13liir5	Calculează: (−<1>) · (−<2>)
+1mjvubc	Minus ori minus dă plus. Rezultat: <1>
+0ualhc5	Calculează: (−<1>) : <2>
+1ksmofi	Minus împărțit la plus dă minus. Rezultat: <1>
+12ikeig	Care rezultat este **negativ**?
+0slmf4s	Trei semne minus dau minus, două dau plus.
+0l9fqsq	2 · (−<1>) = −<2>, 1 · (−<3>) = −<4>, 0 · (−<5>) = 0. Cum continuă modelul?
+03vjt1j	Rezultatul crește de fiecare dată cu <1>.
+0oq3h3v	Ce urmează? **<1>, <2>, <3>, <4>, …**
+07kgn8p	Fiecare număr se dublează. Rezultat: <1>
+0cin5ot	Un pătrat are nevoie de 4 bețe. Fiecare pătrat următor din șir mai are nevoie doar de 3. Câte bețe trebuie pentru <1> pătrate?
+07cn9ev	Unul la început, apoi câte 3 pentru fiecare pătrat: 1 + 3 · <1>. Rezultat: <2>
+011vjzy	Diagrama arată figurile 1 până la 4. Câte puncte are **figura 6**? ![Coloane: <1>, <2>, <3> și <4> puncte]<5>
+15qb8jg	De la figura 4 la 6 sunt doi pași a câte <1>. Rezultat: <2>
+02ejaq9	Care număr este divizibil cu 9?
+0pn91ws	Suma cifrelor trebuie să fie divizibilă cu 9. Ultima cifră nu spune nimic.
+0r5wtl3	Două lumini clipesc la fiecare <1> și la fiecare <2> secunde, acum amândouă odată. După câte secunde clipesc din nou împreună?
+1ri444b	Căutăm cel mai mic număr care apare în ambele șiruri: <1>.
+1xrh2ky	Un număr este divizibil cu 2 și cu 3. Ce este mereu adevărat?
+1dij4mt	Este divizibil cu 6.
+1scs84e	Este divizibil cu 12.
+1gbvv2g	Se termină în 6.
+1l8t9b5	2 · 3 = 6. Numărul 18 nu este divizibil cu 12 și nu se termină în 6.
+1y5ig3t	Un număr este divizibil cu 3 și cu 5. Ce este mereu adevărat?
+07gassl	Este divizibil cu 15.
+0ltct6e	Este divizibil cu 30.
+1804mrb	Se termină în 5.
+1fx7wtf	3 · 5 = 15. 15 nu este divizibil cu 30, iar 30 nu se termină în 5.
+1gj7a8u	Un număr este divizibil cu 6. Ce este mereu adevărat?
+04lifp8	Este divizibil cu 3.
+0pzfb8k	3 este cuprins în 6. Pentru rest, 18 este un contraexemplu.
+1gp8hrh	Un număr este divizibil cu 9. Ce este mereu adevărat?
+0cgqf78	Este divizibil cu 18.
+181avyj	Se termină în 9.
+12ttpdd	9 = 3 · 3. 27 nu este divizibil cu 18 și nu se termină în 9.
+10nk8ds	„Dacă un număr este divizibil cu 2 și cu 4, atunci este divizibil și cu 8.” Care număr contrazice asta?
+0uckqew	<1> este divizibil cu 2 și 4, dar nu cu 8.
+1cgidcr	Cât este <1> din <2> €?
+14r9z77	Întâi împarte la <1>: <2> €. Apoi ori <3>: <4> €.
+11gpwuo	O pizza are <1> felii egale. <2> au fost mâncate. Ce fracție a **rămas**?
+069qp5t	Au rămas <1> din <2> felii.
+0inkb6c	Ce număr este <1>?
+0lmtu6x	<1> intră de <2> ori în <3>, rămâne <4>.
+1owgeqk	Ce fracție este albastră? ![Grilă de <1> pătrățele egale, <2> dintre ele albastre]<3>
+0az4f64	<1> din <2> pătrățele.
+1irkx1h	Ali mănâncă <1> dintr-o pizza mică, Mia <2> dintr-una mare. Cine mănâncă mai mult?
+17ei338	Depinde de mărimea pizzelor.
+1rosa08	Ali, pentru că <1> este mai mare decât <2>.
+0izyrhn	Mia, pentru că <1> este mai mare decât 2.
+1u6rxzu	Fracțiile se pot compara direct doar dacă întregul este același.
+18nytna	Care fracție este egală cu <1>?
+1fhxwt6	Înmulțește numărătorul **și** numitorul cu același număr.
+10bqd7o	Simplifică <1> cât mai mult posibil.
+0sp862e	Împarte ambele la <1>.
+1jkpz0n	Ce număr lipsește? <1>
+1dzwp7i	Numitorul a fost înmulțit cu <1>, deci și numărătorul. Rezultat: <2>
+1vk78xa	Care fracție se potrivește **și ea** cu imaginea? ![Grilă cu <1> coloane și <2> rânduri, primele <3> rânduri sunt albastre]<4>
+173ynaz	<1> din <2> pătrățele, adică <3> din <4> rânduri.
+19ic3s8	Compară întâi zecimile: <1> zecimi sunt cele mai multe.
+0smlxq7	Care fracție este cea mai mare?
+1ic8pfw	Cu cât sunt mai multe părți, cu atât fiecare este mai mică.
+0s2cnoy	Ce număr zecimal este <1>?
+1k3503n	Câte numere sunt între 0,<1> și 0,<2>?
+0su307c	o infinitate
+1bccpnc	exact 9
+0ftjqeg	De exemplu 0,<1>1 și 0,<2>11 și 0,<3>111, și tot așa.
+1s91gtm	Ce număr este la A? ![Axa numerelor de la <1> la <2> cu 10 pași egali, A la gradația <3>.]<4>
+0qzra3j	10 pași până la următorul număr întreg: un pas este 0,1.
+16m0q7c	Emil spune: „0,<1><2> este mai mare decât 0,<3>, pentru că <4> este mai mare decât <5>.” Ce este greșit?
+1r06gzh	Compară sutimi cu zecimi.
+0b6tzxs	Nimic, are dreptate.
+11qgyxv	0,<1><2> este mai mare, dar din cauza lungimii.
+07eb8k9	0,<1> = 0,<2>0, iar <3> sutimi sunt mai multe decât <4>.
+0nr7mf9	Întâi același numitor: <1>.
+0nzjq0h	Părțile sunt egale: <1> + <2> bucăți.
+0s5k0vp	1 este același lucru cu <1>.
+00baoze	Kim calculează <1>. Cum vezi fără calcul că este greșit?
+0zlpsc9	Rezultatul este mai mic decât <1>.
+17eboxx	Numitorul trebuie să fie un număr par.
+0miy6kk	Numărătorul trebuie să rămână mereu 1.
+03fm4qo	La adunare nu poate ieși mai puțin decât prima fracție.
+0yquy9w	Ben mănâncă <1> dintr-o prăjitură, Ada <2>. Cum calculezi **restul**?
+0tan5qx	Din întreg se scad ambele bucăți.
+0q29uir	Scrie virgulă sub virgulă și completează cu zerouri. Rezultat: <1>
+0x28kz0	Rotunjește <1> la zecimi.
+13ipkrq	Contează doar cifra de după zecimi, iar ea este 4.
+1ioj2u5	Ce rezultat are <1> + <2>? Decide printr-o estimare.
+1a0v74l	Aproximativ <1> + <2> = <3>.
+1bdbmez	Calculează: −<1> + <2>
+0n5bds3	De la −<1> mergem <2> la dreapta. Rezultat: <3>
+14y33xx	Minus minus devine plus: <1> + <2>. Rezultat: <3>
+05edkvi	Cu câte grade s-a încălzit de la ora 6 la 12? ![Linie: la ora 0 <1> grade, la 6 <2> grade, la 12 <3> grade, la 18 <4> grade]<5>
+0yp28sv	De la −<1> °C la 0 °C sunt <2> grade, apoi încă <3> grade. Rezultat: <4> °C
+1ihsj6l	Un unghi are <1>°. Cum se numește?
+115ighx	unghi obtuz
+076frfa	unghi ascuțit
+02uqj98	unghi drept
+0qa6rmj	unghi mai mare de 180°
+1l2inno	Un unghi între 90° și 180° se numește obtuz.
+05w8x6m	Laturile unui unghi de <1>° se desenează de două ori mai lungi. Cât are unghiul acum?
+01cui8h	Unghiul arată doar cât sunt deschise laturile.
+0wt7u7x	Ce unghi parcurge minutarul în <1> minute?
+08juxu8	60 de minute sunt 360°, deci un minut este 6°. Rezultat: <1>°
+060x866	Cât are aproximativ unghiul marcat? ![Triunghi cu un unghi marcat în stânga jos]<1>
+1766umw	Compară cu un unghi drept (90°).
+17l6008	Cât are aproximativ unghiul marcat? ![Triunghi cu un unghi obtuz în stânga jos]<1>
+0pthg4m	Este mai mare decât un unghi drept (90°).
+1jc0qs5	Două drepte se intersectează. Un unghi are <1>°. Cât are unghiul **opus la vârf**?
+1rcsspt	Ambele fac 180° împreună cu același unghi vecin.
+1h62ra8	<1> % dintre copii vin cu bicicleta. Ce unghi are sectorul?
+1pkl73q	Cercul întreg are 360°, 1 % sunt 3,6°.
+1kt6h0p	Un sector într-o diagramă circulară are <1>°. Ce parte este?
+0ics497	36° este o zecime din cerc, deci 10 %.
+1q9gbkx	Un triunghi are laturile <1> cm, <2> cm și <3> cm. Cum se numește?
+0owf82r	isoscel
+1609lbu	echilateral
+1wr5rk6	dreptunghic
+0q1aoau	Două laturi sunt egale. Pentru echilateral ar trebui toate trei.
+1l1rtgg	Poate avea un triunghi două unghiuri obtuze?
+1x8cl5m	Nu, împreună ar depăși deja 180°.
+0elboc2	Da, dacă este foarte turtit.
+04lqvf7	Da, atunci al treilea unghi este foarte mic.
+0l7jxy4	Toate cele trei unghiuri fac împreună exact 180°.
+0kqo0m9	Poate avea un triunghi două unghiuri drepte?
+0iutx2k	Nu, pentru al treilea unghi n-ar mai rămâne nimic.
+0hf1m4u	Da, dacă laturile sunt egale.
+0y8frxo	90° + 90° sunt deja 180°.
+1b6xzf4	Poate avea un triunghi trei unghiuri ascuțite?
+09qg32v	Da, de exemplu de trei ori 60°.
+151c7db	Nu, unul este mereu obtuz.
+15x898r	Nu, unul este mereu de 90°.
+1wlxjwv	Doar suma trebuie să fie 180°.
+0ixy93y	Un triunghi se desenează de două ori mai mare. Cât este acum suma unghiurilor lui?
+18wj3uh	Depinde de triunghi.
+1j9ksz9	Suma unghiurilor este aceeași în orice triunghi.
+1tfqele	Câți dintre cei <1> copii vin cu autobuzul? ![Diagramă circulară: autobuz <2> %, bicicletă <3> %, pe jos <4> %]<5> Autobuzului îi revin **<6> %**.
+043rxfr	<1> % din <2> sunt <3>.
+1xy68ic	Într-o diagramă circulară trebuie desenate **<1> %**. Emma măsoară <2>°. Ce este greșit?
+1wf9ti2	100 % sunt 360°, deci are nevoie de <1>°.
+0ns1ji2	100 % sunt 180°, deci are nevoie de <1>°.
+0t4ehjk	Nimic, <1> % sunt <2>°.
+0rznx8w	1 % sunt 3,6°.
+0t3ad8f	Ce fel de triunghi este? ![Triunghi cu unghiuri de <1> grade și <2> grade jos]<3>
+0avapct	Două unghiuri egale, deci două laturi egale. Echilateral ar fi doar cu 60°.
+1whgifv	Ce fel de triunghi este? ![Triunghi cu unghiuri de 90 de grade și <1> grade jos]<2>
+0yatasz	obtuzunghic
+1so7r78	Un unghi are exact 90°.
+09j8nuy	Poate fi un triunghi dreptunghic **și** isoscel?
+16wgy5l	Da, cu unghiurile 90°, 45° și 45°.
+14c45ji	Nu, un triunghi este mereu de un singur fel.
+0ecjhcn	Da, cu unghiurile 90°, 60° și 60°.
+1d0shoi	Împreună trebuie să facă 180°.
+0wxdv2e	Poate fi un triunghi echilateral **și** isoscel?
+0x0yf90	Da, orice triunghi echilateral este și isoscel.
+0vzayio	Nu, atunci ar fi patru laturi egale.
+1ysf2ke	Dacă trei laturi sunt egale, atunci și două sunt egale.
+1827rh5	Poate fi un triunghi obtuzunghic **și** isoscel?
+0n829rz	Da, cu unghiurile 100°, 40° și 40°.
+0ogllx4	Da, cu unghiurile 100°, 100° și 40°.
+0k6qmh8	La alegerea reprezentantului școlii au fost trei candidați. Ce arată imaginea? ![Diagramă circulară: Ada <1> %, Bilal <2> %, Cleo <3> %]<4>
+1d9ajvg	Ada are cele mai multe voturi, dar mai puțin de jumătate.
+0ahiey8	Ada a primit mai mult de jumătate din voturi.
+1ge8pwx	Toți trei au primit la fel de multe voturi, câte o treime.
+0kw6z8p	Jumătatea ar fi un semicerc. Partea Adei este cea mai mare, dar mai mică decât un semicerc.
+0a5y918	Din ce este format gunoiul unei școli? ![Diagramă circulară: hârtie 45 %, organic 25 %, plastic 20 %, rest 10 %]<1>
+0fk8nxc	Hârtia reprezintă aproape jumătate.
+1t4gby4	Hârtia reprezintă mai mult de jumătate.
+1106gnl	Plasticul este partea cea mai mare.
+158p5rj	Partea pentru hârtie este aproape un semicerc.
+04ona5d	Cum ajung copiii la școală? ![Diagramă circulară: pe jos 50 %, bicicletă 25 %, autobuz 25 %]<1>
+0rgqn6f	Un sfert vin cu bicicleta.
+1b7u656	Jumătate vin cu bicicleta.
+15oh4ea	Toate grupele sunt la fel de mari.
+10xh8t2	Un sfert de cerc este un unghi de 90°.
+0pzdaxp	Numărător ori numărător, numitor ori numitor.
+0989krv	Înmulțește cu inversul: <1>.
+0uiqyol	<1> se împarte la <2>. Rezultatul este …
+0w5sih5	mai mare decât <1>
+095nd8o	mai mic decât <1>
+1yv3gec	egal cu <1>
+1va7ml4	În <3> încap <1> bucăți de mărimea <2>.
+0uer4bw	Ce calcul arată partea albastră? <1> din câmp este albastru, iar din aceasta iei <2>. ![Grilă cu <3> coloane și <4> rânduri, un rând este albastru]<5>
+1ut58va	Rămâne un pătrățel din <1>. „Din aceasta” înseamnă ori.
+16iqj7r	Calculează: 0,<1> · 0,<2>
+0cyir78	<1> · <2> = <3>, în total două zecimale.
+05s4sbd	Ce calcul are **cel mai mare** rezultat?
+0u29zyt	Împărțirea la 0,5 dublează: <1>.
+0xenzze	Calculează: <1> : 0,<2>
+06g27nl	Mută ambele virgule: <1> : <2>. Rezultat: <3>
+0isozk2	1 kg de brânză costă <1> €. Tim cumpără 0,<2> kg și obține <3> €. Poate fi corect?
+0zulnjj	Nu, mai puțin de 1 kg costă mai puțin de <1> €.
+0e2er9t	Da, înmulțirea mărește.
+0a8fh7p	Nu, trebuie calculat <1> : 0,<2>.
+0890k1w	Calculează: <1> · 1000
+1505x5l	Trei poziții la dreapta. Rezultat: <1>
+0k8iq42	<1> : 9 = 0,<2><3><4>… nu se termină niciodată. 0,<5> este doar rotunjit.
+0el0tc3	Un fir de păr are cam 0,1 mm grosime. Ce grosime au <1> fire alăturate?
+0m3njrv	Un triunghi are baza <1> cm și înălțimea corespunzătoare <2> cm. Cât este aria?
+16ltns3	Jumătate de dreptunghi: <1> · <2> : 2. Rezultat: <3> cm²
+1ihyqrk	Un paralelogram are laturile <1> cm și <2> cm. Înălțimea pe latura de <3> cm este <4> cm. Cât este aria?
+1ogbqrb	Baza ori înălțimea, latura oblică nu contează.
+0ekhgsj	Ce calcul dă aria? ![Triunghi: baza <1> cm, înălțimea <2> cm, o latură oblică <3> cm]<4>
+145dht1	Înălțimea este perpendiculară pe bază.
+0999jxj	Vârful unui triunghi se mută **paralel** cu baza. Cum se schimbă aria?
+0281r1b	deloc, baza și înălțimea rămân la fel
+1xe3c3m	se mărește, pentru că laturile devin mai lungi
+1lerlyi	se micșorează, pentru că devine mai înclinat
+17q3tnr	Aria = baza ori înălțimea împărțit la 2.
+0l66pla	Un dreptunghi din bețe este **înclinat** până devine paralelogram. Cum se schimbă aria?
+1h1wxj0	se micșorează, înălțimea scade
+089hhr8	deloc, laturile rămân la fel de lungi
+1ivwpvj	se mărește, acum este mai lat
+1auni34	Laturile rămân la fel de lungi, dar înălțimea scade.
+1o04cgb	Un dreptunghi se taie pe **diagonală**. Cât de mare este o parte?
+1u8gl30	jumătate din dreptunghi
+0uysvno	un sfert din dreptunghi
+1aqsz6b	cât dreptunghiul
+01m7gjb	Rezultă două triunghiuri dreptunghice egale.
+160y3qj	Un trapez are laturile paralele <1> cm și <2> cm și înălțimea <3> cm. Cât este aria?
+0sydcmw	Aduni ambele laturi, ori înălțimea, apoi jumătate. Rezultat: <1> cm²
+0al870s	Dintr-un pătrat cu latura <1> cm se taie un pătrat cu latura <2> cm. Cât rămâne?
+1baotv5	Aria mare minus aria mică: <1> − <2>.
+1ceunw3	Cât este aria? ![Formă de L: jos <1> cm, stânga <2> cm, în dreapta sus lipsește o bucată de <3> cm pe <4> cm]<5>
+004omzk	Dreptunghiul întreg <1>, minus bucata lipsă <2>. Rezultat: <3> cm²
+1ujln4i	Cu ce formulă calculezi **lungimea** unui cerc?
+13ywbx8	Lungimea cercului este π ori diametrul, deci 2 · π · r.
+1yfdbq1	Cu ce formulă calculezi **aria** unui cerc?
+10aroc3	Ariile au mereu ceva ori ceva, aici r · r.
+0241qip	Cu ce formulă calculezi **lungimea** cercului din diametrul <1>?
+0qin6ln	Lungimea cercului este puțin peste trei diametre.
+13x5ctg	Un cerc are **diametrul** de <1> cm. Cât este aria?
+13c2xt0	Raza este <1> cm, deci π · <2>².
+0dti44r	Raza unei pizza devine de <1> ori mai mare. De câte ori mai multă pizza este?
+0bnxz35	În arie apare r², iar <1>² = <2>.
+0dyvpae	Un cerc intră exact într-un pătrat cu latura <1> cm. Cât din pătrat acoperă?
+087w4vu	puțin peste trei sferturi
+0v5dv2n	exact jumătate
+0ggdcm6	aproape tot, circa 95 %
+1v9qdz3	<1> din <2>: adică circa 79 %.
+0exhrv6	„Unul din <1> tineri cântă la un instrument.” Ce procent este?
+1l673vg	Unul din <1>: <2>.
+1iwv3p5	Scrie ca procent: <1>
+0yaocq7	Amplifică la sutimi: <1>.
+05qvisg	Mia nimerește <1> din 10 aruncări, Ben <2> din 20. Cine nimerește mai bine?
+09vdyue	Mia
+1h6uczu	Ben
+1pcklhm	amândoi la fel de bine
+1citcqq	Mia: <1> %. Ben: <2> %.
+1y3y4lv	În imagine vezi **reușitele**. Mia a avut <1> încercări, Ben <2>. Cine are rata mai bună? ![Coloane: Mia <3> reușite, Ben <4> reușite]<5>
+1c4bvum	Amândoi sunt la fel de buni.
+1p89zhy	Mia, coloana ei este mai înaltă.
+0oqq66b	Ben, a avut mai puține încercări.
+15yzev8	<1> din <2> și <3> din <4> sunt ambele 50 %.
+1wixqxh	Vrei să știi ce procent din **școala ta** iubește pizza. Pe cine întrebi?
+15ci4zv	<1> copii aleși la întâmplare din toate clasele
+1uv0oqy	<1> copii de la coada din fața pizzeriei
+1lxutqn	cei mai buni <1> prieteni ai tăi
+1npbu5d	Cei întrebați trebuie să-i reprezinte bine pe toți.
+0qb5ul5	Patru copii au <1>, <2>, <3> și 0 €. Cât are un copil în medie?
+0jrccn2	Suma <1> împărțită la 4 copii. Se socotește și 0. Rezultat: <2> €
+0p466l3	Află mediana numerelor **<1>, <2>, <3>**.
+11quh9d	Întâi ordonezi, apoi iei mijlocul: <1>.
+1uceuqm	Patru oameni câștigă 2000 €, un șef câștigă <1>000 €. Ce descrie mai bine salariul obișnuit?
+1m61172	mediana
+0c5ygp9	media aritmetică
+0t2bu5d	amplitudinea
+15dt4pk	Valoarea mare trage media în sus, mediana rămâne la 2000 €.
+0bi3cyx	Care este **mediana** celor cinci valori? ![Coloane: <1>, <2>, <3>, <4> și <5> puncte]<6>
+06bqkes	Ordonează după mărime, apoi ia valoarea din mijloc. Rezultat: <1>
+0r857t9	Cinci valori diferite. **Cea mai mare** crește cu încă <1>. Ce se schimbă?
+024va2u	media aritmetică, dar nu mediana
+0hnbj88	mediana, dar nu media aritmetică
+0kvz56u	media și mediana cu <1>
+0o3kft0	Mijlocul șirului rămâne la fel, suma crește cu <1>.
+1y20kat	Cu câte ore diferă noaptea **cea mai scurtă** de **cea mai lungă**? ![Coloane pentru somn: lu <1>, ma <2>, mi <3>, jo <4> ore]<5>
+1d8rfay	Valoarea cea mai mare minus cea mai mică. Rezultat: <1> ore
+0mwip8g	ore
+1esvman	Ce valoare are <1> pentru <2>?
+15l8joz	„Cu <1> mai mult decât dublul unui număr <2>”. Ce expresie se potrivește?
+1fp15ut	Dublul este <1>, apoi se adaugă <2>.
+0r7rfvf	Este <1> mereu negativ?
+0d5ux0z	Nu, pentru <1> este pozitiv.
+006jkjr	Da, din cauza semnului minus.
+13imdh6	Da, cu excepția <1>.
+129jy4m	Figura 1 are <1> puncte, fiecare următoare are cu <2> mai multe. Ce expresie este valabilă pentru figura <3>?
+1mnmy8b	Probă cu <1>: <2> + <3> = <4>.
+0ct140v	Ce expresie descrie **perimetrul** dreptunghiului? ![Dreptunghi, o latură x plus <1>, cealaltă x]<2>
+1dxpjw4	Două laturi au lungimea <1>, două au <2>.
+1vgh7ta	Ce situație se potrivește cu expresia <1>?
+0w0quth	Un centru de închiriere cere <1> € pe oră și o singură dată <2> €.
+1a2fajb	Un centru de închiriere cere pentru fiecare oră <1> € și <2> €.
+121bydr	Doar partea cu <1> crește cu fiecare oră.
+18n6trf	Pătrate din chibrituri stau în șir. Vecinii au un băț comun. Câte bețe trebuie pentru **<1> pătrate**?
+16yevzm	Primul pătrat are nevoie de 4 bețe, fiecare următor de 3. Rezultat: <1>
+1kivuuh	Diagrama arată câte piese au figurile 1 până la 4. Ce expresie se potrivește cu figura <1>? ![Coloane: figura 1 <2>, figura 2 <3>, figura 3 <4>, figura 4 <5> piese]<6>
+1tyjezj	Fiecare figură are cu <1> piese mai mult. Probă cu <2>: <3> + <4> = <5>.
+1s69w1r	Un strat pătrat are <1> plăci lungime și <2> plăci lățime. În jur se pune o bordură din plăci la fel de mari. Câte **plăci de bordură** sunt?
+17h9znj	Pe fiecare latură sunt <1> plăci, plus cele 4 colțuri. Rezultat: <2>
+0s6chd4	Simplifică: <1>
+17pi1l3	nu se mai poate simplifica
+0kgdzzq	<1> și <2> nu sunt termeni asemenea.
+1o457m2	Numere ori numere, <1>.
+11jtq0y	<1> este <2>.
+1g2k103	Desfă parantezele: <1>
+1vf3toy	În paranteză se schimbă ambele semne: <1>.
+1t50z44	Ce expresie descrie perimetrul? ![Triunghi cu laturile <1>x plus 2, <2>x și <3>x]<4>
+19enmri	Toate părțile cu <1> merg împreună, 2 rămâne singur.
+11spcxe	Gândește-te la un număr. Adună <1>, dublează totul și scade <2>. Ce iese?
+0mhp2k4	mereu dublul numărului tău
+0psy44t	dublul numărului tău plus <1>
+1azv3az	Nu se poate spune în general.
+09z0vqq	mereu <1>
+1ojl3zk	<1> este valabil pentru orice număr.
+1dengno	Ada scrie <1>. Ben înlocuiește cu <2> și spune: „Nu poate fi corect.” Ce este adevărat?
+05ggsbs	Ben are dreptate: în stânga este <1>, în dreapta <2>.
+1caby9j	Ada are dreptate: minusul se referă doar la <1>.
+1ab14ba	Un singur număr nu arată nimic.
+1cxd9h0	Un contraexemplu este de ajuns pentru a infirma o transformare greșită. Corect este <1>.
+07jft76	În autobuz sunt <1> oameni. La stația următoare coboară <2> și urcă cu <3> **mai puțini** decât <4>. Câți sunt apoi în autobuz?
+0njkikn	<1>. <2> nu contează.
+00kj52m	Efectuează înmulțirea: <1>
+1iq17bz	<1> înmulțește ambii termeni.
+1m5kmvp	Dă factor comun: <1>
+1w68ap9	<1> : <2> = 1. 1 trebuie să rămână.
+17424sj	Ce două expresii descriu **ambele** aria? ![Dreptunghi, o latură x plus <1>, cealaltă <2>]<3>
+103gkst	<1> și <2>
+0nu5i22	Dreptunghiul întreg sau două părți: <1> și <2>.
+089634j	Rezolvă: <1>
+0vzt3we	Întâi scade <1>, apoi împarte la <2>. Rezultat: <3>
+1h4kfvm	Împarte ambele părți la <1>.
+02xaca5	<1>, deci <2>. Rezultat: <3>
+00801wx	Câte soluții are <1>?
+1h4bbsh	una, și anume <1>
+0hbc9o7	Rămâne <1> = <2>, iar asta nu este niciodată adevărat.
+0hq5s2p	doar <1>
+0lr3ftp	Ambele părți sunt egale pentru orice <1>.
+0n5ddq6	O balanță este în echilibru: în stânga <1> doze egale și <2> kg, în dreapta <3> kg. Ce faci întâi ca să afli greutatea unei doze?
+02gkn6n	iau <1> kg din ambele părți
+1spnx6u	iau <1> kg doar din stânga
+1hqgdie	iau <1> doze din ambele părți
+0lu3y5j	Atunci în stânga rămân doar doze, iar balanța rămâne în echilibru.
+03h2co4	Cât este <1> în grade? ![Triunghi cu unghiurile <2> grade, x și 2x]<3>
+1p16mbb	<1>, deci <2>. Rezultat: <3>°
+0n05v9r	Dreapta albastră arată partea stângă a unei ecuații, cea portocalie partea dreaptă. Câte soluții are ecuația? ![Două drepte paralele care nu se întâlnesc]<1>
+0utv38y	două, pentru că sunt două drepte
+0ch479n	Părțile sunt egale doar într-un punct de intersecție, iar aici nu există.
+0sb3eos	Dreapta albastră arată partea stângă a unei ecuații, cea portocalie partea dreaptă. Câte soluții are ecuația? ![Două drepte care se intersectează o dată]<1>
+1phauea	exact una
+1aa8qxz	Dreptele se intersectează o dată. Acolo ambele părți sunt egale.
+07jfje6	Pentru ce număr <1> ecuația <2> **nu** are soluție?
+0h0o2yl	Atunci <1> dispare, iar <2> = <3> este fals.
+1gyc0g4	Într-un curs sunt **de <1> ori mai mulți** elevi (<2>) decât profesori (<3>). Ce ecuație se potrivește?
+1j0eyf6	Probă: 1 profesor, deci <1> elevi.
+0odncsn	Lea este cu <1> ani mai mare decât Tom. Împreună au <2> ani. Câți ani are **Tom**?
+17erh17	Exprimă <2> din <1>.
+00i3bzh	Întâi scade <1>, apoi împarte totul la 2.
+1yk4zz6	Întâi scade <1>, apoi împarte totul la 3.
+19a1whz	Întâi scade <1>, apoi împarte totul la 4.
+0rj9h3g	Înmulțește ambele părți cu <1>.
+0uxxjoa	Dreptunghiul are perimetrul <1> cm. Cât este <2>? ![Dreptunghi, o latură x plus <3>, cealaltă x]<4>
+08ycev7	<1>, deci <2>. Rezultat: <3> cm
+1qz3cp9	O clasă închiriază bărci de câte 4 persoane. Dintr-o ecuație rezultă <1> bărci pentru <2> persoane. Ce înseamnă asta?
+1evxrq4	Trebuie <1> bărci, una nu este plină.
+1pkn9yq	Trebuie <1> bărci, restul nu contează.
+0hxn4y6	Ecuația este scrisă greșit.
+03pn9tv	Bărcile sunt doar întregi. Toți trebuie să meargă, deci se rotunjește în sus.
+0jtkah5	Triunghiul are aria <1> cm². Ce înălțime are? ![Triunghi cu baza <2> cm, se caută înălțimea]<3>
+1098mts	Întâi dublezi, apoi împarți la bază: <1> : <2> = <3>. Rezultat: <4> cm
+0g3e6oh	În <1> distanța <2> rămâne la fel. Timpul <3> devine **de <4> ori mai mare**. Ce se întâmplă cu <5>?
+1l4b661	<1> scade la <2>
+159y4b9	<1> devine de <2> ori mai mare
+07hwr2q	<1> scade cu <2>
+0mc3njk	Numitorul devine de <1> ori mai mare, deci fracția de <2> ori mai mică.
+1tbispf	La împărțirea la <1> semnul se întoarce. Probă: <2> se potrivește.
+1stakfu	Ce număr este soluție pentru <1>?
+0wh9kom	<1>, numărul <2> însuși nu face parte.
+15qyl7e	Ce inegalitate se potrivește cu imaginea? ![Axa numerelor, albastru este tot ce e la dreapta lui <1>, cercul de la <2> este gol]<3>
+0p8c8m7	Albastru este tot ce e mai mare. Cercul gol înseamnă: limita însăși nu face parte.
+1xbnzem	Cui îi corespunde imaginea? ![Axa numerelor, albastru este tot ce e la dreapta lui minus <1>, cercul este plin]<2>
+1iseck2	Împarte la <1> și întoarce semnul: <2>.
+0fjsf85	Mira are <1> €. Intrarea costă <2> €, fiecare tură <3> €. Câte ture poate face **cel mult**?
+0tf8y4z	<1>. Pentru <2> ture nu ajung banii. Rezultat: <3>
+1xik102	<1>. Cât este <2>?
+1pp1i44	Pune <1> în loc de <2>: <3> · <4> − <5>. Rezultat: <6>
+1o9tenl	Ce este **interzis** la o funcție?
+1d2xfs2	o valoare <1> cu două valori <2>
+0dv28bj	două valori <1> cu aceeași valoare <2>
+1cw0uyl	o valoare <1> care este zero
+1ux4a2j	Fiecărui <1> îi corespunde exact un <2>. Valori <3> egale sunt permise.
+1yqk7b2	Ce corespondență **nu** este funcție?
+1g19zm9	vârstă → copil din clasă
+0y2pov9	copil → vârstă
+1hyot5f	copil → numărul de frați
+19gr6zh	Unei vârste îi corespund mai mulți copii. Invers, fiecare copil are exact o vârstă.
+1opot4k	Ce puncte **nu** pot fi împreună pe graficul unei funcții?
+0zgpone	(2 | 1) și (2 | 5)
+1tukgp6	(1 | 2) și (5 | 2)
+010ccy5	(0 | 0) și (3 | 0)
+07oapuh	Altfel <1> ar avea două valori <2>.
+1hdjjci	Citește <1>. ![Linie prin punctele (0, <2>), (2, <3>), (4, <4>) și (6, 2)]<5>
+1strasf	De la <1> în sus până la linie, apoi la stânga până la axa y: <2>. Rezultat: <3>
+0jqxlxp	Este acesta graficul unei funcții <1>? ![Linie care merge spre dreapta, apoi mai sus se întoarce spre stânga]<2>
+13kw920	Nu, unor <1> le corespund două <2>.
+0igpf8u	Da, linia nu are întreruperi.
+0mup5t0	Nu, nu este dreaptă.
+01j8jn5	O dreaptă verticală taie graficul de două ori.
+1an1twu	Este acesta graficul unei funcții <1>? ![Linie în zigzag care merge mereu spre dreapta]<2>
+0allrwe	Da, fiecărui <1> îi corespunde exact un <2>.
+0cxpzho	Nu, unele <1> apar de două ori.
+0ndrzqt	Nu, are colțuri.
+1xdl96w	Valori <1> egale sunt permise. Interzise sunt două <2> pentru un <3>.
+0zcbmv3	Diagrama arată cât de departe de casă este Mia pe drumul spre școală. ![Linie: după 10 minute 2 km, la fel până la minutul 18, după 30 de minute 5 km]<1>
+1mb9ygl	După 10 minute Mia este la 2 km de casă.
+1qxnr6l	Graficul trece prin punctul de la 10 min și 2 km.
+0wt8h8z	De la minutul 10 la 18 Mia nu înaintează.
+02jvnx3	Acolo graficul este orizontal.
+0r3znsl	Tot drumul are 5 km.
+0ua3u5t	Graficul se termină la 5 km.
+0t7epms	După 2 minute Mia este la 10 km.
+0sshw1n	Axele sunt încurcate: 10 minute, 2 km.
+0c65g7y	De la minutul 10 la 18 Mia merge pe drum plat.
+14825vp	Orizontal înseamnă aici: distanța rămâne la fel. Ea stă pe loc.
+006e5ao	La început Mia urcă.
+1ls8hg0	Graficul arată distanța, nu drumul.
+04po2zh	În ultimele 12 minute Mia parcurge 5 km.
+0tz1t94	Sunt 3 km, de la 2 km la 5 km.
+1q5nyfu	Ce pantă are <1>?
+1x2wo1t	Panta este numărul din fața lui <1>, cu tot cu semn.
+0ijeuqh	Care dreaptă este **cea mai abruptă**?
+06ucv2x	Pentru înclinare contează valoarea absolută, minusul înseamnă doar că scade.
+02jue81	Ce pantă are dreapta prin <1> și <2>?
+0vduqbv	<1>: diferența de înălțime împărțită la pasul spre dreapta. Rezultat: <2>
+0txhd5q	Se află <1> pe <2>?
+0m08z7c	Nu, se află deasupra.
+1g5e8zv	Da, se află pe ea.
+0a1a3pi	Nu, se află dedesubt.
+0sk7rtz	La <1> dreapta are valoarea <2>.
+123qfbc	Ce pantă are dreapta? ![Dreaptă crescătoare prin (0, <1>) și (1, <2>)]<3>
+1adik1u	Un pas la dreapta, <1> în sus.
+06vhdx5	Ce ecuație corespunde dreptei? ![Dreaptă descrescătoare care taie axa y la <1>]<2>
+1cfsh2i	Dreapta scade, deci panta este negativă. Axa y o taie la <1>.
+1x2uqv7	Ce grafic corespunde lui <1>?
+1mj2rvm	![Dreaptă, scade și taie axa y la <1>]<2>
+0j0al15	![Dreaptă, crește și taie axa y la <1>]<2>
+0gaejzz	![Dreaptă, crește abrupt și taie axa y la minus 1]<1>
+19s1kxy	În fața lui <1> este minus, deci dreapta scade. La <2> avem <3>.
+0gm9zf7	Cât este panta dreptei prin A și B? ![Dreaptă prin A(1, 1) și B(<1>, <2>)]<3>
+18ry0eb	<1> la dreapta, <2> în sus.
+044ojji	Se află <1>, <2> și <3> pe o dreaptă?
+0epexzb	Da, panta de la A la B și de la B la C este aceeași.
+1glg355	Nu, distanțele pe direcția x sunt diferite.
+13bds8o	Nu, diferența de înălțime este o dată <1> și o dată <2>.
+0cvdl95	<1> și <2>.
+1k23g41	<1> chifle costă <2> €. Cât costă <3> chifle?
+177c7x0	O chiflă costă <1> €. Rezultat: <2> €
+190jlpz	<1> zugravi au nevoie de <2> ore. Cât le trebuie la <3> zugravi?
+1ppev6v	<1> ore
+1hb31h0	De două ori mai mulți zugravi, jumătate din timp.
+052cr1j	Un ou fierbe <1> minute. Cât fierb <2> ouă într-o oală?
+1o58jsy	<1> minute
+1p0arbe	Toate ouăle fierb în același timp.
+184jw3i	Un taxi costă <1> € preț de pornire și <2> € pe kilometru. Cât costă <3> km?
+0a7fpay	<1> · <2> + <3>. Rezultat: <4> €
+1p3x7ig	O lumânare are <1> cm înălțime și scade cu <2> cm pe oră. Ce ecuație se potrivește?
+1o67580	Începe de la <1>, apoi cu <2> mai puțin pe oră.
+1qcln58	Ce grafic arată o **proporționalitate directă**?
+04xfcuv	![Dreaptă care începe în origine și crește]<1>
+1os5g0p	![Dreaptă care începe la 2 și crește]<1>
+0x5s3dm	![Curbă din stânga sus spre dreapta jos, tot mai plată]<1>
+13rizwb	De două ori mai mult costă dublu, iar 0 kg costă 0 €.
+0918pek	Atât durează umplerea unui bazin cu 1 până la 4 pompe. Ce fel de relație este? ![Coloane: 1 pompă <1> ore, 2 pompe <2>, 3 pompe <3>, 4 pompe <4>]<5>
+1cipss6	invers proporțională, pentru că pompe ori ore este mereu <1>
+0ple9v6	direct proporțională, pentru că ambele mărimi se schimbă
+0oorv8c	liniară, pentru că scade uniform
+1u597pw	Un copil citește <1> pagini în <2> minute. Tim calculează: în 10 ore sunt <3> pagini. Care este problema?
+1tcwglh	Nimeni nu citește 10 ore la fel de repede.
+0kbf9gr	Ar fi trebuit să adune numerele.
+1ub8dae	Mai mult timp înseamnă mai puține pagini.
+123r37i	Niciuna, proporționalitatea merge mereu.
+18f0tac	Calculul este corect doar cât timp viteza rămâne aceeași.
+1nzs6gl	Comparăm două centre de închiriere. Când este **B** mai ieftin? ![Două drepte: A începe la 0 și este mai abruptă, B începe la <1>. Se întâlnesc la <2> ore]<3>
+1bp8jov	la mai mult de <1> ore
+0khtxfc	la mai puțin de <1> ore
+0tsoqa1	mereu, B crește mai încet
+19i8zgx	De la <1> ore dreapta lui B este sub cea a lui A.
+16vzx6k	Un rezervor se golește uniform. Ce înseamnă punctul în care graficul taie axa **orizontală**? ![Dreaptă descrescătoare de la <1> cm la 0 cm după <2> minute]<3>
+1uhdycd	După <1> minute rezervorul este gol.
+1103lfg	La început apa are <1> cm înălțime.
+0zd4e6l	Apa scade cu <1> cm pe minut.
+1cfaxcc	Acolo înălțimea este 0 cm.
+05v9o94	O lumânare de <1> cm scade cu <2> cm pe oră. Pentru <3>, <4> dă valoarea <5>. Ce înseamnă asta?
+121jbfy	Modelul este valabil doar până se consumă lumânarea.
+02x57jq	Lumânarea are atunci <1> cm înălțime.
+1djot0w	Ecuația este greșită, trebuie să fie <1>.
+0lh8evq	După <1> ore s-a consumat. Apoi ecuația nu mai este potrivită.
+0i5vzgk	Unde se intersectează <1> și <2>?
+0mlry1w	la <1>
+1hah1rv	deloc
+1ikm2tv	Egalează: <1>.
+013lljn	Cum sunt așezate <1> și <2>?
+1mayzpl	Se intersectează pe axa y.
+0ceobda	Sunt identice.
+13phh18	Aceeași pantă, intersecții diferite cu axa y.
+19docp1	Unde se intersectează dreptele? ![Două drepte care se întâlnesc la x egal <1> și y egal <2>]<3>
+0waedoz	Întâi la dreapta (<1>), apoi în sus (<2>).
+12uox4c	Ben pornește cu <1> m înaintea Miei. Amândoi merg cu viteză constantă. Dreptele pozițiilor lor se intersectează la <2> (în secunde). Ce înseamnă asta?
+0h1bxcp	După <1> secunde Mia l-a ajuns din urmă.
+1r1ka41	Mia a parcurs <1> m.
+0a2jwpw	Atunci amândoi au aceeași viteză.
+1rgf8vr	Intersecție înseamnă: același timp și același loc. Viteză egală ar însemna pantă egală.
+0esjrda	Cât înseamnă <1> % din <2> €?
+10rn602	1 % sunt <1> €, deci <2> · <3> €. Rezultat: <4> €
+0oqoyqa	<1> % dintr-un număr sunt <2>. Care este numărul?
+1jozovt	1 % este <1>, întregul este <2>. Rezultat: <3>
+0wcbyq9	<1> din <2> bilete câștigă. Ce procent este?
+1nzg0hl	Toată banda reprezintă <1> copii. Câți copii reprezintă partea albastră? ![Bandă din 10 căsuțe egale, <2> dintre ele albastre]<3>
+0rxtxm5	O căsuță este 10 %, deci <1> copii. Albastre sunt <2> căsuțe. Rezultat: <3>
+0vdsrn0	În clasa A <1> % vor o excursie, în clasa B <2> %. Rezultă că în B vor **mai mulți copii**?
+18w92v6	Nu, depinde de mărimea claselor.
+0rcmatb	Da, <1> este mai mult decât <2>.
+0o1qv36	Da, exact cu 10 copii mai mult.
+0nhqa4x	<1> % din 30 pot fi mai mult decât <2> % din 20.
+1foh74m	O jachetă costă <1> €. Primești <2> % reducere. Cât plătești?
+1bw18sl	Plătești <1> % din <2> €. Rezultat: <3> €
+10aq0ve	Un preț crește cu <1> %, apoi scade cu <2> %. Cum este acum?
+1b7j27z	mai mic decât la început
+0htw1x1	la fel ca la început
+0hgzogo	mai mare decât la început
+02xup60	Scăderea se referă la prețul mai mare, deci este mai mare.
+04766z0	După o creștere de 25 % un bilet costă <1> €. Cât costa înainte?
+1h4cdyo	<1> € sunt 125 % din prețul vechi.
+1w0l2g2	Ponderea bicicliștilor crește de la <1> % la <2> %. Cu câte **puncte procentuale** a crescut?
+02v2a0z	cu 5 puncte procentuale
+1r7u8r7	cu <1> puncte procentuale
+0w4pjku	Punctele procentuale sunt diferența simplă. În procente ar fi <1> %.
+1u7xjiu	Întâi <1> % reducere, apoi încă <2> % din prețul nou. Mia crede că împreună fac <3> %. Cum verifici cel mai repede?
+05z9mph	calculez cu un preț de 100 €
+0yffusw	nu e nevoie, <1> + <2> = <3> este corect
+15593q7	înmulțesc <1> % cu <2> %, asta e reducerea
+0q8nqfo	100 € → <1> € → <2> €. Sunt doar <3> %.
+0f0jb6u	<1> € primesc 2 ani dobândă de <2> %, dobânda rămâne în cont. Câtă dobândă se adaugă în **al doilea** an?
+1woebmk	mai mult de <1> €
+02w32bg	exact <1> €
+00i9c3r	mai puțin de <1> €
+0lcug5r	În al doilea an și prima dobândă primește dobândă.
+0oo5uy1	<1> € primesc <2> % dobândă pe an. Câtă dobândă este pentru **6 luni**?
+1c9mflc	Jumătate de an, jumătate din dobândă.
+0l8xg7k	Un depozit crește cu dobândă compusă, aici după 0, 10, 20 și 30 de ani. Ce este **mereu** valabil la coloane? ![Coloane pentru 0, 10, 20 și 30 de ani, creșterile devin mai mari]<1>
+09op2bb	Creșterea este de fiecare dată mai mare.
+0k17ib1	Creșterea rămâne mereu la fel.
+1npt80a	Creșterea este de fiecare dată mai mică.
+1qd3c8q	Primește dobândă și ce s-a adăugat deja.
+1r153nj	O comoară este la fel de departe de doi **copaci**. Pe ce linie se află?
+0q8ohmx	pe mediatoare
+1uya8vd	pe bisectoare
+1xj79l9	pe un cerc în jurul unui copac
+17cdvr4	Toate punctele egal depărtate de două puncte se află pe mediatoare.
+00ivxgn	O fântână trebuie să fie la fel de departe de două **sate**. Pe ce linie se află?
+0ycloor	pe segmentul dintre sate
+17gsadz	Pe segment se potrivește un singur punct, mijlocul.
+0px2r7g	Toate punctele aflate la exact 5 cm de punctul M formează …
+10y94xo	un cerc
+1omrcpf	o mediatoare
+1kv3fc0	o paralelă
+0a1oi1s	Aceeași distanță față de un punct: cerc.
+0od7f1f	O casă trebuie să fie la fel de departe de două **străzi** care se intersectează. Unde poate sta?
+0qoamq5	pe o bisectoare
+0a40h5h	pe o mediatoare
+0unpb40	pe un cerc în jurul intersecției
+0flshso	Aceeași distanță față de două drepte: bisectoare.
+1f75x2h	O minge se află într-un colț al camerei la fel de departe de ambii **pereți**. Pe ce linie se află?
+0s50sq1	pe un cerc în jurul colțului
+1higit2	Pereții sunt două drepte care se întâlnesc în colț.
+1gcl9x5	Toate punctele aflate la 3 cm de o **dreaptă** se află pe …
+04e3t20	două paralele
+1msvu3d	un cerc
+0eyv8l1	o mediatoare
+1hylags	De fiecare parte a dreptei se află câte o paralelă.
+0tn5sf1	Un aspersor stă fix în punctul M și stropește până la <1> m. Ce suprafață se udă?
+1965x0p	un disc cu raza <1> m
+0bfrzd6	un disc cu diametrul <1> m
+0nezfvj	doar linia cercului cu raza <1> m
+0dig08t	Se udă tot ce este la cel mult <1> m de M.
+1eur569	O comoară este la fel de departe de punctele A și B **și** la exact <1> m de C. Cum o găsești?
+1ivkujk	intersectez mediatoarea lui AB cu cercul din jurul lui C
+0f8khzh	intersectez bisectoarea din C cu cercul din jurul lui A
+1ioysrw	caut mijlocul dintre A, B și C
+1jqyjxy	Fiecare condiție dă o linie. Comoara se află pe ambele.
+0audh1o	Poate avea un triunghi laturile <1> cm, <2> cm și <3> cm?
+1dxrk2x	Nu, două laturi împreună sunt prea scurte.
+0msadqi	Da, orice triunghi se poate desena.
+03k37h0	Da, dacă unghiul este obtuz.
+11zby3p	<1> + <2> = <3> este mai mic decât <4>.
+09vwzbh	Două triunghiuri au toate cele trei **unghiuri** la fel. Sunt congruente?
+0mpuncs	Nu neapărat, pot avea mărimi diferite.
+1x2a294	Da, mereu.
+0c2ftao	Doar dacă sunt dreptunghice.
+1uhqthb	Unghiuri egale înseamnă aceeași formă, dar nu aceeași mărime.
+0g5jhx0	Două triunghiuri echilaterale au ambele de trei ori 60°. Sunt congruente?
+0mhus97	Doar dacă și laturile sunt la fel de lungi.
+0n01jl9	Da, unghiurile ajung.
+1skqq9x	Nu, niciodată.
+0ws1tzc	Un triunghi echilateral mic și unul mare au aceleași unghiuri.
+0itljee	Două triunghiuri au aceeași **arie**. Sunt congruente?
+1e5rfbg	Nu neapărat, forma poate fi diferită.
+1aw264b	Da, dacă și perimetrul este număr întreg.
+1eymige	6 cm ori 2 cm și 4 cm ori 3 cm dau, înjumătățite, aceeași arie.
+0hqoy62	Dintr-un triunghi se cunosc latura <1> cm și cele două unghiuri alăturate. Este determinat în mod unic? ![Triunghi, jos <2> cm, stânga <3> grade, dreapta <4> grade]<5>
+1kw09j3	Da, există un singur astfel de triunghi.
+1lm5bn1	Nu, lipsește al treilea unghi.
+0q1amuk	Nu, poate avea mărimi diferite.
+0dv0rf1	Unghi, latură, unghi (ULU) determină triunghiul. Al treilea unghi se poate calcula.
+0tfgs4z	„Triunghiurile congruente au același perimetru.” Este valabilă și **reciproca**?
+1afguap	Nu, de exemplu <1>, <2>, <3> cm și <4>, <5>, <6> cm
+028qk53	Da, orice teoremă este valabilă în ambele sensuri.
+0s7u23s	Da, același perimetru înseamnă aceleași laturi.
+1w2sbmm	Ambele au perimetrul <1> cm, dar nu se suprapun.
+08fqdpm	Un triunghi are unghiurile <1>° și <2>°. Cât este al treilea?
+046vefx	180° − <1>° − <2>°. Rezultat: <3>°
+1u1nqxt	Două drepte se intersectează. Un unghi are <1>°. Cât are unghiul **de lângă el**?
+0xkbig8	Împreună formează o linie dreaptă, deci 180°.
+0ges3cp	g și h sunt paralele. Cât este <1>? ![Două paralele cu o dreaptă oblică. În dreapta sus la g <2> grade, x în dreapta sus la h]<3>
+1t3g6r9	Unghiurile corespondente la drepte paralele sunt egale.
+0l33fat	g și h sunt paralele. Cât este <1>? ![Două paralele cu o dreaptă oblică. În dreapta sus la g <2> grade, x în stânga sus la h]<3>
+18or6hf	Lângă <1> se află unghiul corespondent <2>°. Împreună fac 180°. Rezultat: <3>°
+1h7e5m0	Cât este <1>? ![Triunghi cu unghiurile <2> grade și <3> grade, al treilea este x]<4>
+0vxab57	De ce este suma unghiurilor într-un patrulater 360°?
+1x84hui	O diagonală îl împarte în două triunghiuri a câte 180°.
+1u14m0w	Pentru că are patru unghiuri drepte.
+1ncnnkc	Pentru că s-a măsurat la <1> patrulatere.
+0ibkq9y	Este valabil pentru orice patrulater, nu doar pentru dreptunghiuri.
+07r11qd	Într-un triunghi isoscel unghiul de la **vârf** este <1>°. Cât este un unghi de la bază?
+0t5kymb	(180° − <1>°) : 2. Rezultat: <2>°
+1o37a6u	C se află **în interiorul** cercului cu diametrul AB (cercul lui Thales). Cât este unghiul din C?
+0cpniil	mai mare de 90°
+14h8o7u	exact 90°
+06wnp3q	mai mic de 90°
+0g9jth6	Pe cerc sunt 90°. Când C se apropie de AB, unghiul crește.
+1bx1r9r	C se află **în afara** cercului cu diametrul AB (cercul lui Thales). Cât este unghiul din C?
+0q1pakd	Cu cât C este mai departe, cu atât unghiul este mai ascuțit.
+1gidfxe	C se mișcă **pe** cercul cu diametrul AB (cercul lui Thales). Ce face unghiul din C?
+1sfjaan	Rămâne 90°.
+18n633i	Este 90° doar în punctul cel mai de sus.
+1kyli7v	Teorema lui Thales este valabilă pentru orice punct de pe cerc, în afară de A și B.
+0okxpag	C se află pe semicercul de deasupra lui AB. Cât este <1>? ![Triunghi ABC, în A <2> grade, în B x]<3>
+04g9r2s	În C sunt 90° (Thales). Pentru A și B rămân împreună 90°. Rezultat: <1>°
+1kkvg8e	Măsori în C exact 90°. Ce rezultă pentru triunghiul ABC?
+0g76olb	C se află pe cercul cu diametrul AB.
+13yspwb	Nimic, teorema lui Thales merge doar invers.
+1a91fv1	C se află exact deasupra mijlocului lui AB.
+1mjozrk	La teorema lui Thales este adevărată și reciproca.
+0f5s1o4	„Dacă un triunghi este echilateral, atunci este isoscel.” Este valabilă și **reciproca**?
+1efuujk	Nu, 5, 5 și 3 cm este doar isoscel.
+1fu89vy	Da, două laturi egale o fac pe a treia egală.
+0mcryyz	Un contraexemplu este de ajuns.
+1ue66ek	„Dacă într-un triunghi două laturi sunt egale, atunci două unghiuri sunt egale.” Este valabilă și **reciproca**?
+0l4ekme	Da, unghiuri egale dau laturi egale.
+1uv2uca	Nu, o reciprocă nu este niciodată valabilă.
+1rwoer5	Doar în triunghiul dreptunghic.
+1h5i7iq	Teorema unghiurilor de la bază și reciproca ei sunt ambele valabile.
+0vtgftz	Ce unghi formează o tangentă cu raza dusă la punctul de contact?
+0l324hs	Depinde de cerc.
+0gsq9i6	Tangenta este mereu perpendiculară pe raza din punctul de contact.
+0xa5nbr	Câte puncte comune au un cerc și o **tangentă**?
+1n58u8w	unul
+0cvbobs	două
+00ijv9h	niciunul
+0cqztjb	Atinge cercul exact o dată.
+1ug5hx0	O dreaptă taie un cerc în două puncte. Cum se numește?
+11x8esa	secantă
+1y2cxmt	tangentă
+1wpjlws	dreaptă exterioară
+0fpcp17	Secanta taie, tangenta atinge, dreapta exterioară trece pe lângă.
+0r2o5xt	Unde se află centrul **cercului circumscris** unui triunghi?
+0bvbk2q	la intersecția mediatoarelor
+1y9h82c	la intersecția bisectoarelor
+1kdwlm1	la intersecția înălțimilor
+1g7mjt8	Este la fel de departe de toate cele trei vârfuri.
+0cl901i	Unde se află centrul **cercului înscris** într-un triunghi?
+1ap99sa	Este la fel de departe de toate cele trei laturi.
+1aiz618	Un punct este la fel de departe de toate cele trei **vârfuri** ale unui triunghi. Care este?
+16d4y13	centrul cercului circumscris
+0hhn7xm	centrul cercului înscris
+1o4hk4o	centrul de greutate
+0peegyk	Cercul circumscris trece prin toate cele trei vârfuri.
+1is2dkk	Un turn de emisie trebuie să fie la fel de departe de **trei sate**. Ce construiești?
+0290t3f	centrul cercului circumscris
+0c3sht2	centrul cercului înscris
+144mh25	latura cea mai lungă a triunghiului
+064j92v	Aceeași distanță față de vârfuri: intersectează mediatoarele.
+10fyox0	Dintr-o tablă triunghiulară trebuie făcut **un disc rotund cât mai mare**. Ce construiești?
+0h6nsmp	cercul înscris
+1f1fdym	cercul circumscris
+08tzrdf	un cerc în jurul unui vârf
+1gn48no	Cercul înscris atinge toate cele trei laturi, cel circumscris iese în afară.
+0iarmwo	O fântână trebuie să fie la fel de departe de **trei străzi** care formează un triunghi. Ce construiești?
+0exlbls	mijlocul străzii celei mai lungi
+0tbga0t	Aceeași distanță față de laturi: intersectează bisectoarele.
+06g5oz1	„În locurile cu mai multe berze sunt mai mulți bebeluși.” Ce rezultă de aici?
+0yzkw4a	Berzele nu sunt neapărat cauza.
+1q8jnep	Berzele aduc bebeluși.
+0wepcbn	Bebelușii atrag berzele.
+0coa8zw	Ambele pot avea o cauză comună, de exemplu localități rurale mari.
+064ait7	„În zilele cu multe înghețate vândute sunt mai multe arsuri solare.” Ce rezultă de aici?
+1ynmyd4	Înghețata nu este neapărat cauza.
+0nved8p	Înghețata provoacă arsuri solare.
+0lrj96l	Arsura solară îți face poftă de înghețată.
+0pipahu	Ambele vin de la soare.
+09ugejz	„Copiii cu pantofi mai mari citesc mai bine.” Ce rezultă de aici?
+16mkkzk	Pantofii nu sunt neapărat cauza.
+15rvfvo	Pantofii mari ajută la citit.
+1a7peck	Cititul face picioarele să crească.
+07crmr5	Copiii mai mari au picioare mai mari și citesc mai bine.
+15w4otp	<1> valori au media <2>. Se mai adaugă o valoare <3>. Media …
+0pjf0rs	rămâne <1>
+0k8yex0	crește
+1o8pq19	scade
+09w9pv2	O valoare egală cu media nu schimbă media.
+1gnmur1	Ziarul scrie: „Numărul membrilor aproape s-a triplat!” Este corect? ![Diagramă cu coloane cu axa de la <1>: în 2023 sunt <2>, în 2024 sunt <3>]<4>
+0ywcfqy	Da, coloana este aproape de trei ori mai înaltă.
+17p11eu	Nu, numărul a scăzut.
+1xpslyj	De la <1> la <2> este doar cu circa 16 % mai mult.
+03c8zrp	La școala A (<1> copii) și la școala B (<2> copii) vin câte <3> % cu bicicleta. La care școală sunt **mai mulți copii**?
+08jr76q	la școala B
+0vxrg7e	la ambele la fel de mulți
+1j8zwfx	Nu se poate spune.
+143ndf5	<1> % din <2> sunt <3>, <4> % din <5> doar <6>.
+0c35oew	Câți copii au venit **în medie** pe zi? ![Coloane: luni <1>, marți <2>, miercuri <3>, joi <4>]<5>
+0cecrth	Suma <1>, împărțită la 4 zile. Rezultat: <2>
+1ahb0at	Au fost întrebați <1> oameni în fața unui stadion de fotbal, <2> iubesc fotbalul. „90 % dintre oameni iubesc fotbalul.” Care este problema?
+1nwhvby	Acolo întâlnești aproape numai fani ai fotbalului.
+048pgto	Nu este nicio problemă, 90 % este calculat corect.
+1dv6nl9	<1> din <2> nu sunt 90 %.
+0g9btzs	Cei întrebați nu îi reprezintă pe toți oamenii.
+1i6xs0e	Vizitele unui site cresc de la <1> la <2>. De ce pare creșterea atât de **mare** în imagine? ![Diagramă cu coloane cu axa de la <3>: ianuarie <4>, februarie <5>]<6>
+1xdwf13	Jos lipsește o bucată din axă.
+0dz8nm6	Vizitele s-au triplat.
+1h9hrcl	Coloanele au lățimi diferite.
+122p8zj	Axa începe la <1>. În realitate sunt doar cu 10 % mai mult.
+0ja491s	Când a **scăzut cel mai mult** consumul de curent? ![Diagramă cu linii pentru anii 1–5 cu valorile 40, 38, 28, 26 și 27]<1>
+0mqf3wc	din anul 2 în anul 3
+0694fr2	din anul 1 în anul 2
+1djsde0	din anul 4 în anul 5
+06p6s20	Acolo linia coboară cel mai abrupt.
+1vh2sfr	Când s-au adăugat **cei mai mulți** membri? ![Diagramă cu linii pentru anii 1–5 cu valorile 10, 14, 16, 30 și 33]<1>
+1v93t8e	din anul 3 în anul 4
+14ehygk	din anul 4 în anul 5, acolo linia este cel mai sus
+1psbved	Contează unde linia urcă cel mai abrupt, nu unde este cel mai sus.
+04y0j3s	În ce an au fost **cele mai puține** accidente? ![Diagramă cu linii pentru anii 1–5 cu valorile 24, 18, 9, 12 și 15]<1>
+0gufdt7	în anul 3
+0xs1nf2	în anul 5, este cel mai recent
+0heel75	în anul 1
+06daqog	Acolo linia este cel mai jos.

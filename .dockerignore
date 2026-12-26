@@ -1,0 +1,8 @@
+# Nur das Nötige: nie Quellen, Schlüssel oder Lehrkraftfassungen ins Image
+*
+!dist
+!LICENSE
+!LICENSE-INHALTE
+!src/lernmodell/LIZENZ.md
+!werkzeuge/docker/nginx.conf
+!werkzeuge/docker/einstellungen.sh

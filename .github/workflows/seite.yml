@@ -39,6 +39,47 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         if: steps.modell.outputs.fertig == 'ja'
         with: { path: dist }
+      - uses: actions/upload-artifact@v4
+        if: github.event_name == 'pull_request' || steps.modell.outputs.fertig == 'ja'
+        with: { name: dist, path: dist, retention-days: 1, include-hidden-files: true }
+  # Dieselbe Website als Docker-Image: ghcr.io/<konto>/blattwerk (docs/DOCKER.md). Bei Pull Requests wird nur gebaut und probiert.
+  image:
+    if: github.event_name == 'pull_request' || needs.bau.outputs.fertig == 'ja'
+    needs: bau
+    runs-on: ubuntu-latest
+    permissions: { contents: read, packages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: dist, path: dist }
+      - name: Bauen und ausprobieren
+        run: |
+          docker build -t probe .
+          docker run -d --name probe -p 8080:8080 --read-only --tmpfs /tmp probe
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fs http://localhost:8080/ -o seite.html && break; sleep 1; done
+          grep -q '<title' seite.html || { docker logs probe; exit 1; }
+          curl -fs http://localhost:8080/einstellungen.json | grep -qx '{}'
+          docker run -d --name mit -p 8081:8080 --read-only --tmpfs /tmp -e BLATTWERK_TREFFPUNKT=treff.example.org probe
+          for i in 1 2 3 4 5 6 7 8 9 10; do curl -fs http://localhost:8081/ -o /dev/null && break; sleep 1; done
+          curl -fs http://localhost:8081/einstellungen.json | grep -qF '"treffpunkt":"treff.example.org"' || { docker logs mit; exit 1; }
+          if timeout 20 docker run --rm -e BLATTWERK_TREFFPUNKT='kaputt"' probe; then exit 1; elif [ $? = 124 ]; then exit 1; fi
+      - uses: docker/setup-qemu-action@v3
+        if: github.ref == 'refs/heads/main'
+      - uses: docker/setup-buildx-action@v3
+        if: github.ref == 'refs/heads/main'
+      - uses: docker/login-action@v3
+        if: github.ref == 'refs/heads/main'
+        with: { registry: ghcr.io, username: "${{ github.actor }}", password: "${{ secrets.GITHUB_TOKEN }}" }
+      - uses: docker/build-push-action@v6
+        if: github.ref == 'refs/heads/main'
+        with:
+          context: .
+          push: true
+          platforms: linux/amd64,linux/arm64
+          tags: |
+            ghcr.io/${{ github.repository }}:latest
+            ghcr.io/${{ github.repository }}:${{ github.sha }}
+          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
   veroeffentlichen:
     if: needs.bau.outputs.fertig == 'ja'
     needs: bau

@@ -1,0 +1,42 @@
+# en, oberflaeche. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+0pkrx54	I don't know
+0854tpu	Done
+0bcvyff	Next
+0vcmfyr	Not yet.
+1n8s0wx	No problem. Here is how it works:
+1y8pd2p	Something is still missing.
+1eyhwzy	Result
+0lih1v6	Answer
+0teevau	Submit answer
+1at1n0j	delete
+1k1a6hb	minus
+0fmzukg	decimal comma
+0bayw9p	true
+0sxm7wz	false
+0uqxtz1	True
+09zrbg3	False
+1iajcx3	More than one answer can be correct.
+1yiq5yg	Sort into the groups.
+001kqp3	Put in order of size. The smallest value goes at the top.
+1ux144d	In which line does the **first mistake** happen?
+0xp4l7l	In which line does the
+1bfknxa	first mistake
+1ovzb52	Please choose
+1y910ds	choose
+1ite2tv	up
+0x3pk8d	down
+10axwzs	A short reading check in German. It does not count for the subject.
+10p6h28	This task is in German. That shows us what helps you.
+0ibtaut	The crank is stuck, that was very fast. Take your time to read. If you don't know, tap “I don't know”.
+0ys090s	Correct!
+0bxx0v3	Exactly.
+0jpmw4p	That's right.
+01tdw7h	You've got it.
+00jg26n	Yes!
+18c08b6	A basic skill that will help you
+17yds2h	Watch out for a common mistake here
+0tvtk4n	A quick refresher
+0u7ulpe	New topic
+0q070qv	A tricky one. It's fine if it doesn't work right away.
+1kon7jw	A short reading check. It does not count for the subject.
+0qprq54	This task is not available in your language yet.

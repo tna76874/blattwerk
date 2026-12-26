@@ -1,0 +1,42 @@
+# tr, oberflaeche. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+0pkrx54	Bilmiyorum
+0854tpu	Bitti
+0bcvyff	Devam
+0vcmfyr	Henüz değil.
+1n8s0wx	Sorun değil. Şöyle yapılır:
+1y8pd2p	Bir şey eksik.
+1eyhwzy	Sonuç
+0lih1v6	Cevap
+0teevau	Cevabı gönder
+1at1n0j	sil
+1k1a6hb	eksi
+0fmzukg	virgül
+0bayw9p	doğru
+0sxm7wz	yanlış
+0uqxtz1	Doğru
+09zrbg3	Yanlış
+1iajcx3	Birden fazla cevap doğru olabilir.
+1yiq5yg	Gruplara ayır.
+001kqp3	Büyüklüğe göre sırala. En küçük değer en üstte olsun.
+1ux144d	**İlk hata** hangi satırda yapılıyor?
+0xp4l7l	Hangi satırda yapılıyor:
+1bfknxa	ilk hata
+1ovzb52	Lütfen seç
+1y910ds	seç
+1ite2tv	yukarı
+0x3pk8d	aşağı
+10axwzs	Almanca kısa bir okuma kontrolü. Ders için sayılmaz.
+10p6h28	Bu soru Almanca. Böylece sana neyin yardımcı olduğunu görürüz.
+0ibtaut	Kol sıkıştı, bu çok hızlıydı. Sakince oku. Bilmiyorsan “Bilmiyorum” düğmesine dokun.
+0ys090s	Doğru!
+0bxx0v3	Aynen.
+0jpmw4p	Doğru.
+01tdw7h	Tamamdır.
+00jg26n	Evet!
+18c08b6	Sana yardımcı olacak bir temel bilgi
+17yds2h	Burada sık yapılan bir hata var
+0tvtk4n	Hatırlamak için
+0u7ulpe	Yeni konu
+0q070qv	Zor bir soru. Hemen olmazsa sorun değil.
+1kon7jw	Kısa bir okuma kontrolü. Ders için sayılmaz.
+0qprq54	Bu soru henüz senin dilinde yok.

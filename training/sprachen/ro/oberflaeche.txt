@@ -1,0 +1,42 @@
+# ro, oberflaeche. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+0pkrx54	Nu știu
+0854tpu	Gata
+0bcvyff	Mai departe
+0vcmfyr	Încă nu.
+1n8s0wx	Nicio problemă. Iată cum se face:
+1y8pd2p	Mai lipsește ceva.
+1eyhwzy	Rezultat
+0lih1v6	Răspuns
+0teevau	Trimite răspunsul
+1at1n0j	șterge
+1k1a6hb	minus
+0fmzukg	virgulă
+0bayw9p	adevărat
+0sxm7wz	fals
+0uqxtz1	Adevărat
+09zrbg3	Fals
+1iajcx3	Pot fi corecte mai multe răspunsuri.
+1yiq5yg	Sortează în grupe.
+001kqp3	Ordonează după mărime. Cea mai mică valoare stă sus.
+1ux144d	În ce rând apare **prima greșeală**?
+0xp4l7l	În ce rând apare
+1bfknxa	prima greșeală
+1ovzb52	Alege
+1y910ds	alege
+1ite2tv	în sus
+0x3pk8d	în jos
+10axwzs	O scurtă verificare a cititului în germană. Nu contează pentru materie.
+10p6h28	Această sarcină este în germană. Așa vedem ce te ajută.
+0ibtaut	Manivela s-a blocat, a fost prea repede. Citește în liniște. Dacă nu știi, apasă pe „Nu știu”.
+0ys090s	Corect!
+0bxx0v3	Exact.
+0jpmw4p	Așa este.
+01tdw7h	Perfect.
+00jg26n	Da!
+18c08b6	O bază care te ajută
+17yds2h	Atenție la o greșeală frecventă
+0tvtk4n	Pentru recapitulare
+0u7ulpe	Temă nouă
+0q070qv	O problemă mai grea. Nu-i nimic dacă nu iese din prima.
+1kon7jw	O scurtă verificare a cititului. Nu contează pentru materie.
+0qprq54	Această sarcină nu există încă în limba ta.

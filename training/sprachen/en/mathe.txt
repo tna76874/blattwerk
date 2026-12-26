@@ -1,0 +1,1127 @@
+# en, mathe. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+1bk109o	Which number is the largest?
+1b7q0fn	First compare the thousands, then the hundreds.
+1lfccvz	Write as a number: **<1> thousands and <2> ones**
+0jhcub7	There are no hundreds and no tens. Each of them gets a 0: <1>.
+11457gy	How many zeros does the number **<1> million** have?
+0vhcykh	One million is 1 000 000. That is six zeros.
+1z01uhb	Round **<1>** to the nearest hundred.
+1p0i1zc	The tens digit is <1>. From 5 on you round up: <2>.
+0eamf02	Only the tens digit 4 counts. So you round down: <1>.
+1owl9hu	Which number becomes **<1>** when rounded to the nearest ten?
+1poczle	From 5 on you round up: <1> becomes <2>.
+1en4y2p	Which number is at A? ![Number line from 0 to <1>, 0 and <2> are labelled, with 9 marks in between. A is at mark <3>.]<4>
+1mvfu07	10 equal steps up to <1>: one step is <2>. Result: <3>
+0oxh23d	A number was rounded to the nearest hundred and is now <1>. Which number can it **not** have been?
+17id31i	From <1> on you already round to <2>.
+0bswzrw	Which number is **XIV**?
+1ms10iw	X = 10 and IV = 5 − 1 = 4. Together 14.
+1axd9pa	Which number is **XXIX**?
+1vq0fl2	XX = 20 and IX = 10 − 1 = 9. Together 29.
+0139yqn	Which number is **XLII**?
+1vpwn23	XL = 50 − 10 = 40 and II = 2.
+07zsm2l	Which number is **CXC**?
+17rop8r	C = 100 and XC = 100 − 10 = 90.
+1mcgly8	Which number is **LXIV**?
+1hjnehf	LX = 60 and IV = 4.
+1oa3qn3	Which number is **<1>** in the binary system?
+1bfp973	From the right, the places are worth 1, 2, 4, 8 and 16. Result: <1>
+1srxqqo	Calculate: <1> − <2>
+1566dqy	Go in steps: first take away <1>, then <2>. Result: <3>
+1s2qlba	How much is missing from <1> to <2>?
+06tv9kt	Calculate: <1> + <2>
+15k5ht9	First the hundreds and tens, then the ones: <1>.
+0c71nvq	Which number goes in the gap? **□ − <1> = <2>**
+0tcfxye	Going backwards, minus becomes plus: <1> + <2> = <3>.
+0yth7j3	I think of a number, multiply it by <1> and get <2>. What is the number?
+1evffba	Going backwards, times becomes divided by: <1> : <2> = <3>. Result: <4>
+15ftdww	I think of a number, multiply it by <1> and add <2>. I get <3>. What is the number?
+07o29g0	First take away <1>, then divide by <2>: <3>. Result: <4>
+1jw940c	Ida calculates <1> + <2> = <3>. How can you quickly tell that this is wrong?
+0pohxdl	Estimate: <1> + <2> = <3>
+0yh4zfk	The last digit may never be 5.
+102ce6q	Adding always gives an even number.
+13pzycx	The result must be close to <1>.
+06o3hlh	<1> How do you calculate backwards?
+1dp6lcw	<1> − <2>, then : <3>
+1belg68	<1> : <2>, then − <3>
+12ghh8k	<1> + <2>, then · <3>
+1ebgmry	Going backwards, undo the last step first: minus <1>, then divided by <2>.
+1m5lonj	Calculate: <1> · <2>
+1g7p2lo	Split <1> into tens and ones and multiply both by <2>: <3>.
+080hppa	Calculate: <1> : <2>
+03o18d1	The result has a 0 in the tens place: <1>.
+066jzai	<1> · <2> = <3>, then add three zeros at the end.
+1v0cscc	<1> children are coming along. 4 children fit in one car. What is the smallest number of cars needed?
+1eiq10z	<1> : 4 leaves a remainder. The rest need one more car. Result: <2>
+00c30we	Which calculation fits the picture? ![Grid with <1> rows of <2> squares each]<3>
+06ls7vb	<1> rows of <2> squares each.
+1ati54i	Which story fits <1> : <2>?
+0o6nx5z	<1> cards are shared out among <2> children.
+0h4r825	Each of the <2> children has <1> cards.
+03kwn4m	A child takes <2> away from <1> cards.
+00omnhj	Dividing here means: sharing out fairly.
+09hxi5x	How many centimetres are **<1> m <2> cm**?
+1e1cqr4	1 m = 100 cm, so <1> cm + <2> cm.
+02a3ukr	Which length is **<1> m <2> cm**?
+0h5uw5m	<1> cm is <2> m, because 1 m has 100 cm.
+0xy5iyj	Give **<1> g** in kg.
+1oybys4	1 kg = 1000 g, so divide by 1000.
+0yo9dli	Calculate: <1> m + <2> cm
+0pp4omt	First the same unit: <1> m = <2> cm.
+1ttw157	A rope is <1> m long. It is cut into pieces of <2> cm. How many pieces are there?
+0ziadst	<1> m = <2> cm and <3> : <4> = <5>. Result: <6>
+0gttfbq	Tom calculates: “<1> steps of 60 cm each are <2> m.” What is wrong?
+09gmeqo	It is <1> cm, so <2> m.
+1fdscxy	You have to calculate <1> + 60.
+0oejw5f	Nothing, the calculation is right.
+0plp8ze	<1> · 60 cm = <2> cm. <3> m would be a long way.
+1u05m6m	A film starts at <1>:<2> and lasts <3> minutes. When does it end?
+1ytl8fj	<1>:<2> o'clock
+1fsjuui	An hour has 60 minutes.
+1vx845f	How many minutes are **<1>,5 hours**?
+0ibpqp4	Half an hour has 30 minutes: <1> + 30.
+0ybtouh	You buy <1> exercise books for <2> cents each and pay with 10 €. How many euros do you get back?
+1hqmukn	<1> · <2> cents = <3> €. Then 10 € − <4> €. Result: <5> €
+1samixj	The bus leaves at 7:<1>, then every <2> minutes. It is 8:00. How many minutes do you wait for the next bus?
+1xjodnm	From 7:<1>, keep adding <2> minutes until you reach 8:00 or later. Result: <3>
+0cywpea	The axis of a bar chart starts at <1> instead of 0. Bar B is twice as high as bar A. What do you know for sure?
+1jzfww3	B is larger than A.
+1fysmn1	B is twice as large as A.
+1k8mvpf	A and B are equal.
+1a7w6sr	Cutting off the axis only makes the difference look bigger.
+05em9n1	<1> children from the football club name their favourite sport. <2> say “football”. What does this tell you about the whole school?
+1lctg08	Almost nothing, the selection is one-sided.
+0uj2j9h	Almost everyone at the school likes football best.
+0xaihcw	Exactly two children at the school prefer another sport.
+1hk0r2t	Only children who already play football were asked.
+1y1kib9	How many **more** children come by bus than by bike? ![Bars: bus <1>, bike <2>, on foot <3>]<4>
+1ei7xgg	Bus <1>, bike <2>: the difference is asked for. Result: <3>
+1npszr3	A class counted its pets. ![Bars: dog 6, cat 9, rabbit 4, none 5 children]<1>
+0qls3bm	“Cat” was named most often.
+17dy0kx	That is the highest bar: 9 children.
+1sdytt5	There are 24 answers altogether.
+0h8hqut	Five children have no pet.
+0osf2pk	The bar “none” is at 5.
+0ry3rwk	More than half said “cat”.
+1n8n4d3	9 of 24 is less than 12.
+0vue8ft	Cats are the most popular pet in all of Germany.
+15ki0ct	Only one class was asked.
+0vpj756	Dogs are twice as common as rabbits.
+03u8ds9	6 is not double 4.
+1i308lp	Nobody in the class likes fish.
+1mwdgtf	The question was about pets, not about what people like.
+1mnacml	“Our sales have doubled!” Is that true? ![Bar chart with an axis starting at <1>: May <2>, June <3>]<4>
+05tf753	No, the axis only starts at <1>.
+002vyom	Yes, the bar is twice as high.
+1bm7f46	No, sales even went down.
+17fypu4	From <1> to <2> is only a little more.
+0k4c4ca	Class 5b votes on the school trip. What is true? ![Bars: zoo <1>, outdoor pool <2>, museum <3> votes]<4>
+10dwnnz	Fewer than half wanted to go to the zoo.
+0465v68	The majority of the class wanted to go to the zoo.
+0uhcod3	The museum got the most votes.
+01fh127	Zoo: <1>. The others together: <2>. The most votes are not yet a majority.
+1glvkn9	How many litres do you save by having a **shower** instead of a **bath**? ![Bars: shower <1> litres, bath <2> litres]<3>
+1b4sb93	Bath <1>, shower <2>: the difference is asked for. Result: <3> litres
+1mhlald	litres
+0vggwfe	Scale 1 : <1>. On the map it is <2> cm. How many metres is it in reality?
+06tjc1t	A model car has the scale **1 : <1>**. What does that mean?
+0abhoa1	The real car is <1> times as long.
+12p1b08	The model is <1> cm shorter.
+0y6ex9i	The model is <1> times as long as the real one.
+1emh32h	1 cm on the model is <1> cm in reality.
+0ogrtee	The map has the scale 1 : <1>. Two places are <2> cm apart on it. How many **kilometres** is it really?
+0u7ryn9	A point is <1> cm from the mirror line. How far is it from its image?
+15enr0s	It is <1> cm on each side of the line, <2> cm altogether.
+156stbs	How many lines of symmetry does a rectangle have that is not a square?
+0zkvoae	Only the two middle lines. When folded along a diagonal, the corners do not match.
+0co0l1h	How many lines of symmetry does a parallelogram have that is neither a rectangle nor a rhombus?
+1fyy56l	Folding never works. It only has point symmetry.
+1hwqo8a	How many lines of symmetry does a square have?
+1iuco7y	Two middle lines and two diagonals.
+1fy7dn3	How many lines of symmetry does a rhombus have that is not a square?
+01w4s7h	Only the two diagonals.
+0udx1n1	How many lines of symmetry does the letter **S** have?
+0opcxxo	You can turn it, but you cannot fold it to match.
+1imob1z	The lines g and h are both perpendicular to the line k. How do g and h lie to each other?
+1o6cboy	parallel
+000o6dg	perpendicular
+0z4g6cy	You cannot know that.
+1rovtkm	Both have the same direction, so they are parallel.
+0gijs5p	g is parallel to h, and h is perpendicular to k. How do g and k lie to each other?
+0iwbkxn	g has the same direction as h.
+1yiuydo	g is parallel to h, and h is parallel to k. How do g and k lie to each other?
+0xh7k1w	All three have the same direction.
+0ej7syb	g is perpendicular to h, and h is parallel to k. How do g and k lie to each other?
+0yhz4b8	They never touch.
+0s44bey	h and k have the same direction, g is perpendicular to both.
+0z8g5b7	How do you measure the distance of a point from a line?
+1ewi8e1	perpendicular to the line
+1h22oi2	along any path to the line
+045exab	parallel to the line
+1opmzxg	The shortest path is perpendicular to the line.
+00pq47t	Three segments lead from P to the line g, with lengths <1> cm, <2> cm and <3> cm. The shortest is perpendicular to g. What is the distance of P from g?
+1x11958	The distance is the length of the perpendicular segment.
+1yg6ui0	You want to cross a straight road that is <1> m wide by the shortest way. How do you walk?
+1ge0co7	at a right angle to the edge
+11r71e2	at a slant to the edge
+1158e0v	All ways are equally long.
+1uvr1ss	Straight across it is exactly <1> m, at a slant it is more.
+0wu6doq	The point P is reflected in the **y-axis**. Where is the image point? ![Coordinate system with the point P(<1>|<2>)]<3>
+06u17c4	The height stays the same, right becomes left.
+1xwywmn	The line goes through A (0 | 1) and B (<1> | <2>). Which point lies on the **parallel line** through the origin? ![Coordinate system with the line through A and B]<3>
+0vj6a6a	Parallel means: same direction, so always 1 to the right and 1 up.
+1aa7yjw	From zero you go <1> to the right and <2> up. Which point do you reach?
+147cpx2	First comes the value to the right, then the value up.
+0md6k4g	Where is the point (0 | <1>)?
+0q86klu	on the y-axis
+0lv2lep	on the x-axis
+00ebg17	at the origin
+1ughk1n	Zero to the right, <1> up: that is on the y-axis.
+0q9a95p	Which statement is true?
+0ozohfh	Every square is a rectangle.
+1oc4ep9	Every rectangle is a square.
+0tuxfd2	A square is never a rectangle.
+1clak8j	A square has four right angles. A rectangle needs nothing more.
+02kpdkc	Every square is a rhombus.
+1871q7k	Every rhombus is a square.
+1gwmo0j	A rhombus always has right angles.
+1twjmze	A square has four sides of equal length. A rhombus needs nothing more.
+1i1x4er	Every rectangle is a parallelogram.
+0pnrm0t	Every parallelogram is a rectangle.
+1btnefy	A rectangle is never a parallelogram.
+08hmtxl	Opposite sides of a rectangle are parallel.
+0syz3eo	Every rhombus is a parallelogram.
+0hmm298	Every parallelogram is a rhombus.
+19w4vw5	A rhombus is never a parallelogram.
+01hm7n3	Opposite sides of a rhombus are parallel.
+1tnlqx8	What do **all** rhombuses have?
+0li1xe2	four sides of equal length
+0qs7wvq	four right angles
+08q888u	a corner that points upwards
+1bvo9ni	Equal sides are enough. How the rhombus is turned does not matter.
+1cedrfn	What do **all** rectangles have?
+1hbfsju	two long and two short sides
+1qnha5j	a long side at the bottom
+1j2vzg2	A square is a rectangle too, and the position does not matter.
+15v4klu	What do **all** parallelograms have in common?
+1yikq37	Opposite sides are parallel.
+152usms	The sides are slanted.
+0no2x2x	All sides are equally long.
+0veu5aq	Rectangles and squares belong here too.
+1new3uc	What do **all** trapeziums have?
+051ehii	at least two parallel sides
+1b7a5vs	two legs of equal length
+0xjof9e	no right angle
+1vki44k	Only the symmetrical trapezium has legs of equal length.
+1rqex55	What are the coordinates of the point P? ![Coordinate system with a point P]<1>
+0d47laf	First to the right, then up.
+0f9izt1	A, B and C are corners of a rectangle. Where is the fourth corner D? ![Points A(<1>|<2>), B(<3>|<4>) and C(<5>|<6>)]<7>
+1o1ctfr	D is above A and at the same height as C.
+1lf222f	“A quadrilateral with four equal sides is always a square.” What is true?
+0w82y4i	False, it can also be a rhombus.
+1mzuphl	True, the sides determine everything.
+0mxvfrk	False, a square has sides of different lengths.
+0btww9j	A square needs right angles as well.
+1u22a5b	“A quadrilateral with four right angles is always a square.” What is true?
+0bm85jl	False, it can also be a rectangle.
+05yuz15	True, the angles determine everything.
+1ogkv9y	False, a square has no right angles.
+083mxjn	A square needs equal sides as well.
+1hjw4go	“Every rectangle is also a parallelogram.” What is true?
+1ke3chj	True, opposite sides are parallel.
+16j3tn2	False, a parallelogram is always slanted.
+1pyyw7q	False, the two have nothing in common.
+1x04bel	Rectangles are special parallelograms.
+1jy4p9s	By how many degrees must you turn a figure with point symmetry so that it fits onto itself?
+0zovb8s	You have to fold it, not turn it.
+0aax77j	Half a turn about the centre is enough.
+18d2elz	Which letter has **point symmetry**?
+0puulmf	Z fits onto itself after half a turn. A and M can only be folded.
+082t9cn	N fits onto itself after half a turn.
+0ydbhad	Which letter has **line symmetry**?
+1stag38	W can be folded in the middle. S and N can only be turned.
+0zzis3n	A parallelogram is neither a rectangle nor a rhombus. What symmetry does it have?
+0w0l2pb	only point symmetry
+1xugyrh	only line symmetry
+0sydo08	both
+1xskh9l	none
+1b9jxn7	Half a turn fits, folding does not.
+1shua9j	What symmetry does a rectangle have?
+0umubew	line symmetry and point symmetry
+0tlsiot	Folding along the middle lines works, and so does a half turn.
+19wagek	What symmetry does an equilateral triangle have?
+0n8kizu	It has three axes. After a half turn it is upside down.
+07y7a2c	A circle has radius <1> cm. How long is the diameter?
+1r7ccer	The diameter is twice as long as the radius. Result: <1> cm
+1h9xuhg	A circle should be <1> cm wide. How far do you open the compasses?
+193c2vy	The compasses show the radius, which is half the width.
+1kfnp92	The point P is rotated by 180° about the origin (0 | 0). ![Coordinate system with the point P at <1> and <2>]<3> Where is the image point?
+0vmsbip	The origin lies exactly halfway between the point and its image.
+1ynbqsp	Three equal circles fit exactly side by side in a rectangle that is <1> cm long. What is the **radius** of one circle?
+0xoornx	Three diameters are <1> cm, so one is <2> cm, and the radius is half of that. Result: <3> cm
+153a64w	How many edges does a cuboid have?
+0lzaqli	4 at the top, 4 at the bottom and 4 at the sides.
+0t34pko	How many vertices does a cube have?
+1bzdvc6	4 at the top and 4 at the bottom.
+1ypkvd4	How many faces does a cuboid have?
+10aemml	Top, bottom, front, back, left and right.
+0afnzaz	How many edges does a pyramid with a square base have?
+0d78oyy	4 at the bottom and 4 going to the top.
+17jqjwi	A cube with edge length <1> cm is made from wire. How much wire do you need?
+08a04oc	A cube has 12 edges of equal length: 12 · <1> cm. Result: <2> cm
+0zhztkb	A net consists of <1> equal squares. Can it be folded into a closed cube?
+13zd6bg	No, a cube has exactly 6 faces.
+0bkpdkm	Yes, they just have to be squares.
+0g55ozy	No, a cube has exactly 8 faces.
+1jodulj	Each face needs exactly one square.
+0r27ndl	Calculate: <1> + <2> · <3>
+04ldphb	First <1> · <2> = <3>, then + <4>. Result: <5>
+0jryg0c	Calculate: <1> − <2> + <3>
+0ev9pgs	Do plus and minus in order from the left: <1> + <2>. Result: <3>
+1wsq2oo	Calculate: <1> − (<2> + <3>) · 2
+1g9b3cg	Bracket <1>, then · 2 = <2>, then <3> − <4>. Result: <5>
+085apvs	You buy <1> pens for <2> € each and an exercise book for <3> €. Which expression fits?
+0flukqt	Only the pens are multiplied by <1>.
+1ka2ugx	Which calculation has the same result as <1> · 98?
+0k1bxea	98 is 100 − 2. Both are multiplied by <1>.
+12qq51i	For which operation may you **not** swap the two numbers?
+0hsvsd8	In division the order matters.
+1f5pgvy	Calculate in your head: 4 · (<1> · 25)
+17j0vzg	4 · 25 = 100, then times <1>. The 4 is used only once.
+1wyqkyv	Why is <1> · (<2> + <3>) = <4> · <5> + <6> · <7>?
+1n60gz7	A field with <1> rows can be split into two parts.
+0xkwt1l	Because brackets can always be left out.
+1reqjlc	Because plus is done before times.
+0vf3x1f	Each of the <1> rows has <2> and another <3> places.
+1qre3yc	Calculate: <1>
+0vyxvn5	<1> is multiplied by itself, <2> factors in total. Result: <3>
+1pb7x8k	What does <1> mean?
+0nsmpji	To the power of 2 means: the number times itself.
+1jei3zt	Which number is a prime number?
+1sefhk4	<1> has other factors too, and 1 has only one factor. <2> has exactly two.
+0scaax3	Which number is divisible by 3?
+0sbfkyp	The digit sum decides, not the last digit.
+112b016	Which number is a **factor** of <1>?
+1udkder	<1> : 12 leaves no remainder. <2> is a multiple.
+04vncor	“All odd numbers are prime numbers.” Which number disproves this?
+0dfliyd	<1> is odd and has other factors as well.
+1mh7u2j	A sheet of paper is folded in half <1> times. How many layers lie on top of each other?
+1jp7o68	Each fold doubles the layers: 2 to the power of <1>
+0t1gy63	Where is it coldest?
+0egucx8	The further left of zero, the smaller the number: −<1> is furthest to the left.
+0ds2bz5	On the number line −<1> is further left than −<2>.
+0sal8ln	Which number is the same distance from zero as −<1>?
+0jphzcg	<1> and −<2> are both <3> steps from zero.
+0pptw4u	Which number is at A? ![Number line from minus 10 to 10 with an arrow A to the left of zero]<1>
+1ii62jh	From zero it is <1> steps to the left. Result: <2>
+1ql4osc	From <1> go <2> steps to the left, so below zero. Result: <3>
+0os2lx2	It is −<1> °C. It gets <2> degrees warmer. How many degrees is it then?
+0m86ct2	From −<1> go <2> steps to the right. Result: <3> °C
+0z427kr	Calculate: <1> − (−<2>)
+1ckasw1	Taking away a negative number is like adding: <1> + <2>. Result: <3>
+1qpx9xl	There are <1> € in the account. <2> € are taken out. What does the result −<3> € mean?
+0vp80o2	There is a debt of <1> €.
+0gb2d7z	There are still <1> € left.
+078po8h	Someone miscalculated, money is never negative.
+0qjycrn	<1> − <2> = −<3>: The account is overdrawn.
+1mknp1m	A rectangle is <1> cm long and <2> cm wide. What is its **area**?
+0xnscb1	Length times width: <1> · <2>.
+1wb24ss	All sides of a square become <1> times as long. What happens to the area?
+0k6a1fg	It becomes <1> times as large.
+1yf76lc	Length and width both change: <1> · <2> = <3>.
+1eiso7m	A rectangle has an area of <1> cm² and is <2> cm long. How wide is it?
+1j5lb89	<1> : <2> = <3>. Result: <4> cm
+1ww3jzr	How many square decimetres are **<1> m²**?
+17brs3r	1 m² is a square of 10 by 10 square decimetres.
+1hfsupj	A meadow has an area of <1> m². How many hectares is that?
+13wh9ge	Lena works out <1> m² for her room. It is <2> m long and <3> m wide. What do you say?
+173lcwu	That is far too big, it is <1> m².
+1le2gym	That is right, rooms are that big.
+0y58o1g	That is too big, it is <1> m².
+0uljnw2	<1> · <2> = <3>. <4> m² is as much as several large houses.
+0d3wadk	A square is 1 dm long and wide. ![Square with side length 1 dm]<1> How many **square centimetres** fit into <2> such squares?
+11h5zkn	10 rows of 10 square centimetres each: 100 in every square
+1ns7dz5	A garden is <1> m long and <2> m wide. How many metres of fence are needed all around?
+1g7ckku	All four sides: 2 · <1> + 2 · <2>. Result: <3> m
+0cg0xdx	A square has a perimeter of <1> cm. How long is one side?
+1sg4cmz	Four equal sides: <1> : 4.
+0vnxfyi	Two rectangles have the same perimeter of <1> cm. Do they also have the same area?
+0srezis	No, e.g. 1 · <1> and 2 · <2> cm²
+0cibpwt	Yes, same perimeter means same area.
+0epa5bp	Yes, if both are rectangles.
+10vrf4d	<1> cm² and <2> cm² are different.
+1jpoibt	**One corner** is cut out of a rectangle. How does the **perimeter** change? ![L-shape, a rectangular corner is missing at the top right of a rectangle]<1>
+17i6q9w	It stays the same.
+0kbh268	It gets smaller.
+0tktkb5	It gets larger.
+1q0f9de	The two new edges together are as long as the two missing pieces.
+01squ5y	A rectangular notch is cut **into the middle of one side** of a rectangle. How does the **perimeter** change?
+08e1r8j	The bottom of the notch replaces the missing piece. Its two side walls are added.
+1p0eruj	Two equal squares are **pushed together** along one side. How large is the perimeter of the new figure?
+0hrs21l	smaller than both perimeters together
+1rf64tp	exactly both perimeters together
+0izwwa8	larger than both perimeters together
+0157sih	The shared side is inside and no longer counts.
+1xnuvv8	A cuboid is <1> cm long, <2> cm wide and <3> cm high. What is its volume?
+0ddbtwq	The edges of a cube become <1> times as long. How many times does the old cube fit into the new one?
+0rvklfn	<1> times
+0k63k4e	<1> fit in each direction: <2> · <3> · <4> = <5>.
+0pexw63	How many litres are **<1> m³**?
+0nw9saa	<1> litres
+1s4fzc5	1 m³ is 1000 dm³ and 1 dm³ is 1 litre.
+0g7w6s3	The inside of a box is <1> cm long, <2> cm wide and <3> cm high. How many cubes with **2 cm** edges fit inside?
+1n7uesv	<1> · <2> · <3> cubes. Result: <4>
+13liir5	Calculate: (−<1>) · (−<2>)
+1mjvubc	Minus times minus gives plus. Result: <1>
+0ualhc5	Calculate: (−<1>) : <2>
+1ksmofi	Minus divided by plus gives minus. Result: <1>
+12ikeig	Which result is **negative**?
+0slmf4s	Three minus signs give minus, two give plus.
+0l9fqsq	2 · (−<1>) = −<2>, 1 · (−<3>) = −<4>, 0 · (−<5>) = 0. How does the pattern go on?
+03vjt1j	The result gets larger by <1> each time.
+0oq3h3v	What comes next? **<1>, <2>, <3>, <4>, …**
+07kgn8p	Every number is doubled. Result: <1>
+0cin5ot	One square needs 4 sticks. Every further square in the row needs only 3 more. How many sticks do <1> squares need?
+07cn9ev	One first, then 3 for each square: 1 + 3 · <1>. Result: <2>
+011vjzy	The chart shows figures 1 to 4. How many dots does **figure 6** have? ![Bars: <1>, <2>, <3> and <4> dots]<5>
+15qb8jg	From figure 4 to 6 there are two steps of <1> each. Result: <2>
+02ejaq9	Which number is divisible by 9?
+0pn91ws	The digit sum must be divisible by 9. The last digit tells you nothing.
+0r5wtl3	Two lights flash every <1> and every <2> seconds, and just now both at once. After how many seconds do they flash together again?
+1ri444b	We need the smallest number that is in both sequences: <1>.
+1xrh2ky	A number is divisible by 2 and by 3. What is always true?
+1dij4mt	It is divisible by 6.
+1scs84e	It is divisible by 12.
+1gbvv2g	It ends in 6.
+1l8t9b5	2 · 3 = 6. The number 18 is not divisible by 12 and does not end in 6.
+1y5ig3t	A number is divisible by 3 and by 5. What is always true?
+07gassl	It is divisible by 15.
+0ltct6e	It is divisible by 30.
+1804mrb	It ends in 5.
+1fx7wtf	3 · 5 = 15. 15 is not divisible by 30, and 30 does not end in 5.
+1gj7a8u	A number is divisible by 6. What is always true?
+04lifp8	It is divisible by 3.
+0pzfb8k	The 3 is contained in the 6. 18 is a counterexample for the rest.
+1gp8hrh	A number is divisible by 9. What is always true?
+0cgqf78	It is divisible by 18.
+181avyj	It ends in 9.
+12ttpdd	9 = 3 · 3. 27 is not divisible by 18 and does not end in 9.
+10nk8ds	“If a number is divisible by 2 and by 4, it is also divisible by 8.” Which number disproves this?
+0uckqew	<1> is divisible by 2 and 4, but not by 8.
+1cgidcr	How much is <1> of <2> €?
+14r9z77	First divide by <1>: <2> €. Then times <3>: <4> €.
+11gpwuo	A pizza has <1> equal slices. <2> have been eaten. What fraction is **left**?
+069qp5t	<1> of <2> slices are left.
+0inkb6c	Which number is <1>?
+0lmtu6x	<1> goes <2> times into <3>, with <4> left over.
+1owgeqk	What fraction is blue? ![Grid of <1> equal squares, <2> of them blue]<3>
+0az4f64	<1> of <2> squares.
+1irkx1h	Ali eats <1> of a small pizza, Mia <2> of a large one. Who eats more?
+17ei338	It depends on the sizes of the pizzas.
+1rosa08	Ali, because <1> is more than <2>.
+0izyrhn	Mia, because <1> is more than 2.
+1u6rxzu	You can only compare fractions directly if the whole is the same.
+18nytna	Which fraction is equal to <1>?
+1fhxwt6	Multiply numerator **and** denominator by the same number.
+10bqd7o	Simplify <1> as far as possible.
+0sp862e	Divide both by <1>.
+1jkpz0n	Which number is missing? <1>
+1dzwp7i	The denominator was multiplied by <1>, so the numerator is too. Result: <2>
+1vk78xa	Which fraction **also** fits the picture? ![Grid with <1> columns and <2> rows, the first <3> rows are blue]<4>
+173ynaz	<1> of <2> squares, that is <3> of <4> rows.
+19ic3s8	First compare the tenths: <1> tenths is the most.
+0smlxq7	Which fraction is the largest?
+1ic8pfw	The more parts, the smaller each part.
+0s2cnoy	Which decimal number is <1>?
+1k3503n	How many numbers are there between 0,<1> and 0,<2>?
+0su307c	infinitely many
+1bccpnc	exactly 9
+0ftjqeg	For example 0,<1>1 and 0,<2>11 and 0,<3>111, and so on forever.
+1s91gtm	Which number is at A? ![Number line from <1> to <2> with 10 equal steps, A at mark <3>.]<4>
+0qzra3j	10 steps to the next whole number: one step is 0,1.
+16m0q7c	Emil says: “0,<1><2> is larger than 0,<3>, because <4> is larger than <5>.” What is wrong?
+1r06gzh	He compares hundredths with tenths.
+0b6tzxs	Nothing, he is right.
+11qgyxv	0,<1><2> is larger, but because of its length.
+07eb8k9	0,<1> = 0,<2>0, and <3> hundredths is more than <4>.
+0nr7mf9	First the same denominator: <1>.
+0nzjq0h	The parts are the same size: <1> + <2> of them.
+0s5k0vp	1 is the same as <1>.
+00baoze	Kim calculates <1>. How can you see without calculating that this is wrong?
+0zlpsc9	The result is smaller than <1>.
+17eboxx	The denominator must be an even number.
+0miy6kk	The numerator must always stay 1.
+03fm4qo	When you add, the result cannot be less than the first fraction.
+0yquy9w	Ben eats <1> of a cake, Ada <2>. How do you work out what is **left**?
+0tan5qx	Both pieces are subtracted from the whole.
+0q29uir	Write the decimal commas under each other and fill up with zeros. Result: <1>
+0x28kz0	Round <1> to the nearest tenth.
+13ipkrq	Only the place after the tenths counts, and it is a 4.
+1ioj2u5	What is the result of <1> + <2>? Decide with an estimate.
+1a0v74l	About <1> + <2> = <3>.
+1bdbmez	Calculate: −<1> + <2>
+0n5bds3	From −<1> go <2> to the right. Result: <3>
+14y33xx	Minus minus becomes plus: <1> + <2>. Result: <3>
+05edkvi	By how many degrees did it get warmer from 6 to 12 o'clock? ![Line: at 0 o'clock <1> degrees, at 6 <2> degrees, at 12 <3> degrees, at 18 <4> degrees]<5>
+0yp28sv	From −<1> °C to 0 °C it is <2> degrees, then another <3> degrees. Result: <4> °C
+1ihsj6l	An angle measures <1>°. What is it called?
+115ighx	obtuse angle
+076frfa	acute angle
+02uqj98	right angle
+0qa6rmj	reflex angle
+1l2inno	An angle between 90° and 180° is called obtuse.
+05w8x6m	The arms of a <1>° angle are drawn twice as long. How large is the angle now?
+01cui8h	The angle only tells you how far the arms are open.
+0wt7u7x	What angle does the minute hand sweep in <1> minutes?
+08juxu8	60 minutes are 360°, so one minute is 6°. Result: <1>°
+060x866	About how large is the marked angle? ![Triangle with a marked angle at the bottom left]<1>
+1766umw	Compare with a right angle (90°).
+17l6008	About how large is the marked angle? ![Triangle with an obtuse angle at the bottom left]<1>
+0pthg4m	It is larger than a right angle (90°).
+1jc0qs5	Two lines cross. One angle measures <1>°. How large is the angle **directly opposite**?
+1rcsspt	Both make 180° together with the same neighbouring angle.
+1h62ra8	<1> % of the children come by bike. What angle does the sector get?
+1pkl73q	The whole circle has 360°, 1 % is 3,6°.
+1kt6h0p	A sector in a pie chart has <1>°. What share is that?
+0ics497	36° is one tenth of the circle, so 10 %.
+1q9gbkx	A triangle has sides of <1> cm, <2> cm and <3> cm. What is it called?
+0owf82r	isosceles
+1609lbu	equilateral
+1wr5rk6	right-angled
+0q1aoau	Two sides are equal. For equilateral, all three would have to be.
+1l1rtgg	Can a triangle have two obtuse angles?
+1x8cl5m	No, together they would already be more than 180°.
+0elboc2	Yes, if it is very flat.
+04lqvf7	Yes, then the third angle is very small.
+0l7jxy4	All three angles together make exactly 180°.
+0kqo0m9	Can a triangle have two right angles?
+0iutx2k	No, nothing would be left for the third angle.
+0hf1m4u	Yes, if the sides are equal.
+0y8frxo	90° + 90° is already 180°.
+1b6xzf4	Can a triangle have three acute angles?
+09qg32v	Yes, for example three times 60°.
+151c7db	No, one is always obtuse.
+15x898r	No, one is always 90°.
+1wlxjwv	Only the sum must be 180°.
+0ixy93y	A triangle is drawn twice as large. What is the sum of its angles now?
+18wj3uh	It depends on the triangle.
+1j9ksz9	The sum of the angles is the same in every triangle.
+1tfqele	How many of the <1> children come by bus? ![Pie chart: bus <2> %, bike <3> %, on foot <4> %]<5> The bus has a share of **<6> %**.
+043rxfr	<1> % of <2> is <3>.
+1xy68ic	**<1> %** should be drawn in a pie chart. Emma measures <2>°. What is wrong?
+1wf9ti2	100 % is 360°, so she needs <1>°.
+0ns1ji2	100 % is 180°, so she needs <1>°.
+0t4ehjk	Nothing, <1> % is <2>°.
+0rznx8w	1 % is 3,6°.
+0t3ad8f	What type of triangle is it? ![Triangle with angles of <1> degrees and <2> degrees at the bottom]<3>
+0avapct	Two equal angles, so two equal sides. It would only be equilateral with 60°.
+1whgifv	What type of triangle is it? ![Triangle with angles of 90 degrees and <1> degrees at the bottom]<2>
+0yatasz	obtuse-angled
+1so7r78	One angle is exactly 90°.
+09j8nuy	Can a triangle be right-angled **and** isosceles?
+16wgy5l	Yes, with the angles 90°, 45° and 45°.
+14c45ji	No, a triangle is always of only one type.
+0ecjhcn	Yes, with the angles 90°, 60° and 60°.
+1d0shoi	Together they must make 180°.
+0wxdv2e	Can a triangle be equilateral **and** isosceles?
+0x0yf90	Yes, every equilateral triangle is also isosceles.
+0vzayio	No, then there would be four equal sides.
+1ysf2ke	If three sides are equal, then two are equal as well.
+1827rh5	Can a triangle be obtuse-angled **and** isosceles?
+0n829rz	Yes, with the angles 100°, 40° and 40°.
+0ogllx4	Yes, with the angles 100°, 100° and 40°.
+0k6qmh8	Three students stood for election as school president. What does the picture show? ![Pie chart: Ada <1> %, Bilal <2> %, Cleo <3> %]<4>
+1d9ajvg	Ada has the most votes, but fewer than half.
+0ahiey8	Ada got more than half of the votes.
+1ge8pwx	All three got equally many votes, one third each.
+0kw6z8p	Half would be a semicircle. Ada's part is the largest, but smaller than a semicircle.
+0a5y918	What is a school's rubbish made up of? ![Pie chart: paper 45 %, organic 25 %, plastic 20 %, other 10 %]<1>
+0fk8nxc	Paper makes up almost half.
+1t4gby4	Paper makes up more than half.
+1106gnl	Plastic is the largest part.
+158p5rj	The part for paper is almost a semicircle.
+04ona5d	How do the children get to school? ![Pie chart: on foot 50 %, bike 25 %, bus 25 %]<1>
+0rgqn6f	A quarter come by bike.
+1b7u656	Half come by bike.
+15oh4ea	All groups are the same size.
+10xh8t2	A quarter of the circle is an angle of 90°.
+0pzdaxp	Numerator times numerator, denominator times denominator.
+0989krv	Multiply by the reciprocal: <1>.
+0uiqyol	<1> is divided by <2>. The result is …
+0w5sih5	greater than <1>
+095nd8o	less than <1>
+1yv3gec	equal to <1>
+1va7ml4	<1> pieces of size <2> fit into <3>.
+0uer4bw	Which calculation shows the blue part? <1> of the field is blue, and you take <2> of that. ![Grid with <3> columns and <4> rows, one row is blue]<5>
+1ut58va	One square out of <1> is left. “Of that” means times.
+16iqj7r	Calculate: 0,<1> · 0,<2>
+0cyir78	<1> · <2> = <3>, two decimal places altogether.
+05s4sbd	Which calculation has the **largest** result?
+0u29zyt	Dividing by 0,5 doubles the number: <1>.
+0xenzze	Calculate: <1> : 0,<2>
+06g27nl	Move both decimal commas: <1> : <2>. Result: <3>
+0isozk2	1 kg of cheese costs <1> €. Tim buys 0,<2> kg and works out <3> €. Can that be right?
+0zulnjj	No, less than 1 kg costs less than <1> €.
+0e2er9t	Yes, multiplying makes it larger.
+0a8fh7p	No, you have to calculate <1> : 0,<2>.
+0890k1w	Calculate: <1> · 1000
+1505x5l	Three places to the right. Result: <1>
+0k8iq42	<1> : 9 = 0,<2><3><4>… never ends. 0,<5> is only rounded.
+0el0tc3	A hair is about 0,1 mm thick. How thick are <1> hairs side by side?
+0m3njrv	A triangle has a base of <1> cm and a height of <2> cm on that base. What is its area?
+16ltns3	Half a rectangle: <1> · <2> : 2. Result: <3> cm²
+1ihyqrk	A parallelogram has sides of <1> cm and <2> cm. The height on the side of <3> cm is <4> cm. What is its area?
+1ogbqrb	Base times height, the slanted side does not count.
+0ekhgsj	Which calculation gives the area? ![Triangle: base <1> cm, height <2> cm, one slanted side <3> cm]<4>
+145dht1	The height is perpendicular to the base.
+0999jxj	The top corner of a triangle is moved **parallel** to the base. How does the area change?
+0281r1b	not at all, base and height stay the same
+1xe3c3m	it gets larger because the sides get longer
+1lerlyi	it gets smaller because it leans more
+17q3tnr	Area = base times height divided by 2.
+0l66pla	A rectangle made of rods is **pushed over** into a parallelogram. How does the area change?
+1h1wxj0	it gets smaller, the height decreases
+089hhr8	not at all, the sides keep their length
+1ivwpvj	it gets larger, it is wider now
+1auni34	The sides keep their length, but the height gets smaller.
+1o04cgb	A rectangle is cut along its **diagonal**. How large is one part?
+1u8gl30	half as large as the rectangle
+0uysvno	a quarter as large as the rectangle
+1aqsz6b	as large as the rectangle
+01m7gjb	You get two equal right-angled triangles.
+160y3qj	A trapezium has parallel sides of <1> cm and <2> cm and a height of <3> cm. What is its area?
+0sydcmw	Add both sides, times the height, then take half. Result: <1> cm²
+0al870s	A square with side <2> cm is cut out of a square with side <1> cm. How large is the rest?
+1baotv5	Large area minus small area: <1> − <2>.
+1ceunw3	What is the area? ![L-shape: bottom <1> cm, left <2> cm, a piece of <3> cm by <4> cm is missing at the top right]<5>
+004omzk	Whole rectangle <1>, minus the missing piece <2>. Result: <3> cm²
+1ujln4i	Which formula gives the **circumference** of a circle?
+13ywbx8	The circumference is π times the diameter, so 2 · π · r.
+1yfdbq1	Which formula gives the **area** of a circle?
+10aroc3	An area is always something times something, here r · r.
+0241qip	Which formula gives the **circumference** of a circle from the diameter <1>?
+0qin6ln	The circumference is a little more than three times the diameter.
+13x5ctg	A circle has a **diameter** of <1> cm. What is its area?
+13c2xt0	The radius is <1> cm, so π · <2>².
+0dti44r	The radius of a pizza becomes <1> times as large. How many times as much pizza is that?
+0bnxz35	The area contains r², and <1>² = <2>.
+0dyvpae	A circle fits exactly into a square with side <1> cm. How much of the square does it cover?
+087w4vu	a little more than three quarters
+0v5dv2n	exactly half
+0ggdcm6	almost all, about 95 %
+1v9qdz3	<1> of <2>: that is about 79 %.
+0exhrv6	“One in <1> young people plays an instrument.” What percentage is that?
+1l673vg	One out of <1>: <2>.
+1iwv3p5	Write as a percentage: <1>
+0yaocq7	Expand to hundredths: <1>.
+05qvisg	Mia scores <1> of 10 throws, Ben scores <2> of 20. Who is better?
+09vdyue	Mia
+1h6uczu	Ben
+1pcklhm	both equally good
+1citcqq	Mia: <1> %. Ben: <2> %.
+1y3y4lv	The picture shows the **hits**. Mia had <1> tries, Ben <2>. Who has the better rate? ![Bars: Mia <3> hits, Ben <4> hits]<5>
+1c4bvum	Both are equally good.
+1p89zhy	Mia, her bar is higher.
+0oqq66b	Ben, he had fewer tries.
+15yzev8	<1> of <2> and <3> of <4> are both 50 %.
+1wixqxh	You want to know what percentage of **your school** likes pizza. Whom do you ask?
+15ci4zv	<1> children chosen at random from all classes
+1uv0oqy	<1> children in the queue at the pizzeria
+1lxutqn	your <1> best friends
+1npbu5d	The people asked should represent everyone well.
+0qb5ul5	Four children have <1>, <2>, <3> and 0 €. How much does one child have on average?
+0jrccn2	Sum <1> divided by 4 children. The 0 counts too. Result: <2> €
+0p466l3	Find the median of **<1>, <2>, <3>**.
+11quh9d	First put them in order, then take the middle one: <1>.
+1uceuqm	Four people earn 2000 €, one boss earns <1>000 €. What describes the usual salary better?
+1m61172	the median
+0c5ygp9	the mean
+0t2bu5d	the range
+15dt4pk	The one high value pulls the mean up, the median stays at 2000 €.
+0bi3cyx	What is the **median** of the five values? ![Bars: <1>, <2>, <3>, <4> and <5> points]<6>
+06bqkes	Put them in order of size, then take the middle value. Result: <1>
+0r857t9	Five different values. The **largest** one gets larger by another <1>. What changes?
+024va2u	the mean, but not the median
+0hnbj88	the median, but not the mean
+0kvz56u	mean and median by <1>
+0o3kft0	The middle of the row stays the same, the sum grows by <1>.
+1y20kat	By how many hours do the **shortest** and the **longest** night differ? ![Bars for sleep: Mon <1>, Tue <2>, Wed <3>, Thu <4> hours]<5>
+1d8rfay	Largest value minus smallest value. Result: <1> hours
+0mwip8g	hours
+1esvman	What is the value of <1> for <2>?
+15l8joz	“<1> more than twice a number <2>”. Which expression fits?
+1fp15ut	Twice the number is <1>, then <2> is added.
+0r7rfvf	Is <1> always negative?
+0d5ux0z	No, for <1> it is positive.
+006jkjr	Yes, because of the minus sign.
+13imdh6	Yes, except for <1>.
+129jy4m	Figure 1 has <1> dots, every further one has <2> more. Which expression holds for figure <3>?
+1mnmy8b	Check with <1>: <2> + <3> = <4>.
+0ct140v	Which expression describes the **perimeter** of the rectangle? ![Rectangle, one side x plus <1>, the other x]<2>
+1dxpjw4	Two sides are <1> long, two are <2> long.
+1vgh7ta	Which situation fits the expression <1>?
+0w0quth	A rental shop charges <1> € per hour and <2> € once.
+1a2fajb	A rental shop charges <1> € and <2> € for every hour.
+121bydr	Only the part with <1> grows with every hour.
+18n6trf	Squares made of matchsticks lie in a row. Neighbours share one match. How many matches do **<1> squares** need?
+16yevzm	The first square needs 4 matches, every further one 3. Result: <1>
+1kivuuh	The chart shows how many tiles figures 1 to 4 have. Which expression fits figure <1>? ![Bars: figure 1 <2>, figure 2 <3>, figure 3 <4>, figure 4 <5> tiles]<6>
+1tyjezj	Every figure has <1> more tiles. Check with <2>: <3> + <4> = <5>.
+1s69w1r	A square bed is <1> slabs long and <2> slabs wide. Around it goes a border of slabs of the same size. How many **border slabs** are there?
+17h9znj	There are <1> slabs on each side, plus the 4 corners. Result: <2>
+0s6chd4	Simplify: <1>
+17pi1l3	cannot be simplified further
+0kgdzzq	<1> and <2> are unlike terms.
+1o457m2	Numbers times numbers, <1>.
+11jtq0y	<1> is <2>.
+1g2k103	Remove the brackets: <1>
+1vf3toy	Both signs in the bracket change: <1>.
+1t50z44	Which expression describes the perimeter? ![Triangle with sides <1>x plus 2, <2>x and <3>x]<4>
+19enmri	All parts with <1> belong together, the 2 stays alone.
+11spcxe	Think of a number. Add <1>, double everything and subtract <2>. What do you get?
+0mhp2k4	always twice your number
+0psy44t	twice your number plus <1>
+1azv3az	You cannot say that in general.
+09z0vqq	always <1>
+1ojl3zk	<1> holds for every number.
+1dengno	Ada writes <1>. Ben substitutes <2> and says: “That cannot be right.” What is true?
+05ggsbs	Ben is right: on the left there is <1>, on the right <2>.
+1caby9j	Ada is right: the minus only applies to <1>.
+1ab14ba	A single number shows nothing at all.
+1cxd9h0	One counterexample is enough to disprove a wrong step. Correct is <1>.
+07jft76	There are <1> people on the bus. At the next stop <2> people get off and <3> **fewer** than <4> get on. How many are on the bus afterwards?
+0njkikn	<1>. <2> does not matter.
+00kj52m	Multiply out: <1>
+1iq17bz	The <1> multiplies both terms.
+1m5kmvp	Factor out: <1>
+1w68ap9	<1> : <2> = 1. The 1 must stay.
+17424sj	Which two expressions **both** describe the area? ![Rectangle, one side x plus <1>, the other <2>]<3>
+103gkst	<1> and <2>
+0nu5i22	Whole rectangle or two parts: <1> and <2>.
+089634j	Solve: <1>
+0vzt3we	First subtract <1>, then divide by <2>. Result: <3>
+1h4kfvm	Divide both sides by <1>.
+02xaca5	<1>, so <2>. Result: <3>
+00801wx	How many solutions does <1> have?
+1h4bbsh	one, namely <1>
+0hbc9o7	What is left is <1> = <2>, and that is never true.
+0hq5s2p	only <1>
+0lr3ftp	Both sides are equal for every <1>.
+0n5ddq6	A scale is balanced: on the left <1> equal cans and <2> kg, on the right <3> kg. What do you do first to find the weight of one can?
+02gkn6n	take away <1> kg on both sides
+1spnx6u	take away <1> kg only on the left
+1hqgdie	take away <1> cans on both sides
+0lu3y5j	Then only cans are left on the left, and the scale stays balanced.
+03h2co4	How large is <1> in degrees? ![Triangle with angles <2> degrees, x and 2x]<3>
+1p16mbb	<1>, so <2>. Result: <3>°
+0n05v9r	The blue line shows the left side of an equation, the orange line the right side. How many solutions does the equation have? ![Two parallel lines that never meet]<1>
+0utv38y	two, because there are two lines
+0ch479n	Both sides are equal only at a point of intersection, and there is none here.
+0sb3eos	The blue line shows the left side of an equation, the orange line the right side. How many solutions does the equation have? ![Two lines that cross once]<1>
+1phauea	exactly one
+1aa8qxz	The lines cross once. There both sides are equal.
+07jfje6	For which number <1> does <2> have **no** solution?
+0h0o2yl	Then <1> disappears, and <2> = <3> is false.
+1gyc0g4	In a course there are **<1> times as many** students (<2>) as teachers (<3>). Which equation fits?
+1j0eyf6	Check: 1 teacher, so <1> students.
+0odncsn	Lea is <1> years older than Tom. Together they are <2> years old. How old is **Tom**?
+17erh17	Rearrange <1> for <2>.
+00i3bzh	First subtract <1>, then divide everything by 2.
+1yk4zz6	First subtract <1>, then divide everything by 3.
+19a1whz	First subtract <1>, then divide everything by 4.
+0rj9h3g	Multiply both sides by <1>.
+0uxxjoa	The rectangle has a perimeter of <1> cm. How long is <2>? ![Rectangle, one side x plus <3>, the other x]<4>
+08ycev7	<1>, so <2>. Result: <3> cm
+1qz3cp9	A class rents boats for 4 people each. An equation gives <1> boats for <2> people. What does that mean?
+1evxrq4	They need <1> boats, one is not full.
+1pkn9yq	They need <1> boats, the rest does not count.
+0hxn4y6	The equation is set up wrongly.
+03pn9tv	There are only whole boats. Everyone must come along, so round up.
+0jtkah5	The triangle has an area of <1> cm². How high is it? ![Triangle with base <2> cm, the height is unknown]<3>
+1098mts	First double, then divide by the base: <1> : <2> = <3>. Result: <4> cm
+0g3e6oh	In <1> the distance <2> stays the same. The time <3> becomes **<4> times as large**. What happens to <5>?
+1l4b661	<1> drops to <2>
+159y4b9	<1> becomes <2> times as large
+07hwr2q	<1> gets smaller by <2>
+0mc3njk	The denominator becomes <1> times as large, so the fraction <2> times as small.
+1tbispf	When dividing by <1>, the sign turns around. Check: <2> works.
+1stakfu	Which number solves <1>?
+0wh9kom	<1>, the <2> itself is not included.
+15qyl7e	Which inequality fits the picture? ![Number line, everything to the right of <1> is blue, the circle at <2> is empty]<3>
+0p8c8m7	Everything larger is blue. The empty circle means: the boundary itself is not included.
+1xbnzem	What does the picture belong to? ![Number line, everything to the right of minus <1> is blue, the circle is filled]<2>
+1iseck2	Divide by <1> and turn the sign around: <2>.
+0fjsf85	Mira has <1> €. Entry costs <2> €, each ride <3> €. How many rides can she take **at most**?
+0tf8y4z	<1>. For <2> rides the money is not enough. Result: <3>
+1xik102	<1>. How large is <2>?
+1pp1i44	Substitute <1> for <2>: <3> · <4> − <5>. Result: <6>
+1o9tenl	What is **not allowed** for a function?
+1d2xfs2	one <1> value with two <2> values
+0dv28bj	two <1> values with the same <2> value
+1cw0uyl	an <1> value that is zero
+1ux4a2j	Exactly one <2> belongs to every <1>. Equal <3> values are allowed.
+1yqk7b2	Which mapping is **not** a function?
+1g19zm9	age → child in the class
+0y2pov9	child → age
+1hyot5f	child → number of siblings
+19gr6zh	Several children belong to one age. The other way round, every child has exactly one age.
+1opot4k	Which points **cannot** lie together on the graph of a function?
+0zgpone	(2 | 1) and (2 | 5)
+1tukgp6	(1 | 2) and (5 | 2)
+010ccy5	(0 | 0) and (3 | 0)
+07oapuh	Otherwise <1> would have two <2> values.
+1hdjjci	Read off <1>. ![Line through the points (0, <2>), (2, <3>), (4, <4>) and (6, 2)]<5>
+1strasf	At <1> go up to the line, then left to the y-axis: <2>. Result: <3>
+0jqxlxp	Is this the graph of a function <1>? ![Line that runs to the right and then, higher up, back to the left]<2>
+13kw920	No, some <1> have two <2>.
+0igpf8u	Yes, the line has no gap.
+0mup5t0	No, it is not straight.
+01j8jn5	A vertical line meets the graph twice.
+1an1twu	Is this the graph of a function <1>? ![Zigzag line that always runs further to the right]<2>
+0allrwe	Yes, exactly one <2> belongs to every <1>.
+0cxpzho	No, some <1> occur twice.
+0ndrzqt	No, it has corners.
+1xdl96w	Equal <1> values are allowed. Two <2> for one <3> are not.
+0zcbmv3	The chart shows how far from home Mia already is on her way to school. ![Line: 2 km after 10 minutes, the same until minute 18, 5 km after 30 minutes]<1>
+1mb9ygl	After 10 minutes Mia is 2 km from home.
+1qxnr6l	The graph passes through the point at 10 min and 2 km.
+0wt8h8z	From minute 10 to 18 Mia does not get any further.
+02jvnx3	There the graph is horizontal.
+0r3znsl	The whole way is 5 km long.
+0ua3u5t	The graph ends at 5 km.
+0t7epms	After 2 minutes Mia has gone 10 km.
+0sshw1n	The axes are mixed up: 10 minutes, 2 km.
+0c65g7y	From minute 10 to 18 Mia rides on a flat road.
+14825vp	Horizontal means here: the distance stays the same. She is standing still.
+006e5ao	At the start Mia is going uphill.
+1ls8hg0	The graph shows the distance, not the road.
+04po2zh	In the last 12 minutes Mia covers 5 km.
+0tz1t94	It is 3 km, namely from 2 km to 5 km.
+1q5nyfu	What is the slope of <1>?
+1x2wo1t	The slope is the number in front of <1>, including its sign.
+0ijeuqh	Which line is the **steepest**?
+06ucv2x	For steepness the absolute value counts, the minus only means that it falls.
+02jue81	What is the slope of the line through <1> and <2>?
+0vduqbv	<1>: change in height divided by step to the right. Result: <2>
+0txhd5q	Does <1> lie on <2>?
+0m08z7c	No, it lies above it.
+1g5e8zv	Yes, it lies on it.
+0a1a3pi	No, it lies below it.
+0sk7rtz	At <1> the line has the value <2>.
+123qfbc	What is the slope of the line? ![Rising line through (0, <1>) and (1, <2>)]<3>
+1adik1u	One step to the right, <1> up.
+06vhdx5	Which equation belongs to the line? ![Falling line that cuts the y-axis at <1>]<2>
+1cfsh2i	The line falls, so the slope is negative. It meets the y-axis at <1>.
+1x2uqv7	Which graph belongs to <1>?
+1mj2rvm	![Line, falls and meets the y-axis at <1>]<2>
+0j0al15	![Line, rises and meets the y-axis at <1>]<2>
+0gaejzz	![Line, rises steeply and meets the y-axis at minus 1]<1>
+19s1kxy	There is a minus in front of <1>, so the line falls. At <2>, <3>.
+0gm9zf7	What is the slope of the line through A and B? ![Line through A(1, 1) and B(<1>, <2>)]<3>
+18ry0eb	<1> to the right, <2> up.
+044ojji	Do <1>, <2> and <3> lie on one line?
+0epexzb	Yes, the slope from A to B and from B to C is the same.
+1glg355	No, the distances in the x-direction are different.
+13bds8o	No, the height difference is <1> once and <2> once.
+0cvdl95	<1> and <2>.
+1k23g41	<1> rolls cost <2> €. How much do <3> rolls cost?
+177c7x0	One roll costs <1> €. Result: <2> €
+190jlpz	<1> painters need <2> hours. How long do <3> painters need?
+1ppev6v	<1> hours
+1hb31h0	Twice as many painters, half the time.
+052cr1j	One egg takes <1> minutes to boil. How long do <2> eggs take in one pot?
+1o58jsy	<1> minutes
+1p0arbe	All the eggs boil at the same time.
+184jw3i	A taxi costs a basic fee of <1> € plus <2> € per kilometre. What do <3> km cost?
+0a7fpay	<1> · <2> + <3>. Result: <4> €
+1p3x7ig	A candle is <1> cm high and gets <2> cm shorter every hour. Which equation fits?
+1o67580	Start at <1>, then <2> less every hour.
+1qcln58	Which graph shows a **proportional** relationship?
+04xfcuv	![Line that starts at the origin and rises]<1>
+1os5g0p	![Line that starts at 2 and rises]<1>
+0x5s3dm	![Curve that runs from top left to bottom right and gets flatter and flatter]<1>
+13rizwb	Twice as much costs twice as much, and 0 kg cost 0 €.
+0918pek	This is how long it takes to fill a pool with 1 to 4 pumps. What kind of relationship is it? ![Bars: 1 pump <1> hours, 2 pumps <2>, 3 pumps <3>, 4 pumps <4>]<5>
+1cipss6	inversely proportional, because pumps times hours is always <1>
+0ple9v6	proportional, because both quantities change
+0oorv8c	linear, because it decreases evenly
+1u597pw	A child reads <1> pages in <2> minutes. Tim works out from this: in 10 hours it is <3> pages. What is the problem?
+1tcwglh	Nobody reads at the same speed for 10 hours.
+0kbf9gr	He should have added the numbers.
+1ub8dae	More time means fewer pages.
+123r37i	None, proportional always works.
+18f0tac	The calculation is only right as long as the speed stays the same.
+1nzs6gl	Two rental shops compared. When is **B** cheaper? ![Two lines: A starts at 0 and is steeper, B starts at <1>. They meet at <2> hours]<3>
+1bp8jov	for more than <1> hours
+0khtxfc	for less than <1> hours
+0tsoqa1	always, B rises more slowly
+19i8zgx	From <1> hours on, line B is below line A.
+16vzx6k	A tank empties evenly. What does the point mean where the graph meets the **horizontal** axis? ![Falling line from <1> cm to 0 cm after <2> minutes]<3>
+1uhdycd	After <1> minutes the tank is empty.
+1103lfg	At the start the water is <1> cm high.
+0zd4e6l	The water drops by <1> cm per minute.
+1cfaxcc	There the height is 0 cm.
+05v9o94	A candle <1> cm high gets <2> cm shorter every hour. For <3>, <4> gives the value <5>. What does that mean?
+121jbfy	The model only holds until the candle has burned down.
+02x57jq	The candle is then <1> cm high.
+1djot0w	The equation is wrong, it must be <1>.
+0lh8evq	After <1> hours it has burned down. After that the equation no longer fits.
+0i5vzgk	Where do <1> and <2> intersect?
+0mlry1w	at <1>
+1hah1rv	not at all
+1ikm2tv	Set them equal: <1>.
+013lljn	How do <1> and <2> lie?
+1mayzpl	They intersect on the y-axis.
+0ceobda	They are the same.
+13phh18	Same slope, different y-intercepts.
+19docp1	Where do the lines intersect? ![Two lines that meet at x equal to <1> and y equal to <2>]<3>
+0waedoz	First to the right (<1>), then up (<2>).
+12uox4c	Ben starts <1> m ahead of Mia. Both ride at a constant speed. The lines for their positions intersect at <2> (in seconds). What does that mean?
+0h1bxcp	After <1> seconds Mia has caught up with him.
+1r1ka41	Mia has ridden <1> m.
+0a2jwpw	Then both are equally fast.
+1rgf8vr	Intersection means: same time and same place. Equal speed would mean equal slope.
+0esjrda	How much is <1> % of <2> €?
+10rn602	1 % is <1> €, so <2> · <3> €. Result: <4> €
+0oqoyqa	<1> % of a number is <2>. What is the number?
+1jozovt	1 % is <1>, the whole is <2>. Result: <3>
+0wcbyq9	<1> out of <2> tickets win. What percentage is that?
+1nzg0hl	The whole strip stands for <1> children. How many children does the blue part stand for? ![Strip of 10 equal boxes, <2> of them blue]<3>
+0rxtxm5	One box is 10 %, so <1> children. <2> boxes are blue. Result: <3>
+0vdsrn0	In class A <1> % are in favour of a trip, in class B <2> %. Does it follow that **more children** in B are in favour?
+18w92v6	No, that depends on the class sizes.
+0rcmatb	Yes, <1> is more than <2>.
+0o1qv36	Yes, exactly 10 children more.
+0nhqa4x	<1> % of 30 can be more than <2> % of 20.
+1foh74m	A jacket costs <1> €. You get a <2> % discount. What do you pay?
+1bw18sl	You pay <1> % of <2> €. Result: <3> €
+10aq0ve	A price rises by <1> % and then falls by <2> %. How is it now?
+1b7j27z	lower than at the start
+0htw1x1	the same as at the start
+0hgzogo	higher than at the start
+02xup60	The decrease refers to the higher price, so it is larger.
+04766z0	After an increase of 25 % a ticket costs <1> €. What did it cost before?
+1h4cdyo	<1> € is 125 % of the old price.
+1w0l2g2	The share of cyclists rises from <1> % to <2> %. By how many **percentage points** has it risen?
+02v2a0z	by 5 percentage points
+1r7u8r7	by <1> percentage points
+0w4pjku	Percentage points are the simple difference. In per cent it would be <1> %.
+1u7xjiu	First a <1> % discount, then another <2> % off the new price. Mia thinks that makes <3> % altogether. What is the quickest way to check?
+05z9mph	work it through with a price of 100 €
+0yffusw	not necessary, <1> + <2> = <3> is right
+15593q7	multiply <1> % and <2> %, that is the discount
+0q8nqfo	100 € → <1> € → <2> €. It is only <3> %.
+0f0jb6u	<1> € earn <2> % interest for 2 years, and the interest stays in the account. How much interest is added in the **second** year?
+1woebmk	more than <1> €
+02w32bg	exactly <1> €
+00i9c3r	less than <1> €
+0lcug5r	In the second year the first interest earns interest too.
+0oo5uy1	<1> € earn <2> % interest per year. How much interest is there for **6 months**?
+1c9mflc	Half a year, half the interest.
+0l8xg7k	Savings grow with compound interest, here after 0, 10, 20 and 30 years. What is **always** true of the bars? ![Bars for 0, 10, 20 and 30 years, the increases get larger]<1>
+09op2bb	The increase gets larger every time.
+0k17ib1	The increase always stays the same.
+1npt80a	The increase gets smaller every time.
+1qd3c8q	What has already been added earns interest too.
+1r153nj	A treasure is equally far from two **trees**. On which line does it lie?
+0q8ohmx	on the perpendicular bisector
+1uya8vd	on the angle bisector
+1xj79l9	on a circle around one tree
+17cdvr4	All points equally far from two points lie on the perpendicular bisector.
+00ivxgn	A well should be equally far from two **villages**. On which line does it lie?
+0ycloor	on the line segment between the villages
+17gsadz	On the segment only one point is right, the midpoint.
+0px2r7g	All points that are exactly 5 cm from the point M form …
+10y94xo	a circle
+1omrcpf	a perpendicular bisector
+1kv3fc0	a parallel line
+0a1oi1s	Same distance from one point: circle.
+0od7f1f	A house should be equally far from two crossing **roads**. Where can it stand?
+0qoamq5	on an angle bisector
+0a40h5h	on a perpendicular bisector
+0unpb40	on a circle around the crossing
+0flshso	Same distance from two lines: angle bisector.
+1f75x2h	A ball lies in the corner of a room, equally far from both **walls**. On which line does it lie?
+0s50sq1	on a circle around the corner
+1higit2	The walls are two lines that meet in the corner.
+1gcl9x5	All points that are 3 cm from a **line** lie on …
+04e3t20	two parallel lines
+1msvu3d	a circle
+0eyv8l1	a perpendicular bisector
+1hylags	There is one parallel line on each side of the line.
+0tn5sf1	A lawn sprinkler is fixed at point M and sprays up to <1> m. Which area gets wet?
+1965x0p	a disc with radius <1> m
+0bfrzd6	a disc with diameter <1> m
+0nezfvj	only the circle line with radius <1> m
+0dig08t	Everything at most <1> m from M gets wet.
+1eur569	A treasure is equally far from the points A and B **and** exactly <1> m from C. How do you find it?
+1ivkujk	intersect the perpendicular bisector of AB with the circle around C
+0f8khzh	intersect the angle bisector at C with the circle around A
+1ioysrw	look for the middle of A, B and C
+1jqyjxy	Every condition gives a line. The treasure lies on both.
+0audh1o	Can a triangle have sides of <1> cm, <2> cm and <3> cm?
+1dxrk2x	No, two sides together are too short.
+0msadqi	Yes, every triangle can be drawn.
+03k37h0	Yes, if the angle is obtuse.
+11zby3p	<1> + <2> = <3> is less than <4>.
+09vwzbh	Two triangles agree in all three **angles**. Are they congruent?
+0mpuncs	Not necessarily, they can be of different sizes.
+1x2a294	Yes, always.
+0c2ftao	Only if they are right-angled.
+1uhqthb	Equal angles mean the same shape, but not the same size.
+0g5jhx0	Two equilateral triangles both have three times 60°. Are they congruent?
+0mhus97	Only if the sides are equally long too.
+0n01jl9	Yes, the angles are enough.
+1skqq9x	No, never.
+0ws1tzc	A small and a large equilateral triangle have the same angles.
+0itljee	Two triangles have the same **area**. Are they congruent?
+1e5rfbg	Not necessarily, the shape can be different.
+1aw264b	Yes, if the perimeter is a whole number too.
+1eymige	6 cm by 2 cm and 4 cm by 3 cm give the same area when halved.
+0hqoy62	Of a triangle you know the side <1> cm and the two angles on it. Is it uniquely determined? ![Triangle, bottom <2> cm, left <3> degrees, right <4> degrees]<5>
+1kw09j3	Yes, there is only one such triangle.
+1lm5bn1	No, the third angle is missing.
+0q1amuk	No, it can be of different sizes.
+0dv0rf1	Angle, side, angle (ASA) determines the triangle. The third angle can be calculated.
+0tfgs4z	“Congruent triangles have the same perimeter.” Is the **converse** true as well?
+1afguap	No, e.g. <1>, <2>, <3> cm and <4>, <5>, <6> cm
+028qk53	Yes, every theorem holds in both directions.
+0s7u23s	Yes, same perimeter means same sides.
+1w2sbmm	Both have a perimeter of <1> cm but do not coincide.
+08fqdpm	A triangle has the angles <1>° and <2>°. How large is the third?
+046vefx	180° − <1>° − <2>°. Result: <3>°
+1u1nqxt	Two lines cross. One angle measures <1>°. How large is the angle **right next to it**?
+0xkbig8	Both together form a straight line, so 180°.
+0ges3cp	g and h are parallel. How large is <1>? ![Two parallel lines with a slanted line. Top right at g <2> degrees, x top right at h]<3>
+1t3g6r9	Corresponding angles on parallel lines are equal.
+0l33fat	g and h are parallel. How large is <1>? ![Two parallel lines with a slanted line. Top right at g <2> degrees, x top left at h]<3>
+18or6hf	Next to <1> lies the corresponding angle <2>°. Together they make 180°. Result: <3>°
+1h7e5m0	How large is <1>? ![Triangle with angles <2> degrees and <3> degrees, the third is called x]<4>
+0vxab57	Why is the sum of the angles in a quadrilateral 360°?
+1x84hui	A diagonal divides it into two triangles of 180° each.
+1u14m0w	Because it has four right angles.
+1ncnnkc	Because it was measured on <1> quadrilaterals.
+0ibkq9y	That holds for every quadrilateral, not only for rectangles.
+07r11qd	In an isosceles triangle the angle at the **apex** is <1>°. How large is a base angle?
+0t5kymb	(180° − <1>°) : 2. Result: <2>°
+1o37a6u	C lies **inside** the circle with diameter AB (Thales circle). How large is the angle at C?
+0cpniil	greater than 90°
+14h8o7u	exactly 90°
+06wnp3q	less than 90°
+0g9jth6	On the circle it is 90°. When C moves closer to AB, the angle gets larger.
+1bx1r9r	C lies **outside** the circle with diameter AB (Thales circle). How large is the angle at C?
+0q1pakd	The further away C is, the more acute the angle becomes.
+1gidfxe	C moves **along** the circle with diameter AB (Thales circle). What does the angle at C do?
+1sfjaan	It stays 90°.
+18n633i	It is 90° only at the very top.
+1kyli7v	Thales's theorem holds for every point on the circle except A and B.
+0okxpag	C lies on the semicircle over AB. How large is <1>? ![Triangle ABC, <2> degrees at A, x at B]<3>
+04g9r2s	At C it is 90° (Thales). That leaves 90° for A and B together. Result: <1>°
+1kkvg8e	You measure exactly 90° at C. What follows for the triangle ABC?
+0g76olb	C lies on the circle with diameter AB.
+13yspwb	Nothing, Thales's theorem only works the other way round.
+1a91fv1	C lies exactly above the midpoint of AB.
+1mjozrk	For Thales's theorem the converse is true as well.
+0f5s1o4	“If a triangle is equilateral, it is isosceles.” Is the **converse** true as well?
+1efuujk	No, 5, 5 and 3 cm is only isosceles.
+1fu89vy	Yes, two equal sides make the third equal.
+0mcryyz	One counterexample is enough.
+1ue66ek	“If two sides of a triangle are equally long, two angles are equal.” Is the **converse** true as well?
+0l4ekme	Yes, equal angles give equal sides.
+1uv2uca	No, a converse is never true.
+1rwoer5	Only in a right-angled triangle.
+1h5i7iq	The base angle theorem and its converse are both true.
+0vtgftz	What angle does a tangent make with the radius to the point of contact?
+0l324hs	That depends on the circle.
+0gsq9i6	The tangent is always perpendicular to the radius at the point of contact.
+0xa5nbr	How many points do a circle and a **tangent** have in common?
+1n58u8w	one
+0cvbobs	two
+00ijv9h	none
+0cqztjb	It touches the circle exactly once.
+1ug5hx0	A line cuts a circle in two points. What is it called?
+11x8esa	secant
+1y2cxmt	tangent
+1wpjlws	a line that misses the circle
+0fpcp17	A secant cuts, a tangent touches, the third kind passes by.
+0r2o5xt	Where is the centre of a triangle's **circumcircle**?
+0bvbk2q	where the perpendicular bisectors meet
+1y9h82c	where the angle bisectors meet
+1kdwlm1	where the altitudes meet
+1g7mjt8	It is equally far from all three corners.
+0cl901i	Where is the centre of a triangle's **incircle**?
+1ap99sa	It is equally far from all three sides.
+1aiz618	A point is equally far from all three **corners** of a triangle. Which one is it?
+16d4y13	the centre of the circumcircle
+0hhn7xm	the centre of the incircle
+1o4hk4o	the centroid
+0peegyk	The circumcircle passes through all three corners.
+1is2dkk	A transmitter mast should be equally far from **three villages**. What do you construct?
+0290t3f	the centre of the circumcircle
+0c3sht2	the centre of the incircle
+144mh25	the longest side of the triangle
+064j92v	Same distance from the corners: intersect the perpendicular bisectors.
+10fyox0	A triangular metal sheet is to become the **largest possible round disc**. What do you construct?
+0h6nsmp	the incircle
+1f1fdym	the circumcircle
+08tzrdf	a circle around one corner
+1gn48no	The incircle touches all three sides, the circumcircle sticks out.
+0iarmwo	A well should be equally far from **three roads** that form a triangle. What do you construct?
+0exlbls	the midpoint of the longest road
+0tbga0t	Same distance from the sides: intersect the angle bisectors.
+06g5oz1	“In places with more storks there are more babies.” What follows from this?
+0yzkw4a	Storks need not be the cause.
+1q8jnep	Storks bring babies.
+0wepcbn	Babies attract storks.
+0coa8zw	Both can have a common cause, for example large rural places.
+064ait7	“On days with high ice cream sales there are more sunburns.” What follows from this?
+1ynmyd4	Ice cream need not be the cause.
+0nved8p	Ice cream causes sunburn.
+0lrj96l	Sunburn makes you want ice cream.
+0pipahu	Both come from the sun.
+09ugejz	“Children with larger shoes read better.” What follows from this?
+16mkkzk	The shoes need not be the cause.
+15rvfvo	Large shoes help with reading.
+1a7peck	Reading makes your feet grow.
+07crmr5	Older children have larger feet and read better.
+15w4otp	<1> values have the mean <2>. Another value of <3> is added. The mean …
+0pjf0rs	stays <1>
+0k8yex0	gets larger
+1o8pq19	gets smaller
+09w9pv2	A value equal to the mean does not change the mean.
+1gnmur1	The newspaper says: “Number of members almost tripled!” Is that right? ![Bar chart with an axis starting at <1>: <2> in 2023, <3> in 2024]<4>
+0ywcfqy	Yes, the bar is almost three times as high.
+17p11eu	No, the number went down.
+1xpslyj	From <1> to <2> it is only about 16 % more.
+03c8zrp	At school A (<1> children) and at school B (<2> children), <3> % each come by bike. At which school is that **more children**?
+08jr76q	at school B
+0vxrg7e	equally many at both
+1j8zwfx	You cannot tell.
+143ndf5	<1> % of <2> is <3>, <4> % of <5> is only <6>.
+0c35oew	How many children came per day **on average**? ![Bars: Monday <1>, Tuesday <2>, Wednesday <3>, Thursday <4>]<5>
+0cecrth	Sum <1>, divided by 4 days. Result: <2>
+1ahb0at	<1> people outside a football stadium were asked, and <2> of them like football. “90 % of people like football.” What is the problem?
+1nwhvby	There you meet almost only football fans.
+048pgto	There is no problem, 90 % is calculated correctly.
+1dv6nl9	<1> out of <2> is not 90 %.
+0g9btzs	The people asked do not represent everyone.
+1i6xs0e	Visits to a website rise from <1> to <2>. Why does the rise look so **large** in the picture? ![Bar chart with an axis starting at <3>: January <4>, February <5>]<6>
+1xdwf13	Part of the axis is missing at the bottom.
+0dz8nm6	The visits have tripled.
+1h9hrcl	The bars have different widths.
+122p8zj	The axis starts at <1>. In reality it is only 10 % more.
+0ja491s	When did electricity use **drop the most**? ![Line graph for years 1 to 5 with the values 40, 38, 28, 26 and 27]<1>
+0mqf3wc	from year 2 to year 3
+0694fr2	from year 1 to year 2
+1djsde0	from year 4 to year 5
+06p6s20	There the line goes down most steeply.
+1vh2sfr	When did the **most** members join? ![Line graph for years 1 to 5 with the values 10, 14, 16, 30 and 33]<1>
+1v93t8e	from year 3 to year 4
+14ehygk	from year 4 to year 5, there the line is highest
+1psbved	What counts is where the line rises most steeply, not where it is highest.
+04y0j3s	In which year were there the **fewest** accidents? ![Line graph for years 1 to 5 with the values 24, 18, 9, 12 and 15]<1>
+0gufdt7	in year 3
+0xs1nf2	in year 5, that is the most recent
+0heel75	in year 1
+06daqog	There the line is lowest.

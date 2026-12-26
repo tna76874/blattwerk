@@ -32,6 +32,27 @@ Das gilt für die Oberfläche. Die Leitung hat alle Schlüssel ausgegeben und k�
 
 Unter **Netzwerk** baut jede Person ein eigenes virtuelles Netz und steckt es in die Gruppendose. Dann können sich alle anpingen, Webseiten besuchen und Dienste füreinander anbieten. Bedienung, Aufbau und Grenzen: [NETZWERK.md](NETZWERK.md).
 
+## Arbeitsblätter für Lehrkräfte
+
+Arbeitsblätter, Lösungen, Lösungscodes, Sammelbände und Arbeitshefte liegen als PDF **nur beim Treffpunkt-Server**, nie in dieser Website. Meldet sich eine Lehrkraft an, holt Blattwerk sie von dort und zeigt sie an Ort und Stelle:
+
+| Seite | dazu nach der Anmeldung |
+|---|---|
+| Fach | „Material für die Klasse“ mit Arbeitsheft, Sammelband, Jahresübersicht und Zusatzmaterial, je Einheit alle Blätter mit Lösungen, Codes, Einstiegen und Planung, auch als ZIP |
+| Lektion | die passenden Blätter mit Lösung |
+| Lösungen vergleichen | dazu bei jeder Aufgabe **Lösung anzeigen**: öffnet sie ohne Eintippen und zeigt den Code groß an, zum Besprechen und Abschreiben |
+| Blätter und Lösungen (Menü oben rechts) | alles, nach Fach, Klasse und Einheit |
+
+Die Blätter öffnen sich direkt auf der Seite, von dort kann man sie drucken und herunterladen. Wer nicht angemeldet ist, sieht davon nichts, der Server prüft jeden Abruf.
+
+**Was erscheint, bestimmt der Server.** Seine Datei `material.json` nennt alle Dateien, ihre Arten, deren Namen und Reihenfolge. Kommt dort etwas Neues dazu, steht es hier ohne eine Änderung an der Website.
+
+**Nur einmal laden.** Was man öffnet, hebt der Browser auf und zeigt es danach ohne neuen Abruf, auch nach dem nächsten Anmelden. Es liegt verschlüsselt da, den Schlüssel gibt es nur nach der Anmeldung. Ändert sich ein Blatt auf dem Server, lädt der Browser es neu. Unter „Blätter und Lösungen“ steht, wie viel aufgehoben ist, dort kann man es leeren. Große Pakete über 60 Dateien kommen direkt vom Server und werden nicht aufgehoben.
+
+**Anmeldeknopf.** Ist ein Treffpunkt eingetragen, steht oben rechts „Anmelden“. Danach geht es zurück auf die Seite, von der man kam. Eintragen: im Docker-Image mit `BLATTWERK_TREFFPUNKT` ([DOCKER.md](DOCKER.md)), sonst in `public/einstellungen.json`: `{"treffpunkt":"treff.example.org"}`. Ohne Eintrag meldet man sich unter **Treffpunkt → Im Internet** an. Die Anmeldung gilt in diesem Tab, höchstens zwölf Stunden.
+
+Beim Server gehören dazu `TREFF_WEBSEITEN` (Adresse dieser Website) und `TREFF_MATERIAL`, siehe [SERVER.md](https://github.com/tna76874/blattwerk-treffpunkt/blob/main/docs/SERVER.md).
+
 ## Weg ins Internet
 
 `git clone` und Ähnliches darf ein Browser nicht direkt. Das übernimmt das Programm auf dem eigenen Rechner oder das der Lehrkraft, wenn sie es unter „Regeln“ einschaltet und ihre Seite offen ist. Einstellungen für den Proxy der Schule stehen unter **Treffpunkt → Weg ins Internet**.
@@ -67,7 +88,7 @@ Ein Paket fasst 8000 Zeichen, von jeder Person kommen höchstens 200 je Sekunde 
 - `src/treff/adresse.ts`: wo ein Server steht. `leitung.ts`: Verbindung, WebRTC im selben Netz oder WebSocket ins Internet.
 - `src/treff/gruppe/`: `gruppe.ts` (Abgleich über alle Server, Regeln, Leitung), `datenbank.ts` (Fächer der Anwendungen), `schluessel.ts` (Schlüssel, Einladungen, versiegelte Einträge), `einwahl.ts` (PIN), `lager.ts` (IndexedDB), `funk.ts` (Protokoll des Servers), `aufraeumen.ts` (löscht beim Start, was inzwischen gelöscht wurde).
 - `src/treff/treff.ts`: der eigene Platz für die Oberfläche. Solange man in einer Gruppe ist, liegt der Arbeitsstand unverschlüsselt nur im `sessionStorage` dieses Tabs.
-- `src/treff/seite.ts`, `leiten.ts`, `verwaltung.ts`: Seiten für Klasse und Leitung, Zugang zum Server.
+- `src/treff/seite.ts`, `leiten.ts`, `verwaltung.ts`: Seiten für Klasse und Leitung, Zugang zum Server. `anmeldung.ts`: wer angemeldet ist, eingetragener Server. `blaetter.ts`: Material vom Server zeigen und laden. `vorrat.ts`: verschlüsselter Vorrat im Browser.
 - `src/treff/runde.ts`: Aufgaben und Punkte. `src/netz/`: Chat, E-Mail, Spiel, Webserver, Befehle, Python-Modul. `src/netzwerk/`: virtuelles Netzwerk.
 
 Wer den Quelltext der Website verändert, kann Schlüssel abfangen. Die Verschlüsselung schützt vor dem Server und seinem Betreiber, nicht vor dem Betreiber der Website.

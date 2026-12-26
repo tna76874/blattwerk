@@ -27,6 +27,7 @@
     "just-bash": "3.6.5",
     "katex": "^0.19.1",
     "marked": "^18.4.4",
+    "pdfjs-dist": "^6.5.438",
     "pyodide": "^314.0.8",
     "qrcode-generator": "^2.0.4"
   },

@@ -1,9 +1,9 @@
 import { describe, expect, it } from 'vitest'; import { readdirSync, readFileSync } from 'node:fs'; import katex from 'katex';
-import { liesHeft, ziehe, type Vorlage } from '../src/ueben/ziehen'; import { validiere, zieheSicher } from '../src/ueben/pruefer'; import { wuerfel } from '../src/uebungen/siegel'; import { alsText, ausText, berichtPdf, liesPdf, umbruch } from '../src/los/bericht'; import { Beobachter } from '../src/los/signale'; import { eingaben } from '../src/los/stapel'; import { finde, kurz, leere, lies, merke, tabelle } from '../src/los/verlauf';
+import { liesHeft, ziehe, type Vorlage } from '../src/ueben/ziehen'; import { validiere, zieheSicher } from '../src/ueben/pruefer'; import { wuerfel } from '../src/uebungen/siegel'; import { alsText, ausText, berichtPdf, liesPdf, umbruch } from '../src/los/bericht'; import { Beobachter, vergissStelle } from '../src/los/signale'; import { eingaben } from '../src/los/stapel'; import { finde, kurz, leere, lies, merke, tabelle } from '../src/los/verlauf';
 const formel = (t: string) => { try { katex.renderToString(t); return ''; } catch (e) { return (e as Error).message; } }, daten = Uint8Array.from({ length: 300 }, (_, i) => i * 37 & 255), seite = { antworten: 42, kann: [{ name: 'Brüche addieren', satz: 'Du findest den gemeinsamen Nenner (auch bei großen Zahlen) – sicher und schnell.' }], naechstes: [{ name: 'Terme', satz: 'Aus −(x − 3) wird −x + 3.', schritt: 'Rechne drei Aufgaben mit Minusklammer.' }] };
 describe.each(readdirSync('training/diagnose'))('Kurze Aufgaben %s', f => {
   const H = liesHeft(readFileSync('training/diagnose/' + f, 'utf8'));
-  it.each(Object.entries(H))('%s', (_n, V) => { for (const v of V) { expect(validiere(v, wuerfel(v.t), 40, formel).fehler, v.t).toEqual([]); expect(v.weg ?? v.fragen?.[0].at(-1), v.t).toBeTruthy(); } });
+  it.each(Object.entries(H))('%s', (_n, V) => { for (const v of V) { expect(validiere(v, wuerfel(v.t), 40, formel).fehler, v.t).toEqual([]); expect(v.weg ?? v.fragen?.[0].at(-1) ?? v.aussagen?.every(a => a.includes(' | ')), v.t).toBeTruthy(); } });
   it('verrät keine Fehlvorstellung', () => { expect(readFileSync('training/diagnose/' + f, 'utf8')).not.toMatch(/ >[a-z]+-[a-z]+/); });
 });
 describe('Bericht', () => {
@@ -26,7 +26,11 @@ describe('Aufgabenverlauf', () => {
   it('abgeschnitten', () => { expect(finde('#BLATTVERLAUF1\nnr')).toBeNull(); });
 });
 describe('Beobachter', () => {
-  it('misst Zeiten ohne die Zeit in einem anderen Tab', () => { let t = 0; const b = new Beobachter(3, () => t); t = 1000; b.zeige(1); t = 1600; b.zeige(2); t = 1800; b.zeige(-1); t = 2000; b.versteckt(true); t = 5000; b.versteckt(false); t = 5500; b.taste(); b.loesche(); t = 6000; const s = b.fertig(); expect(s).toEqual({ ms: 3000, erste: 2500, tasten: 1, geloescht: 1, wechsel: 0, weg: 3000, optionen: [0, 600, 200] }); });
+  it('misst Zeiten ohne die Zeit in einem anderen Tab', () => { let t = 0; const b = new Beobachter(3, () => t); t = 1000; b.zeige(1); t = 1600; b.zeige(2); t = 1800; b.zeige(-1); t = 2000; b.versteckt(true); t = 5000; b.versteckt(false); t = 5500; b.taste(); b.loesche(); t = 6000; const s = b.fertig(); expect(s).toMatchObject({ ms: 3000, erste: 2500, tasten: 1, geloescht: 1, wechsel: 0, weg: 3000, optionen: [0, 600, 200], besucht: 2, zurueck: 0 }); });
+  it('erkennt Kehrtwenden, aber kein Zittern', () => { let t = 0; const b = new Beobachter(2, () => t++); for (const x of [0, 50, 55, 50, 100, 50, 100]) b.bewege(x, 0); const s = b.fertig(); expect(s.kehren).toBe(2); expect(s.umweg).toBe(20); });
+  it('zählt Rückkehr zu einer Antwort und Klicks ins Leere', () => { let t = 0; const b = new Beobachter(2, () => t); for (const i of [0, 1, 0]) { b.zeige(i); t += 300; } b.klickeDaneben(); expect(b.fertig()).toMatchObject({ besucht: 2, zurueck: 1, daneben: 1 }); });
+  it('merkt lange Ruhe, ein anderer Tab zählt nur als weg', () => { let t = 0; const b = new Beobachter(0, () => t); t = 60000; b.lebt(); b.versteckt(true); t = 200000; b.versteckt(false); t = 201000; expect(b.fertig()).toMatchObject({ ruhe: 60000, weg: 140000, ms: 61000 }); });
+  it('zählt Klicks an immer dieselbe Stelle, bis jemand anders drankommt', () => { vergissStelle(); const klick = (x: number) => { const b = new Beobachter(3, () => 0); b.waehle(1, 3, x, 200); return b.fertig().gleich; }; expect([klick(100), klick(105), klick(110), klick(300)]).toEqual([1, 2, 3, 1]); vergissStelle(); expect(klick(300)).toBe(1); });
 });
 describe('Antwort für das Lernmodell', () => {
   const v = (x: Partial<Vorlage>) => ({ s: 1, t: 'Probe', ...x }) as Vorlage;
