@@ -8,6 +8,7 @@ export const FAECHER: Fach[] = [
   { id: 'chemie', kuerzel: 'C', name: 'Chemie', werkstatt: 'Chemie-Werkstatt', satz: 'Stoffe, Teilchen und Reaktionen verstehen', symbol: '<path d="M19 7v13L8 38a3 3 0 0 0 3 4h26a3 3 0 0 0 3-4L29 20V7"/><path d="M16 7h16M14 31h20" class="dick"/><circle cx="24" cy="36" r="2.4" class="voll"/>' },
   { id: 'deutsch', kuerzel: 'D', name: 'Deutsch', werkstatt: 'Deutsch-Werkstatt', satz: 'Texte verstehen, Sätze bauen, richtig schreiben', symbol: '<path d="M24 13C19 9 12 8 6 9v28c6-1 13 0 18 4 5-4 12-5 18-4V9c-6-1-13 0-18 4z"/><path d="M24 13v28M12 18h6M12 26h6M30 18h6M30 26h6" class="dick"/>' },
   { id: 'englisch', kuerzel: 'E', name: 'Englisch', werkstatt: 'Englisch-Werkstatt', satz: 'Lesen, sprechen, schreiben, die Welt verstehen', symbol: '<path d="M9 8h22a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H20l-8 7v-7H9a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M13 15h14M13 20h9" class="dick"/><path d="M40 19a4 4 0 0 1 3 4v10a4 4 0 0 1-4 4h-1v5l-6-5h-8"/>' },
+  { id: 'musik', kuerzel: 'N', name: 'Musik', werkstatt: 'Musik-Werkstatt', satz: 'Noten lesen, Klänge hören, selbst musizieren', symbol: '<path d="M19 36V13l20-5v23M19 20l20-5" class="dick"/><circle cx="14" cy="36" r="5" class="voll"/><circle cx="34" cy="31" r="5" class="voll"/>' },
 ];
 export const fach = (id: string) => FAECHER.find(f => f.id === id);
 export interface Ort { fach: string; klasse: string; nr: string; teil?: number }

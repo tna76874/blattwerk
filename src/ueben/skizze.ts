@@ -1,4 +1,4 @@
-import { de, term } from '../mathe/term';
+import { de, term } from '../mathe/term'; import { hoerbild, notenbild } from './noten'; import './klang';
 /**
  * Kleine Zeichnungen in Aufgaben, gezeichnet aus den gezogenen Zahlen: ![Beschreibung](skizze:art?schlüssel=wert&…)
  * Die Beschreibung liest der Bildschirmleser vor. Sie nennt, was zu sehen ist, aber nicht die Lösung. Schreibweise: docs/UEBEN.md
@@ -27,6 +27,8 @@ const passe = (p: P[], rand = 48, hoechst = 170): { p: P[]; h: number } => { con
 const figur = (ecken: P[], seiten: string[], namen: string[] = [], extra: (p: P[]) => string = () => '', rand = 48): [string, number] => { const { p, h } = passe(ecken, rand), m = mitte(...p); return [weg(p, HELL) + p.map((q, i) => { const e = p[(i + 1) % p.length], a = neben(q, e, m, 9), c = mitte(q, e), quer = Math.abs(a[0] - c[0]) > 4; return text(quer ? a : neben(q, e, m, 17), wort(seiten[i]), !quer ? 'middle' : a[0] > c[0] ? 'start' : 'end'); }).join('') + p.map((q, i) => text([q[0] + (q[0] < m[0] ? -11 : 11), q[1] + (q[1] < m[1] ? -6 : 16)], wort(namen[i]), 'middle', FETT)).join('') + extra(p), h]; };
 
 const ART: Record<string, (q: Q) => [string, number]> = {
+  /** Noten und Hörbeispiele: Schreibweise in noten.ts */
+  noten: q => notenbild(q, B), hoer: hoerbild,
   /** x=von;bis s=Zahlenschritt t=Teilstrich n=beschriftete Zahlen p=Name:Stelle;… i=von:bis:Enden, gefärbter Bereich (von oder bis leer: ohne Ende; Enden o offen, z geschlossen) */
   strahl(q) {
     const [a, b] = zahlen(q.x), s = q.s ? zahl(q.s) : schoen(b - a, 6), X = (v: number) => 18 + (v - a) / (b - a) * (B - 50), nur = q.n ? zahlen(q.n) : stufen(a, b, s); let o = linie([8, 52], [B - 8, 52]) + `<path d="M${B - 16} 46l9 6l-9 6" fill="none" stroke="${DK}" stroke-width="2"/>`;

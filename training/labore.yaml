@@ -1040,3 +1040,30 @@ ifmachine:
     - {s: 1, t: Welcher Typ?, sorten: {Typ 1: ['If it rains, we will stay in.', 'If you ask her, she will help.'], Typ 2: ['If it rained, we would stay in.', 'If I were you, I would ask her.'], Typ 3: ['If it had rained, we would have stayed in.', 'If you had asked her, she would have helped.']}}
     - {s: 2, t: Ergänze, fragen: [['If I … a bird, I would fly to you.', were, am, will be, '!Nur vorgestellt: simple past, bei be oft were.'], ['If we miss the bus, we … walk.', will, would, would have, '!Echte Möglichkeit: will.'], ['If she had known, she … have come.', would, will, had, '!Vorbei: would have + Partizip.']]}
     - {s: 3, t: Was stimmt wirklich?, fragen: [['„If I had a car, I would drive.“ Was stimmt?', I don’t have a car., I had a car., I will have a car., '!Nur vorgestellt: In Wirklichkeit habe ich keins.'], ['„If he had trained, he would have won.“ Was stimmt?', He didn’t win., He won., He will win., '!Beides ist nicht passiert.']]}
+groove:
+  probiere:
+    - ['Spiele den Grundbeat ab und lass die Snare weg. Was fehlt?', 'Der Backbeat auf 2 und 4. Ohne ihn wippt man kaum mit.']
+    - ['Setze die Bassdrum einmal auf 3 + 3 + 2. Wie verändert sich das Gefühl?', 'Zwei der drei Töne liegen neben dem Schlag. Der Groove zieht nach vorn und klingt lateinamerikanisch.']
+    - ['Verdopple das Tempo. Klingt der gleiche Rhythmus noch wie der gleiche Stil?', 'Meist nicht. Zum Stil gehören Muster und Tempo zusammen.']
+  aus: ['musik/5:1.3', 'musik/8:2.3']
+  aufgaben:
+    - {s: 1, t: Schlagzeug im Takt, fragen: [[Worauf spielt die Snare im Rock meist?, auf 2 und 4, auf 1 und 3, auf jedem Schlag, '!Das ist der Backbeat.'], [Wie viele Sechzehntel hat ein 4/4-Takt?, '16', '8', '4', '!Vier je Schlag.'], [Was heißt Offbeat?, auf den Zwischenschlägen, auf Schlag 1, ohne Tempo, '!Man zählt „und“.']]}
+    - {s: 2, t: Dauer eines Taktes, text: 'Das Tempo beträgt {b} Schläge in der Minute. Wie viele Sekunden dauert ein 4/4-Takt?', zahlen: {b: [40, 48, 50, 60, 64, 75, 80, 96, 100, 120, 125, 150, 160]}, loesung: 240/b, einheit: s, tipp: 'Ein Schlag dauert 60 geteilt durch das Tempo.', weg: '4 · 60 : {b} = {=240/b} s'}
+akkorde:
+  probiere:
+    - ['Greife C-Dur und schiebe nur den mittleren Ton einen Halbton nach unten. Was hörst du?', 'Aus C-Dur wird c-Moll. Die Terz entscheidet über Dur oder Moll.']
+    - ['Verschiebe alle drei Tasten um gleich viele Halbtöne. Was bleibt gleich?', 'Die Abstände, also auch das Tongeschlecht. Das heißt Transponieren.']
+    - ['Welche Dreiklänge kannst du nur mit weißen Tasten greifen?', 'Drei Dur-Dreiklänge (C, F, G), drei Moll-Dreiklänge (d, e, a) und einen verminderten (h).']
+  aus: ['musik/6:1.2', 'musik/7:2.2']
+  aufgaben:
+    - {s: 1, t: Dur oder Moll?, sorten: {Dur: [c – e – g, f – a – c, g – h – d, d – fis – a], Moll: [a – c – e, d – f – a, e – g – h, c – es – g]}}
+    - {s: 2, t: Halbtöne zählen, fragen: [[Wie viele Halbtöne hat eine große Terz?, '4', '3', '5', '!Zum Beispiel c – e.'], [Wie viele Halbtöne hat eine reine Quinte?, '7', '5', '8', '!Große und kleine Terz zusammen.'], [Wie heißt der Dreiklang e – g – h?, e-Moll, E-Dur, G-Dur, '!Von e nach g sind es drei Halbtöne.']]}
+klangfarbe:
+  probiere:
+    - ['Schalte nacheinander den zweiten und den dritten Teilton dazu. Ändert sich die Tonhöhe?', 'Nein. Man hört weiter den Grundton, aber heller.']
+    - ['Mische nur ungerade Teiltöne. Welches Instrument klingt ähnlich?', 'Die Klarinette in tiefer Lage. Dort sind die geraden Teiltöne schwach.']
+    - ['Stelle den Grundton auf 0 und lass die anderen klingen. Welche Tonhöhe hörst du?', 'Oft trotzdem den Grundton. Das Gehirn ergänzt ihn aus den Abständen der Teiltöne.']
+  aus: ['musik/7:1.1']
+  aufgaben:
+    - {s: 1, t: Was ist gleich?, fragen: [[Eine Flöte und eine Geige spielen denselben Ton. Worin unterscheiden sie sich?, in der Mischung der Teiltöne, in der Grundfrequenz, im Tempo, '!Das ist die Klangfarbe.'], [Wie liegt der 2. Teilton über dem Grundton?, eine Oktave, eine Quinte, eine Terz, '!Er hat die doppelte Frequenz.'], [Was bestimmt die Tonhöhe?, die Grundfrequenz, die Lautstärke, die Zahl der Teiltöne, '!Mehr Schwingungen je Sekunde klingen höher.']]}
+    - {s: 2, t: Teiltöne berechnen, text: 'Der Grundton hat {g} Hz. Welche Frequenz hat der {n}. Teilton?', zahlen: {g: [110, 220, 262, 330, 440], n: 2..6}, loesung: g*n, einheit: Hz, tipp: 'Teiltöne sind Vielfache des Grundtons.', weg: '{n} · {g} Hz = {=g*n} Hz'}

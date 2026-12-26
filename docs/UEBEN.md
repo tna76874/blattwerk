@@ -47,6 +47,8 @@ Listen trennt `;`, ein Leerzeichen schreibt man als `_`. `{a}` und `{=2*a}` gehe
 | `box` | `x=von;bis`, `d=Name:min:q1:median:q3:max;…` |
 | `urne` | `d=blau:3;orange:5` Kugeln in einem Gefäß (blau, orange, grün, lila, grau, gelb) |
 | `feld` | Vierfeldertafel: `z=Zeile;Zeile`, `s=Spalte;Spalte`, `d=a;b\|c;d`, `summe=1` mit Summen |
+| `noten` | `n` Noten wie in kaforge (`c'4 d'8`, Leerzeichen als `_`, Taktstrich `!`, Akkord `[c' e']4`), `takt`, `t` Tonart (`G-Dur`), `s=bass` oder `rhythmus`, `tempo`, `namen=1`, `stumm=1` ohne Abspielknopf, `q` Quelle (bei jedem fremden Stück Pflicht, Klammern als `%28` und `%29`) |
+| `hoer` | wie `noten`, zeigt aber nur den Abspielknopf |
 | `baum` | `a=Name:Zahl;…`, `b=Äste zum ersten Ausgang\|Äste zum zweiten` |
 
 Einen kurzen Lesetext mit mehreren unabhängigen Fragen schreibt man als `aussagen` mit dem Text als Auftrag. Gezogen werden vier Aussagen, jede hat ihre eigene Begründung.
