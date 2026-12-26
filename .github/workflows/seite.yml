@@ -76,10 +76,25 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
-          tags: |
-            ghcr.io/${{ github.repository }}:latest
-            ghcr.io/${{ github.repository }}:${{ github.sha }}
-          labels: org.opencontainers.image.source=https://github.com/${{ github.repository }}
+          tags: ghcr.io/${{ github.repository }}:latest
+          labels: |
+            org.opencontainers.image.source=https://github.com/${{ github.repository }}
+            org.opencontainers.image.revision=${{ github.sha }}
+      # In der Registry bleibt nur das neueste Image: latest mit seinen Teilen für amd64 und arm64. Alles Ältere wird gelöscht.
+      # Die Action kennt den Aufbau der Images und entfernt deshalb keine Teile, die latest noch braucht.
+      # Scheitert das Aufräumen, ist das neue Image trotzdem veröffentlicht.
+      - name: Alte Images entfernen
+        if: github.ref == 'refs/heads/main'
+        continue-on-error: true
+        uses: dataaxiom/ghcr-cleanup-action@ac45a8c04b1eb4b27974ca79a0a74f344c93664b # v1.3.0
+        with:
+          packages: ${{ github.event.repository.name }}
+          keep-n-tagged: 0
+          exclude-tags: latest
+          delete-untagged: true
+          delete-partial-images: true
+          validate: true
+          token: ${{ secrets.GITHUB_TOKEN }}
   veroeffentlichen:
     if: needs.bau.outputs.fertig == 'ja'
     needs: bau

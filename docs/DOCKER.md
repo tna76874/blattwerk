@@ -18,7 +18,7 @@ services:
     ports: ["8080:8080"]
 ```
 
-Statt `latest` kannst du die Kennung eines bestimmten Commits angeben, dann ändert sich nichts von selbst.
+In der Registry liegt immer nur das neueste Image, ältere löscht die Pipeline. Ein laufender Container bleibt davon unberührt, bis du ihn mit `docker pull` und einem Neustart aktualisierst. Aus welchem Commit ein Image stammt, zeigt `docker inspect` unter `org.opencontainers.image.revision`.
 
 ## Was anders ist als auf s.hilberg.eu
 
