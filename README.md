@@ -4,14 +4,14 @@
 
 **https://s.hilberg.eu**
 
-Digitale Begleitung für den Unterricht in Mathe, Informatik, Physik, Biologie, Chemie und Deutsch. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
+Digitale Begleitung für den Unterricht in Mathe, Informatik, Physik, Biologie, Chemie, Deutsch und Englisch. **Papier & Pixel, zwei gleichwertige Lernmittel:** Auf dem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-3.2**. Sie öffnet hier die passenden Übungen und Labore. Übungen können mit einem Auftrag „Erst auf Papier“ beginnen.
 
 **Was Blattwerk alles kann, mit Bildern: [docs/FUNKTIONEN.md](docs/FUNKTIONEN.md)**
 
 [![Startseite von Blattwerk](docs/bilder/start.webp)](docs/FUNKTIONEN.md)
 
 - **Katalog:** alle Übungen und Labore durchsuchen, sammeln und als Link teilen. Jede hat eine eigene Nummer, zum Beispiel `M7-3.2-2`.
-- **Labore:** 25 für Mathe, 24 für Physik, 26 für Informatik, 12 für Biologie und 12 für Chemie. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
+- **Labore:** 25 für Mathe, 24 für Physik, 26 für Informatik, 12 für Biologie, 12 für Chemie, 6 für Deutsch und 6 für Englisch. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
 - **Rechnen mit wechselnden Zahlen, Zeichnen im Koordinatensystem**, Auswahl, Lücken, Zuordnen und mehr.
 - **Programmieren** mit Blöcken, Python und Struktogramm nebeneinander, dazu ein Python-Notizbuch (`.ipynb`).
 - **Eigenes Material und Tests** im Browser schreiben, über Moodle verteilen, auswerten.

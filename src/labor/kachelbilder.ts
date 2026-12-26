@@ -30,3 +30,9 @@ export const KACHELBILDER: Record<string, string> = {
   lauflaenge: raster(['110000111100'], 11, 14, 18) + '<path d="M15 34v5h20v-5M37 34v5h42v-5M81 34v5h42v-5M125 34v5h20v-5" fill="none" stroke="#e08a00" stroke-width="2"/>' + [['2', 25], ['4', 58], ['4', 102], ['2', 135]].map(([t, x]) => text(Number(x), 62, String(t), 19, 'currentColor')).join(''),
 };
 KACHELBILDER.braille = [[1, 0, 1, 1, 0, 0], [1, 0, 0, 0, 1, 1], [0, 1, 1, 1, 1, 0]].map((z, k) => z.map((an, i) => `<circle cx="${28 + k * 44 + i % 2 * 17}" cy="${24 + Math.floor(i / 2) * 21}" r="6.5" fill="${an ? 'currentColor' : '#fff'}" stroke="currentColor" stroke-width="1.5"/>`).join('')).join('');
+/** Zug aus drei Wagen */
+const zugbild = (w: [string, number, boolean][]) => { let x = 8; return `<path d="M4 66H156" stroke="#17324d" stroke-width="2.5"/>` + w.map(([t, b, v]) => { const q = f(x, 34, t, { b, h: 24, g: 11, voll: v }) + `<circle cx="${x + 9}" cy="62" r="4" fill="#17324d"/><circle cx="${x + b - 9}" cy="62" r="4" fill="#17324d"/>`; x += b + 5; return q; }).join(''); };
+KACHELBILDER.satzzug = zugbild([['Mia', 34, false], ['liest', 44, true], ['ein Buch', 60, false]]);
+KACHELBILDER.sentencetrain = zugbild([['Mia', 34, false], ['plays', 44, true], ['football', 60, false]]);
+KACHELBILDER.kommas = text(44, 42, 'Ich hoffe', 15) + text(122, 42, 'dass …', 15) + `<text x="87" y="42" text-anchor="middle" style="font-size:40px;font-weight:700;fill:#e08a00">,</text><path d="M12 62q30 14 62 0M92 62q26 14 56 0" fill="none" stroke="currentColor" stroke-width="3"/>`;
+KACHELBILDER.versmass = [0, 1, 0, 1, 0, 1].map((b, i) => `<circle cx="${22 + i * 23}" cy="${b ? 32 : 58}" r="${b ? 11 : 7}" fill="${b ? 'currentColor' : '#fff'}" stroke="currentColor" stroke-width="2"/>`).join('');

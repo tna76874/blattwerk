@@ -927,3 +927,116 @@ galvanisch:
     - {s: 1, t: 'Welche Elektrode ist der Minuspol?', fragen: [['Zink und Kupfer', 'Zink', 'Kupfer', '!Zink hat das kleinere Potenzial.'], ['Silber und Kupfer', 'Kupfer', 'Silber', '!Kupfer hat das kleinere Potenzial.'], ['Eisen und Zink', 'Zink', 'Eisen', '!Zink hat das kleinere Potenzial.']], text: 'Bestimme den Minuspol.'}
     - {s: 2, t: 'Spannung berechnen', fragen: [['Zn (−0,76 V) und Cu (+0,34 V)', '1,10 V', '0,42 V', '0,26 V', '!$0{,}34 - (-0{,}76)$'], ['Zn (−0,76 V) und Ag (+0,80 V)', '1,56 V', '0,04 V', '0,61 V', '!$0{,}80 - (-0{,}76)$'], ['Cu (+0,34 V) und Ag (+0,80 V)', '0,46 V', '1,14 V', '0,27 V', '!$0{,}80 - 0{,}34$']], text: 'Berechne die Zellspannung unter Standardbedingungen.'}
     - {s: 3, t: 'Läuft es freiwillig ab?', aussagen: ['+ Zink reagiert mit Kupfer-Ionen. | Zink gibt Elektronen ab, sein Potenzial ist kleiner.', '- Silber reagiert mit Zink-Ionen. | Silber ist das edlere Metall.', '+ Eisen reagiert mit Silber-Ionen. | −0,44 V ist kleiner als 0,80 V.', '- Kupfer reagiert mit Magnesium-Ionen. | Kupfer hat das größere Potenzial.']}
+satzzug:
+  probiere:
+    - ['Stelle nacheinander jedes Satzglied an den Anfang. Welcher Wagen bewegt sich nie von seinem Platz?', 'Das Prädikat. Im Aussagesatz steht das finite Verb immer an zweiter Stelle.']
+    - ['Bleiben die Wörter „ihrem Bruder“ beim Umstellen zusammen? Was sagt das über Satzglieder?', 'Ja. Was man nur zusammen verschieben kann, ist ein Satzglied. Das nennt man Umstellprobe.']
+    - ['Kopple „weil“ an. Was muss jetzt passieren, damit wieder ein richtiger Satz entsteht?', 'Das Prädikat rückt ans Ende. Daran erkennt man einen Nebensatz.']
+  aus: ['deutsch/5:4.1', 'deutsch/5:4.3', 'deutsch/7:4.1']
+  aufgaben:
+    - {s: 1, t: Welcher Satz ist das?, sorten: {Aussagesatz: [Heute backt Oma einen Kuchen, Mein Bruder schläft noch, Im Hof spielen drei Kinder], Frage: [Backt Oma heute einen Kuchen, Schläft dein Bruder noch, Spielen die Kinder im Hof], Nebensatz: [weil Oma heute einen Kuchen backt, dass mein Bruder noch schläft, wenn die Kinder im Hof spielen]}, text: 'Die Satzzeichen fehlen. Achte auf die Stelle des Verbs.'}
+    - {s: 2, t: Satzglied oder nicht?, fragen: [['Der alte Mann füttert jeden Morgen die Enten. Was ist **ein** Satzglied?', jeden Morgen, Morgen die, alte Mann, '!Nur „jeden Morgen“ lässt sich als Ganzes an den Anfang stellen.'], ['Am Abend lesen wir ein spannendes Buch. Was ist **ein** Satzglied?', ein spannendes Buch, wir ein, spannendes Buch, '!„ein spannendes Buch“ bleibt beim Umstellen zusammen.'], ['Meine kleine Schwester malt im Garten. Was ist **ein** Satzglied?', Meine kleine Schwester, kleine Schwester malt, Schwester, '!Die drei Wörter bleiben beim Umstellen zusammen.']]}
+    - {s: 3, t: Umstellen, fragen: [['Welche Umstellung von „Wir fahren am Montag nach Ulm“ ist richtig?', Am Montag fahren wir nach Ulm., Am Montag wir fahren nach Ulm., Am fahren wir Montag nach Ulm., '!Vor dem Verb steht genau ein Satzglied.'], ['Welche Umstellung von „Tim gießt abends die Blumen“ ist richtig?', Die Blumen gießt Tim abends., Die Blumen Tim gießt abends., Abends die Blumen Tim gießt., '!Das Verb bleibt an zweiter Stelle.']]}
+wortbau:
+  probiere:
+    - ['Baue „freundlich“ und hänge dann „-keit“ an. Was ändert sich?', 'Aus dem Adjektiv wird ein Nomen: die Freundlichkeit. Der letzte Baustein bestimmt die Wortart.']
+    - ['Setze vor „acht-en“ verschiedene Vorsilben. Wie ändert sich die Bedeutung?', '„beachten“, „verachten“ und „missachten“ bedeuten ganz Verschiedenes. Die Wortart bleibt ein Verb.']
+    - ['Finde möglichst viele Wörter zu einem Stamm. Wie nennt man sie zusammen?', 'Eine Wortfamilie. Der gemeinsame Stamm hilft beim Rechtschreiben.']
+  aus: ['deutsch/5:2.4']
+  aufgaben:
+    - {s: 1, t: Welche Wortart?, sorten: {Nomen: [heiterkeit, zeitung, freiheit, wanderung], Adjektiv: [freundlich, langsam, essbar, mutig]}, text: 'Hier ist alles kleingeschrieben. Achte auf die Endung.'}
+    - {s: 2, t: Eine Familie, fragen: [['Welches Wort gehört **nicht** zur Wortfamilie „fahr“?', Gefahr, Fahrer, abfahren, '!„Gefahr“ bedeutet etwas ganz anderes als eine Fahrt.'], ['Welches Wort gehört **nicht** zur Wortfamilie „les“?', lose, Lesung, lesbar, '!„lose“ heißt locker.'], ['Welches Wort gehört **nicht** zur Wortfamilie „dank“?', Gedanke, dankbar, verdanken, '!„Gedanke“ kommt von „denken“.']]}
+    - {s: 3, t: Zerlegen, fragen: [['Aus welchen Bausteinen besteht „Unachtsamkeit“?', Un-acht-sam-keit, Una-chtsam-keit, Unacht-samk-eit, '!Vorsilbe, Stamm, zwei Endungen.'], ['Aus welchen Bausteinen besteht „verkäuflich“?', ver-käuf-lich, verk-äuf-lich, ver-käufl-ich, '!Der Stamm „kauf“ bekommt einen Umlaut.'], ['Aus welchen Bausteinen besteht „Enttäuschung“?', Ent-täusch-ung, En-ttäusch-ung, Enttäu-schung, '!Vorsilbe „ent“ und Stamm „täusch“, deshalb zwei t.']]}
+zeitformen:
+  probiere:
+    - ['Ziehe die Person vor die Klingel. Wozu braucht man das Plusquamperfekt?', 'Es zeigt, was noch früher passiert ist als das, wovon man gerade erzählt.']
+    - ['Schalte zwischen schriftlich und mündlich um. Welche Stelle auf dem Strahl ändert sich?', 'Nur die Vergangenheit nach dem Klingeln: Schriftlich steht meist Präteritum, mündlich meist Perfekt.']
+    - ['Ziehe die Person auf morgen. Kannst du denselben Satz im Präsens sagen?', 'Ja, zum Beispiel „Morgen schreibt Ada einen Brief.“ Die Zeitangabe zeigt die Zukunft schon an.']
+  aus: ['deutsch/5:2.2']
+  aufgaben:
+    - {s: 1, t: Zeitform erkennen, sorten: {Präteritum: [sie lief, wir kochten, er schrieb], Perfekt: [sie ist gelaufen, wir haben gekocht, er hat geschrieben], Plusquamperfekt: [sie war gelaufen, wir hatten gekocht, er hatte geschrieben]}}
+    - {s: 2, t: Was war zuerst?, fragen: [['„Nachdem Emil gegessen …, spülte er ab.“ Was passt?', hatte, hat, wird, '!Das Essen war vor dem Spülen vorbei: Plusquamperfekt.'], ['„Als wir ankamen, … der Film schon angefangen.“ Was passt?', hatte, hat, war, '!Der Film begann früher als die Ankunft. „anfangen“ bildet die Form mit „haben“.'], ['„Nachdem es geregnet …, schien die Sonne.“ Was passt?', hatte, hat, wurde, '!Der Regen war vor dem Sonnenschein vorbei.']]}
+    - {s: 3, t: Haben oder sein?, sorten: {hat: [Lena … geschlafen, Emil … gelesen, Nuri … gesungen, Ada … gelacht], ist: [Lena … eingeschlafen, Emil … gerannt, Nuri … geblieben, Ada … aufgewacht]}, text: 'Welches Hilfsverb gehört ins Perfekt?'}
+faelle:
+  probiere:
+    - ['Drehe das Rad mit „Hund“ und mit „Katze“. Wo erkennt man die vier Fälle besser?', 'Beim Hund. Bei der Katze sehen Nominativ und Akkusativ gleich aus, ebenso Genitiv und Dativ.']
+    - ['Wechsle zu „mein kleiner …“. Welche Wörter verändern sich mit dem Fall?', 'Der Begleiter und das Adjektiv, im Genitiv beim Hund und beim Pferd auch das Nomen.']
+    - ['Ersetze „die Katze“ in einem Satz durch „der Hund“. Warum hilft das beim Bestimmen?', 'Beim Hund hat jeder Fall eine eigene Form. So wird der Fall sichtbar. Das ist die Ersatzprobe.']
+  aus: ['deutsch/5:2.1', 'deutsch/8:4.1']
+  aufgaben:
+    - {s: 1, t: Fragewort und Fall, paare: [[Wer oder was?, Nominativ], [Wessen?, Genitiv], [Wem?, Dativ], [Wen oder was?, Akkusativ]]}
+    - {s: 2, t: Fall bestimmen, sorten: {Dativ: [Ich helfe **dem Kind**, Das Rad gehört **meiner Tante**, Wir danken **dem Lehrer**], Akkusativ: [Ich sehe **das Kind**, Wir besuchen **meine Tante**, Alle grüßen **den Lehrer**], Nominativ: [Heute kommt **das Kind**, Dort wohnt **meine Tante**, Laut lacht **der Lehrer**]}}
+    - {s: 3, t: Nach der Präposition, fragen: [['Wir gehen mit … ins Kino.', dem Hund, den Hund, des Hundes, '!Nach „mit“ steht immer der Dativ.'], ['Das Geschenk ist für … .', den Bruder, dem Bruder, der Bruder, '!Nach „für“ steht immer der Akkusativ.'], ['Der Ball rollt unter … . (Wohin?)', den Tisch, dem Tisch, der Tisch, '!Wohin? Dann steht der Akkusativ.'], ['Der Ball liegt unter … . (Wo?)', dem Tisch, den Tisch, der Tisch, '!Wo? Dann steht der Dativ.']]}
+kommas:
+  probiere:
+    - ['Lass dir bei einigen Sätzen den Satzbau zeigen. Wo steht im Nebensatz das gebeugte Verb?', 'Am Ende. Daran erkennst du oft, wo der Nebensatz aufhört.']
+    - ['Suche den Satz ohne Komma, der mit „Wegen“ beginnt. Warum braucht er keins?', '„Wegen des starken Windes“ enthält kein Verb. Es ist nur ein Satzglied, auch wenn es lang ist.']
+  aus: ['deutsch/6:6.3', 'deutsch/7:6.3', 'deutsch/5:4.3']
+  aufgaben:
+    - {s: 1, t: Komma oder nicht?, sorten: {mit Komma: ['Ich komme … wenn ich fertig bin', 'Er ist müde … aber zufrieden', 'Sie weiß … dass es stimmt'], ohne Komma: ['Ich komme … nach dem Training', 'Er ist müde … und zufrieden', 'Sie weiß … die Antwort']}, text: 'Gehört an die Stelle mit … ein Komma?'}
+    - {s: 2, t: das oder dass?, fragen: [['Ich glaube, … es bald regnet.', dass, das, '!Man kann es nicht durch „dieses“ oder „welches“ ersetzen.'], ['Das Lied, … gerade läuft, mag ich.', das, dass, '!Ersatzprobe: „welches gerade läuft“.'], ['Schön, … du da bist!', dass, das, '!„welches“ passt hier nicht.'], ['Ein Tier, … nachts jagt, sieht gut.', das, dass, '!Ersatzprobe: „welches nachts jagt“.']]}
+    - {s: 3, t: Richtig gesetzt?, fragen: [['Welcher Satz ist richtig?', 'Der Mann, der dort wartet, ist mein Onkel.', 'Der Mann, der dort wartet ist mein Onkel.', 'Der Mann der dort wartet, ist mein Onkel.', '!Ein eingeschobener Nebensatz braucht zwei Kommas.'], ['Welcher Satz ist richtig?', 'Nach dem langen Spiel waren alle hungrig.', 'Nach dem langen Spiel, waren alle hungrig.', 'Nach dem langen Spiel waren, alle hungrig.', '!Vor dem Verb steht nur ein Satzglied, also kein Komma.']]}
+versmass:
+  probiere:
+    - ['Vergleiche „Der Mond ist aufgegangen“ mit „Freude, schöner Götterfunken“. Wie beginnt jeder Vers?', 'Der erste beginnt unbetont (Jambus), der zweite betont (Trochäus).']
+    - ['Klopfe „Und es wallet und siedet …“. Warum klingt das so schnell?', 'Vor jeder betonten Silbe stehen zwei unbetonte. Der Anapäst drängt vorwärts, passend zum tobenden Meer.']
+    - ['Betone einen Vers absichtlich falsch und klopfe ihn. Was fällt dir auf?', 'Wörter klingen fremd, etwa „FreuDE“. Das Versmaß muss zur natürlichen Betonung passen.']
+  aus: ['deutsch/5:3.3', 'deutsch/6:3.4', 'deutsch/7:1.1']
+  aufgaben:
+    - {s: 1, t: Wo liegt die Betonung?, sorten: {erste Silbe: [Garten, Blume, Regen, Sonne], zweite Silbe: [Gesicht, Verstand, Beruf, Geduld]}}
+    - {s: 2, t: Versfüße, paare: [[Jambus, unbetont – betont], [Trochäus, betont – unbetont], [Daktylus, betont – unbetont – unbetont], [Anapäst, unbetont – unbetont – betont]]}
+    - {s: 3, t: Wort und Versfuß, sorten: {wie ein Trochäus: [Himmel, Abend, Wolke], wie ein Jambus: [Gefühl, Vertrag, Natur], wie ein Daktylus: [Königin, Wanderer, fröhliche]}, text: 'Sprich die Wörter laut.'}
+whereisit:
+  probiere:
+    - ['Ziehe die Katze langsam vom Tisch bis zur Kiste. Welche Wörter kommen nacheinander?', 'on the table, next to the table, between the table and the box, next to the box, in the box. Es kommt auf deinen Weg an.']
+    - ['Halte die Katze über den Tisch, ohne dass sie ihn berührt. Warum heißt es jetzt nicht „on“?', '„on“ heißt: Es berührt die Fläche. Ohne Berührung sagt man „above“.']
+  aus: ['englisch/5:2.3', 'englisch/5:2.2']
+  aufgaben:
+    - {s: 1, t: Wo ist es?, paare: [[in, in], [under, unter], [next to, neben], [between, zwischen], [behind, hinter], [in front of, vor]]}
+    - {s: 2, t: Choose the word, fragen: [['The picture is … the wall.', 'on', in, under, '!An der Wand: on the wall.'], ['The milk is … the fridge.', in, 'on', between, '!Im Kühlschrank: in the fridge.'], ['Bristol is … Cardiff and Bath.', between, next, under, '!Zwischen zwei Orten: between … and ….'], ['The plane is flying … the clouds.', above, 'on', in front, '!Ohne Berührung darüber: above.']]}
+    - {s: 3, t: Nicht wie im Deutschen, fragen: [['„auf dem Bild“', in the picture, on the picture, at the picture, '!Im Englischen ist man im Bild: in the picture.'], ['„im Bus“', on the bus, at the bus, under the bus, '!Bei Bus und Zug sagt man on.'], ['„zu Hause“', at home, in home, on home, '!Feste Wendung: at home.']]}
+clock:
+  probiere:
+    - ['Stelle halb acht ein. Welche Zahl hörst du im Englischen?', 'half past seven. Im Deutschen zählt man auf acht zu, im Englischen von sieben weiter.']
+    - ['Drehe den langen Zeiger über die Sechs hinaus. Was ändert sich am Satz?', 'Aus past wird to, und die genannte Stunde ist die nächste.']
+  aus: ['englisch/5:3.1']
+  aufgaben:
+    - {s: 1, t: Uhrzeiten, paare: [['3:15', quarter past three], ['3:45', quarter to four], ['3:30', half past three], ['4:00', four o’clock], ['4:10', ten past four], ['3:50', ten to four]]}
+    - {s: 2, t: Halb, fragen: [['„Es ist halb neun.“', It’s half past eight., It’s half past nine., It’s half nine to., '!halb neun = 8:30 = half past eight'], ['„Es ist halb eins.“', It’s half past twelve., It’s half past one., It’s half to one., '!halb eins = 12:30 = half past twelve'], ['„Es ist Viertel vor sechs.“', It’s quarter to six., It’s quarter past six., It’s quarter to five., '!vor = to']]}
+    - {s: 3, t: Zeitplan, fragen: [['The film starts at quarter to eight. It is half past seven now. How long do you have to wait?', 15 minutes, 45 minutes, 5 minutes, '!Von 7:30 bis 7:45.'], ['The bus leaves at ten past five. It is five to five now. How long do you have to wait?', 15 minutes, 5 minutes, 10 minutes, '!Von 4:55 bis 5:10.']]}
+sentencetrain:
+  probiere:
+    - ['Stelle die Zeitangabe an den Anfang. Was passiert mit Subjekt und Verb? Vergleiche mit dem Deutschen.', 'Nichts, das Subjekt bleibt vor dem Verb: On Fridays Mia plays …. Im Deutschen rückt das Verb nach vorn: Freitags spielt Mia ….']
+    - ['Versuche, ein Wort zwischen Verb und Objekt zu stellen. Was meldet das Labor?', 'Verb und Objekt bleiben zusammen. „Mia plays on Fridays football“ ist falsch.']
+  aus: ['englisch/5:3.2', 'englisch/6:2.3']
+  aufgaben:
+    - {s: 1, t: Welcher Satzteil?, sorten: {place: [at school, in the garden, at home], time: [yesterday, on Mondays, after lunch], object: [a sandwich, my homework, the window]}}
+    - {s: 2, t: Correct order, fragen: [['Welcher Satz ist richtig?', I meet my friends in town on Saturdays., I meet on Saturdays my friends in town., I meet in town my friends on Saturdays., '!Objekt direkt nach dem Verb, dann Ort vor Zeit.'], ['Welcher Satz ist richtig?', Yesterday we visited a castle., Yesterday visited we a castle., We visited yesterday a castle., '!Auch nach yesterday steht das Subjekt vor dem Verb.'], ['Welcher Satz ist richtig?', She never eats meat., She eats never meat., Never she eats meat., '!never steht vor dem Vollverb.']]}
+    - {s: 3, t: Wohin mit always?, fragen: [['She is … late. (always)', She is always late., She always is late., Always she is late., '!Nach is, am, are steht always hinter dem Verb.'], ['He can … help you. (always)', He can always help you., He always can help you., He can help always you., '!always steht zwischen Hilfsverb und Vollverb.']]}
+questions:
+  probiere:
+    - ['Suche einen Satz mit „-s“ am Verb. Wo ist das s in der Frage?', 'Es steckt in does. Das Verb selbst steht in der Grundform.']
+    - ['Welche Sätze kommen ohne do, does und did aus?', 'Sätze, in denen schon ein Hilfsverb wie can oder is steht. Es rückt nach vorn.']
+  aus: ['englisch/6:1.2', 'englisch/5:3.2']
+  aufgaben:
+    - {s: 1, t: do oder does?, sorten: {do: [you, they, your friends, we], does: [he, Nila, the dog, your brother]}, text: 'Womit fragt man im simple present?'}
+    - {s: 2, t: Aus der Aussage wird die Frage, fragen: [['She lives in Leeds.', Does she live in Leeds?, Does she lives in Leeds?, Lives she in Leeds?, '!Das s steckt in does.'], ['They saw a fox.', Did they see a fox?, Did they saw a fox?, Do they saw a fox?, '!did + Grundform.'], ['He is tired.', Is he tired?, Does he is tired?, Does he be tired?, '!is rückt nach vorn.']]}
+    - {s: 3, t: Wer fragt nach wem?, fragen: [['Tom called Ann. Du willst wissen, wer angerufen hat.', Who called Ann?, Who did call Ann?, Who did Tom call?, '!Fragt man nach dem Subjekt, braucht man kein did.'], ['Tom called Ann. Du willst wissen, wen Tom angerufen hat.', Who did Tom call?, Who called Tom?, Who Tom called?, '!Fragt man nach dem Objekt, braucht man did.']]}
+timeline:
+  probiere:
+    - ['Setze den Punkt auf die Vergangenheit und wechsle zwischen „einmal“ und „bis jetzt“. Was ändert sich an der Bedeutung?', 'simple past: Es ist vorbei. present perfect progressive: Es dauert noch bis jetzt an.']
+    - ['Wie übersetzt man „Ben has been playing chess for two days“?', '„Ben spielt seit zwei Tagen Schach.“ Im Deutschen reicht das Präsens, im Englischen nicht.']
+  aus: ['englisch/7:6.2', 'englisch/6:6.3', 'englisch/5:5.2']
+  aufgaben:
+    - {s: 1, t: Signalwörter, sorten: {simple past: [yesterday, two weeks ago, last summer], simple present: [every day, usually, on Mondays], present progressive: [at the moment, right now, 'Look!']}}
+    - {s: 2, t: since oder for?, sorten: {since: ['2020', Monday, last summer, my birthday], for: [two years, ten minutes, a long time, three days]}, text: '… have you been waiting? Was steht vor der Zeitangabe?'}
+    - {s: 3, t: Welche Zeit?, fragen: [['Look! It … .', is raining, rains, rained, '!Es passiert gerade.'], ['We … to London last year.', went, have gone, go, '!last year: abgeschlossen, simple past.'], ['I … for you since three o’clock.', have been waiting, am waiting, wait, '!since verbindet früher mit jetzt.'], ['Water … at 100 °C.', boils, is boiling, boiled, '!Das ist immer so.']]}
+ifmachine:
+  probiere:
+    - ['Stelle „If I had time“ ein. Meint der Satz die Vergangenheit?', 'Nein. Das simple past zeigt hier, dass man sich etwas nur vorstellt. Gemeint ist jetzt.']
+    - ['Finde eine Verbindung, bei der die beiden Teile nicht zum selben Typ gehören und die trotzdem schließt.', 'If I had had time, I would help you. Vergangene Bedingung, Folge für heute: ein gemischter Satz.']
+  aus: ['englisch/7:3.1', 'englisch/8:2.1', 'englisch/9:2.1']
+  aufgaben:
+    - {s: 1, t: Welcher Typ?, sorten: {Typ 1: ['If it rains, we will stay in.', 'If you ask her, she will help.'], Typ 2: ['If it rained, we would stay in.', 'If I were you, I would ask her.'], Typ 3: ['If it had rained, we would have stayed in.', 'If you had asked her, she would have helped.']}}
+    - {s: 2, t: Ergänze, fragen: [['If I … a bird, I would fly to you.', were, am, will be, '!Nur vorgestellt: simple past, bei be oft were.'], ['If we miss the bus, we … walk.', will, would, would have, '!Echte Möglichkeit: will.'], ['If she had known, she … have come.', would, will, had, '!Vorbei: would have + Partizip.']]}
+    - {s: 3, t: Was stimmt wirklich?, fragen: [['„If I had a car, I would drive.“ Was stimmt?', I don’t have a car., I had a car., I will have a car., '!Nur vorgestellt: In Wirklichkeit habe ich keins.'], ['„If he had trained, he would have won.“ Was stimmt?', He didn’t win., He won., He will win., '!Beides ist nicht passiert.']]}
