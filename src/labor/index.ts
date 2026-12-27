@@ -1,5 +1,5 @@
 import { h } from '../dom';
-import { alsZahl } from '../uebungen/pruefen'; import { MATHE } from './mathe'; import { PHYSIK } from './physik'; import { auftrag, eins, klappe, rechne, stueckweise, zufall } from './teile'; import { MATHE_MEHR } from './mathe_mehr'; import { MATHE_KURS } from './mathe_kurs'; import { MATHE_9 } from './mathe_9'; import { PHYSIK_SEK1 } from './physik_sek1'; import { PHYSIK_MEHR } from './physik_mehr'; import { PHYSIK_JGS } from './physik_jgs'; import { INFORMATIK_MEHR } from './informatik_mehr';
+import { alsZahl } from '../uebungen/pruefen'; import { MATHE } from './mathe'; import { PHYSIK } from './physik'; import { auftrag, eins, klappe, rechne, stueckweise, zufall } from './teile'; import { MATHE_MEHR } from './mathe_mehr'; import { MATHE_KURS } from './mathe_kurs'; import { INFORMATIK_KURS } from './informatik_kurs'; import { MATHE_9 } from './mathe_9'; import { PHYSIK_SEK1 } from './physik_sek1'; import { PHYSIK_MEHR } from './physik_mehr'; import { PHYSIK_JGS } from './physik_jgs'; import { INFORMATIK_MEHR } from './informatik_mehr';
 import { s } from '../mathe/koord'; import { lauf, ruhig, Szene, tippteil } from './szene'; import { BIOLOGIE } from './biologie'; import { CHEMIE } from './chemie'; import { DEUTSCH } from './deutsch'; import { ENGLISCH } from './englisch'; import { MUSIK } from './musik'; import { GEOGRAFIE } from './geografie'; import { GEMEINSCHAFTSKUNDE } from './gemeinschaftskunde'; import { GESCHICHTE } from './geschichte';
 type Opt = Record<string, unknown>;
 const AZ = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ', wahl = (t: string, l: string[], f: () => void, w = l[0]) => { const s = h('select', { onchange: f, 'aria-label': t }, ...l.map(x => h('option', { value: x }, x))); s.value = w; return { s, el: h('label', { class: 'regler' }, t + ' ', s) }; };
@@ -14,7 +14,7 @@ const svg = (b: number, hh: number, inhalt: string, titel: string) => { const d 
 
 const MORSE: Record<string, string> = Object.fromEntries('A.- B-... C-.-. D-.. E. F..-. G--. H.... I.. J.--- K-.- L.-.. M-- N-. O--- P.--. Q--.- R.-. S... T- U..- V...- W.-- X-..- Y-.-- Z--..'.split(' ').map(x => [x[0], x.slice(1)]));
 const punkte = (an: string, c: string) => svg(40, 60, [1, 2, 3, 4, 5, 6].map(n => `<circle cx="${n > 3 ? 29 : 11}" cy="${11 + (n - 1) % 3 * 19}" r="${an.includes(String(n)) ? 7 : 2.5}" fill="${an.includes(String(n)) ? '#22313f' : '#b9c4ce'}"/>`).join(''), 'Braille ' + c);
-const LABORE: Record<string, (o: Opt) => HTMLElement> = { ...MATHE, ...PHYSIK, ...MATHE_MEHR, ...MATHE_KURS, ...MATHE_9, ...PHYSIK_MEHR, ...PHYSIK_JGS, ...PHYSIK_SEK1, ...INFORMATIK_MEHR,
+const LABORE: Record<string, (o: Opt) => HTMLElement> = { ...MATHE, ...PHYSIK, ...MATHE_MEHR, ...MATHE_KURS, ...INFORMATIK_KURS, ...MATHE_9, ...PHYSIK_MEHR, ...PHYSIK_JGS, ...PHYSIK_SEK1, ...INFORMATIK_MEHR,
   /** Texte mit einem eigenen Code in Bits übersetzen; zeigt alle Lesarten. */
   eigencode(o) {
     const zeichen = [...String(o.zeichen ?? 'ENTA')], aus = h('div', { class: 'aus' }), male = () => {

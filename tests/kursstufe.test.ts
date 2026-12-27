@@ -1,5 +1,5 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest'; import { term } from '../src/mathe/term'; import { MATHE_KURS, schnitt, summe } from '../src/labor/mathe_kurs';
+import { describe, expect, it } from 'vitest'; import { term } from '../src/mathe/term'; import { MATHE_KURS, schnitt, summe } from '../src/labor/mathe_kurs'; import { INFORMATIK_KURS, addiere, dijkstra, frage, netz } from '../src/labor/informatik_kurs';
 const w = (t: string) => term(t)({});
 describe('Kursstufe Mathematik', () => {
   it('rechnet mit Normal- und Binomialverteilung', () => {
@@ -9,4 +9,11 @@ describe('Kursstufe Mathematik', () => {
   it('schachtelt das Integral ein', () => { const f = (x: number) => x * x / 4 + 1, S = (a: string, n: number) => summe(f, 4, n, a).reduce((x, y) => x + y, 0) * 4 / n, I = 64 / 12 + 4; expect(S('Untersumme', 4)).toBeCloseTo(7.5, 9); expect(S('Obersumme', 4)).toBeCloseTo(11.5, 9); expect(S('Untersumme', 60)).toBeLessThan(I); expect(S('Obersumme', 60)).toBeGreaterThan(I); });
   it('schneidet die Ebene mit dem Würfel', () => { expect(schnitt([0, 0, 1], 3)).toHaveLength(4); expect(schnitt([1, 1, 1], 0)).toHaveLength(6); expect(schnitt([0, 0, 1], 9)).toEqual([]); for (const p of schnitt([2, 3, 4], 12)) expect(2 * p[0] + 3 * p[1] + 4 * p[2]).toBeCloseTo(12, 6); });
   it('zeigt alle vier Labore', () => { for (const n of ['integral', 'glocke', 'test', 'ebene']) { const e = MATHE_KURS[n]({ seite: true, zeigen: true }); expect(e.querySelector('svg')).toBeTruthy(); expect(e.textContent).not.toMatch(/NaN|undefined|Infinity/); for (const r of e.querySelectorAll('input[type=range]')) for (const x of ['min', 'max'] as const) { (r as HTMLInputElement).value = (r as HTMLInputElement)[x]; r.dispatchEvent(new Event('input', { bubbles: true })); expect(e.textContent).not.toMatch(/NaN|undefined|Infinity/); } } });
+});
+describe('Kursstufe Informatik', () => {
+  it('teilt Netze ein', () => { const a = ((192 << 24 | 168 << 16 | 1 << 8 | 77) >>> 0), n = netz(a, 26); expect([n.von & 255, n.bis & 255, n.geraete, n.maske & 255]).toEqual([64, 127, 62, 192]); });
+  it('addiert und subtrahiert', () => { for (let a = 0; a < 16; a++) for (let b = 0; b < 16; b++) { expect(addiere(a, b, false).wert).toBe((a + b) % 16); expect(addiere(a, b, false).c[4]).toBe(a + b > 15 ? 1 : 0); expect(addiere(a, b, true).wert).toBe((a - b + 16) % 16); } });
+  it('findet den schnellsten Weg', () => { const r = dijkstra([['A', 'B', 3], ['A', 'C', 1], ['B', 'C', 1], ['B', 'D', 4], ['C', 'D', 7], ['C', 'E', 9], ['D', 'E', 1], ['D', 'F', 5], ['E', 'F', 2]]); expect(r.d).toEqual({ A: 0, B: 2, C: 1, D: 6, E: 7, F: 9 }); expect(r.fest.join('')).toBe('ACBDEF'); });
+  it('beantwortet Abfragen', () => { expect(frage('count(*)', "ort = 'Ulm'", 'ohne').zeilen).toEqual([[5]]); expect(frage('avg(alter)', "art = 'Hund'", 'ohne').zeilen).toEqual([[5]]); expect(frage('art, count(*)', 'ohne', 'ohne').zeilen).toEqual([['Hase', 2], ['Hund', 3], ['Katze', 3]]); expect(frage('name', 'alter > 3', 'alter').zeilen.flat()).toEqual(['Rex', 'Lea', 'Mia', 'Bo']); });
+  it('zeigt alle vier Labore', () => { for (const n of ['teilnetz', 'addierer', 'wege', 'abfrage']) for (const zeigen of [true, false]) { const e = INFORMATIK_KURS[n]({ seite: true, zeigen }), gut = () => expect(e.textContent).not.toMatch(/NaN|undefined|Infinity/); gut(); for (const r of e.querySelectorAll('input[type=range]')) for (const x of ['min', 'max'] as const) { (r as HTMLInputElement).value = (r as HTMLInputElement)[x]; r.dispatchEvent(new Event('input', { bubbles: true })); gut(); } for (const w of e.querySelectorAll('select')) for (const o of w.options) { w.value = o.value; w.dispatchEvent(new Event('change')); gut(); } } });
 });

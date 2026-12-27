@@ -1241,3 +1241,43 @@ inflation1923:
   aufgaben:
     - {s: 1, t: Preise vervielfachen, text: 'Ein Brot kostet {a} Mark. Einen Monat später kostet es das {f}-Fache. Wie viel Mark sind das?', zahlen: {a: [200, 500, 800, 1500], f: [3, 5, 20]}, loesung: a*f, einheit: Mark, tipp: 'Alter Preis mal Faktor.', weg: '{a} · {f} = {=a*f}'}
     - {s: 2, t: Gewinner und Verlierer, fragen: [[Wer verlor 1923 am meisten?, Menschen mit Ersparnissen, Menschen mit Schulden, Besitzer von Fabriken, '!Das Geld auf dem Konto wurde wertlos.'], [Womit endete die Inflation?, mit einer neuen Währung, mit höheren Löhnen, mit mehr Papiergeld, '!Im November 1923 kam die Rentenmark.']]}
+teilnetz:
+  probiere:
+    - ['Verlängern Sie die Netzmaske um 1. Was passiert mit den Blöcken?', 'Jeder Block wird halbiert. Es gibt doppelt so viele Teilnetze mit etwa halb so vielen Geräten.']
+    - ['Verschieben Sie die Adresse im selben Block. Welche Bits ändern sich?', 'Nur die Bits im Geräteteil. Der Netzteil bleibt gleich.']
+    - ['Stellen Sie die Adresse auf den ersten Wert eines Blocks. Darf ein Gerät sie bekommen?', 'Nein, das ist die Netzadresse. Auch die letzte Adresse ist vergeben, sie ist der Broadcast.']
+  aus: ['informatik/J2:2.2']
+  aufgaben:
+    - {s: 1, t: Zahl der Geräte, text: 'Berechnen Sie, wie viele Geräte ein Netz mit der Maske /{n} höchstens haben kann.', zahlen: {n: 20..30}, loesung: 2^(32-n)-2, weg: '$2^{{=32-n}} - 2 = {=2^(32-n)-2}$'}
+    - {s: 2, t: Netzadresse, text: 'Bestimmen Sie die letzte Zahl der Netzadresse zu 10.0.0.{x} mit der Maske /{n}.', zahlen: {x: 20..250, n: 25..28}, loesung: floor(x/2^(32-n))*2^(32-n), weg: 'Die Blöcke sind {=2^(32-n)} lang. Der letzte Blockanfang bis {x} ist {=floor(x/2^(32-n))*2^(32-n)}.'}
+    - {s: 3, t: Passende Maske, text: 'Ein Teilnetz soll {g} Geräte aufnehmen. Bestimmen Sie die Länge der längsten möglichen Netzmaske.', zahlen: {k: 3..8, d: 3..6, g: 2^k-d}, loesung: 32-k, weg: 'Mit {k} Gerätebits gibt es $2^{k} - 2 = {=2^k-2}$ Adressen, mit einem Bit weniger nur {=2^(k-1)-2}. Maske: $32 - {k} = {=32-k}$'}
+addierer:
+  probiere:
+    - ['Stellen Sie a = 7 und b = 1 ein. Verfolgen Sie die Überträge.', 'An den drei hinteren Stellen entsteht ein Übertrag. Er wandert nach vorn, das Ergebnis ist 1000.']
+    - ['Stellen Sie a = 15 und b = 1 ein. Was ist das Ergebnis?', 'Die vier Summenbits sind 0000. Die Summe 16 passt nicht in vier Bit, nur der letzte Übertrag zeigt das.']
+    - ['Schalten Sie auf a − b um. Was ändert sich an der Schaltung?', 'Alle Bits von b werden umgedreht und der erste Übertrag ist 1. Das ist das Zweierkomplement.']
+  aus: ['informatik/J1:1.4', 'informatik/J1:1.2']
+  aufgaben:
+    - {s: 1, t: Binär addieren, text: 'Berechnen Sie $\mathtt{{a:b}} + \mathtt{{b:b}}$. Geben Sie das Ergebnis als Dezimalzahl an.', zahlen: {a: 3..15, b: 2..15}, loesung: a+b, weg: '${a} + {b} = {=a+b}$'}
+    - {s: 2, t: Überlauf, text: 'Ein Addierwerk mit 4 Bit berechnet ${a} + {b}$. Geben Sie die Dezimalzahl an, die an den vier Summenbits steht.', zahlen: {a: 9..15, b: 7..15}, loesung: a+b-16, weg: '${a} + {b} = {=a+b}$, davon fällt $16$ als Übertrag weg: ${=a+b-16}$'}
+    - {s: 3, t: Zeit für den Übertrag, text: 'Jeder Volladdierer braucht {t} ns. Der Übertrag läuft durch alle {n} Stellen. Berechnen Sie die Zeit in Nanosekunden für eine Addition.', zahlen: {t: 2..6, n: [8, 16, 32, 64]}, loesung: n*t, einheit: ns, weg: '${n} \cdot {t} = {=n*t}$'}
+wege:
+  probiere:
+    - ['Berechnen Sie den schnellsten Weg selbst. Prüfen Sie dann mit „Nächster Schritt“.', 'A–C–B–D–E–F mit 9 ms. Der Weg mit den meisten Stationen ist hier der schnellste.']
+    - ['Unterbrechen Sie die Leitung D–E. Welcher Weg wird genommen?', 'A–C–B–D–F mit 11 ms.']
+    - ['Welche Leitungen müssen ausfallen, damit F nicht erreichbar ist?', 'Zwei genügen: D–F und E–F.']
+  aus: ['informatik/J2:2.4']
+  aufgaben:
+    - {s: 1, t: Zwei Wege, text: 'Von A nach F führen zwei Wege: über B mit {a} ms und {b} ms, über C mit {c} ms und {d} ms. Geben Sie die kleinste Verzögerung in Millisekunden an.', zahlen: {a: 2..9, b: 2..9, c: 2..9, d: 2..9}, loesung: 'min(a+b, c+d)', einheit: ms, weg: 'Über B: {=a+b} ms, über C: {=c+d} ms.'}
+    - {s: 2, t: Umweg lohnt sich, text: 'Die direkte Leitung A–B braucht {a} ms. Über C sind es {c} ms und {d} ms. Berechnen Sie, wie viele Millisekunden der Umweg spart.', zahlen: {c: 1..5, d: 1..5, e: 1..6, a: c+d+e}, loesung: e, einheit: ms, weg: '${a} - ({c} + {d}) = {e}$'}
+    - {s: 3, t: Grenzwert, text: 'Der Weg über B braucht insgesamt {s} ms. Der Weg über C besteht aus {c} ms und einer Leitung mit $x$ ms. Bestimmen Sie den größten ganzzahligen Wert von $x$, bei dem der Weg über C noch schneller ist.', zahlen: {c: 2..8, k: 3..9, s: c+k}, loesung: k-1, weg: '$x + {c} < {s}$, also $x < {k}$. Größter Wert: ${=k-1}$'}
+abfrage:
+  probiere:
+    - ['Wählen Sie `count(*)` und ändern Sie die Bedingung. Wie viele Zeilen hat das Ergebnis?', 'Immer genau eine. Darin steht die Zahl der passenden Datensätze.']
+    - ['Vergleichen Sie `and` und `or`. Welche Bedingung liefert mehr Zeilen?', 'Mit `and` müssen beide Teile stimmen, das liefert wenige Zeilen. Bei `or` genügt einer.']
+    - ['Wählen Sie `art, avg(alter)`. Was bewirkt `group by`?', 'Zu jeder Tierart entsteht eine Gruppe und genau eine Zeile im Ergebnis.']
+  aus: ['informatik/J2:1.4', 'informatik/J2:1.5']
+  aufgaben:
+    - {s: 1, t: Zeilen zählen, text: 'Eine Tabelle hat {n} Zeilen. Bei {k} davon ist `alter > 3` erfüllt. Geben Sie an, wie viele Zeilen `select name from tier where not (alter > 3);` liefert. Alle Alter sind eingetragen.', zahlen: {n: 20..60, k: 3..18}, loesung: n-k, weg: '${n} - {k} = {=n-k}$'}
+    - {s: 2, t: Oder, text: 'In einer Tabelle sind {a} Hunde und {b} Tiere aus Ulm. {c} Hunde sind aus Ulm. Bestimmen Sie die Zahl der Zeilen bei `where art = ''Hund'' or ort = ''Ulm''`.', zahlen: {a: 10..30, b: 10..30, c: 2..9}, loesung: a+b-c, weg: '${a} + {b} - {c} = {=a+b-c}$, sonst zählen die Ulmer Hunde doppelt.'}
+    - {s: 3, t: Kreuzprodukt, text: 'Tabelle A hat {a} Zeilen, Tabelle B hat {b}. Berechnen Sie die Zahl der Zeilen von `select * from A, B;`.', zahlen: {a: 5..40, b: 3..30}, loesung: a*b, weg: 'Jede Zeile wird mit jeder verbunden: ${a} \cdot {b} = {=a*b}$'}
