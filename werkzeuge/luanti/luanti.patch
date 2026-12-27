@@ -1,0 +1,255 @@
+diff --git a/builtin/game/auth.lua b/builtin/game/auth.lua
+index 54ca68eab..acfb42ab5 100644
+--- a/builtin/game/auth.lua
++++ b/builtin/game/auth.lua
+@@ -28,7 +28,7 @@ core.builtin_auth_handler = {
+ 				end
+ 			end
+ 		-- For the admin, give everything
+-		elseif name == core.settings:get("name") then
++		elseif name == "lehrkraft" then
+ 			for priv, def in pairs(core.registered_privileges) do
+ 				if def.give_to_admin then
+ 					privileges[priv] = true
+diff --git a/builtin/game/chat.lua b/builtin/game/chat.lua
+index adc9f59a8..a1384091d 100644
+--- a/builtin/game/chat.lua
++++ b/builtin/game/chat.lua
+@@ -158,7 +158,7 @@ core.register_chatcommand("me", {
+ core.register_chatcommand("admin", {
+ 	description = S("Show the name of the server owner"),
+ 	func = function(name)
+-		local admin = core.settings:get("name")
++		local admin = "lehrkraft"
+ 		if admin then
+ 			return true, S("The administrator of this server is @1.", admin)
+ 		else
+@@ -309,7 +309,7 @@ local function handle_revoke_command(caller, revokename, revokeprivstr)
+ 	local revokeprivs = core.string_to_privs(revokeprivstr)
+ 	local is_singleplayer = core.is_singleplayer()
+ 	local is_admin = not is_singleplayer
+-			and revokename == core.settings:get("name")
++			and revokename == "lehrkraft"
+ 			and revokename ~= ""
+ 	if revokeprivstr == "all" then
+ 		revokeprivs = table.copy(privs)
+diff --git a/src/client/clientmedia.cpp b/src/client/clientmedia.cpp
+index a0e40f851..629baef23 100644
+--- a/src/client/clientmedia.cpp
++++ b/src/client/clientmedia.cpp
+@@ -95,6 +95,11 @@ void ClientMediaDownloader::addFile(const std::string &name, const std::string &
+ 		return;
+ 	}
+ 
++	if (!m_media_cache.exists(hex_encode(sha1))) {
++		warningstream << "Client: \"" << name << "\" gehört nicht zum Paket und wird nicht geladen" << std::endl;
++		return;
++	}
++
+ 	FileStatus *filestatus = new FileStatus();
+ 	filestatus->received = false;
+ 	filestatus->sha1 = sha1;
+diff --git a/src/mainloop.cpp b/src/mainloop.cpp
+index 7e6d59c7f..6dc0831d0 100644
+--- a/src/mainloop.cpp
++++ b/src/mainloop.cpp
+@@ -1349,8 +1349,63 @@ void emloop_zip_world(int id, const char *name) {
+ // Startup
+ /////////////////////////////////////////////////////////////////////////////
+ 
++#include "mainloop.h"
++#include <memory>
++
+ int main2(int argc, char *argv[]);
+ 
++// ---- Blattwerk: Welt der Gruppe (siehe mainloop.h)
++
++static std::atomic<bool> bw_wunsch{false}, bw_chat{true};
++static std::mutex bw_namen_mutex;
++static std::map<std::string, std::string> bw_namen; // Adresse -> Name
++
++extern "C" {
++    EMSCRIPTEN_KEEPALIVE void bw_sichern() { bw_wunsch = true; }
++    EMSCRIPTEN_KEEPALIVE void bw_setze_chat(int an) { bw_chat = an != 0; }
++    // Je Zeile: Adresse, Leerzeichen, Name
++    EMSCRIPTEN_KEEPALIVE void bw_setze_namen(const char *liste) {
++        std::istringstream is(liste ? liste : "");
++        std::map<std::string, std::string> neu;
++        std::string adresse, name;
++        while (is >> adresse >> name)
++            neu[adresse] = name;
++        std::lock_guard<std::mutex> lock(bw_namen_mutex);
++        bw_namen.swap(neu);
++    }
++}
++
++bool bw_sichern_gewuenscht() { return bw_wunsch.exchange(false); }
++bool bw_chat_erlaubt() { return bw_chat; }
++
++bool bw_name_erlaubt(const std::string &adresse, const std::string &name) {
++    std::lock_guard<std::mutex> lock(bw_namen_mutex);
++    auto it = bw_namen.find(adresse);
++    return it != bw_namen.end() && it->second == name;
++}
++
++void bw_schnappschuss(const std::string &welt, bool ende) {
++    // Nur diese Dateien machen den Spielstand aus. world.mt schreibt die Seite, sie wandert nie durch die Gruppe.
++    static const char *dateien[] = {"map.sqlite", "players.sqlite", "auth.sqlite", "mod_storage.sqlite",
++            "map_meta.txt", "env_meta.txt", "force_loaded.txt", "beds_spawns"};
++    auto inhalte = std::make_shared<std::vector<std::pair<std::string, std::string>>>();
++    for (const char *name : dateien) {
++        std::string inhalt;
++        if (readWholeFile(welt + "/" + name, inhalt))
++            inhalte->emplace_back(name, std::move(inhalt));
++    }
++    auto gib = [inhalte, ende]() {
++        for (const auto &d : *inhalte)
++            MAIN_THREAD_EM_ASM({ bw_datei(UTF8ToString($0), HEAPU8.slice($1, $1 + $2)); },
++                    d.first.c_str(), d.second.data(), d.second.size());
++        MAIN_THREAD_EM_ASM({ bw_schnappschuss_fertig($0); }, ende ? 1 : 0);
++    };
++    if (ende)
++        gib(); // danach endet das Programm
++    else
++        servicePost(gib); // die Welt läuft gleich weiter
++}
++
+ // This is called in the browser thread. main is called in a worker
+ void emloop_invoke_main(int argc, char* argv[]) {
+     emscripten_set_pointerlockchange_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, 0, 1, report_pointerlockchange);
+diff --git a/src/mainloop.h b/src/mainloop.h
+index 82e2dce64..d28f0e11f 100644
+--- a/src/mainloop.h
++++ b/src/mainloop.h
+@@ -2,4 +2,14 @@
+ 
+ #include <functional>
+ #include <pthread.h>
++#include <string>
++
++// ---- Blattwerk: Welt der Gruppe
++// Will die Seite einen Schnappschuss? Fragt und vergisst den Wunsch.
++bool bw_sichern_gewuenscht();
++// Liest die Dateien der Welt. Nur aufrufen, solange niemand sie ändert. ende: letzter Stand, der Server ist zu.
++void bw_schnappschuss(const std::string &welt, bool ende);
++// Gehört dieser Name zu dieser Adresse? Die Adressen vergibt die Seite nach dem Absender im Gruppenkanal.
++bool bw_name_erlaubt(const std::string &adresse, const std::string &name);
++bool bw_chat_erlaubt();
+ 
+diff --git a/src/network/clientpackethandler.cpp b/src/network/clientpackethandler.cpp
+index 2712dd37a..d434485b1 100644
+--- a/src/network/clientpackethandler.cpp
++++ b/src/network/clientpackethandler.cpp
+@@ -677,7 +677,7 @@ void Client::handleCommand_AnnounceMedia(NetworkPacket* pkt)
+ 		Strfnd sf(str);
+ 		while (!sf.at_end()) {
+ 			std::string baseurl = trim(sf.next(","));
+-			if (!baseurl.empty()) {
++			if (false && !baseurl.empty()) { // Blattwerk: keine fremden Server
+ 				m_remote_media_servers.emplace_back(baseurl);
+ 				m_media_downloader->addRemoteServer(baseurl);
+ 			}
+@@ -1701,6 +1701,8 @@ void Client::handleCommand_PlayerSpeed(NetworkPacket *pkt)
+ 
+ void Client::handleCommand_MediaPush(NetworkPacket *pkt)
+ {
++	return; // Blattwerk: nichts nachladen, was nicht zum Paket gehört
++
+ 	std::string raw_hash, filename, filedata;
+ 	u32 token;
+ 	bool cached;
+diff --git a/src/network/serverpackethandler.cpp b/src/network/serverpackethandler.cpp
+index 5e1773157..4950e89d3 100644
+--- a/src/network/serverpackethandler.cpp
++++ b/src/network/serverpackethandler.cpp
+@@ -2,6 +2,7 @@
+ // SPDX-License-Identifier: LGPL-2.1-or-later
+ // Copyright (C) 2015 nerzhul, Loic Blot <loic.blot@unix-experience.fr>
+ 
++#include "mainloop.h"
+ #include "chatmessage.h"
+ #include "server.h"
+ #include "serverenvironment.h"
+@@ -152,6 +153,12 @@ void Server::handleCommand_Init(NetworkPacket* pkt)
+ 		return;
+ 	}
+ 
++	if (!bw_name_erlaubt(addr.serializeString(), playerName)) {
++		actionstream << "Server: " << addr_s << " darf nicht als \"" << playerName << "\" spielen" << std::endl;
++		DenyAccess(peer_id, SERVER_ACCESSDENIED_WRONG_NAME);
++		return;
++	}
++
+ 	// Do not allow multiple players in simple singleplayer mode
+ 	if (isSingleplayer() && !m_clients.getClientIDs(CS_HelloSent).empty()) {
+ 		infostream << "Server: Not allowing another client (" << addr_s <<
+diff --git a/src/porting.cpp b/src/porting.cpp
+index d64db5b59..b6af5a6a6 100644
+--- a/src/porting.cpp
++++ b/src/porting.cpp
+@@ -962,10 +962,7 @@ static bool open_uri(const std::string &uri)
+ 	return posix_spawnp(NULL, "open", NULL, NULL, (char**)argv,
+ 		(*_NSGetEnviron())) == 0;
+ #elif defined(__EMSCRIPTEN__)
+-	MAIN_THREAD_EM_ASM({
+-		window.open(UTF8ToString($0), "_blank");
+-	}, uri.c_str());
+-	return true;
++	return false; // Blattwerk: keine Adressen öffnen
+ #else
+ 	const char *argv[] = {"xdg-open", uri.c_str(), NULL};
+ 	return posix_spawnp(NULL, "xdg-open", NULL, NULL, (char**)argv, environ) == 0;
+diff --git a/src/server.cpp b/src/server.cpp
+index a0b186f1d..72acf05d5 100644
+--- a/src/server.cpp
++++ b/src/server.cpp
+@@ -3,6 +3,7 @@
+ // Copyright (C) 2010-2013 celeron55, Perttu Ahola <celeron55@gmail.com>
+ 
+ #include "server.h"
++#include "mainloop.h"
+ 
+ #include "activeobject.h"
+ #include "chat_interface.h"
+@@ -460,6 +461,8 @@ Server::~Server()
+ 		delete m_unsent_map_edit_queue.front();
+ 		m_unsent_map_edit_queue.pop();
+ 	}
++
++	bw_schnappschuss(m_path_world, true);
+ }
+ 
+ void Server::init()
+@@ -1094,7 +1097,8 @@ void Server::AsyncRunStep(float dtime, bool initial_step)
+ 		counter += dtime;
+ 		static thread_local const float save_interval =
+ 			g_settings->getFloat("server_map_save_interval");
+-		if (counter >= save_interval) {
++		const bool schnappschuss = bw_sichern_gewuenscht();
++		if (counter >= save_interval || schnappschuss) {
+ 			counter = 0.0;
+ 			EnvAutoLock lock(this);
+ 
+@@ -1113,6 +1117,12 @@ void Server::AsyncRunStep(float dtime, bool initial_step)
+ 
+ 			// Save environment metadata
+ 			m_env->saveMeta();
++
++			if (schnappschuss) {
++				m_mod_storage_database->endSave();
++				m_mod_storage_database->beginSave();
++				bw_schnappschuss(m_path_world, false);
++			}
+ 		}
+ 	}
+ 
+@@ -3315,6 +3325,9 @@ std::wstring Server::handleChat(const std::string &name,
+ 	if (message.empty())
+ 		return L"";
+ 
++	if (!bw_chat_erlaubt() && message[0] != '/')
++		return L"Der Chat ist in dieser Gruppe ausgeschaltet.";
++
+ 	if (message.find_first_of("\r\n") != std::string::npos)
+ 		return L"Newlines are not permitted in chat messages";
+ 
