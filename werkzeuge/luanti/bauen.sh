@@ -28,6 +28,7 @@ source "$A/emsdk/emsdk_env.sh" >/dev/null 2>&1
 I=$A/fertig; mkdir -p "$I"; export MAKEFLAGS="-j$J" EMCC_CORES=$J
 export CFLAGS="-O2 -pthread -fwasm-exceptions -sJSPI" CXXFLAGS="-O2 -pthread -fwasm-exceptions -sJSPI" LDFLAGS="-pthread -fwasm-exceptions -sJSPI"
 export CPPFLAGS="-I$I/include"
+# BUILD_SHARED_LIBS=OFF steht überall ausdrücklich: Ob Emscripten dynamische Bibliotheken baut, hängt sonst von der Fassung von cmake ab.
 bau() { rm -rf "$A/bau-$1"; mkdir "$A/bau-$1"; cd "$A/bau-$1"; }
 
 if einmal zstd-bau; then bau zstd
@@ -41,12 +42,12 @@ if einmal libarchive; then bau libarchive; (cd "$A/port/sources"; echo "5a411ace
   make; make install; fertig libarchive; fi
 if einmal libzip; then bau libzip; (cd "$A/port/sources"; echo "8a247f57d1e3e6f6d11413b12a6f28a9d388de110adc0ec608d893180ed7097b  libzip-1.11.4.tar.xz" | sha256sum -c)
   tar xf "$A/port/sources/libzip-1.11.4.tar.xz" --strip-components 1; mkdir b; cd b
-  CFLAGS="$CFLAGS --use-port=zlib" LDFLAGS="$LDFLAGS --use-port=zlib" emcmake cmake -DCMAKE_INSTALL_PREFIX="$I" -DBUILD_TOOLS=OFF -DBUILD_REGRESS=OFF -DBUILD_OSSFUZZ=OFF \
+  CFLAGS="$CFLAGS --use-port=zlib" LDFLAGS="$LDFLAGS --use-port=zlib" emcmake cmake -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="$I" -DBUILD_TOOLS=OFF -DBUILD_REGRESS=OFF -DBUILD_OSSFUZZ=OFF \
     -DBUILD_EXAMPLES=OFF -DBUILD_DOC=OFF -DENABLE_OPENSSL=OFF -DENABLE_GNUTLS=OFF -DENABLE_MBEDTLS=OFF -DENABLE_BZIP2=OFF -DENABLE_LZMA=OFF -DENABLE_ZSTD=OFF ..
   make; make install; fertig libzip; fi
 if einmal webshims-bau || [ "$HIER/bruecke.js" -nt "$A/webshims-bau.fertig" ]; then
   cp "$HIER/bruecke.js" "$A/webshims/src/emsocket/proxy.js"; bau webshims
-  emcmake cmake -DCMAKE_INSTALL_PREFIX="$I" "$A/webshims"; make; make install; fertig webshims-bau; fi
+  emcmake cmake -DBUILD_SHARED_LIBS=OFF -DCMAKE_INSTALL_PREFIX="$I" "$A/webshims"; make; make install; fertig webshims-bau; fi
 
 cd "$A/luanti"
 if ! git apply --reverse --check "$HIER/luanti.patch" 2>/dev/null; then git checkout -q .; git apply "$HIER/luanti.patch"; fi
@@ -55,7 +56,7 @@ E="-sUSE_SDL=2 $P -sPROXY_TO_PTHREAD=1 -sOFFSCREENCANVAS_SUPPORT=1 -sJSPI -sINCO
 export CFLAGS="$CFLAGS $E" CXXFLAGS="$CXXFLAGS $E"
 export LDFLAGS="$LDFLAGS $E -sPTHREAD_POOL_SIZE=20 -sEXPORTED_RUNTIME_METHODS=ccall,cwrap,stringToNewUTF8,HEAPU8 -sINITIAL_MEMORY=1073741824 -sMIN_WEBGL_VERSION=2 -sUSE_WEBGL2 -sWASMFS=1 -L$I/lib -larchive -lemsocket"
 mkdir -p "$A/bau-luanti/leer"; cd "$A/bau-luanti"; echo > leer.c; emcc -c leer.c -o leer.o; L=$PWD/leer.o; D=$PWD/leer
-[ -e Makefile ] || emcmake cmake -DENABLE_CURL=OFF -DENABLE_OPENSSL=OFF -DENABLE_SYSTEM_GMP=OFF -DENABLE_GETTEXT=TRUE -DRUN_IN_PLACE=TRUE -DENABLE_GLES=TRUE -DENABLE_UPDATE_CHECKER=0 \
+[ -e Makefile ] || emcmake cmake -DBUILD_SHARED_LIBS=OFF -DENABLE_CURL=OFF -DENABLE_OPENSSL=OFF -DENABLE_SYSTEM_GMP=OFF -DENABLE_GETTEXT=TRUE -DRUN_IN_PLACE=TRUE -DENABLE_GLES=TRUE -DENABLE_UPDATE_CHECKER=0 \
   -DBUILD_UNITTESTS=OFF -DBUILD_BENCHMARKS=OFF -DBUILD_DOCUMENTATION=OFF -DCMAKE_BUILD_TYPE=Release -DFREETYPE_LIBRARY="$L" -DPNG_LIBRARY="$L" -DVORBISFILE_LIBRARY="$L" -DSQLITE3_LIBRARY="$L" \
   -DOPENGLES2_INCLUDE_DIR="$D" -DOPENGLES2_LIBRARY="$L" -DEGL_LIBRARY="$L" -DEGL_INCLUDE_DIR="$D" -DZSTD_LIBRARY="$I/lib/libzstd.a" -DZSTD_INCLUDE_DIR="$I/include" \
   -DLIBZIP_LIBRARY="$I/lib/libzip.a" -DLIBZIP_INCLUDE_DIR="$I/include" -DCMAKE_INSTALL_PREFIX="$A/luanti-fertig" -G "Unix Makefiles" "$A/luanti"
