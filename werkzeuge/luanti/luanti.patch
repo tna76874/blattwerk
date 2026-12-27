@@ -50,10 +50,10 @@ index a0e40f851..629baef23 100644
  	filestatus->received = false;
  	filestatus->sha1 = sha1;
 diff --git a/src/mainloop.cpp b/src/mainloop.cpp
-index 7e6d59c7f..6dc0831d0 100644
+index 7e6d59c7f..4745727dc 100644
 --- a/src/mainloop.cpp
 +++ b/src/mainloop.cpp
-@@ -1349,8 +1349,63 @@ void emloop_zip_world(int id, const char *name) {
+@@ -1349,8 +1349,76 @@ void emloop_zip_world(int id, const char *name) {
  // Startup
  /////////////////////////////////////////////////////////////////////////////
  
@@ -67,10 +67,18 @@ index 7e6d59c7f..6dc0831d0 100644
 +static std::atomic<bool> bw_wunsch{false}, bw_chat{true};
 +static std::mutex bw_namen_mutex;
 +static std::map<std::string, std::string> bw_namen; // Adresse -> Name
++static std::mutex bw_auftrag_mutex;
++static std::vector<std::string> bw_auftraege;
 +
 +extern "C" {
 +    EMSCRIPTEN_KEEPALIVE void bw_sichern() { bw_wunsch = true; }
 +    EMSCRIPTEN_KEEPALIVE void bw_setze_chat(int an) { bw_chat = an != 0; }
++    // Ein Auftrag der Lehrkraft an die Mod blattwerk, als JSON
++    EMSCRIPTEN_KEEPALIVE void bw_auftrag(const char *json) {
++        std::lock_guard<std::mutex> lock(bw_auftrag_mutex);
++        if (json && bw_auftraege.size() < 200)
++            bw_auftraege.emplace_back(json);
++    }
 +    // Je Zeile: Adresse, Leerzeichen, Name
 +    EMSCRIPTEN_KEEPALIVE void bw_setze_namen(const char *liste) {
 +        std::istringstream is(liste ? liste : "");
@@ -85,6 +93,11 @@ index 7e6d59c7f..6dc0831d0 100644
 +
 +bool bw_sichern_gewuenscht() { return bw_wunsch.exchange(false); }
 +bool bw_chat_erlaubt() { return bw_chat; }
++
++std::vector<std::string> bw_hole_auftraege() {
++    std::lock_guard<std::mutex> lock(bw_auftrag_mutex);
++    return std::exchange(bw_auftraege, {});
++}
 +
 +bool bw_name_erlaubt(const std::string &adresse, const std::string &name) {
 +    std::lock_guard<std::mutex> lock(bw_namen_mutex);
@@ -118,14 +131,15 @@ index 7e6d59c7f..6dc0831d0 100644
  void emloop_invoke_main(int argc, char* argv[]) {
      emscripten_set_pointerlockchange_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, 0, 1, report_pointerlockchange);
 diff --git a/src/mainloop.h b/src/mainloop.h
-index 82e2dce64..d28f0e11f 100644
+index 82e2dce64..97199bf8e 100644
 --- a/src/mainloop.h
 +++ b/src/mainloop.h
-@@ -2,4 +2,14 @@
+@@ -2,4 +2,17 @@
  
  #include <functional>
  #include <pthread.h>
 +#include <string>
++#include <vector>
 +
 +// ---- Blattwerk: Welt der Gruppe
 +// Will die Seite einen Schnappschuss? Fragt und vergisst den Wunsch.
@@ -135,6 +149,8 @@ index 82e2dce64..d28f0e11f 100644
 +// Gehört dieser Name zu dieser Adresse? Die Adressen vergibt die Seite nach dem Absender im Gruppenkanal.
 +bool bw_name_erlaubt(const std::string &adresse, const std::string &name);
 +bool bw_chat_erlaubt();
++// Aufträge der Lehrkraft seit dem letzten Aufruf.
++std::vector<std::string> bw_hole_auftraege();
  
 diff --git a/src/network/clientpackethandler.cpp b/src/network/clientpackethandler.cpp
 index 2712dd37a..d434485b1 100644
@@ -200,7 +216,7 @@ index d64db5b59..b6af5a6a6 100644
  	const char *argv[] = {"xdg-open", uri.c_str(), NULL};
  	return posix_spawnp(NULL, "xdg-open", NULL, NULL, (char**)argv, environ) == 0;
 diff --git a/src/server.cpp b/src/server.cpp
-index a0b186f1d..72acf05d5 100644
+index a0b186f1d..b3fb328be 100644
 --- a/src/server.cpp
 +++ b/src/server.cpp
 @@ -3,6 +3,7 @@
@@ -220,7 +236,20 @@ index a0b186f1d..72acf05d5 100644
  }
  
  void Server::init()
-@@ -1094,7 +1097,8 @@ void Server::AsyncRunStep(float dtime, bool initial_step)
+@@ -747,6 +750,12 @@ void Server::AsyncRunStep(float dtime, bool initial_step)
+ 		map.step();
+ 	}
+ 
++	// Blattwerk: Aufträge der Lehrkraft. Ohne Namen, das kann kein Spieler schicken.
++	for (const std::string &auftrag : bw_hole_auftraege()) {
++		EnvAutoLock lock(this);
++		m_script->on_chat_message("", auftrag);
++	}
++
+ 	/*
+ 		Listen to the admin chat, if available
+ 	*/
+@@ -1094,7 +1103,8 @@ void Server::AsyncRunStep(float dtime, bool initial_step)
  		counter += dtime;
  		static thread_local const float save_interval =
  			g_settings->getFloat("server_map_save_interval");
@@ -230,7 +259,7 @@ index a0b186f1d..72acf05d5 100644
  			counter = 0.0;
  			EnvAutoLock lock(this);
  
-@@ -1113,6 +1117,12 @@ void Server::AsyncRunStep(float dtime, bool initial_step)
+@@ -1113,6 +1123,12 @@ void Server::AsyncRunStep(float dtime, bool initial_step)
  
  			// Save environment metadata
  			m_env->saveMeta();
@@ -243,7 +272,7 @@ index a0b186f1d..72acf05d5 100644
  		}
  	}
  
-@@ -3315,6 +3325,9 @@ std::wstring Server::handleChat(const std::string &name,
+@@ -3315,6 +3331,9 @@ std::wstring Server::handleChat(const std::string &name,
  	if (message.empty())
  		return L"";
  

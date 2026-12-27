@@ -16,16 +16,18 @@ button{font:inherit;border:0;border-radius:10px;padding:.2rem .8rem;background:#
 #canvas{position:absolute;top:38px;left:0;outline:0;background:#000}
 #vorn{position:absolute;inset:38px 0 0 0;display:flex;align-items:center;justify-content:center;background:var(--grund);overflow:auto;padding:1rem}
 #karte{background:#fff;border-radius:18px;padding:1.4rem 1.7rem;max-width:36rem;width:100%}#karte h1{margin:0 0 .6rem;font-size:1.5rem}#karte dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;margin:.8rem 0}#karte dt{font-weight:700}#karte dd{margin:0}
+#amt{position:absolute;inset:38px 0 0 auto;width:min(100%,46rem);background:#fff;overflow:auto;padding:0 1.2rem 1.5rem;box-shadow:-4px 0 18px #0006}#amtskopf{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:.7rem 0;font-size:1.2rem}#amtsblatt button{border:2px solid var(--dk)}#amt button:disabled{opacity:.45;cursor:default}
 progress{width:100%;height:1rem;accent-color:var(--dk)}[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="leiste"><b>Luanti</b><span id="was" role="status"></span><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
+<div id="leiste"><b>Luanti</b><span id="was" role="status"></span><button id="verwalten" type="button" title="Taste F10" hidden>Verwalten</button><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
 <canvas id="canvas" tabindex="-1" width="800" height="600"></canvas>
 <div id="vorn"><div id="karte">
 <h1 id="titel">Luanti</h1><p id="text">Einen Moment …</p><progress id="balken" max="1" value="0"></progress>
 <div id="tasten"><dl><dt>W A S D</dt><dd>gehen</dd><dt>Leertaste</dt><dd>springen</dd><dt>Maus</dt><dd>umsehen, links abbauen, rechts bauen</dd><dt>I</dt><dd>Rucksack</dd><dt>Esc</dt><dd>Maus loslassen, Menü</dd></dl></div>
 <p id="knoepfe"></p></div></div>
+<div id="amt" role="dialog" aria-label="Welt verwalten" hidden><div id="amtskopf"><b>Welt verwalten</b><button id="amtzu" type="button" class="haupt">Zurück zum Spiel</button></div><div id="amtsblatt"></div></div>
 <noscript>Dafür muss JavaScript an sein.</noscript>
 <script src="spiel.js"></script>
 </body>

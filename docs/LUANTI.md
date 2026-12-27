@@ -12,6 +12,24 @@
 
 Schaltest du aus, während du selbst nicht verbunden bist, erfahren es die anderen erst, wenn dein Browser wieder verbunden ist. Bist du offline, gilt, was du zuletzt eingestellt hast.
 
+### Welt verwalten
+
+Im Reiter **Luanti** steht „Welt verwalten“. Es geht auch, wenn du nicht mitspielst. Im Spiel öffnet der Knopf **Verwalten** oder die Taste F10 dasselbe.
+
+| Wofür | Was du tun kannst |
+|---|---|
+| Alle | anhalten („Schau bitte zu deiner Lehrkraft“), Bauen, Fliegen und Chat erlauben oder verbieten, Nachricht auf jeden Bildschirm, alle zu dir oder zum Startpunkt holen, heilen |
+| Einzelne | holen, hingehen, stumm schalten, Bauen verbieten, rauswerfen, sperren, Gegenstände geben, Rucksack leeren, heilen |
+| Kaputtgemachtes | bei der Person unter „Mehr“ alles aus den letzten 5 bis 90 Minuten zurücknehmen; was andere dort inzwischen gebaut haben, bleibt |
+| Welt | Tageszeit, Startpunkt, Begrüßung, Schutzgebiete und Grundstücke für Teams, herumliegende Gegenstände entfernen |
+| Nachsehen | wer wann wo was gebaut oder abgebaut hat, auch rund um dich; Chat mitlesen |
+| Befehle | alle sinnvollen Befehle von Luanti, etwa `time 6000` oder `teleport ada 0,30,0` |
+
+- **Was bleibt:** Schalter, Sperren, stumm, Bauverbot, Schutzgebiete und Startpunkt gelten, bis du sie änderst, auch wenn du nicht da bist. Legst du eine neue Welt an, fallen Gebiete, Startpunkt und Anhalten weg, Sperren bleiben.
+- **Was die Welt braucht:** Holen, Geben, Zurücknehmen und Befehle gehen nur, solange die Welt läuft. „Zu mir“, „Hingehen“ und „Hier schützen“ gehen nur, wenn du selbst darin bist.
+- **Rauswerfen** beendet das Spiel der Person, sie kann aber wieder hinein. **Gesperrt** gilt, bis du es aufhebst.
+- **Zurücknehmen** kennt die letzten 10 000 Änderungen. Texte auf Schildern, Inhalte von Truhen und ausgeschüttetes Wasser gehören nicht dazu. Dafür gibt es die gesicherten Stände.
+
 ### Was höchstens verloren geht
 
 Der Stand wird etwa alle 30 Sekunden gesichert. Stürzt der Browser ab, in dem die Welt läuft, fehlt das seitdem Gebaute, also meist unter einer Minute. Spielt jemand ganz allein und ist sonst niemand online, liegt der neue Stand nur in diesem Browser. Er gilt, solange inzwischen niemand anderes weiterspielt.
@@ -108,7 +126,10 @@ Beide Kanäle haben eigene Grenzen. Das Spiel nimmt anderen Anwendungen also nic
 - **Kein fremder Programmtext.** Luanti-Mods sind Lua-Programme. Es laufen nur die mitgelieferten. Zum Spielstand gehören nur sieben bekannte Dateinamen, ohne Pfade, mit geprüfter Größe und Form. `world.mt` und die Einstellungen schreibt immer die eigene Seite.
 - **Wer führt, kann Mitspielenden nichts unterschieben.** Bilder und Klänge nimmt das Spiel nur, wenn ihre Prüfsumme im mitgelieferten Paket steht. Lua für Mitspielende (CSM) ist aus.
 - **Namen** kommen von der Verschlüsselung der Gruppe, nicht aus dem Paket. Das Spiel lässt jeden Namen nur unter der Adresse herein, die der Treffpunkt ihm gegeben hat. Passwörter gibt es deshalb nicht.
-- Rechte einer Spielleitung hat nur `lehrkraft`.
+- **Verwalten kann nur die Lehrkraft.** Was dauerhaft gilt (`src/luanti/ordnung.ts`), liegt mit ihrer Unterschrift in der Datenbank der Gruppe, und jeder Browser prüft sie. Einmalige Aufträge gehen über den verschlüsselten Kanal an den Browser, in dem die Welt läuft. Er nimmt sie nur von `lehrkraft` an. Antworten zählen nur von dort und sind immer bloß Text zum Anzeigen.
+- **Sperren und Rauswerfen** setzt auch der Browser der betroffenen Person durch, und wer führt, nimmt ihre Pakete nicht mehr an. Wer sein Programm verändert und gerade selbst die Welt führt, könnte Regeln missachten. Dagegen hilft „Die Welt läuft nur bei dir“ oder der Ausschluss aus der Gruppe.
+- In das Spiel kommen Aufträge über eine eigene Funktion des Programms (`bw_auftrag`), nie über den Chat. Eigenen Lua-Text ausführen, wie es Verwaltungen für öffentliche Server können, geht absichtlich nicht.
+- `/ban`, `/grant`, `/revoke`, `/msg` und `/me` gibt es nicht: Adressen wechseln hier, Rechte stehen in der Ordnung, und der ausgeschaltete Chat soll keine Lücke haben.
 - Wer die Welt führt, sieht technisch alles in ihr. Geheimes gehört nicht hinein.
 
 ## Bauen
@@ -118,9 +139,9 @@ Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER
 | Datei | wozu |
 |---|---|
 | `bauen.sh` | Quellen holen, Bibliotheken und Luanti bauen |
-| `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Medien nur aus dem Paket |
+| `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket |
 | `bruecke.js` | ersetzt den Netzteil: UDP über BroadcastChannel |
-| `mod/` | Regeln für die Klasse |
+| `mod/` | Regeln und Verwaltung im Spiel |
 | `packen.sh` | stellt Spiel, Schriften und Lizenzen zusammen, schreibt `liste.json` |
 
 ## Herkunft und Lizenzen

@@ -39,7 +39,10 @@ async function hole() {
 
 // ---- Das Programm
 const adresse = (b, art) => URL.createObjectURL(new Blob([b], { type: art })), warte = {}, kommt = n => new Promise(ja => { warte[n] = ja; }), da = (n, x) => { const f = warte[n]; delete warte[n]; if (f) f(x); };
-function zeile(t) { zeilen.push(t); if (zeilen.length > 400) zeilen.shift(); if (/Server for gameid=/.test(t) && phase === 'spielt') sag({ a: 'laeuft' }); if (location.search === '?protokoll') console.log(t); }
+/* Antworten der Mod stehen in der Ausgabe des Programms. Das Merkwort kennt nur diese Seite und die Mod: Niemand kann eine Antwort im Chat vortäuschen. */
+const merkwort = [...crypto.getRandomValues(new Uint8Array(16))].map(x => x.toString(16).padStart(2, '0')).join(''), auftrag = x => { const t = Module.stringToNewUTF8(JSON.stringify(x)); Module._bw_auftrag(t); _free(t); };
+function gesagt(t) { try { sag({ a: 'gesagt', w: JSON.parse(t) }); } catch { /* unlesbar */ } }
+function zeile(t) { const m = t.indexOf('BW1 ' + merkwort + ' '); if (m >= 0) { gesagt(t.slice(m + 5 + merkwort.length)); return; } zeilen.push(t); if (zeilen.length > 400) zeilen.shift(); if (/Server for gameid=/.test(t) && phase === 'spielt') { auftrag({ tu: 'los', merkwort }); sag({ a: 'laeuft' }); } if (location.search === '?protokoll') console.log(t); }
 /* Diese Namen ruft das Programm auf. */
 Object.assign(window, {
   emloop_ready: () => da('programm'), emloop_fs_ready: () => da('platte'), emloop_fs_failed: t => abbruch(t), emloop_storage_error: t => abbruch(t), emloop_pack_progress: (_n, x) => { $('balken').value = x; }, emloop_pack_installed: n => da('paket ' + n), emloop_terminal_output: (p, n) => { new TextDecoder().decode(HEAPU8.slice(p, p + n)).split('\n').filter(Boolean).forEach(zeile); },
@@ -75,7 +78,7 @@ async function beginne(m) {
   if (m.rolle === 'fuehrt') { const l = (m.dateien || []).filter(([n, b]) => DATEIEN.includes(n) && b instanceof Uint8Array && b.length), e = m.einst || {}; l.push(['world.mt', T.encode(`gameid = minetest\nworld_name = Welt\nbackend = sqlite3\nplayer_backend = sqlite3\nauth_backend = sqlite3\nmod_storage_backend = sqlite3\ncreative_mode = ${e.art !== 'abenteuer'}\nenable_damage = ${e.art === 'abenteuer'}\nserver_announce = false\n`)]); await packeAus('stand', tar(l.map(([n, b]) => [w + n, b]))); argumente.push('--world', '/luanti/worlds/welt'); }
   else argumente.push('--address', m.ip);
   const conf = Object.entries(einstellungen(m)).map(([k, v]) => `${k} = ${v}\n`).join(''), leer = Module.stringToNewUTF8(''), c = Module.stringToNewUTF8(conf); Module._emloop_set_conf(leer, c); _free(leer); _free(c); Module._bw_setze_chat(m.einst?.chat ? 1 : 0); namen([['127.0.0.1', m.name]]);
-  Module._emsocket_init(); const k = Module.stringToNewUTF8(kanalname), o = Module.stringToNewUTF8(''); Module._emsocket_set_proxy(k, o); passeAn(true); phase = 'spielt'; const v = _malloc((argumente.length + 1) * 4), feld = new Uint32Array(HEAPU8.buffer, v, argumente.length + 1); argumente.forEach((a, i) => { feld[i] = Module.stringToNewUTF8(a); }); feld[argumente.length] = 0; Module._emloop_invoke_main(argumente.length, v);
+  Module._emsocket_init(); const k = Module.stringToNewUTF8(kanalname), o = Module.stringToNewUTF8(''); Module._emsocket_set_proxy(k, o); passeAn(true); phase = 'spielt'; $('verwalten').hidden = m.name !== 'lehrkraft'; const v = _malloc((argumente.length + 1) * 4), feld = new Uint32Array(HEAPU8.buffer, v, argumente.length + 1); argumente.forEach((a, i) => { feld[i] = Module.stringToNewUTF8(a); }); feld[argumente.length] = 0; Module._emloop_invoke_main(argumente.length, v);
 }
 function namen(l) { const t = Module.stringToNewUTF8(l.filter(x => /^[\d.]{7,15}$/.test(x[0]) && /^[a-z0-9-]{1,20}$/.test(x[1])).map(x => x.join(' ')).join('\n')); Module._bw_setze_namen(t); _free(t); }
 /** In neuer Rolle weiter: Das Programm lässt sich nicht umstellen, also Seite neu laden. Die Dateien liegen schon im Browser. */
@@ -85,9 +88,19 @@ function passeAn(immer) { const c = $('canvas'), x = innerWidth, y = innerHeight
 // ---- Aufträge vom Treffpunkt
 function hoere(m) {
   puls = performance.now(); if (!m || typeof m !== 'object') return; if (m.a === 'start') void beginne(m).catch(e => abbruch(e)); else if (m.a === 'meldung') { was(m.t, m.schlimm); if (phase !== 'spielt' && phase !== 'laedt') $('text').textContent = m.t; }
-  else if (m.a === 'namen' && phase === 'spielt') namen(m.l); else if (m.a === 'sichern') { if (phase === 'spielt') Module._bw_sichern(); } else if (m.a === 'schluss') { zeige('Einen Moment', 'Die Welt wird gesichert …', { ohneTasten: true }); document.exitPointerLock?.(); if (phase === 'spielt') Module._emloop_request_exit(); else sag({ a: 'stand', d: [], ende: true }); phase = 'schluss'; }
+  else if (m.a === 'namen' && phase === 'spielt') namen(m.l); else if (m.a === 'auftrag' && phase === 'spielt' && start?.rolle === 'fuehrt') { if (typeof m.chat === 'boolean') Module._bw_setze_chat(m.chat ? 1 : 0); auftrag(m.x); } else if (m.a === 'antwort') { stand = m.z || stand; const f = wartet.get(m.nr); wartet.delete(m.nr); if (f) f(m.w); } else if (m.a === 'sichern') { if (phase === 'spielt') Module._bw_sichern(); } else if (m.a === 'schluss') { zeige('Einen Moment', 'Die Welt wird gesichert …', { ohneTasten: true }); document.exitPointerLock?.(); if (phase === 'spielt') Module._emloop_request_exit(); else sag({ a: 'stand', d: [], ende: true }); phase = 'schluss'; }
   else if (m.a === 'neu') neu(); else if (m.a === 'ende') ende(m.grund);
 }
+
+// ---- Verwalten: nur bei der Lehrkraft. Entschieden wird im Treffpunkt, hier ist nur das Bild (verwaltung.js).
+let stand = null, tafel = null, anrufe = 0; const wartet = new Map(), frag = (was, x) => new Promise(ja => { const nr = ++anrufe; wartet.set(nr, ja); sag({ a: 'verwalte', nr, was, x }); setTimeout(() => { if (wartet.delete(nr)) ja({ ok: false, t: 'Der Treffpunkt antwortet nicht.' }); }, 15000); });
+async function verwalte(an) {
+  if (!an) { tafel?.zu(); tafel = null; $('amt').hidden = true; $('canvas').focus(); return; } if (tafel || phase !== 'spielt' || start?.name !== 'lehrkraft') return; if (document.pointerLockElement) frei?.();
+  await frag('stand'); if (!stand || tafel) return; const { baue } = await import('./verwaltung.js'); tafel = baue({ tu: x => frag('auftrag', x), ordnung: x => frag('ordnung', x), chat: x => frag('chat', x), stand: () => stand }); $('amtsblatt').replaceChildren(tafel.el); $('amt').hidden = false; $('amtzu').focus();
+}
+/* Solange die Verwaltung offen ist, bekommt das Spiel keine Tasten. Diese Zeilen stehen vor dem Programm, also hören sie zuerst. */
+for (const n of ['keydown', 'keyup', 'keypress']) addEventListener(n, e => { if (n === 'keydown' && e.code === 'F10' && phase === 'spielt' && start?.name === 'lehrkraft') { e.preventDefault(); e.stopImmediatePropagation(); void verwalte(!tafel); return; } if (!tafel) return; if (n === 'keydown' && e.code === 'Escape' && e.isTrusted) { e.preventDefault(); e.stopImmediatePropagation(); void verwalte(false); return; } if (!e.isTrusted) return; if (e.key === 'Enter' && e.target?.tagName === 'INPUT') { if (n === 'keydown') e.target.onkeydown?.(e); e.preventDefault(); } e.stopImmediatePropagation(); }, true);
+$('verwalten').onclick = () => void verwalte(!tafel); $('amtzu').onclick = () => void verwalte(false);
 
 // ---- Tasten und Maus
 const HALT = new Set(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F12', 'Tab', 'Backspace', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']); let zuletztEsc = 0, zuletztFrei = 0;
