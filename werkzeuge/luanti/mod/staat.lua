@@ -239,11 +239,25 @@ function S.richte(x) -- aus der Ordnung
 	if S.an and not war then for _, n in ipairs(da()) do konto(n) end end
 	if S.an ~= war and S.umgestellt then S.umgestellt() end
 end
+-- Die Lehrkraft schüttet Geld aus oder zieht es ein: bei einer Person, bei allen mit Konto oder bei der Kasse. Prozent meint immer den eigenen Kontostand.
+local function geld(x)
+	local proz, nimm = x.art == "prozent", x.nimm == true; local b = ganz(x.betrag, 1, proz and 100 or 9999); if not b then return proz and "Gib ganze Prozent von 1 bis 100 an." or "Gib einen ganzen Betrag von 1 bis 9999 an." end
+	local function teil(hat) local t = proz and math.floor(hat * b / 100 + .5) or b; return nimm and math.min(t, hat) or t end
+	local was = b .. (proz and " Prozent" or " Taler")
+	if x.n == "kasse" then local t = teil(d.kasse); if t == 0 then return "Dabei ändert sich nichts." end; d.kasse = d.kasse + (nimm and -t or t); buch(("Die Lehrkraft %s: %s, das sind %d Taler."):format(nimm and "nimmt Geld aus der Kasse" or "füllt die Kasse auf", was, t), true); return end
+	local l = {}; if x.n == "alle" then for n in pairs(d.konto) do table.insert(l, n) end; table.sort(l) elseif type(x.n) == "string" and buerger(x.n) then l = {x.n} else return "Diese Person hat kein Konto." end
+	local plan, summe = {}, 0; for _, n in ipairs(l) do plan[n] = teil(konto(n)); summe = summe + plan[n] end
+	if summe == 0 then return "Dabei ändert sich nichts." end
+	if x.kasse and not nimm and d.kasse < summe then return ("In der Kasse sind nur %d Taler, gebraucht werden %d."):format(d.kasse, summe) end
+	for _, n in ipairs(l) do local t = plan[n]; d.konto[n] = konto(n) + (nimm and -t or t); if t > 0 then sag(n, (nimm and "Die Lehrkraft zieht %d Taler bei dir ein. Du hast jetzt %d." or "Die Lehrkraft gibt dir %d Taler. Du hast jetzt %d."):format(t, d.konto[n])) end end
+	if x.kasse then d.kasse = d.kasse + (nimm and summe or -summe) end; dirty = true
+	buch(("Die Lehrkraft %s %s %s%s, zusammen %d Taler."):format(nimm and "zieht bei" or "gibt", x.n == "alle" and "allen" or N(x.n), was, (nimm and " ein" or "") .. (x.kasse and (nimm and " für die Kasse" or " aus der Kasse") or ""), summe), x.n == "alle")
+end
 function S.leite(x)
 	if x.was == "neu" then d = frisch(); dirty = true; for _, n in ipairs(da()) do konto(n) end; buch("Der Staat ist neu gegründet.", true); return end
 	if x.was == "wahl" then return S.wahl(x.art, x.sitze, x.text) elseif x.was == "weiter" then return S.weiter() elseif x.was == "abbruch" then d.wahl = nil; buch("Die Lehrkraft hat die Wahl abgebrochen.", true); return end
 	if x.was == "amt" then if not AMT[x.art] then return "Dieses Amt gibt es nicht." end; if x.n ~= "" and not buerger(x.n) then return "Diese Person war noch nicht in der Welt." end; if x.art == "rat" then local k = hat(d.rat, x.n); if k then table.remove(d.rat, k) else if d.gericht == x.n then d.gericht = "" end; table.insert(d.rat, x.n) end; dirty = true elseif x.n == "" then d[x.art] = ""; dirty = true else setze_amt(x.art, x.n) end; buch(("Die Lehrkraft ändert ein Amt: %s, %s."):format(AMT[x.art], x.n == "" and "niemand" or N(x.n)), true); return end
-	if x.was == "geld" then local b = ganz(x.betrag, -9999, 9999); if not b then return "Gib einen ganzen Betrag an." end; if x.n == "kasse" then d.kasse = math.max(0, d.kasse + b) elseif buerger(x.n) then d.konto[x.n] = math.max(0, konto(x.n) + b) else return "Diese Person hat kein Konto." end; buch(("Die Lehrkraft bucht %d Taler: %s."):format(b, x.n == "kasse" and "Kasse" or N(x.n))); return end
+	if x.was == "geld" then return geld(x) end
 	return "Das gibt es nicht."
 end
 function S.stand() local k = {}; for n, b in pairs(d.konto) do table.insert(k, {n = n, b = b, amt = amt(n)}) end; table.sort(k, function(a, b) return a.n < b.n end); local w = d.wahl; local c = {}; for i = math.max(1, #d.chronik - 99), #d.chronik do table.insert(c, d.chronik[i]) end

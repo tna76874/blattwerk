@@ -76,6 +76,7 @@ Die Themenwelt **Unser Staat** hat ein Rathaus. Wer dort einen Schalter anklickt
 | Was | Wie es funktioniert |
 |---|---|
 | Geld | Alle beginnen mit gleich vielen Talern, zahlen einander, handeln und nehmen Aufträge an. Ein Teil jeder Zahlung geht als Steuer in die Kasse. Echtes Geld kommt nirgends vor. |
+| Geld von dir | Du kannst Taler ausschütten oder einziehen: bei allen, einer Person oder der Staatskasse, als festen Betrag oder in Prozent vom Kontostand. Auf Wunsch kommt das Geld aus der Kasse oder fließt dorthin. |
 | Wahlen | Kandidieren, geheim wählen, Stichwahl, bei erneutem Gleichstand das Los. Gespeichert wird nur, wer gewählt hat, nie wen. |
 | Ämter | Der Rat beschließt, die Regierung führt aus und bezahlt Aufträge, das Gericht urteilt. Niemand urteilt in eigener Sache. |
 | Gesetze | Steuer, Grundbetrag, Gehälter und Landpreis lassen sich ändern, dazu kommen eigene Gesetze als Text. Mit genug Unterschriften stimmen alle ab. |

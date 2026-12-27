@@ -90,4 +90,11 @@ ok(not g.core.is_creative_enabled('ada') and g.core.is_creative_enabled('lehrkra
 for form in ['los','direkt','allein']:
     S.leite(t({'was':'neu'})); S.richte(t({'an':True,'form':form})); S.wahl('rat',2); ok((len(D().rat)==2)==(form=='los'),form)
 S.leite(t({'was':'neu'})); S.leite(t({'was':'amt','art':'regierung','n':'ada'})); tu('antrag','ada',art='steuer',wert='50'); ok(D().regel.steuer==50,'Alleinherrschaft'); tu('antrag','ben',art='steuer',wert='0'); ok(tu('stimme','ben',id=str(D().antraege[1].id),ja=True),'nur eine Person'); tu('stimme','ada',id=str(D().antraege[1].id),ja=False); ok(D().regel.steuer==50 and len(D().antraege)==0,'abgelehnt')
+# Geld von der Lehrkraft: absolut, in Prozent, an alle, eine Person oder die Kasse
+S.richte(t({'an':True,'form':'demokratie'})); S.leite(t({'was':'neu'})); D().konto=t({'ada':100,'ben':15,'cem':0}); D().kasse=50
+geld=lambda **x: S.leite(t({'was':'geld',**x})); K=lambda: (D().konto['ada'],D().konto['ben'],D().konto['cem'],D().kasse)
+ok(not geld(n='alle',betrag=10,art='taler') and K()==(110,25,10,50),'allen geben'); ok(not geld(n='alle',betrag=20,art='taler',nimm=True,kasse=True) and K()==(90,5,0,100),'einziehen, nie unter null, in die Kasse')
+ok(not geld(n='alle',betrag=10,art='prozent',nimm=True) and K()==(81,4,0,100),'Prozent einziehen'); ok(not geld(n='ada',betrag=100,art='prozent') and K()==(162,4,0,100),'verdoppeln'); ok(not geld(n='ben',betrag=100,art="taler",kasse=True) and K()==(162,104,0,0),'aus der Kasse')
+ok('nur 0 Taler' in geld(n='ben',betrag=1,art='taler',kasse=True) and K()==(162,104,0,0),'Kasse leer'); ok(not geld(n='kasse',betrag=40,art='taler') and not geld(n='kasse',betrag=50,art='prozent',nimm=True) and K()[3]==20,'Kasse selbst')
+ok(all(geld(n='ada',**x) for x in [dict(betrag=0),dict(betrag=-5),dict(betrag=1.5),dict(betrag=101,art='prozent'),dict(betrag=10000)]) and geld(n='xyz',betrag=1) and geld(n='cem',betrag=50,art='prozent') and K()==(162,104,0,20),'Unsinn ändert nichts')
 json.loads(json.dumps(zu(S.stand()))); S.richte(None); ok(not S.an and not P(50,'ada'),'aus'); print('geprüft',n)
