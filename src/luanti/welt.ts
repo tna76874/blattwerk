@@ -5,8 +5,8 @@
  *  Welches Verzeichnis gilt, sagt allein die Marke beim Server. Sie hat eine fortlaufende Nummer, und ersetzen kann sie nur, wer die jetzige nennt.
  *  Darum gibt es immer genau einen gültigen Stand, ohne dass eine Uhr stimmen muss. */
 
-/** Was in der Marke steht. amt: zählt hoch, sobald jemand anderes führt. stand: Adresse des Verzeichnisses, leer bei einer neuen Welt. vor: Prüfsumme der Marke davor. zu: Die Leitung hat die Welt verschlossen, nur sie kann weiterschreiben. */
-export interface Kopf { welt: string; nr: number; amt: number; fuehrt: string; geraet: string; stand: string; vor: string; zu?: 1 }
+/** Was in der Marke steht. amt: zählt hoch, sobald jemand anderes führt. stand: Adresse des Verzeichnisses, leer bei einer neuen Welt. vor: Prüfsumme der Marke davor. zu: Die Leitung hat die Welt verschlossen, nur sie kann weiterschreiben. wahl: zählt hoch, wenn die Leitung entscheidet, welcher Stand gilt. Was eine kleinere Zahl trägt, zählt nicht mehr. */
+export interface Kopf { welt: string; nr: number; amt: number; fuehrt: string; geraet: string; stand: string; vor: string; wahl: number; zu?: 1 }
 export interface Marke { nr: number; d: string }
 export interface Antwort { ok: boolean; m: Marke | null; grund: string }
 /** Die Marke beim Server. Wirft, wenn er nicht antwortet: Dann ist offen, ob es geklappt hat. */
@@ -23,10 +23,13 @@ export interface Teilelager { hat(a: string): Promise<boolean>; hole(a: string):
 /** Nachrichten an andere in der Gruppe. Dürfen verloren gehen. */
 export interface Bote { readonly ich: string; an(wem: string, m: Nachricht): void; hoere(f: (von: string, m: unknown) => void): () => void; anwesend(): string[]; istLeitung(n: string): boolean }
 export interface Uhr { jetzt(): number; nach(ms: number, f: () => void): () => void }
-export type Nachricht = { t: 'halte'; s: string } | { t: 'habe'; s: string } | { t: 'will'; l: string[] } | { t: 'teil'; a: string; d: Uint8Array } | { t: 'fehlt'; l: string[] } | { t: 'staende' } | { t: 'stand'; l: Frueher[] };
+export type Nachricht = { t: 'halte'; s: string } | { t: 'habe'; s: string } | { t: 'will'; l: string[] } | { t: 'teil'; a: string; d: Uint8Array } | { t: 'fehlt'; l: string[] } | { t: 'marke'; nr: number; d: string } | { t: 'passt'; nr: number } | { t: 'staende' } | { t: 'stand'; l: Frueher[] };
 export type Dateien = Map<string, Uint8Array>;
 /** Ein früherer Stand: die Marke von damals, damit niemand einen erfinden kann. */
 export interface Frueher { nr: number; d: string; zeit: number }
+/** Die letzten Marken: Nummer, Prüfsumme, und bei den jüngsten die Marke selbst als Beleg. */
+type Kette = [number, string, string?][];
+const MAX_KETTE = 2000, MAX_BELEGE = 200;
 interface Verzeichnis { v: 1; dateien: [string, number, string[]][] }
 
 /** Nur diese Dateien gehören zum Spielstand. Kein Programmtext, keine Einstellungen, keine Pfade. */
@@ -51,30 +54,50 @@ export class Welt {
   private schlaf(ms: number) { return new Promise<void>(ja => { this.u.nach(ms, ja); }); }
 
   // ---- Die Marke
+  /** Zeigt der Server verschiedenen Mitgliedern verschiedene Fortsetzungen, merkt es ein einzelner Browser nicht unbedingt: Fehlen ihm Marken dazwischen, weil er weg war, passt jede neuere.
+   *  Darum nennen sich die Mitglieder ihre Marken gegenseitig, verschlüsselt über die Gruppe. Zu einer Nummer darf es nur eine geben. */
+  private gabel = ''; private kette: Kette = []; private luecken: Marke[] = []; private gewartet = false; private passt: (nr: number) => void = () => 0; private dran = 0; /** Höchste Zahlen, die jemand in einer echten Marke genannt hat. */ private hoechste = { nr: 0, wahl: 0 };
+  private hoch(m: Marke, k: Kopf) { if (m.nr < (this.marke?.nr ?? 0) + 100_000) this.hoechste.nr = Math.max(this.hoechste.nr, m.nr); if (k.wahl < (this.kopf?.wahl ?? 0) + 1000) this.hoechste.wahl = Math.max(this.hoechste.wahl, k.wahl); }
+  private async merke(m: Marke, neu: boolean, luecke: Marke | null) {
+    if (neu) { this.kette = []; this.luecken = []; this.gabel = ''; } if (luecke) { this.luecken = [...this.luecken, luecke].slice(-5); this.gewartet = false; } this.kette.push([m.nr, await this.s.hash(m.d), m.d]); if (this.kette.length > MAX_KETTE) this.kette.splice(0, this.kette.length - MAX_KETTE); const x = this.kette[this.kette.length - 1 - MAX_BELEGE]; if (x) x.length = 2; await this.schreibeKette();
+  }
+  private schreibeKette() { return this.l.setzeNotiz('kette', { k: this.kette, l: this.luecken, g: this.gabel }); }
+  /** Nennt anderen die eigene Marke, reihum zweien oder allen, dazu jede vor einer Lücke, die noch niemand bestätigt hat. */
+  private nenne(alle: boolean) { const l = this.b.anwesend().filter(n => n !== this.b.ich), wem = alle ? l : l.length ? [...new Set([l[this.dran++ % l.length], l[this.dran++ % l.length]])] : []; for (const n of wem) for (const m of [...this.luecken, this.marke!]) this.b.an(n, { t: 'marke', nr: m.nr, d: m.d }); }
+  private async gabelt(nr: number, von: string) { if (this.gabel) return; const t = `Zu Nummer ${nr} gibt es zwei verschiedene Einträge, einer ist von ${von}. Die Lehrkraft muss entscheiden, welcher Stand gilt.`; this.gabel = this.bruch = t; await this.schreibeKette(); this.verliere(t); this.anders(); }
+  private async vergleiche(von: string, m: Marke) {
+    await this.merkeMich(); if (!Number.isSafeInteger(m.nr) || typeof m.d !== 'string' || m.d.length > 4000) return; const x = await this.s.kopfAuf(m.d), ich = this.marke; if (!x || x.kopf.welt !== this.id || x.kopf.nr !== m.nr || !ich) return; this.hoch(m, x.kopf); if (x.kopf.wahl !== this.kopf!.wahl) return;
+    if (m.nr > ich.nr) { if (m.nr === ich.nr + 1 && x.kopf.vor !== await this.s.hash(ich.d)) await this.gabelt(m.nr, x.von); this.b.an(von, { t: 'marke', nr: ich.nr, d: ich.d }); return; }
+    const eigen = this.kette.find(k => k[0] === m.nr); if (!eigen) return; if (eigen[1] === await this.s.hash(m.d)) { this.b.an(von, { t: 'passt', nr: m.nr }); return; }
+    if (!this.gabel && eigen[2]) this.b.an(von, { t: 'marke', nr: m.nr, d: eigen[2] }); await this.gabelt(m.nr, x.von);
+  }
+  private async bestaetige(nr: number) { if (!this.luecken.some(m => m.nr === nr)) return; this.luecken = this.luecken.filter(m => m.nr !== nr); await this.schreibeKette(); this.passt(nr); }
+  /** War ich weg, frage ich die anderen kurz, ob meine letzte Marke in ihre Reihe passt, bevor ich weiterspiele. Weiß es niemand, geht es trotzdem weiter. */
+  private async nachLuecke() { if (!this.luecken.length || this.gewartet) return; if (this.b.anwesend().some(n => n !== this.b.ich)) { await new Promise<void>(ja => { this.passt = () => { if (!this.luecken.length) ja(); }; this.nenne(true); this.u.nach(1500, ja); }); this.gewartet = true; } if (this.bruch) throw new Gescheitert('bruch', this.bruch); }
   /** Holt die Marke vom Server. null: Es gibt keine Welt. */
   async frisches(): Promise<Kopf | null> { await this.merkeMich(); let m: Marke | null; try { m = await this.r.lies(); } catch { throw new Gescheitert('server', 'Der Server der Welt antwortet nicht.'); } if (!m) { if (this.marke) { this.bruch = 'Der Server hat den Eintrag dieser Welt verloren. Die Lehrkraft muss entscheiden, welcher Stand gilt.'; this.anders(); throw new Gescheitert('bruch', this.bruch); } return null; } await this.nimm(m); if (this.bruch) throw new Gescheitert('bruch', this.bruch); return this.kopf; }
-  private gelesen = false; private async merkeMich() { if (this.gelesen) return; this.gelesen = true; const x = await this.l.notiz<Marke>('marke'), k = x && await this.s.kopfAuf(x.d); if (x && k && k.kopf.welt === this.id && !this.marke) { this.marke = x; this.kopf = k.kopf; } }
+  private gelesen = false; private async merkeMich() { if (this.gelesen) return; this.gelesen = true; const x = await this.l.notiz<Marke>('marke'), k = x && await this.s.kopfAuf(x.d); if (x && k && k.kopf.welt === this.id && !this.marke) { this.marke = x; this.kopf = k.kopf; const y = await this.l.notiz<{ k: Kette; l: Marke[]; g: string }>('kette'); if (y) { this.kette = y.k; this.luecken = y.l; this.gabel = this.bruch = y.g; } } }
   /** Prüft eine Marke und übernimmt sie, wenn sie neuer ist. Nacheinander, damit nie eine ältere gewinnt. */
   nimm(m: Marke): Promise<void> { const r = this.annahme.then(() => this.pruefe(m)); this.annahme = r.catch(() => 0); return r; }
   private async pruefe(m: Marke) {
-    await this.merkeMich(); if (this.aus) return; const alt = this.marke, ak = this.kopf; if (alt && m.nr === alt.nr && m.d === alt.d) { if (this.bruch) { this.bruch = ''; this.anders(); } return; } const x = await this.s.kopfAuf(m.d); if (this.aus) return;
+    await this.merkeMich(); if (this.aus) return; const alt = this.marke, ak = this.kopf; if (alt && m.nr === alt.nr && m.d === alt.d) { if (this.bruch !== this.gabel) { this.bruch = this.gabel; this.anders(); } return; } const x = await this.s.kopfAuf(m.d); if (this.aus) return;
     const brich = (t: string) => { this.bruch = t; this.verliere(t); this.anders(); };
-    if (!x || x.kopf.nr !== m.nr) return brich('Der Eintrag der Welt beim Server ist unlesbar. Die Lehrkraft kann einen früheren Stand wiederherstellen.'); const k = x.kopf; if (k.welt !== this.id) return brich('Die Lehrkraft hat eine andere Welt angelegt.');
-    if (ak?.zu && !x.chef) return brich('Jemand hat die Welt verändert, während sie ausgeschaltet war. Die Lehrkraft kann den letzten gültigen Stand wiederherstellen.');
-    if (alt && ak && !x.chef) {
-      if (m.nr < alt.nr || m.nr === alt.nr) return brich('Der Server nennt einen älteren Spielstand als den, den dieser Browser schon kennt. Die Lehrkraft muss entscheiden, welcher gilt.');
-      if (m.nr === alt.nr + 1) { if (k.vor !== await this.s.hash(alt.d)) return brich('Der Server hat widersprüchliche Angaben gemacht. Die Lehrkraft muss entscheiden, welcher Stand gilt.'); const selbst = ak.fuehrt === x.von; if (!selbst && k.stand !== ak.stand || k.amt < ak.amt || (k.fuehrt !== ak.fuehrt || k.geraet !== ak.geraet) && k.fuehrt && k.amt <= ak.amt) return brich('Jemand hat den Spielstand geändert, ohne die Welt zu führen. Die Lehrkraft muss entscheiden, welcher Stand gilt.'); }
+    if (!x || x.kopf.nr !== m.nr) return brich('Der Eintrag der Welt beim Server ist unlesbar. Die Lehrkraft kann einen früheren Stand wiederherstellen.'); const k = x.kopf, neu = !!ak && k.wahl > ak.wahl, folgt = !!alt && m.nr === alt.nr + 1; if (k.welt !== this.id) return brich('Die Lehrkraft hat eine andere Welt angelegt.');
+    if ((k.zu || ak?.zu && folgt) && !x.chef) return brich('Jemand hat die Welt verändert, während sie ausgeschaltet war. Die Lehrkraft kann den letzten gültigen Stand wiederherstellen.');
+    if (neu && folgt && !x.chef) return brich('Jemand hat den Spielstand geändert, ohne die Welt zu führen. Die Lehrkraft muss entscheiden, welcher Stand gilt.');
+    if (alt && ak && !neu) {
+      if (m.nr <= alt.nr || k.wahl < ak.wahl) return brich('Der Server nennt einen älteren Spielstand als den, den dieser Browser schon kennt. Die Lehrkraft muss entscheiden, welcher gilt.');
+      if (folgt) { if (k.vor !== await this.s.hash(alt.d)) return brich('Der Server hat widersprüchliche Angaben gemacht. Die Lehrkraft muss entscheiden, welcher Stand gilt.'); const selbst = ak.fuehrt === x.von; if (!x.chef && (!selbst && k.stand !== ak.stand || k.amt < ak.amt || (k.fuehrt !== ak.fuehrt || k.geraet !== ak.geraet) && k.fuehrt && k.amt <= ak.amt)) return brich('Jemand hat den Spielstand geändert, ohne die Welt zu führen. Die Lehrkraft muss entscheiden, welcher Stand gilt.'); }
     }
     if (!x.chef && k.fuehrt && k.fuehrt !== x.von) return brich('Jemand hat eine andere Person als Führung eingetragen. Die Lehrkraft muss entscheiden, welcher Stand gilt.');
-    if (x.chef && alt && m.nr < alt.nr) return brich('Der Server nennt einen älteren Spielstand als den, den dieser Browser schon kennt.');
-    this.bruch = ''; this.marke = m; this.kopf = k; await this.l.setzeNotiz('marke', m); await this.verlaufe(m, k);
+    this.marke = m; this.kopf = k; await this.merke(m, neu, alt && !neu && !folgt ? alt : null); this.bruch = this.gabel; await this.l.setzeNotiz('marke', m); this.nenne(false); await this.verlaufe(m, k);
     if (this.fuehre && !(k.fuehrt === this.b.ich && k.geraet === this.geraet)) this.verliere('Die Welt führt jetzt jemand anderes, oder die Lehrkraft hat einen anderen Stand gewählt.');
     this.anders(); this.lauscht.forEach(f => f()); void this.haltMit(); void this.raeumeAuf();
   }
   private verliere(grund: string) { if (!this.fuehre) return; this.fuehre = false; this.weg(grund); }
   /** Setzt die nächste Marke nach alt, und nur nach genau dieser: Auf ihr beruht, was geschrieben wird. Kam keine Antwort, sieht er nach, ob es trotzdem geklappt hat. */
   private async schreibe(alt: Marke, x: Pick<Kopf, 'amt' | 'fuehrt' | 'geraet' | 'stand'>, o: { frei?: boolean; chef?: boolean }): Promise<Antwort> {
-    const d = await this.s.kopfZu({ welt: this.id, nr: alt.nr + 1, vor: await this.s.hash(alt.d), ...x }); let a: Antwort | null = null;
+    const d = await this.s.kopfZu({ welt: this.id, nr: alt.nr + 1, vor: await this.s.hash(alt.d), wahl: this.kopf!.wahl, ...x }); let a: Antwort | null = null;
     for (let i = 0; !a; i++) try { a = await this.r.setze(alt.nr, d, o); } catch { if (i >= 2) throw new Gescheitert('server', 'Der Server der Welt antwortet nicht.'); await this.schlaf(400); }
     if (!a.ok && a.m?.d === d) a = { ...a, ok: true }; if (a.m) await this.nimm(a.m); return a;
   }
@@ -82,7 +105,7 @@ export class Welt {
   // ---- Führen
   /** Übernimmt die Führung und gibt die Dateien des gültigen Stands zurück. Klappt nur, wenn wirklich alle Teile da sind: Lieber gar nicht spielen als mit einem alten oder halben Stand. */
   async uebernimm(): Promise<Dateien> {
-    const k = await this.frisches(); if (!k) throw new Gescheitert('keine', 'Es gibt noch keine Welt.'); if (k.zu) throw new Gescheitert('gehalten', 'Die Lehrkraft hat die Welt geschlossen.'); if (this.fuehre) throw new Error('Ich führe schon.'); const basis = this.marke!; /* frisches kann schon überholt sein */ if (basis.nr !== k.nr) throw new Gescheitert('gehalten', 'Jemand anderes war schneller.');
+    const k = await this.frisches(); if (!k) throw new Gescheitert('keine', 'Es gibt noch keine Welt.'); if (k.zu) throw new Gescheitert('gehalten', 'Die Lehrkraft hat die Welt geschlossen.'); if (this.fuehre) throw new Error('Ich führe schon.'); await this.nachLuecke(); const basis = this.marke!; /* frisches kann schon überholt sein */ if (basis.nr !== k.nr) throw new Gescheitert('gehalten', 'Jemand anderes war schneller.');
     const e = await this.l.notiz<{ nr: number; stand: string }>('entwurf'), entwurf = e && e.nr === basis.nr && await this.ganz(e.stand) ? e.stand : ''; if (!entwurf && k.stand) await this.hole(k.stand); const d = await this.lies(entwurf || k.stand), start = this.u.jetzt();
     const a = await this.schreibe(basis, { amt: k.amt + 1, fuehrt: this.b.ich, geraet: this.geraet, stand: k.stand }, {}); if (!a.ok) throw new Gescheitert('gehalten', a.grund === 'gehalten' ? 'Die Welt führt noch jemand anderes.' : 'Jemand anderes war schneller.');
     if (this.kopf?.geraet !== this.geraet || this.bruch) throw new Gescheitert('gehalten', 'Jemand anderes war schneller.'); this.fuehre = true; this.bestaetigt = start; if (entwurf) { await this.l.setzeNotiz('entwurf', { nr: a.m!.nr, stand: entwurf }); this.ungesichert = true; } void this.halteFest(); return d;
@@ -125,7 +148,7 @@ export class Welt {
   private async haltMit() { const s = this.kopf?.stand; if (!s || this.fuehre || !this.reihe().slice(0, 7).includes(this.b.ich)) return; try { await this.hole(s); } catch { /* beim nächsten Stand wieder */ } }
 
   /** Ab und zu: nachsehen, ob es Neues gibt, und fehlende Teile nachholen. */
-  async pflege() { if (this.fuehre || !await this.frisches()) return; await this.haltMit(); void this.raeumeAuf(); }
+  async pflege() { if (this.fuehre || !await this.frisches()) return; this.nenne(false); await this.haltMit(); void this.raeumeAuf(); }
 
   // ---- Teile
   private async verzeichnis(s: string): Promise<Verzeichnis | null> { const z = await this.l.hole(s); if (!z) return null; const v = JSON.parse(new TextDecoder().decode(await this.s.teilAuf(z, MAX_VERZEICHNIS))) as Verzeichnis; pruefeVerzeichnis(v); return v; }
@@ -158,6 +181,8 @@ export class Welt {
     else if (m.t === 'fehlt') { for (const a of adressen(m.l) ?? []) { const s = this.fehltBei.get(a) ?? new Set(); this.fehltBei.set(a, s); s.add(von); this.wartetTeil.get(a)?.(); } }
     else if (m.t === 'habe') { if (typeof m.s !== 'string' || !this.frisch.has(m.s)) return; const s = this.habe.get(m.s) ?? new Set(); this.habe.set(m.s, s); s.add(von); }
     else if (m.t === 'halte') { const s = m.s; if (typeof s !== 'string' || !ADRESSE.test(s) || this.kopf?.fuehrt !== von) return; await this.hole(s); this.b.an(von, { t: 'habe', s }); }
+    else if (m.t === 'marke') await this.vergleiche(von, { nr: m.nr as number, d: m.d as string });
+    else if (m.t === 'passt') await this.bestaetige(m.nr as number);
     else if (m.t === 'staende') this.b.an(von, { t: 'stand', l: (await this.verlauf()).slice(-20) });
     else if (m.t === 'stand' && Array.isArray(m.l)) this.alteStaende?.(von, (m.l as Frueher[]).slice(0, 20));
   }
@@ -175,7 +200,7 @@ export class Welt {
   }
   /** Fragt alle nach früheren Ständen, die sie noch haben. Nur echte Marken dieser Welt zählen. */
   async frueher(): Promise<{ stand: string; nr: number; zeit: number; bei: string[]; ganz: boolean }[]> {
-    const alle = new Map<string, { stand: string; nr: number; zeit: number; bei: string[]; ganz: boolean }>(), nimm = async (von: string, l: Frueher[]) => { for (const f of l) { if (!f || typeof f.d !== 'string' || f.d.length > 4000 || typeof f.zeit !== 'number') continue; const k = await this.s.kopfAuf(f.d); if (!k || k.kopf.welt !== this.id || !k.kopf.stand || k.kopf.nr !== f.nr) continue; const x = alle.get(k.kopf.stand) ?? { stand: k.kopf.stand, nr: f.nr, zeit: f.zeit, bei: [], ganz: false }; if (!x.bei.includes(von)) x.bei.push(von); if (von === this.b.ich) x.zeit = f.zeit; alle.set(x.stand, x); } };
+    const alle = new Map<string, { stand: string; nr: number; zeit: number; bei: string[]; ganz: boolean }>(), nimm = async (von: string, l: Frueher[]) => { for (const f of l) { if (!f || typeof f.d !== 'string' || f.d.length > 4000 || typeof f.zeit !== 'number') continue; const k = await this.s.kopfAuf(f.d); if (!k || k.kopf.welt !== this.id || !k.kopf.stand || k.kopf.nr !== f.nr) continue; this.hoch(f, k.kopf); const x = alle.get(k.kopf.stand) ?? { stand: k.kopf.stand, nr: f.nr, zeit: f.zeit, bei: [], ganz: false }; if (!x.bei.includes(von)) x.bei.push(von); if (von === this.b.ich) x.zeit = f.zeit; alle.set(x.stand, x); } };
     await nimm(this.b.ich, await this.verlauf()); const w: Promise<void>[] = []; this.alteStaende = (von, l) => { w.push(nimm(von, l)); }; for (const n of this.b.anwesend()) this.b.an(n, { t: 'staende' }); await this.schlaf(900); this.alteStaende = null; await Promise.all(w); for (const x of alle.values()) x.ganz = await this.ganz(x.stand); return [...alle.values()].sort((a, b) => b.nr - a.nr);
   }
 
@@ -183,12 +208,12 @@ export class Welt {
   /** Erklärt einen Stand für gültig. Wer gerade führt, hört damit sofort auf. Ist die Marke beim Server kaputt oder alt, wird sie ersetzt. */
   async bestimme(stand: string) {
     if (stand) await this.hole(stand); let roh: Marke | null; try { roh = await this.r.lies(); } catch { throw new Gescheitert('server', 'Der Server der Welt antwortet nicht.'); } await this.merkeMich(); const war = this.fuehre; this.fuehre = false; if (war) this.weg('Du hast einen anderen Stand gewählt.');
-    const zu = this.kopf?.zu ? { zu: 1 as const } : {}, hoch = Math.max(roh?.nr ?? 0, this.marke?.nr ?? 0), amt = Math.max(this.kopf?.amt ?? 0, roh ? (await this.s.kopfAuf(roh.d))?.kopf.amt ?? 0 : 0) + 1; if (roh && roh.nr < hoch) { await this.r.setze(roh.nr, '', { chef: true }); roh = null; }
-    const d = await this.s.kopfZu({ welt: this.id, nr: hoch + 1, amt, fuehrt: '', geraet: '', stand, ...zu, vor: roh ? await this.s.hash(roh.d) : '' }), a = await this.r.setze(hoch, d, { frei: true, chef: true }); if (!a.ok) throw new Gescheitert('gehalten', 'In diesem Moment hat jemand gespeichert. Versuche es noch einmal.'); if (stand) await this.l.setzeNotiz('entwurf', null); await this.nimm(a.m!);
+    const zu = this.kopf?.zu ? { zu: 1 as const } : {}, hoch = Math.max(roh?.nr ?? 0, this.marke?.nr ?? 0, this.hoechste.nr), wahl = Math.max(this.kopf?.wahl ?? 0, this.hoechste.wahl, (roh && await this.s.kopfAuf(roh.d))?.kopf.wahl ?? 0) + 1, amt = Math.max(this.kopf?.amt ?? 0, roh ? (await this.s.kopfAuf(roh.d))?.kopf.amt ?? 0 : 0) + 1; if (roh && roh.nr < hoch) { await this.r.setze(roh.nr, '', { chef: true }); roh = null; }
+    const d = await this.s.kopfZu({ welt: this.id, nr: hoch + 1, amt, fuehrt: '', geraet: '', stand, ...zu, wahl, vor: roh ? await this.s.hash(roh.d) : '' }), a = await this.r.setze(hoch, d, { frei: true, chef: true }); if (!a.ok) throw new Gescheitert('gehalten', 'In diesem Moment hat jemand gespeichert. Versuche es noch einmal.'); if (stand) await this.l.setzeNotiz('entwurf', null); await this.nimm(a.m!);
   }
   /** Verschließt die Welt oder öffnet sie wieder. Was jemand trotzdem schreibt, während sie zu ist, erkennt jeder Browser als ungültig. */
   async verschliesse(zu: boolean) {
-    const k = await this.frisches(); if (!k || !!k.zu === zu) return; const m = this.marke!, a = await this.r.setze(m.nr, await this.s.kopfZu({ welt: this.id, nr: m.nr + 1, amt: k.amt + 1, fuehrt: '', geraet: '', stand: k.stand, vor: await this.s.hash(m.d), ...(zu ? { zu: 1 } : {}) }), { frei: true, chef: true }); if (!a.ok) throw new Gescheitert('gehalten', 'In diesem Moment hat jemand gespeichert.'); await this.nimm(a.m!);
+    const k = await this.frisches(); if (!k || !!k.zu === zu) return; const m = this.marke!, a = await this.r.setze(m.nr, await this.s.kopfZu({ welt: this.id, nr: m.nr + 1, amt: k.amt + 1, fuehrt: '', geraet: '', stand: k.stand, vor: await this.s.hash(m.d), wahl: k.wahl, ...(zu ? { zu: 1 } : {}) }), { frei: true, chef: true }); if (!a.ok) throw new Gescheitert('gehalten', 'In diesem Moment hat jemand gespeichert.'); await this.nimm(a.m!);
   }
   /** Legt Dateien als neuen gültigen Stand fest, zum Beispiel aus einer gesicherten Datei. */
   async setzeEin(d: Dateien) { pruefeDateien(d); const v: Verzeichnis = { v: 1, dateien: [] }, neu: [string, Uint8Array][] = []; for (const [n, b] of d) { const l: string[] = []; for (let i = 0; i < b.length; i += TEIL) { const z = await this.s.teilZu(b.subarray(i, i + TEIL)), a = await this.s.hash(z); neu.push([a, z]); l.push(a); } v.dateien.push([n, b.length, l]); } const z = await this.s.teilZu(new TextEncoder().encode(JSON.stringify(v))), s = await this.s.hash(z); this.frisch.set(s, this.u.jetzt()); await this.l.setze([...neu, [s, z]]); await this.bestimme(s); return s; }

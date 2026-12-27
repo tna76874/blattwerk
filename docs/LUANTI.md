@@ -59,7 +59,8 @@ Die Welt gehört allen, aber niemand ist immer da. Browser stürzen ab, Laptops 
 | Ein alter Stand kommt zurück | Er hat eine kleinere Nummer. Jeder Browser merkt sich die höchste, die er gesehen hat. |
 | Uhren gehen falsch | Egal. Gezählt wird mit Nummern. Zeiten bestimmen nur, wie schnell jemand übernehmen darf, nie, was gilt. |
 | Zu wenige online | Allein bleibt der neue Stand ein Entwurf im eigenen Browser. Er gilt nur, wenn die Marke noch dieselbe Nummer hat. Die Leitung darf allein sichern. |
-| Der Server lügt oder wurde zurückgesetzt | Jede Marke nennt die Prüfsumme der vorigen. Passt sie nicht, hält die Welt an, und die Leitung entscheidet, welcher Stand gilt. |
+| Der Server nennt einen alten Stand oder hat alles vergessen | Jeder Browser kennt seine letzte Nummer und nimmt keine kleinere an. Die Welt hält an, und die Leitung entscheidet, welcher Stand gilt. |
+| Der Server zeigt zwei Hälften der Gruppe verschiedene Fortsetzungen | Jede Marke nennt die Prüfsumme der vorigen. Wer Marken verpasst hat, kann das nicht selbst nachrechnen. Darum nennen sich die Mitglieder ihre Marken gegenseitig, verschlüsselt über die Gruppe. Gibt es zu einer Nummer zwei, hält die Welt an, sobald sich jemand aus beiden Hälften begegnet. |
 | Jemand verändert sein Programm | Er kann nur führen, wenn gerade niemand führt, und nur, was jedes Mitglied beim Führen kann: die Welt umbauen. Die Leitung kann zurück zu einem früheren Stand. Mit „Die Welt läuft nur bei dir“ geht auch das nicht. |
 | Die Leitung schaltet aus | Die Regel ist unterschrieben, jeder Browser setzt sie selbst durch. Danach verschließt die Leitung die Marke: Was jemand trotzdem schreibt, erkennen alle als ungültig. |
 
@@ -82,6 +83,13 @@ Geprüft wird das in `tests/luanti-welt.test.ts`, ohne das Spiel: Abstürze nach
 | Kanal `luanti-welt` | 60 Pakete je Sekunde. Ist Luanti aus, geht er nur noch zur Leitung, damit der letzte Stand ankommt. |
 
 Beide Kanäle haben eigene Grenzen. Das Spiel nimmt anderen Anwendungen also nichts weg.
+
+**Was sich nicht verhindern lässt**
+
+- Ein bösartiger Server kann die Marke verweigern. Dann spielt niemand.
+- Er kann zwei Hälften der Gruppe dauerhaft voneinander trennen und jeder eine eigene Fortsetzung geben. Das fällt erst auf, wenn sich beide wieder begegnen. Kommt jemand nach einer Pause zurück und ist sonst niemand da, geht es trotzdem weiter, der Vergleich wird nachgeholt. Verglichen werden die letzten 2000 Marken, das sind rund 16 Stunden Spielzeit.
+- Er sieht, welche zufällige Kennung gerade führt und wann gesichert wird, also wann ungefähr gespielt wird. Den Inhalt sieht er nicht.
+- Ein Mitglied mit verändertem Programm kann eine zweite Marke erfinden und die Welt damit anhalten. Die Meldung nennt, von wem sie stammt. Die Leitung kann die Person sperren und den Stand neu bestimmen.
 
 ## Sicherheit
 
