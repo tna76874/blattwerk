@@ -45,7 +45,7 @@ Entwürfe, Ordner und Markierungen kann nur die Person selbst lesen. Von jeder P
 
 ## Netzwerk
 
-Unter **Netzwerk** baut jede Person ein eigenes virtuelles Netz und steckt es in die Gruppendose. Dann können sich alle anpingen, Webseiten besuchen und Dienste füreinander anbieten. Bedienung, Aufbau und Grenzen: [NETZWERK.md](NETZWERK.md).
+Unter **Netzwerk** baut jede Person ein eigenes virtuelles Netz und steckt es in die Gruppendose. Dann können sich alle anpingen, Webseiten besuchen und Dienste füreinander anbieten. Unter **Gemeinsames Netz** sehen alle denselben Plan und bauen zusammen an einem Netz. Bedienung, Aufbau und Grenzen: [NETZWERK.md](NETZWERK.md).
 
 ## Arbeitsblätter für Lehrkräfte
 

@@ -55,3 +55,4 @@ button.nwteil[aria-pressed=true]{background:var(--gelb);border-color:#b98500}
 .nwschichten dl{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:0 .7rem;margin:.2rem 0;font-size:.9rem}.nwschichten dt{color:var(--grau)}.nwschichten dd{margin:0;overflow-wrap:anywhere;white-space:pre-wrap;max-height:9rem;overflow-y:auto}
 @media(max-width:900px){.nwhaupt{grid-template:none/minmax(0,1fr)}.nwhaupt>.nwtafel{grid-area:auto}}
 .nw>.nmelde{min-height:1.6rem;margin:.2rem 0}
+.nwwahl{margin-top:0}.nwgeraet .bei{font-size:15px;fill:var(--grau)}.nwgeraet.meins .bei{fill:var(--gr);font-weight:700}.nwgeraet.fremd .flaeche{stroke:#c3d0db;stroke-dasharray:6 5;stroke-width:2}.nwgeraet.fremd.wahl .flaeche{stroke:var(--fach);stroke-width:3}
