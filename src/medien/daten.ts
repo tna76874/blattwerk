@@ -2,7 +2,7 @@
 import type { Listen, Muster } from './filter';
 export interface Beitrag { c: string; a: 'artikel' | 'video' | 'ton' | 'lernspiel' | 'sammlung'; t: string; q: string; u: string; d: string; l: string; th: string[]; w: string; r?: string; m?: number; b?: string; h?: string; n?: 1 }
 export interface Feed { id: string; t: string; q: string; u: string; w: string; f: string[]; k: string; l: string }
-export type Code = { a: 'b'; t?: string; q?: string; th?: string[] } | { a: 's'; z: string; t: string } | { a: 'm'; z: string; t: string; q: string; u: string };
+export type Code = { a: 'b'; t?: string; q?: string; th?: string[]; /** überholt */ v?: 1; /** Code des Ersatzes */ e?: string } | { a: 's'; z: string; t: string } | { a: 'm'; z: string; t: string; q: string; u: string };
 export interface Allgemein extends Listen { stand: string; hosts: string[]; feeds: Feed[] }
 export type Themen = Record<string, { t: string; e: string; m?: Muster }>;
 const lager = new Map<string, Promise<unknown>>();

@@ -17,7 +17,7 @@ Texte, Beschreibungen und Bilder der Sender sind nicht dabei. Quelle ist immer d
 
 ## Mediencodes
 
-Vier Zeichen und ein Prüfzeichen aus `3479ACDEFHJKMNPRTWX`, auf dem Blatt mit „MED“ davor. `#/med/R73WP` öffnet ihn.
+Vier Zeichen und ein Prüfzeichen aus `3479ACDEFHJKMNPRTWX`, auf dem Blatt mit dem Medien-Zeichen davor (Bildschirm mit Abspielpfeil, wie in der Navigation). `#/med/R73WP` öffnet ihn.
 
 | Art | Ziel |
 |---|---|
@@ -26,7 +26,7 @@ Vier Zeichen und ein Prüfzeichen aus `3479ACDEFHJKMNPRTWX`, auf dem Blatt mit �
 | Medium | eine Nachrichtenliste oder ein Angebot |
 
 - Das Prüfzeichen erkennt jeden einzelnen Tippfehler und jedes Vertauschen zweier Zeichen.
-- Ein Code wird nie neu vergeben. Fehlt sein Beitrag, sagt die Seite das und bietet die Themen dazu an. `auswahl.py` bricht ab, wenn ein veröffentlichter Code fehlt.
+- Ein Code wird nie neu vergeben. Fehlt sein Beitrag, sagt die Seite das und bietet die Themen dazu an. Ist er überholt, nennt sie den Ersatz (`e` in `codes.json`) oder das Thema (`v`). Was überholt ist, entscheidet die Medienwartung im Inhalte-Repo, `werkzeuge/medien/wartung.py`. `auswahl.py` bricht ab, wenn ein veröffentlichter Code fehlt.
 - Es gibt keine automatische Weiterleitung: Die Seite zeigt erst Quelle und Ziel. Verweise gehen nur an `https`-Adressen freigegebener Hosts (`sichereAdresse` in `src/medien/daten.ts`).
 
 Der Code steht beim Stöbern überall dabei: auf jeder Themenkachel, jeder Themenseite, jeder Karte und jeder Nachrichtenliste. Frisch gefundene Videos hat niemand ausgesucht. Auf ihnen steht deshalb „Suche“ und der Code der Suche, die sie gefunden hat, und bei der freien Suche „ohne Code“. Ausgesuchtes steht in der freien Suche immer oben.

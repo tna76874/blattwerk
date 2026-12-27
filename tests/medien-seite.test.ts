@@ -35,7 +35,13 @@ describe('Medien', () => {
   it('jeder Code führt irgendwohin: Beitrag mit Quelle, Datum, Lizenz und Ziel', async () => {
     const b = B.find(x => x.l === 'CC BY-NC-ND 4.0')!, el = await zeige(codeSeite('med ' + b.c.toLowerCase())); for (const t of [b.t, 'Quelle: ' + b.q, b.l, '2025', 'swr.de'].filter(t => t !== '2025')) expect(el.textContent).toContain(t); const a = el.querySelector<HTMLAnchorElement>('.medium a')!; expect(a.rel).toContain('noreferrer'); expect(el.querySelectorAll('.mthemen a').length).toBeGreaterThan(0);
   });
-  it('sagt, wenn ein Beitrag weg ist, und bietet das Thema an', async () => { const [c] = Object.entries(C).find(([, x]) => x.a === 'b' && x.th)!; const el = await zeige(codeSeite(c)); expect(el.querySelector('h1')!.textContent).toBe('Dieser Beitrag ist nicht mehr da'); expect(el.querySelectorAll('.mthemen a').length).toBeGreaterThan(0); });
+  it('sagt, wenn ein Beitrag weg ist, und bietet das Thema an', async () => { const [c] = Object.entries(C).find(([, x]) => x.a === 'b' && x.th && !x.v && !x.e)!; const el = await zeige(codeSeite(c)); expect(el.querySelector('h1')!.textContent).toBe('Dieser Beitrag ist nicht mehr da'); expect(el.querySelectorAll('.mthemen a').length).toBeGreaterThan(0); });
+  it('nennt bei einem überholten Beitrag den Ersatz oder das Thema', async () => {
+    const neu = B.find(b => !b.n)!, [x, y] = Object.keys(C).filter(c => C[c].a === 'b' && c !== neu.c), alt = { a: 'b', t: 'Alter Film', q: 'SWR', th: neu.th, v: 1 }, echt = fetch; vi.resetModules();
+    vi.stubGlobal('fetch', async (u: string, i?: RequestInit) => u === 'medien/codes.json' ? new Response(JSON.stringify({ ...C, [x]: { ...alt, e: neu.c }, [y]: alt })) : u === 'medien/beitraege.json' ? new Response(JSON.stringify(B.filter(b => b.c !== x && b.c !== y))) : echt(u, i));
+    const { codeSeite: seite } = await import('../src/seiten/medien'); let el = await zeige(seite(x)); expect(el.querySelector('h1')!.textContent).toBe('Dafür gibt es etwas Neueres'); expect(el.querySelector('.medium')!.textContent).toContain(neu.t);
+    el = await zeige(seite(y)); expect(el.querySelector('h1')!.textContent).toBe('Dieser Beitrag ist nicht mehr aktuell'); expect(el.querySelectorAll('.mthemen a').length).toBeGreaterThan(0);
+  });
   it('erklärt falsche Codes', async () => { const el = await zeige(codeSeite('ABCDE')); expect(el.querySelector('h1')!.textContent).toBe('Diesen Mediencode gibt es nicht'); });
   it('Auswahl: Adressen, Lizenz, Codes und Themen stimmen', () => {
     expect(new Set(B.map(b => b.c)).size).toBe(B.length); for (const b of B) { expect(sichereAdresse(b.u, A.hosts), b.u).toBe(new URL(b.u).href); expect(C[b.c]?.a).toBe('b'); expect(b.l && b.w && b.q && b.d && b.th.length, b.t).toBeTruthy(); expect(JSON.stringify(b)).not.toContain('mediathekviewweb'); }
