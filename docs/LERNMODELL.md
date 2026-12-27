@@ -30,7 +30,7 @@ Bleibt die Website auf dem alten Stand, ist der Lauf im privaten Repo rot oder d
   (`src/los/gruppe.ts`), auch gemischt. Der gedruckte `#/fachbericht` ist der Bericht für die Schulleitung.
 - **ID und Zeit:** Jeder Durchgang hat eine zufällige ID (`src/los/sitzung.ts`). Sie steht mit der Zeit auf dem Blatt und im Code. Jede ID zählt nur
   einmal, mit dem neuesten Stand. Wer innerhalb von 90 Minuten nach der letzten Antwort neu anfängt, behält seine ID, auch bei einer anderen Klassenstufe
-  oder nach geschlossenem Tab. Das Kind wird dabei nichts gefragt. Beim Einsammeln zählt der letzte brauchbare Durchgang (ab 300 von 1000 Punkten,
+  oder nach geschlossenem Tab. Außer nach der Klasse wird das Kind dabei nichts gefragt. Beim Einsammeln zählt der letzte brauchbare Durchgang (ab 300 von 1000 Punkten,
   sonst der mit den meisten ernsthaften Antworten). Das Klassenbild meldet solche Fälle mit der ID. Haben zwei Personen kurz nacheinander am selben
   Rechner gearbeitet, trennt die Lehrkraft sie dort mit einem Knopf. **Grenze:** Ein anderer Browser, ein anderes Gerät oder ein privates Fenster ergibt
   immer eine neue ID. Das lässt sich ohne Anmeldung nicht erkennen.

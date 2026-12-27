@@ -30,5 +30,8 @@ describe.skipIf(!existsSync(WASM))('Vom Gerät bis zum Fachvorsitz', () => {
     const personen = E.map(e => ({ id: e.sitzung!.id, zeit: e.sitzung!.zeit, z: zeileAus(e) })), sch = schaetzung(B, k.klasse(E.map((_, i) => liesCode(C[i]).bericht), 7)), { gruppen } = fuegeZusammen(packeGruppe({ id: id(777), zeit: 5000, stufe: 7, schaetzung: sch, personen }).map(liesGruppe));
     const a = vereine(gruppen, [], keine), b = vereine([], personen.map(p => ({ ...p, stufe: 7 })), (ids, st) => schaetzung(B, k.klasse([...ids].map(i => bytes.get(i)!), st))), ab = vereine(gruppen, personen.map(p => ({ ...p, stufe: 7 })), keine), T = (r: typeof a) => uebersicht(B, r.sammlungen[0].personen.map(p => p.z), r.sammlungen[0].schaetzung); expect(T(b)).toEqual(T(a)); expect(T(ab)).toEqual(T(a)); expect(ab.doppelt).toBe(12); expect(T(a).some(z => z.stand)).toBe(true);
   }, 60000);
+  it('im Bericht steht die angegebene Klasse, auch wenn die Antworten nach einer anderen aussehen', async () => {
+    for (const [klasse, art] of [[6, 'r'], [10, 'f']] as const) { const k = await auf('mathe'); k.neu(3, klasse); leere(); spiele(k, 'mathe', 40, () => art); expect((await liesErgebnis(k, 'mathe', k.bericht(TAG, 60), [], null))!.klasse).toBe(klasse); } leere();
+  }, 60000);
   it('Original-PDF trägt ID und Zeit', async () => { const k = await auf('mathe'); k.neu(4, 7); leere(); spiele(k, 'mathe', 12, () => 'r'); const s = { id: id(4), zeit: 29712345 }, p = berichtPdf({ kann: [], naechstes: [], antworten: 12 }, k.bericht(TAG), 'https://x.de/', tabelle(), k.bericht(TAG, 300), 'mathe', codeMitAntworten(k, TAG, tabelle(), 60, s), s); expect((await liesPdf(p))!.sitzung).toEqual(s); expect(Buffer.from(p).toString('latin1')).toContain(zeigeId(s.id)); leere(); });
 });
