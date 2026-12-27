@@ -15,5 +15,5 @@ export const ANWENDUNGEN: Anwendung[] = [
 ];
 /** Schalter, zu denen kein eigener Reiter gehört. */
 export const WEITERE: [string, string, string][] = [['duell', 'Duelle', 'Schülerinnen und Schüler fordern sich gegenseitig heraus.'], ['text', 'Python und Terminal', 'Texte zwischen eigenen Programmen schicken'], ['internet', 'Weg ins Internet', 'git-Projekte laden über deinen Computer. Dafür müssen das Treffpunkt-Programm und diese Seite bei dir offen sein.']];
-/** Was nicht ausdrücklich ausgeschaltet ist, geht. Nur den Weg ins Internet muss man einschalten. */
-export const erlaubt = (dienste: Record<string, boolean>, id: string) => id === 'internet' ? !!dienste[id] : dienste[id] !== false;
+/** Was nicht ausdrücklich ausgeschaltet ist, geht. Den Weg ins Internet und Luanti muss man einschalten. */
+export { geht as erlaubt } from '../gruppe/regeln';

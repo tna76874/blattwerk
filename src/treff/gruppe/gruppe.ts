@@ -3,8 +3,8 @@
  *  Internet zugleich, denn alle halten denselben Stand. Darauf bauen Chat, Runden, Arbeitsstand und jede weitere Anwendung (datenbank.ts) auf. */
 import { kurz, liesServer, schreibeServer, serverName, vereine } from '../adresse'; import { b64, sha, bytes, RUFZEICHEN, text, verbinde, vonB64 } from '../krypto'; import type { Post, Punkte, Raum, Runde } from '../treff';
 import { aes, type B, type Einladung, echt, Fluechtig, Ich, kennung, type Karte, type Klartext, oeffne, pruefeKarte, pruefeZeichen, satz, schreibeEinladung, type Stueck, versiegle, Wurzel } from './schluessel';
-import { type Funk, type Funker, funke } from './funk'; import { type Lager, lager } from './lager'; import { type An, type Sammlung, Verzeichnis } from './datenbank'; import { neuePin, Pforte } from './einwahl'; import { menschenAus } from './liste'; import { wuerfle } from '../krypto';
-import { kantenVon, LEITSTELLE, wegVon } from './netzplan';
+import { type Funk, type Funker, funke, type Zettel } from './funk'; import { type Lager, lager } from './lager'; import { type An, type Sammlung, Verzeichnis } from './datenbank'; import { neuePin, Pforte } from './einwahl'; import { menschenAus } from './liste'; import { wuerfle } from '../krypto';
+import { geht } from './regeln'; import { kantenVon, LEITSTELLE, wegVon } from './netzplan';
 
 export interface Regeln { dienste: Record<string, boolean> }
 export interface Raumblatt { name: string; server: string[]; topologie: string; pause: boolean; aus: string[]; regeln: Regeln; karten: Karte[]; gesperrt: Record<string, number>; e: number }
@@ -12,7 +12,7 @@ export interface Raumblatt { name: string; server: string[]; topologie: string; 
 export interface Mensch { id: string; name: string; echt: string; person: string; gesperrt?: number; da?: number; pin?: boolean; geprueft?: number }
 /** Verbindung zu einem Server. ich: eigene Nummer dort. */
 interface Weg { server: string; funk: Funk | null; laeuft: boolean; an: boolean; ich: number; sitzung: Fluechtig; uhr?: ReturnType<typeof setTimeout>; fehl: number; tuer: string }
-interface Gegenueber { v: Weg; nr: number; id: string; karte?: Karte; schl?: CryptoKey; reihe: Promise<unknown>; raus: number; rein: number; teile: B[]; summe: number; holt: string[]; wo: string; eph: string; /** Wie viele Pakete im flüchtigen Kanal noch erlaubt sind. */ eimer?: { n: number; z: number } }
+interface Gegenueber { v: Weg; nr: number; id: string; karte?: Karte; schl?: CryptoKey; reihe: Promise<unknown>; raus: number; rein: number; teile: B[]; summe: number; holt: string[]; wo: string; eph: string; /** Wie viele Pakete im flüchtigen Kanal noch erlaubt sind. */ eimer?: Record<string, { n: number; b: number; z: number }> }
 /** wem: Name oder „alle“. */
 export interface Kanal { an(wem: string, d: unknown): number; hoere(f: (von: string, d: unknown) => void): () => void }
 type Fassung = [p: string, z: number, s: string];
@@ -21,6 +21,9 @@ const ALLE = 'alle';
 const LEER: Raumblatt = { name: '', server: [], topologie: 'stern', pause: false, aus: [], regeln: { dienste: { chat: true, mail: true, spiel: true, web: true, text: true, duell: true } }, karten: [], gesperrt: {}, e: 0 };
 /** Grenzen, damit niemand den anderen den Speicher füllt. */
 export const JE_MITGLIED = 15_000_000, JE_STUECK = 4_500_000, STUECKE = 4000; const POST = 200, SCHUB = 700_000, HOECHST = 9_000_000, VORAUS = 10 * 60_000, KLEIN = 4000; /** Je Person im flüchtigen Kanal: Zeichen je Paket, Pakete auf einmal und je Sekunde. */ const KANALPAKET = 8000, KANALSTOSS = 600, KANALRATE = 200;
+/** Luanti schickt gebündelt: wenige, große Pakete. Es hat eigene Grenzen, damit weder das Spiel andere Anwendungen ausbremst noch umgekehrt. zeichen: je Sekunde, das Vierfache auf einmal.
+ *  sparsam: je Person nur über einen Server. luanti-welt trägt Teile des Spielstands und hängt am selben Schalter wie luanti. */
+const GRENZEN: Record<string, { paket: number; stoss: number; rate: number; zeichen: number; sparsam?: true }> = { luanti: { paket: 120_000, stoss: 300, rate: 80, zeichen: 2_000_000, sparsam: true }, 'luanti-welt': { paket: 280_000, stoss: 200, rate: 60, zeichen: 2_000_000, sparsam: true } }, ANDERE = { paket: KANALPAKET, stoss: KANALSTOSS, rate: KANALRATE, zeichen: Infinity };
 const neuer = (a: Pick<Stueck, 'z' | 's'>, b: Pick<Stueck, 'z' | 's'>) => a.z !== b.z ? a.z > b.z : a.s.slice(0, 12) > b.s.slice(0, 12), PLATZ = /^[\w:~=-]{1,90}$/, laenge = (x: Stueck) => (x.c?.length ?? 0) + x.w.length * 80 + 300;
 class Nein extends Error {}
 
@@ -120,7 +123,7 @@ export class Gruppe {
   // ---- Datenbank für Anwendungen
   db<T>(app: string): Sammlung<T> { return this.verzeichnis.fach<T>(app); }
   async schreibeDb(app: string, k: string, w: unknown, an: An) {
-    if (!k || k.length > 200) throw new Nein('Der Schlüssel braucht 1 bis 200 Zeichen'); const i = k.indexOf('/'); if (i > 0 && k.slice(0, i) !== this.name && !this.leitung) throw new Nein('Das darf nur ändern, wem es gehört'); if (!this.leitung && this.blatt.regeln.dienste[app] === false) throw new Nein('Das ist in dieser Gruppe ausgeschaltet'); if (!this.leitung && this.blatt.pause) throw new Nein('Die Leitung hat eine Pause eingelegt');
+    if (!k || k.length > 200) throw new Nein('Der Schlüssel braucht 1 bis 200 Zeichen'); const i = k.indexOf('/'); if (i > 0 && k.slice(0, i) !== this.name && !this.leitung) throw new Nein('Das darf nur ändern, wem es gehört'); if (!this.leitung && !geht(this.blatt.regeln.dienste, app)) throw new Nein('Das ist in dieser Gruppe ausgeschaltet'); if (!this.leitung && this.blatt.pause) throw new Nein('Die Leitung hat eine Pause eingelegt');
     if (JSON.stringify(w).length > 900_000) throw new Nein('Das ist zu groß. Ein Eintrag darf höchstens 900 000 Zeichen haben'); const l = an === 'alle' ? [] : [...new Set([this.name, ...(an === 'ich' ? [] : an)])]; await this.schreibe('a:' + await this.ich.platz(`${app} ${k}`), { t: 'db', app, k, w, ...(l.length ? { an: l } : {}) }, l);
   }
   private freierPlatz() { const m = this.stuecke.get(this.ich.id); let best = 'n0', z = Infinity; for (let i = 0; i < POST; i++) { const x = m?.get('n' + i); if (!x) return 'n' + i; if (x.z < z) { z = x.z; best = 'n' + i; } } return best; }
@@ -138,14 +141,34 @@ export class Gruppe {
   /** Flüchtiger Kanal einer Anwendung, zum Beispiel für die Pakete im virtuellen Netzwerk. Ende zu Ende verschlüsselt wie alles, aber nirgends abgelegt,
    *  nicht wiederholt und bei Stau verworfen. Wer zu viel schickt, wird gedrosselt. an() sagt, an wie viele es ging. */
   kanal(app: string): Kanal {
-    const da = (von: Karte) => von.l || this.blatt.regeln.dienste[app] !== false && !this.blatt.pause;
-    return { an: (wem, d) => { if (!da(this.e.karte) || JSON.stringify(d).length > KANALPAKET) return 0; const i = b64(wuerfle(9)); let n = 0; for (const g of this.da.values()) if (g.schl && g.karte!.n !== this.name && (wem === 'alle' || g.karte!.n === wem) && (g.v.funk?.stau() ?? 0) < 1_000_000) { n++; void this.schicke(g, { m: 'kanal', i, a: app, d }); } return n; }, hoere: f => { const s = this.kanaele.get(app) ?? new Set(); this.kanaele.set(app, s); s.add(f); return () => { s.delete(f); }; } };
+    return { an: (wem, d) => { const w = GRENZEN[app] ?? ANDERE; if (JSON.stringify(d).length > w.paket) return 0; const i = b64(wuerfle(9)), ueber = new Map<string, Weg>(); let n = 0; for (const g of this.da.values()) if (g.schl && g.karte!.n !== this.name && (wem === 'alle' || g.karte!.n === wem) && this.darfKanal(app, this.e.karte, g.karte!) && (!w.sparsam || (ueber.get(g.id) ?? (ueber.set(g.id, g.v), g.v)) === g.v) && (g.v.funk?.stau() ?? 0) < 1_000_000) { n++; void this.schicke(g, { m: 'kanal', i, a: app, d }); } return n; }, hoere: f => { const s = this.kanaele.get(app) ?? new Set(); this.kanaele.set(app, s); s.add(f); return () => { s.delete(f); }; } };
   }
+  /** Gilt der Kanal zwischen diesen beiden gerade? Beide Seiten prüfen das, auch wer empfängt. Teile des Spielstands gehen auch nach dem Ausschalten noch zur Leitung und zurück, sonst wäre der letzte Stand verloren. */
+  private darfKanal(app: string, von: Karte, an: Karte) { return !!von.l || geht(this.blatt.regeln.dienste, app) && !this.blatt.pause || app === 'luanti-welt' && !!an.l; }
   private kanaele = new Map<string, Set<(von: string, d: unknown) => void>>(); private gesehen = new Set<string>();
   private nimmKanal(g: Gegenueber, x: Record<string, never>) {
-    const f = this.kanaele.get(String(x.a)), von = g.karte!, i = String(x.i).slice(0, 20), j = Date.now(), e = g.eimer ??= { n: KANALSTOSS, z: j }; e.n = Math.min(KANALSTOSS, e.n + Math.max(0, j - e.z) * KANALRATE / 1000); e.z = j; if (e.n < 1) return; e.n--;
-    if (!f?.size || von.n === this.name || !von.l && (this.blatt.regeln.dienste[x.a] === false || this.blatt.pause) || JSON.stringify(x.d ?? null).length > KANALPAKET || this.gesehen.has(i)) return; this.gesehen.add(i); if (this.gesehen.size > 3000) this.gesehen.delete(this.gesehen.values().next().value!); for (const h of [...f]) try { h(von.n, x.d); } catch (e) { console.error(e); }
+    const f = this.kanaele.get(String(x.a)), von = g.karte!, i = String(x.i).slice(0, 20), j = Date.now(), app = String(x.a), w = Object.hasOwn(GRENZEN, app) ? GRENZEN[app] : ANDERE, l = JSON.stringify(x.d ?? null).length, e = (g.eimer ??= {})[w === ANDERE ? '' : app] ??= { n: w.stoss, b: w.zeichen * 4, z: j }, s = Math.max(0, j - e.z) / 1000; e.n = Math.min(w.stoss, e.n + s * w.rate); e.b = Math.min(w.zeichen * 4, e.b + s * w.zeichen); e.z = j; if (e.n < 1 || e.b < l) return; e.n--; e.b -= l;
+    if (!f?.size || von.n === this.name || !this.darfKanal(app, von, this.e.karte) || l > w.paket || this.gesehen.has(i)) return; this.gesehen.add(i); if (this.gesehen.size > 3000) this.gesehen.delete(this.gesehen.values().next().value!); for (const h of [...f]) try { h(von.n, x.d); } catch (e) { console.error(e); }
   }
+
+  // ---- Für die gemeinsame Welt von Luanti (src/luanti)
+  /** Ein Zettel beim Server mit dieser Adresse. Es muss immer derselbe Server sein, sonst gäbe es zwei. */
+  zettel(server: string, name: string) {
+    const funk = () => { const v = this.wege.get(serverName(server)); if (!v?.an || !v.funk) throw new Error('Dieser Server ist gerade nicht erreichbar'); return v.funk; };
+    return { lies: async () => funk().marke({ name, nr: -1 }), halte: async (nr: number) => funk().marke({ name, nr, halt: true }), setze: async (nr: number, marke: string, o: { frei?: boolean; chef?: boolean }) => { if (o.chef) this.chef(); return funk().marke({ name, nr, marke, ...(o.frei ? { frei: true } : {}) }, o.chef ? this.zeichner() : undefined); },
+      hoere: (f: (m: Zettel) => void) => { const h = (s: string, m: Zettel) => { if (s === serverName(server) && m.name === name) f(m); }; this.zettelhoerer.add(h); return () => { this.zettelhoerer.delete(h); }; } };
+  }
+  private zettelhoerer = new Set<(server: string, m: Zettel) => void>();
+  /** Unterschreibt und verschließt etwas für die ganze Gruppe, ohne es abzulegen. */
+  async siegle(zweck: string, nr: number, w: unknown): Promise<string> { const e = Math.max(...this.raeume.keys()); return b64(bytes(JSON.stringify(await versiegle(this.id, this.ich, { p: 'zettel:' + zweck, z: nr, e, an: [] }, this.raeume.get(e)!, { t: 'zettel', w })))); }
+  async entsiegle(zweck: string, d: string): Promise<{ nr: number; w: unknown; von: string; chef: boolean } | null> {
+    try { const x = JSON.parse(text(vonB64(d))) as Stueck, von = this.karten.get(x.a), r = this.raeume.get(x.e); if (!von || !r || x.p !== 'zettel:' + zweck || x.an.length || !Number.isSafeInteger(x.z) || !echt(this.id, x, von)) return null; const k = await oeffne(this.id, this.ich, x, von, r); return k?.klar.t === 'zettel' ? { nr: x.z, w: k.klar.w, von: von.n, chef: !!von.l } : null; } catch { return null; }
+  }
+  /** Verschließt Daten mit dem Gruppenschlüssel. Vorn steht, mit welchem. */
+  async verschliesseRaum(b: B, zweck: string): Promise<B> { const e = Math.max(...this.raeume.keys()), k = new Uint8Array(4); new DataView(k.buffer).setUint32(0, e); return verbinde(k, await verschliesse(this.raeume.get(e)!, b, zweck)) as B; }
+  async oeffneRaum(b: B, zweck: string): Promise<B> { const k = this.raeume.get(new DataView(b.buffer, b.byteOffset).getUint32(0)); if (!k) throw new Nein('Dafür fehlt der Schlüssel'); return entschluessle(k, b.subarray(4) as B, zweck); }
+  /** Wer gerade da ist, je Name einmal. */
+  namenDa(): string[] { const s = new Set<string>(); for (const g of this.da.values()) if (g.schl && g.karte!.n !== this.name) s.add(g.karte!.n); return [...s]; }
 
   // ---- Anwesende
   private knoten() { const l = [LEITSTELLE, this.name]; for (const g of this.da.values()) if (g.schl && !l.includes(g.karte!.n)) l.push(g.karte!.n); return [l[0], ...l.slice(1).sort()]; }
@@ -190,7 +213,7 @@ export class Gruppe {
       kommt: (nr, id) => { if (gilt()) this.gruesse(v, nr, id); }, geht: nr => { const g = this.da.get(k(nr)); if (gilt() && g) this.weg(g); },
       von: (nr, d) => { const g = this.da.get(k(nr)); if (gilt() && g) g.reihe = g.reihe.then(() => this.hoere(g, d)).catch(e => { console.warn('Paket verworfen', (e as Error).message); this.weg(g); }); },
       tuer: nr => { if (gilt()) { v.tuer = nr; this.geregt(); } }, klopf: (nr, d) => { if (gilt() && this.pforte) void this.pforte.klopf(serverName(s), v.tuer, nr, d).then(a => { if (a) v.funk?.an(nr, JSON.stringify(a)); }); },
-      getrennt: () => { if (gilt()) spaeter(); }, nein: f => { if (!gilt()) return; if (/kennt der Server nicht|zu viele/.test(f)) return spaeter(); this.zu(); this.melde('ende', f as never); setTimeout(() => this.ende(), 0); }, geloescht: () => { if (gilt()) void this.vernichte(); },
+      marke: m => { if (gilt()) for (const f of [...this.zettelhoerer]) f(serverName(s), m); }, getrennt: () => { if (gilt()) spaeter(); }, nein: f => { if (!gilt()) return; if (/kennt der Server nicht|zu viele/.test(f)) return spaeter(); this.zu(); this.melde('ende', f as never); setTimeout(() => this.ende(), 0); }, geloescht: () => { if (gilt()) void this.vernichte(); },
     }); mein = v.funk = f; v.laeuft = false; if (!this.offen) f.zu(); } catch { spaeter(); }
   }
   private trenneAlle(v: Weg) { let war = v.an; v.an = false; for (const [k, g] of this.da) if (g.v === v) { this.da.delete(k); g.holt.forEach(x => this.unterwegs.delete(x)); war = true; } if (war) this.verteile(); }
