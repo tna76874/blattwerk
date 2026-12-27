@@ -82,6 +82,18 @@ Geprüft wird das in `tests/luanti-welt.test.ts`, ohne das Spiel: Abstürze nach
 | Kanal `luanti` | 80 Pakete je Sekunde und Person, zu je höchstens 120 000 Zeichen, zusammen 2 Millionen Zeichen je Sekunde |
 | Kanal `luanti-welt` | 60 Pakete je Sekunde. Ist Luanti aus, geht er nur noch zur Leitung, damit der letzte Stand ankommt. |
 
+Gemessen in einer kleinen Probe mit zwei bis drei Personen im selben Rechner:
+
+| | |
+|---|---|
+| Laden beim ersten Mal | 14,2 MB, mit gepackter Übertragung rund 7 MB |
+| Beitreten | rund 0,7 MB über den Treffpunkt |
+| Spielen zu zweit | rund 0,15 MB je Minute, mit viel Bewegung mehr |
+| Welt nach zehn Minuten | rund 0,3 MB je Browser, mit allen früheren Ständen |
+| Führungswechsel nach einem Absturz | rund 25 Sekunden, dann ging es mit dem letzten gesicherten Stand weiter |
+
+Eine ganze Klasse in einer Welt ist noch nicht erprobt.
+
 Beide Kanäle haben eigene Grenzen. Das Spiel nimmt anderen Anwendungen also nichts weg.
 
 **Was sich nicht verhindern lässt**
