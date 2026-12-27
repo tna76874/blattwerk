@@ -12,7 +12,7 @@ const ART = [['bauen', 'Bauen: alles ist da, niemand wird verletzt'], ['abenteue
 
 export function luantiSeite(): HTMLElement {
   const g = treff.gruppe!, d = starte(g), m = melder(), zustand = h('p', { role: 'status' }), warn = h('p', { class: 'meldung warn' }), los = h('div', { class: 'leiste' }), gross = h('p', { class: 'leise' }), leitung = h('div'), amt = h('div'); let tafel: Tafel | null = null, holt = false; let fehlt = false, war = false, bild = '', alt: { stand: string; zeit: number; bei: string[]; ganz: boolean }[] | null = null;
-  void holeGroesse().then(n => { fehlt = n === null; gross.textContent = fehlt ? 'Diese Website enthält das Spiel nicht. Wer sie betreibt, findet in docs/LUANTI.md, wie es hineinkommt.' : `Beim ersten Mal lädt dein Browser rund ${Math.ceil(n! / 1e6)} MB, danach liegt das Spiel auf diesem Gerät. Es braucht einen Computer mit Tastatur und Maus und einen aktuellen Chrome oder Edge.`; male(); });
+  void holeGroesse().then(n => { fehlt = n === null; gross.textContent = fehlt ? 'Diese Website enthält das Spiel nicht. Wer sie betreibt, findet in docs/luanti/TECHNIK.md, wie es hineinkommt.' : `Beim ersten Mal lädt dein Browser rund ${Math.ceil(n! / 1e6)} MB, danach liegt das Spiel auf diesem Gerät. Es braucht einen Computer mit Tastatur und Maus und einen aktuellen Chrome oder Edge.`; male(); });
   const spiele = () => { try { m.sag(''); oeffneSpiel(d); } catch (e) { m.sag((e as Error).message, true); } }, ja = (t: string, f: () => Promise<unknown>) => { if (confirm(t)) void m.tu(async () => { await f(); alt = null; bild = ''; male(); }); };
 
   function neueWelt(schon: boolean) {

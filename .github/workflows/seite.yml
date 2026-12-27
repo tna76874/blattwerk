@@ -8,7 +8,7 @@ concurrency:
   group: seite-${{ github.ref }}
   cancel-in-progress: true
 jobs:
-  # Das Spiel Luanti für den Treffpunkt (docs/LUANTI.md). Gebaut wird aus festgelegten Quellen, und nur, wenn sich werkzeuge/luanti geändert hat.
+  # Das Spiel Luanti für den Treffpunkt (docs/luanti/TECHNIK.md). Gebaut wird aus festgelegten Quellen, und nur, wenn sich werkzeuge/luanti geändert hat.
   # Klappt es nicht, erscheint die Website trotzdem, dann sagt sie, dass das Spiel fehlt.
   luanti:
     runs-on: ubuntu-latest

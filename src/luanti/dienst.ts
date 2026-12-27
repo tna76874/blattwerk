@@ -1,5 +1,5 @@
 /** Luanti in der Gruppe: wer die Welt führt, wer mitspielt, wann gesichert wird, und dass sofort Schluss ist, wenn die Leitung ausschaltet.
- *  Das Spiel selbst läuft in einem eigenen Fenster (public/luanti). Es kennt weder Gruppe noch Schlüssel, nur Pakete und Dateien. Aufbau: docs/LUANTI.md. */
+ *  Das Spiel selbst läuft in einem eigenen Fenster (public/luanti). Es kennt weder Gruppe noch Schlüssel, nur Pakete und Dateien. Aufbau: docs/luanti/TECHNIK.md. */
 import { b64, vonB64 } from '../treff/krypto'; import type { Gruppe } from '../treff/gruppe/gruppe'; import { geht } from '../treff/gruppe/regeln'; import { neueKennung } from '../treff/gruppe/schluessel'; import { bote, register, siegel } from './anschluss'; import { type Antwort, antwortAus, type Auftrag, auftragOk, ordne, type Ordnung } from './ordnung'; import { DATEIEN, type Dateien, Gescheitert, pruefeDateien, type Teilelager, type Uhr, Welt } from './welt';
 /** Nur die Leitung schreibt das, unter lehrkraft/welt. server: Dort liegt die Marke, immer nur an einem. */
 export interface Einstellung { id: string; server: string; art: 'bauen' | 'abenteuer'; land: 'huegel' | 'flach'; fuehren: 'alle' | 'leitung'; chat: boolean; saat: string }

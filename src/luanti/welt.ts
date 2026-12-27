@@ -1,5 +1,5 @@
 /** Der Spielstand einer gemeinsamen Welt, verteilt auf die Browser einer Gruppe. Reine Logik: Netz, Speicher, Uhr und Verschlüsselung kommen von außen.
- *  Warum es so gebaut ist und was in welchem Fall gilt, steht in docs/LUANTI.md.
+ *  Warum es so gebaut ist und was in welchem Fall gilt, steht in docs/luanti/TECHNIK.md.
  *
  *  Der Stand besteht aus unveränderlichen Teilen, jedes heißt nach seiner Prüfsumme. Ein Verzeichnis, selbst ein Teil, nennt alle Teile eines Stands.
  *  Welches Verzeichnis gilt, sagt allein die Marke beim Server. Sie hat eine fortlaufende Nummer, und ersetzen kann sie nur, wer die jetzige nennt.

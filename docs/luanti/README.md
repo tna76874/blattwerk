@@ -1,0 +1,61 @@
+# Luanti im Treffpunkt
+
+[Luanti](https://www.luanti.org) (früher Minetest) ist ein freies Spiel, in dem man in einer Welt aus Blöcken baut. Eine Gruppe kann darin zusammen bauen, ohne Installation, ohne Konto und ohne eigenen Spielserver. Die Welt läuft im Browser einer Person, alle anderen spielen dort mit. Gespeichert ist sie verschlüsselt bei mehreren Mitgliedern.
+
+![Ein selbst gebautes Holzhaus mit Garten, davor steht ben](../bilder/luanti-welt.webp)
+
+## In drei Schritten
+
+- **Aus, bis du es einschaltest.** Unter **Regeln** steht der Schalter „Luanti“. Auch in Gruppen, die es schon länger gibt, ist er aus.
+- Danach erscheint der Reiter **Luanti**. Dort legst du die Welt an: Bauen oder Abenteuer, Hügel oder flache Wiese, mit oder ohne Chat, und ob sie bei allen laufen darf oder nur bei dir.
+- Die Klasse klickt auf **Mitspielen**. Der Name im Spiel ist der Name in der Gruppe.
+- **Ausschalten geht jederzeit** und wirkt sofort: Laufende Spiele enden, der Stand wird vorher noch gesichert. „Pause“ hält das Spiel genauso an.
+- Du kannst Stände aufheben, zu ihnen zurückkehren, die Welt als Datei speichern und laden oder löschen.
+
+Schaltest du aus, während du selbst nicht verbunden bist, erfahren es die anderen erst, wenn dein Browser wieder verbunden ist. Bist du offline, gilt, was du zuletzt eingestellt hast.
+
+## Welt verwalten
+
+![Im Spiel öffnet „Verwalten“ eine Tafel mit Schaltern für alle und einer Liste der Personen](../bilder/luanti-verwalten.webp)
+
+Im Reiter **Luanti** steht „Welt verwalten“. Es geht auch, wenn du nicht mitspielst. Im Spiel öffnet der Knopf **Verwalten** oder die Taste F10 dasselbe.
+
+Von außen sieht es genauso aus:
+
+![Dieselbe Verwaltung im Reiter Luanti des Treffpunkts, eine Person ist gesperrt](../bilder/luanti-reiter.webp)
+
+| Wofür | Was du tun kannst |
+|---|---|
+| Alle | anhalten („Schau bitte zu deiner Lehrkraft“), Bauen, Fliegen und Chat erlauben oder verbieten, Nachricht auf jeden Bildschirm, alle zu dir oder zum Startpunkt holen, heilen |
+| Einzelne | holen, hingehen, stumm schalten, Bauen verbieten, rauswerfen, sperren, Gegenstände geben, Rucksack leeren, heilen |
+| Kaputtgemachtes | bei der Person unter „Mehr“ alles aus den letzten 5 bis 90 Minuten zurücknehmen; was andere dort inzwischen gebaut haben, bleibt |
+| Welt | Tageszeit, Startpunkt, Begrüßung, Schutzgebiete und Grundstücke für Teams, herumliegende Gegenstände entfernen |
+| Nachsehen | wer wann wo was gebaut oder abgebaut hat, auch rund um dich; Chat mitlesen |
+| Befehle | alle sinnvollen Befehle von Luanti, etwa `time 6000` oder `teleport ada 0,30,0` |
+
+**Alle anhalten** ist der schnellste Weg zur Aufmerksamkeit: Niemand kann mehr gehen oder bauen, und alle sehen denselben Satz.
+
+![Auf dem Bildschirm einer Schülerin steht „Pause: Schau bitte zu deiner Lehrkraft.“](../bilder/luanti-pause.webp)
+
+**Grundstücke für Teams:** Stell dich in die Mitte, gib dem Gebiet einen Namen und trage ein, wer dort bauen darf.
+
+![Tageszeit, Startpunkt und zwei Schutzgebiete, eines davon für das Team Rathaus](../bilder/luanti-gebiete.webp)
+
+- **Was bleibt:** Schalter, Sperren, stumm, Bauverbot, Schutzgebiete und Startpunkt gelten, bis du sie änderst, auch wenn du nicht da bist. Legst du eine neue Welt an, fallen Gebiete, Startpunkt und Anhalten weg, Sperren bleiben.
+- **Was die Welt braucht:** Holen, Geben, Zurücknehmen und Befehle gehen nur, solange die Welt läuft. „Zu mir“, „Hingehen“ und „Hier schützen“ gehen nur, wenn du selbst darin bist.
+- **Rauswerfen** beendet das Spiel der Person, sie kann aber wieder hinein. **Gesperrt** gilt, bis du es aufhebst.
+- **Zurücknehmen** kennt die letzten 10 000 Änderungen. Texte auf Schildern, Inhalte von Truhen und ausgeschüttetes Wasser gehören nicht dazu. Dafür gibt es die gesicherten Stände.
+
+## Was höchstens verloren geht
+
+Der Stand wird etwa alle 30 Sekunden gesichert. Stürzt der Browser ab, in dem die Welt läuft, fehlt das seitdem Gebaute, also meist unter einer Minute. Spielt jemand ganz allein und ist sonst niemand online, liegt der neue Stand nur in diesem Browser. Er gilt, solange inzwischen niemand anderes weiterspielt.
+
+Leeren alle ihre Browser, ist die Welt weg. Hebe deshalb ab und zu eine Datei auf.
+
+## Was das Gerät können muss
+
+Ein Computer mit Tastatur und Maus oder Touchpad, ein aktueller Chrome oder Edge, 4 GB Arbeitsspeicher, besser 8. Firefox und Safari fehlt eine Technik (JSPI), Tablets und Handys gehen nicht. Fehlt etwas, sagt die Seite es, statt abzustürzen. Lass die Welt auf dem stärksten Gerät laufen: Wer zuerst hineingeht, führt sie.
+
+## Mehr
+
+- [Technik, Sicherheit, Lizenzen und Bauen](TECHNIK.md)

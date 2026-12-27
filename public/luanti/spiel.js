@@ -1,6 +1,6 @@
 'use strict';
 /* Das Fenster mit dem Spiel. Es kennt weder Gruppe noch Schlüssel: Pakete, Dateien der Welt und Aufträge kommen vom Tab mit dem Treffpunkt (src/luanti/dienst.ts)
-   über einen BroadcastChannel, dessen Name in der Adresse steht. Fehlt der Treffpunkt, ist Schluss. Aufbau: docs/LUANTI.md */
+   über einen BroadcastChannel, dessen Name in der Adresse steht. Fehlt der Treffpunkt, ist Schluss. Aufbau: docs/luanti/TECHNIK.md */
 const $ = id => document.getElementById(id), kanalname = location.hash.slice(1), DATEIEN = ['map.sqlite', 'players.sqlite', 'mod_storage.sqlite', 'map_meta.txt', 'env_meta.txt', 'force_loaded.txt', 'beds_spawns'];
 const kanal = /^luanti-[\w-]{8,40}$/.test(kanalname) ? new BroadcastChannel(kanalname) : null, sag = (m, u) => kanal && kanal.postMessage(m, u);
 let phase = 'laedt', geplant = false, puls = 0, start = null, spielBereit = null, schnapp = [], zeilen = [];
