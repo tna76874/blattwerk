@@ -49,7 +49,7 @@ Unter **Netzwerk** baut jede Person ein eigenes virtuelles Netz und steckt es in
 
 ## Luanti
 
-Gemeinsam in einer Welt aus Blöcken bauen. **Das ist aus, bis die Leitung es unter „Regeln“ einschaltet**, auch in bestehenden Gruppen, und lässt sich jederzeit wieder ausschalten: Laufende Spiele enden dann sofort. Die Welt läuft bei einem Mitglied und liegt verschlüsselt bei mehreren. Welcher Stand gilt, ist immer eindeutig. Wie das geht, was höchstens verloren geht und welche Geräte passen: [LUANTI.md](LUANTI.md).
+Gemeinsam in einer Welt aus Blöcken bauen. **Das ist aus, bis die Leitung es unter „Regeln“ einschaltet**, auch in bestehenden Gruppen, und lässt sich jederzeit wieder ausschalten: Laufende Spiele enden dann sofort. Die Welt läuft bei einem Mitglied und liegt verschlüsselt bei mehreren. Welcher Stand gilt, ist immer eindeutig. Wie das geht, was höchstens verloren geht und welche Geräte passen: [Luanti im Treffpunkt](luanti/README.md).
 
 ## Arbeitsblätter für Lehrkräfte
 
