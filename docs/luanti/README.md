@@ -7,7 +7,7 @@
 ## In drei Schritten
 
 - **Aus, bis du es einschaltest.** Unter **Regeln** steht der Schalter „Luanti“. Auch in Gruppen, die es schon länger gibt, ist er aus.
-- Danach erscheint der Reiter **Luanti**. Dort legst du die Welt an: eine freie Welt oder eine von 15 [Themenwelten](WELTEN.md) für den Unterricht, mit oder ohne Chat, und ob sie bei allen laufen darf oder nur bei dir.
+- Danach erscheint der Reiter **Luanti**. Dort legst du die Welt an: eine freie Welt oder eine von 16 [Themenwelten](WELTEN.md) für den Unterricht, mit oder ohne Chat, und ob sie bei allen laufen darf oder nur bei dir.
 - Die Klasse klickt auf **Mitspielen**. Der Name im Spiel ist der Name in der Gruppe.
 - **Ausschalten geht jederzeit** und wirkt sofort: Laufende Spiele enden, der Stand wird vorher noch gesichert. „Pause“ hält das Spiel genauso an.
 - Du kannst Stände aufheben, zu ihnen zurückkehren, die Welt als Datei speichern und laden oder löschen.
@@ -27,7 +27,7 @@ Von außen sieht es genauso aus:
 | Wofür | Was du tun kannst |
 |---|---|
 | Alle | anhalten („Schau bitte zu deiner Lehrkraft“), Bauen, Fliegen und Chat erlauben oder verbieten, Nachricht auf jeden Bildschirm, alle zu dir oder zum Startpunkt holen, heilen |
-| Einzelne | holen, hingehen, stumm schalten, Bauen verbieten, rauswerfen, sperren, Gegenstände geben, Rucksack leeren, heilen |
+| Einzelne | Auszeit mit Übungen geben, holen, hingehen, stumm schalten, Bauen verbieten, rauswerfen, sperren, Gegenstände geben, Rucksack leeren, heilen |
 | Kaputtgemachtes | bei der Person unter „Mehr“ alles aus den letzten 5 bis 90 Minuten zurücknehmen; was andere dort inzwischen gebaut haben, bleibt |
 | Welt | Tageszeit, Startpunkt, Begrüßung, Schutzgebiete und Grundstücke für Teams, herumliegende Gegenstände entfernen |
 | Nachsehen | wer wann wo was gebaut oder abgebaut hat, auch rund um dich; Chat mitlesen |
@@ -46,6 +46,30 @@ Von außen sieht es genauso aus:
 - **Rauswerfen** beendet das Spiel der Person, sie kann aber wieder hinein. **Gesperrt** gilt, bis du es aufhebst.
 - **Zurücknehmen** kennt die letzten 10 000 Änderungen. Texte auf Schildern, Inhalte von Truhen und ausgeschüttetes Wasser gehören nicht dazu. Dafür gibt es die gesicherten Stände.
 
+## Auszeit mit Übungen
+
+Hat jemand Bauten anderer zerstört oder andere beschimpft, gibst du unter dem Namen eine **Auszeit mit Übungen**. Du schreibst den Grund dazu und wählst Themen, Klassenstufe und Umfang. Die Person kommt sofort aus der Welt und sieht im Reiter Luanti, was zu tun ist:
+
+1. aufschreiben, was passiert ist und wie es wieder gut wird,
+2. Übungen zum Zusammenleben lösen (Regeln, Eigentum, Streit, Demokratie, Rechte, Netz). Von den letzten Aufgaben müssen 80 Prozent stimmen. Wer rät, kommt damit nicht weiter, denn es zählen immer nur die letzten.
+
+Danach spielt sie von selbst wieder mit, oder du lässt sie hinein. Das stellst du vorher ein, und du kannst die Auszeit jederzeit beenden. Grund, Texte und Ergebnisse sehen nur du und die Person. Dein Browser rechnet alle Antworten selbst nach, auf eine Meldung „fertig“ verlässt er sich nicht. Die Übungen gibt es auch ohne Anlass unter **Üben**, „Zusammenleben“.
+
+## Ein Staat zum Ausprobieren
+
+Die Themenwelt **Unser Staat** hat ein Rathaus. Wer dort einen Schalter anklickt oder den Rucksack öffnet (Taste I), sieht Konto, Laden, Markt, Aufträge, Land, Wahlen, Gesetze, Gericht und Chronik.
+
+| Was | Wie es funktioniert |
+|---|---|
+| Geld | Alle beginnen mit gleich vielen Talern, zahlen einander, handeln und nehmen Aufträge an. Ein Teil jeder Zahlung geht als Steuer in die Kasse. Echtes Geld kommt nirgends vor. |
+| Wahlen | Kandidieren, geheim wählen, Stichwahl, bei erneutem Gleichstand das Los. Gespeichert wird nur, wer gewählt hat, nie wen. |
+| Ämter | Der Rat beschließt, die Regierung führt aus und bezahlt Aufträge, das Gericht urteilt. Niemand urteilt in eigener Sache. |
+| Gesetze | Steuer, Grundbetrag, Gehälter und Landpreis lassen sich ändern, dazu kommen eigene Gesetze als Text. Mit genug Unterschriften stimmen alle ab. |
+| Gericht | Hört erst beide Seiten, begründet dann. Es kann zahlen lassen, aber niemanden ausschließen. |
+| Staatsform | Du stellst um: Demokratie, Losverfahren, direkte Demokratie, Alleinherrschaft. Fünf Grundrechte gelten immer. |
+
+Unter „Staat“ in der Verwaltung kannst du eine Wahl ansetzen oder abbrechen, Ämter neu besetzen, Geld ausgleichen oder neu beginnen. Eingeschaltet lässt sich der Staat auch in jeder anderen Welt, ein Rathaus steht dort aber nicht, es geht dann über den Rucksack.
+
 ## Was höchstens verloren geht
 
 Der Stand wird etwa alle 30 Sekunden gesichert. Stürzt der Browser ab, in dem die Welt läuft, fehlt das seitdem Gebaute, also meist unter einer Minute. Spielt jemand ganz allein und ist sonst niemand online, liegt der neue Stand nur in diesem Browser. Er gilt, solange inzwischen niemand anderes weiterspielt.
@@ -58,5 +82,5 @@ Ein Computer mit Tastatur und Maus oder Touchpad, ein aktueller Chrome oder Edge
 
 ## Mehr
 
-- [Galerie: die 15 Themenwelten](WELTEN.md)
+- [Galerie: die 16 Themenwelten](WELTEN.md)
 - [Technik, Sicherheit, Lizenzen und Bauen](TECHNIK.md)

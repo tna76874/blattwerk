@@ -90,6 +90,8 @@ Beide Kanäle haben eigene Grenzen. Das Spiel nimmt anderen Anwendungen also nic
 - **Namen** kommen von der Verschlüsselung der Gruppe, nicht aus dem Paket. Das Spiel lässt jeden Namen nur unter der Adresse herein, die der Treffpunkt ihm gegeben hat. Passwörter gibt es deshalb nicht.
 - **Verwalten kann nur die Lehrkraft.** Was dauerhaft gilt (`src/luanti/ordnung.ts`), liegt mit ihrer Unterschrift in der Datenbank der Gruppe, und jeder Browser prüft sie. Einmalige Aufträge gehen über den verschlüsselten Kanal an den Browser, in dem die Welt läuft. Er nimmt sie nur von `lehrkraft` an. Antworten zählen nur von dort und sind immer bloß Text zum Anzeigen.
 - **Sperren und Rauswerfen** setzt auch der Browser der betroffenen Person durch, und wer führt, nimmt ihre Pakete nicht mehr an. Wer sein Programm verändert und gerade selbst die Welt führt, könnte Regeln missachten. Dagegen hilft „Die Welt läuft nur bei dir“ oder der Ausschluss aus der Gruppe.
+- **Auszeit** (`src/luanti/auszeit.ts`): Sie liegt mit Unterschrift der Lehrkraft in der Datenbank der Gruppe, zusammen mit der Sperre. Der Browser der Person schickt nur ihre Antworten. Welche Aufgaben kommen, folgt aus der Nummer der Auszeit, also rechnet der Browser der Lehrkraft alles selbst nach und hebt die Sperre auf. Dafür muss sie einmal online sein.
+- **Spielstaat** (`mod/staat.lua`): Jede Handlung wird in der Welt geprüft, nie nur in der Anzeige. Bei Wahlen wird gespeichert, wer gewählt hat und wie viele Stimmen es gibt, nie die Verbindung. Wer die Welt führt und das Programm verändert, könnte sie beobachten.
 - In das Spiel kommen Aufträge über eine eigene Funktion des Programms (`bw_auftrag`), nie über den Chat. Eigenen Lua-Text ausführen, wie es Verwaltungen für öffentliche Server können, geht absichtlich nicht.
 - `/ban`, `/grant`, `/revoke`, `/msg` und `/me` gibt es nicht: Adressen wechseln hier, Rechte stehen in der Ordnung, und der ausgeschaltete Chat soll keine Lücke haben.
 - Wer die Welt führt, sieht technisch alles in ihr. Geheimes gehört nicht hinein.
@@ -103,7 +105,7 @@ Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER
 | `bauen.sh` | Quellen holen, Bibliotheken und Luanti bauen |
 | `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket |
 | `bruecke.js` | ersetzt den Netzteil: UDP über BroadcastChannel |
-| `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten |
+| `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten, `staat.lua`: Regeln des Spielstaats (geprüft mit `staat_test.py`), `rathaus.lua`: seine Fenster |
 | `aussehen/` | Bilder und Schrift im Stil von Blattwerk. `gestalt.py` zeichnet sie neu, die Ergebnisse liegen im Repo. |
 | `packen.sh` | stellt Spiel, Schriften und Lizenzen zusammen, schreibt `liste.json` |
 

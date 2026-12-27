@@ -27,6 +27,10 @@ In Texten: `{a}` Zahl, `{a:+}` mit Rechenzeichen, `{a:k}` mit Klammer bei negati
 
 In Formeln ersetzt `{a}` auch dann eine Zahl, wenn LaTeX gemeint ist. Heißt eine Zahl `a`, schreibe deshalb `\vec a` statt `\vec{a}` und `\frac U I` statt `\frac{U}{I}`.
 
+## Zusammenleben
+
+`training/zusammenleben.yaml` gehört zu keinem Blatt. Unter `#/ueben/zusammenleben` stehen dort Aufgaben zu Regeln, Eigentum, Streit, Demokratie, Rechten und Netz. Dieselben Aufgaben bekommt, wer im Treffpunkt eine Auszeit vom Spiel Luanti hat (`docs/luanti/README.md`). Antworten mit Komma in einfache Anführungszeichen setzen, sonst zerteilt YAML sie. Ein Test achtet darauf.
+
 ## Zeichnungen in Aufgaben
 
 `![Beschreibung](skizze:art?angabe=wert&angabe=wert)` zeichnet ein Bild aus den gezogenen Zahlen. Es geht in Fragen, Antworten, Aussagen und Erklärungen, also auch „Welcher Graph passt?“ mit Bildern als Antworten. Die Beschreibung liest der Bildschirmleser vor. Sie sagt, was zu sehen ist, aber nicht die Lösung. Bei einem Fehler in den Angaben erscheint statt des Bildes nur die Beschreibung, und `tests/skizze.test.ts` schlägt an.
