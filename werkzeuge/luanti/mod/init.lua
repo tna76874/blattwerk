@@ -1,4 +1,4 @@
--- Regeln für die Welt einer Klasse. MIT-Lizenz, siehe LIZENZEN.md.
+-- Regeln für die Welt einer Klasse. MIT-Lizenz, wie alles in werkzeuge/luanti außer dem Patch (LGPL 2.1 oder neuer).
 -- Wer jemand ist, prüft schon der Treffpunkt. Passwörter gibt es hier nicht, Namen kommen nur aus der Gruppe.
 for _, name in ipairs({"setpassword", "clearpassword", "remove_player", "auth_reload", "shutdown", "set", "mods", "last-login"}) do
 	if core.registered_chatcommands[name] then core.unregister_chatcommand(name) end

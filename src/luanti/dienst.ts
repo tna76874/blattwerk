@@ -120,7 +120,7 @@ export class Dienst {
   // ---- Nur die Leitung
   private db() { return this.g.db<unknown>('luanti'); }
   async neueWelt(x: Pick<Einstellung, 'art' | 'land' | 'fuehren' | 'chat'>) {
-    const server = this.g.wegstand().find(s => s.an)?.server; if (!server) throw new Error('Dafür braucht es eine Verbindung zum Server.'); const alt = this.einst, id = neueKennung().toLowerCase().replace(/[^a-z0-9]/g, '').padEnd(8, 'x'), saat = String(crypto.getRandomValues(new Uint32Array(1))[0]);
+    const server = this.g.wegstand().find(s => s.an)?.server; if (!server) throw new Error('Dafür braucht es eine Verbindung zum Server.'); const alt = this.einst; await this.g.zettel(server, 'welt-probe').lies().catch(() => { throw new Error('Der Server des Treffpunkts antwortet nicht oder ist zu alt für Luanti. Nimm die neueste Fassung.'); }); const id = neueKennung().toLowerCase().replace(/[^a-z0-9]/g, '').padEnd(8, 'x'), saat = String(crypto.getRandomValues(new Uint32Array(1))[0]);
     const e: Einstellung = { id, server, saat, ...x }; this.schliesse(''); await this.db().setze('lehrkraft/sicherungen', []); await this.db().setze('lehrkraft/welt', e); await this.richte(); await this.welt!.bestimme(''); if (alt) await this.g.zettel(alt.server, 'welt-' + alt.id).setze(0, '', { chef: true }).catch(() => 0); this.geregt();
   }
   async stelleEin(x: Partial<Pick<Einstellung, 'fuehren' | 'chat' | 'art'>>) { if (this.einst) await this.db().setze('lehrkraft/welt', { ...this.einst, ...x }); }

@@ -8,7 +8,26 @@ concurrency:
   group: seite-${{ github.ref }}
   cancel-in-progress: true
 jobs:
+  # Das Spiel Luanti für den Treffpunkt (docs/LUANTI.md). Gebaut wird aus festgelegten Quellen, und nur, wenn sich werkzeuge/luanti geändert hat.
+  # Klappt es nicht, erscheint die Website trotzdem, dann sagt sie, dass das Spiel fehlt.
+  luanti:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    steps:
+      - uses: actions/checkout@v4
+      - id: da
+        uses: actions/cache@v4
+        with: { path: luanti-fertig, key: "luanti-${{ hashFiles('werkzeuge/luanti/**') }}" }
+      - if: steps.da.outputs.cache-hit != 'true'
+        run: |
+          sudo apt-get update && sudo apt-get install -y --no-install-recommends cmake gettext patch xz-utils zstd
+          werkzeuge/luanti/bauen.sh "$RUNNER_TEMP/luanti" luanti-fertig
+      - run: cat luanti-fertig/liste.json
+      - uses: actions/upload-artifact@v4
+        with: { name: luanti, path: luanti-fertig, retention-days: 1, compression-level: 0 }
   bau:
+    needs: luanti
+    if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
     outputs: { fertig: "${{ steps.modell.outputs.fertig }}" }
     env:
@@ -35,6 +54,10 @@ jobs:
             gh workflow run release.yml --repo $repo --ref main
             echo "::notice::Noch kein Lernmodell für $key. Es ist bestellt, die Website wird danach veröffentlicht."; echo 'fertig=nein' >> "$GITHUB_OUTPUT"
           fi
+      - name: Luanti dazulegen
+        continue-on-error: true
+        uses: actions/download-artifact@v4
+        with: { name: luanti, path: public/luanti/bau }
       - run: make bau
       - uses: actions/upload-pages-artifact@v3
         if: steps.modell.outputs.fertig == 'ja'
@@ -44,7 +67,7 @@ jobs:
         with: { name: dist, path: dist, retention-days: 1, include-hidden-files: true }
   # Dieselbe Website als Docker-Image: ghcr.io/<konto>/blattwerk (docs/DOCKER.md). Bei Pull Requests wird nur gebaut und probiert.
   image:
-    if: github.event_name == 'pull_request' || needs.bau.outputs.fertig == 'ja'
+    if: ${{ !cancelled() && needs.bau.result == 'success' && (github.event_name == 'pull_request' || needs.bau.outputs.fertig == 'ja') }}
     needs: bau
     runs-on: ubuntu-latest
     permissions: { contents: read, packages: write }
@@ -59,6 +82,8 @@ jobs:
           for i in 1 2 3 4 5 6 7 8 9 10; do curl -fs http://localhost:8080/ -o seite.html && break; sleep 1; done
           grep -q '<title' seite.html || { docker logs probe; exit 1; }
           curl -fs http://localhost:8080/einstellungen.json | grep -qx '{}'
+          curl -fsI http://localhost:8080/luanti/spiel.js | grep -qi 'cross-origin-embedder-policy: require-corp'
+          if curl -fsI http://localhost:8080/ | grep -qi cross-origin; then exit 1; fi
           docker run -d --name mit -p 8081:8080 --read-only --tmpfs /tmp -e BLATTWERK_TREFFPUNKT=treff.example.org probe
           for i in 1 2 3 4 5 6 7 8 9 10; do curl -fs http://localhost:8081/ -o /dev/null && break; sleep 1; done
           curl -fs http://localhost:8081/einstellungen.json | grep -qF '"treffpunkt":"treff.example.org"' || { docker logs mit; exit 1; }
@@ -96,7 +121,7 @@ jobs:
           validate: true
           token: ${{ secrets.GITHUB_TOKEN }}
   veroeffentlichen:
-    if: needs.bau.outputs.fertig == 'ja'
+    if: ${{ !cancelled() && needs.bau.result == 'success' && needs.bau.outputs.fertig == 'ja' }}
     needs: bau
     runs-on: ubuntu-latest
     permissions: { pages: write, id-token: write }

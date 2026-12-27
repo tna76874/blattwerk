@@ -47,6 +47,10 @@ Entwürfe, Ordner und Markierungen kann nur die Person selbst lesen. Von jeder P
 
 Unter **Netzwerk** baut jede Person ein eigenes virtuelles Netz und steckt es in die Gruppendose. Dann können sich alle anpingen, Webseiten besuchen und Dienste füreinander anbieten. Unter **Gemeinsames Netz** sehen alle denselben Plan und bauen zusammen an einem Netz. Bedienung, Aufbau und Grenzen: [NETZWERK.md](NETZWERK.md).
 
+## Luanti
+
+Gemeinsam in einer Welt aus Blöcken bauen. **Das ist aus, bis die Leitung es unter „Regeln“ einschaltet**, auch in bestehenden Gruppen, und lässt sich jederzeit wieder ausschalten: Laufende Spiele enden dann sofort. Die Welt läuft bei einem Mitglied und liegt verschlüsselt bei mehreren. Welcher Stand gilt, ist immer eindeutig. Wie das geht, was höchstens verloren geht und welche Geräte passen: [LUANTI.md](LUANTI.md).
+
 ## Arbeitsblätter für Lehrkräfte
 
 Arbeitsblätter, Lösungen, Lösungscodes, Sammelbände und Arbeitshefte liegen als PDF **nur beim Treffpunkt-Server**, nie in dieser Website. Meldet sich eine Lehrkraft an, holt Blattwerk sie von dort und zeigt sie an Ort und Stelle:
