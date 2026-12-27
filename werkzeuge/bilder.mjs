@@ -20,7 +20,7 @@ await c('Page.addScriptToEvaluateOnNewDocument', { source: `const uhr=performanc
 await c('Page.navigate', { url: `http://${NAME}/` }); await bis(`!!document.querySelector('#kopf nav a')`, 300); await warte(1500);
 
 // 1. Einfache Seiten: Name, Adresse, was oben stehen soll, was vorher zu tun ist
-const SEITEN = [['start', '#/'], ['fach', '#/fach/mathe'], ['ueben', '#/ueben/M7-1.1'], ['katalog', '#/katalog'], ['labore', '#/labore'], ['labor-waage', '#/labor/waage'], ['labor-stromkreis', '#/labor/stromkreis'], ['turtle', '#/frei/turtle'], ['notizbuch', '#/notizbuch'], ['terminal', '#/terminal'], ['netzwerk', '#/netzwerk'], ['treffpunkt', '#/treffpunkt'], ['material', '#/material'], ['lehrkraft', '#/lehrkraft'], ['pruefungen', '#/stand/lesecheck']];
+const SEITEN = [['start', '#/'], ['fach', '#/fach/mathe'], ['ueben', '#/ueben/M7-1.1'], ['katalog', '#/katalog'], ['labore', '#/labore'], ['medien', '#/medien'], ['medien-thema', '#/medien/geografie/10-1.4'], ['labor-waage', '#/labor/waage'], ['labor-stromkreis', '#/labor/stromkreis'], ['turtle', '#/frei/turtle'], ['notizbuch', '#/notizbuch'], ['terminal', '#/terminal'], ['netzwerk', '#/netzwerk'], ['treffpunkt', '#/treffpunkt'], ['material', '#/material'], ['lehrkraft', '#/lehrkraft'], ['pruefungen', '#/stand/lesecheck']];
 for (const [name, adresse] of SEITEN) if (will(name)) { await geh(adresse); await warte(/notizbuch|terminal|turtle|netzwerk|katalog/.test(name) ? 6000 : 1500); if (name === 'netzwerk') { await klick('Mit einer Übung anfangen'); await warte(1500); } await bild(name); }
 
 // Eine Aufgabe in drei Sprachen
