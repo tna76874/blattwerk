@@ -62,7 +62,7 @@ So hängt es zusammen. Beide Richtungen setzt das Beispiel aus denselben zwei Na
 
 | Einstellung | bei | bewirkt |
 |---|---|---|
-| `BLATTWERK_TREFFPUNKT` = `TREFF_HOST` | Blattwerk | Die Website kennt ihren Treffpunkt |
+| `BLATTWERK_TREFFPUNKT` = `TREFF_HOST` | Blattwerk | Die Website kennt ihren Treffpunkt. Beim Beitreten steht er schon ausgewählt da |
 | `TREFF_WEBSEITEN` = `https://BLATT_HOST` | Treffpunkt | Nur diese Website darf ihn benutzen |
 | `TREFF_OIDC_…` | Treffpunkt | Anmeldung. Die Website selbst spricht nicht mit dem Anmeldedienst |
 

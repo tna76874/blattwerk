@@ -1,6 +1,6 @@
 /** Alles, was man in einer Gruppe tun kann. Eine neue Anwendung ist eine Datei in diesem Ordner und eine Zeile in dieser Liste: Dann hat sie einen Reiter in
  *  jeder Gruppe und einen Schalter unter „Regeln“. Ihre Daten legt sie mit treff.db(id) in die gemeinsame Datenbank (../gruppe/datenbank.ts). */
-import { chat, geraete, post, reise, spiel, type Teil, web } from '../../netz/seite'; import type { Eintrag } from '../../main'; import { runden } from '../runde'; import { pinnwand } from './pinnwand'; import { netzwerkTeil } from './netzwerk';
+import { post } from '../../netz/postfach'; import { chat, geraete, reise, spiel, type Teil, web } from '../../netz/seite'; import type { Eintrag } from '../../main'; import { runden } from '../runde'; import { pinnwand } from './pinnwand'; import { netzwerkTeil } from './netzwerk';
 export interface Anwendung { /** Zugleich der Name des Fachs in der Datenbank und des Schalters. */ id: string; titel: string; /** Erklärung am Schalter. */ text?: string; /** Ohne Schalter, immer da. */ immer?: true; baue(liste: Eintrag[]): Teil & { auf?: (id: string) => void } }
 export const ANWENDUNGEN: Anwendung[] = [
   { id: 'runden', titel: 'Zusammen üben', immer: true, baue: l => { const r = runden(l); return { el: r.el, neu: r.neu, zahl: r.zahl, auf: r.auf }; } },

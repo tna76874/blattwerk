@@ -26,7 +26,22 @@ Das gilt für die Oberfläche. Die Leitung hat alle Schlüssel ausgegeben und k�
 
 ## Zusammen üben
 
-**Live-Runde** (alle zugleich), **Battle** (über Tage) und **Duell** (zwei Personen). Alle bekommen dieselben Aufgaben: Verteilt wird nur eine Zufallszahl, die Aufgaben entstehen daraus in jedem Browser. Ob eine Antwort stimmt, prüft der Browser der Person. Wer programmieren kann, kann also schummeln. Für Noten sind Runden nicht gedacht.
+**Live-Runde** (alle zugleich), **Battle** (über Tage) und **Duell** (eine Person fordert eine andere oder alle heraus). Alle bekommen dieselben Aufgaben: Verteilt wird nur eine Zufallszahl, die Aufgaben entstehen daraus in jedem Browser. Ob eine Antwort stimmt, prüft der Browser der Person. Wer programmieren kann, kann also schummeln. Für Noten sind Runden nicht gedacht.
+
+## Beitreten
+
+Kennt die Website ihren Treffpunkt (`BLATTWERK_TREFFPUNKT`, siehe [DOCKER.md](DOCKER.md)), steht er unter „In eine Gruppe einwählen“ schon ausgewählt da. Die Klasse tippt nur PIN und Namen. Mit × verschwindet er, dann lässt sich eine andere Adresse eintragen, zum Beispiel die eines Treffpunkts im Schulnetz. „Wieder … nehmen“ holt ihn zurück.
+
+## E-Mail
+
+Jede Person hat eine Adresse, die zum Server der Gruppe passt: aus „Anna Müller“ wird `anna.mueller@treff.example.org`. Im Schulnetz hat der Server keinen Namen, dann endet sie auf `blattwerk.internal`. Gleich klingende Namen bekommen eine Zahl. **Die Adressen gelten nur in der Gruppe, ins echte Internet geht keine Post.**
+
+- Mehrere Empfänger, Kopie, Blindkopie und `alle@…`. Eine Blindkopie erfährt nur, wer den Brief schrieb.
+- Antworten, allen antworten, weiterleiten, Unterhaltung, Anhänge bis 500 kB, Priorität, Lesebestätigung, Signatur
+- Entwürfe sichern sich selbst. Ordner, Archiv, Spam, Papierkorb, Markierung, Suche und Sortierung
+- Falsche oder fremde Adressen kommen als „Unzustellbar“ zurück. „Kopfzeilen ansehen“ zeigt den Brief, wie er unterwegs aussieht.
+
+Entwürfe, Ordner und Markierungen kann nur die Person selbst lesen. Von jeder Person bleiben die letzten 200 Nachrichten, Briefe an mehrere Einzelne zählen je Empfänger.
 
 ## Netzwerk
 
@@ -89,6 +104,6 @@ Ein Paket fasst 8000 Zeichen, von jeder Person kommen höchstens 200 je Sekunde 
 - `src/treff/gruppe/`: `gruppe.ts` (Abgleich über alle Server, Regeln, Leitung), `datenbank.ts` (Fächer der Anwendungen), `schluessel.ts` (Schlüssel, Einladungen, versiegelte Einträge), `einwahl.ts` (PIN), `lager.ts` (IndexedDB), `funk.ts` (Protokoll des Servers), `aufraeumen.ts` (löscht beim Start, was inzwischen gelöscht wurde).
 - `src/treff/treff.ts`: der eigene Platz für die Oberfläche. Solange man in einer Gruppe ist, liegt der Arbeitsstand unverschlüsselt nur im `sessionStorage` dieses Tabs.
 - `src/treff/seite.ts`, `leiten.ts`, `verwaltung.ts`: Seiten für Klasse und Leitung, Zugang zum Server. `anmeldung.ts`: wer angemeldet ist, eingetragener Server. `blaetter.ts`: Material vom Server zeigen und laden. `vorrat.ts`: verschlüsselter Vorrat im Browser.
-- `src/treff/runde.ts`: Aufgaben und Punkte. `src/netz/`: Chat, E-Mail, Spiel, Webserver, Befehle, Python-Modul. `src/netzwerk/`: virtuelles Netzwerk.
+- `src/treff/runde.ts`: Aufgaben und Punkte. `src/netz/`: Chat, E-Mail (`mail.ts`, `postfach.ts`), Spiel, Webserver, Befehle, Python-Modul. `src/netzwerk/`: virtuelles Netzwerk.
 
 Wer den Quelltext der Website verändert, kann Schlüssel abfangen. Die Verschlüsselung schützt vor dem Server und seinem Betreiber, nicht vor dem Betreiber der Website.

@@ -16,6 +16,8 @@ interface Gegenueber { v: Weg; nr: number; id: string; karte?: Karte; schl?: Cry
 /** wem: Name oder „alle“. */
 export interface Kanal { an(wem: string, d: unknown): number; hoere(f: (von: string, d: unknown) => void): () => void }
 type Fassung = [p: string, z: number, s: string];
+/** Ein Duell, bei dem alle mitmachen können. */
+const ALLE = 'alle';
 const LEER: Raumblatt = { name: '', server: [], topologie: 'stern', pause: false, aus: [], regeln: { dienste: { chat: true, mail: true, spiel: true, web: true, text: true, duell: true } }, karten: [], gesperrt: {}, e: 0 };
 /** Grenzen, damit niemand den anderen den Speicher füllt. */
 export const JE_MITGLIED = 15_000_000, JE_STUECK = 4_500_000, STUECKE = 4000; const POST = 200, SCHUB = 700_000, HOECHST = 9_000_000, VORAUS = 10 * 60_000, KLEIN = 4000; /** Je Person im flüchtigen Kanal: Zeichen je Paket, Pakete auf einmal und je Sekunde. */ const KANALPAKET = 8000, KANALSTOSS = 600, KANALRATE = 200;
@@ -83,23 +85,23 @@ export class Gruppe {
 
   // ---- Runden: Jeder zählt für sich und unterschreibt, zusammengesetzt wird überall gleich.
   private rundeNeu(von: Karte, x: Stueck, r: Runde, neu: boolean) {
-    if (!r || typeof r.id !== 'string' || x.p !== 'r:' + r.id || !Array.isArray(r.themen) || !(r.anzahl >= 3 && r.anzahl <= 60) || !(r.art === 'duell' ? r.von === von.n && x.an.length : von.l && (r.art === 'battle' || r.art === 'live'))) return; const da = this.runden.get(r.id); if (da && da.von !== r.von) return;
+    if (!r || typeof r.id !== 'string' || x.p !== 'r:' + r.id || !Array.isArray(r.themen) || !(r.anzahl >= 3 && r.anzahl <= 60) || !(r.art === 'duell' ? r.von === von.n && (r.an === ALLE) === !x.an.length : von.l && (r.art === 'battle' || r.art === 'live'))) return; const da = this.runden.get(r.id); if (da && da.von !== r.von) return;
     this.runden.set(r.id, { ...r, stand: {} }); if (neu) this.sagRunde(r.id);
   }
   private runde(id: string): Runde | null {
-    const r = this.runden.get(id); if (!r) return null; const stand: Record<string, Punkte> = {}; for (const p of this.punkte.values()) if (p.id === id && Array.isArray(p.nr) && p.nr.length === r.anzahl && (r.art !== 'duell' || p.a === r.von || p.a === r.an)) stand[p.a] = { team: r.teams ? Math.min(Math.max(1, p.team | 0), r.teams) : 0, nr: p.nr, zuletzt: p.zuletzt, punkte: p.nr.reduce((s, y, i) => s + (y === 1 ? r.stufe || Math.floor(i * 3 / r.anzahl) + 1 : 0), 0) }; return { ...r, stand };
+    const r = this.runden.get(id); if (!r) return null; const stand: Record<string, Punkte> = {}; for (const p of this.punkte.values()) if (p.id === id && Array.isArray(p.nr) && p.nr.length === r.anzahl && (r.art !== 'duell' || r.an === ALLE || p.a === r.von || p.a === r.an)) stand[p.a] = { team: r.teams ? Math.min(Math.max(1, p.team | 0), r.teams) : 0, nr: p.nr, zuletzt: p.zuletzt, punkte: p.nr.reduce((s, y, i) => s + (y === 1 ? r.stufe || Math.floor(i * 3 / r.anzahl) + 1 : 0), 0) }; return { ...r, stand };
   }
-  private meine(r: Runde) { return r.art !== 'duell' || r.von === this.name || r.an === this.name; }
+  private meine(r: Runde) { return r.art !== 'duell' || r.an === ALLE || r.von === this.name || r.an === this.name; }
   private sagRunde(id: string) { const r = this.runde(id); if (r && this.meine(r)) this.melde('runde', r as never); }
   private async mitmachen(id: string): Promise<{ r: Runde; p: Punkte }> {
     const r = this.runde(id); if (!r || !this.meine(r)) throw new Nein('Diese Runde gibt es nicht mehr'); if (this.jetzt() > r.ende) throw new Nein('Die Runde ist zu Ende'); let p = r.stand[this.name];
     if (!p) { let team = 0; if (r.teams) { const z = Array.from({ length: r.teams }, () => 0); Object.values(r.stand).forEach(q => z[q.team - 1]++); team = z.indexOf(Math.min(...z)) + 1; } p = { team, nr: Array.from({ length: r.anzahl }, () => 0), punkte: 0, zuletzt: 0 }; await this.zaehle(r, p); } return { r: this.runde(id)!, p };
   }
   /** Bei Duellen verrät der Platz nicht, wer zusammengehört. */
-  private async zaehle(r: Runde, p: Punkte) { return this.schreibe('q:' + (r.art === 'duell' ? (await sha(r.id + this.ich.s)).slice(0, 20) : r.id), { t: 'punkte', id: r.id, team: p.team, nr: p.nr, zuletzt: p.zuletzt }, r.art === 'duell' ? [r.von!, r.an!] : []); }
+  private async zaehle(r: Runde, p: Punkte) { return this.schreibe('q:' + (r.art === 'duell' ? (await sha(r.id + this.ich.s)).slice(0, 20) : r.id), { t: 'punkte', id: r.id, team: p.team, nr: p.nr, zuletzt: p.zuletzt }, r.art === 'duell' && r.an !== ALLE ? [r.von!, r.an!] : []); }
   async neueRunde(x: { art: Runde['art']; titel: string; themen: string[]; stufe: number; anzahl: number; teams?: number; an?: string }, minuten: number): Promise<Runde> {
     if (!x.themen?.length || x.themen.length > 20) throw new Nein('Wähle 1 bis 20 Themen'); if (!(x.anzahl >= 3 && x.anzahl <= 60)) throw new Nein('Eine Runde hat 3 bis 60 Aufgaben'); const z = RUFZEICHEN, w = (n: number) => [...wuerfle(n)].map(y => z[y % 25]).join(''), start = this.jetzt();
-    const r: Runde = { id: w(10), saat: w(16), art: x.art, titel: String(x.titel).slice(0, 60), themen: x.themen, stufe: x.stufe, anzahl: x.anzahl, teams: x.teams ?? 0, start, ende: start + minuten * 60_000, stand: {}, ...(x.art === 'duell' ? { von: this.name, an: x.an } : {}) }; await this.schreibe('r:' + r.id, { t: 'runde', r }, x.art === 'duell' ? [this.name, x.an!] : []); return this.runde(r.id)!;
+    const r: Runde = { id: w(10), saat: w(16), art: x.art, titel: String(x.titel).slice(0, 60), themen: x.themen, stufe: x.stufe, anzahl: x.anzahl, teams: x.teams ?? 0, start, ende: start + minuten * 60_000, stand: {}, ...(x.art === 'duell' ? { von: this.name, an: x.an } : {}) }; await this.schreibe('r:' + r.id, { t: 'runde', r }, x.art === 'duell' && x.an !== ALLE ? [this.name, x.an!] : []); return this.runde(r.id)!;
   }
 
   // ---- Eigene Stücke schreiben
@@ -163,7 +165,7 @@ export class Gruppe {
     if (t === 'code') return this.weiseAus(String(d)); if (t === 'netz') return this.holeUeberLeitung(d);
     if (t === 'runde.mit') return (await this.mitmachen(d)).r;
     if (t === 'runde.antwort') { const x = d as { id: string; nr: number; ok: boolean }, { r, p } = await this.mitmachen(x.id); if (!(x.nr >= 0 && x.nr < r.anzahl)) throw new Nein('Diese Aufgabe gibt es nicht'); if (!p.nr[x.nr]) await this.zaehle(r, { ...p, nr: p.nr.map((y, i) => i === x.nr ? x.ok ? 1 : 2 : y), zuletzt: this.jetzt() }); return this.runde(x.id); }
-    if (t === 'duell') { const x = d as Runde; if (!this.blatt.regeln.dienste.duell || this.blatt.pause) throw new Nein('Duelle sind gerade ausgeschaltet'); if (x.an === this.name || !this.knoten().slice(1).includes(x.an!)) throw new Nein('Diese Person ist gerade nicht da'); return this.neueRunde({ ...x, art: 'duell', anzahl: Math.min(x.anzahl, 12), teams: 0 }, 60); }
+    if (t === 'duell') { const x = d as Runde; if (!this.blatt.regeln.dienste.duell || this.blatt.pause) throw new Nein('Duelle sind gerade ausgeschaltet'); if (x.an === ALLE) { if (this.knoten().length < 3) throw new Nein('Es ist noch niemand sonst da'); } else if (x.an === this.name || !this.knoten().slice(1).includes(x.an!)) throw new Nein('Diese Person ist gerade nicht da'); return this.neueRunde({ ...x, art: 'duell', anzahl: Math.min(x.anzahl, 12), teams: 0 }, 60); }
     if (t === 'stand.liste') return this.staende().map(([k, x]) => ({ k, z: x.z }));
     if (t === 'stand.lies') { const x = this.staende().find(([k]) => k === d)?.[1], r = x && await this.klar(x); return r ? { k: d, z: x.z, w: b64(r.dazu) } : null; }
     if (t === 'stand.setze') { const x = d as { k: string; z: number; w: string }, alt = this.staende().find(([k]) => k === x.k)?.[1]; if (alt && alt.z > x.z) return this.antworte('stand.lies', x.k as never); await this.schreibe('s:' + x.k, { t: 'stand' }, [this.e.karte], vonB64(x.w), x.z); return null; }
