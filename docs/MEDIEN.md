@@ -29,7 +29,7 @@ Vier Zeichen und ein Prüfzeichen aus `3479ACDEFHJKMNPRTWX`, auf dem Blatt mit �
 - Ein Code wird nie neu vergeben. Fehlt sein Beitrag, sagt die Seite das und bietet die Themen dazu an. `auswahl.py` bricht ab, wenn ein veröffentlichter Code fehlt.
 - Es gibt keine automatische Weiterleitung: Die Seite zeigt erst Quelle und Ziel. Verweise gehen nur an `https`-Adressen freigegebener Hosts (`sichereAdresse` in `src/medien/daten.ts`).
 
-Der Code steht beim Stöbern überall dabei: auf jeder Themenkachel, jeder Themenseite, jeder Karte und jeder Nachrichtenliste. Frisch gefundene Videos hat niemand ausgesucht. Auf ihnen steht deshalb „Suche MED …“, der Code der Suche, die sie gefunden hat, und bei der freien Suche „ohne Code“. Ausgesuchtes steht in der freien Suche immer oben.
+Der Code steht beim Stöbern überall dabei: auf jeder Themenkachel, jeder Themenseite, jeder Karte und jeder Nachrichtenliste. Frisch gefundene Videos hat niemand ausgesucht. Auf ihnen steht deshalb „Suche“ und der Code der Suche, die sie gefunden hat, und bei der freien Suche „ohne Code“. Ausgesuchtes steht in der freien Suche immer oben.
 
 ## Abrufe bei fremden Anbietern
 
