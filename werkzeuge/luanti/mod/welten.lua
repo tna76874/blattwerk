@@ -138,6 +138,18 @@ function T.quartier(z)
 	for i, h in ipairs({{-62, 14}, {-62, 30}, {-62, 46}, {-62, 62}, {48, 14}, {48, 30}, {48, 46}, {48, 62}}) do haus(h[1], h[2], 11, 8, 4 + i % 3 * 2, ({"wool:white", "wool:yellow", "default:brick", "wool:pink"})[i % 4 + 1], i % 2 == 0 and "brick" or "wood") end; weg(-49, 9, -45, 80, "default:stone_block"); weg(44, 9, 47, 80, "default:stone_block")
 	haus(-8, -21, 5, 5, 3, "wool:white", "wood"); schild(0, 1, 10, "Hier plant ihr: 81 × 81 Meter")
 end
+function T.staat()
+	weg(-7, -14, 7, 55, "default:silver_sandstone_block"); for _, z in ipairs({4, 16, 28, 40}) do weg(-46, z - 1, 46, z, "default:gravel") end; for _, x in ipairs({-32, -20, 20, 32}) do weg(x, -8, x, 52, "default:gravel") end
+	for i, p in ipairs(W.plaetze) do s(p.x, 1, p.z - p.r - 1, "wool:white"); schild(p.x, 1, p.z - p.r - 2, "Grundstück " .. i) end
+	-- Rathaus: Säulen vorn, ein Saal mit Bänken, an der Rückwand die Schalter
+	q(-10, 0, 58, 21, 1, 19, "default:stone_block"); q(-10, 1, 62, 21, 7, 15, "wool:white", true); for x = -10, 10, 4 do q(x, 1, 59, 1, 7, 1, "default:sandstonebrick"); q(x, 1, 62, 1, 7, 1, "default:sandstonebrick") end
+	for i = 0, 5 do q(-11 + 2 * i, 8 + i, 58, 23 - 4 * i, 1, 20, "default:brick") end; q(-1, 14, 66, 3, 3, 3, "wool:white"); s(0, 15, 65, "default:goldblock"); q(-2, 1, 62, 5, 4, 1, "air")
+	for x = -8, 8, 4 do if x ~= 0 then q(x, 3, 62, 1, 3, 1, "default:glass"); q(x, 3, 76, 1, 3, 1, "default:glass") end end; for z = 65, 73, 4 do q(-10, 3, z, 1, 3, 1, "default:glass"); q(10, 3, z, 1, 3, 1, "default:glass"); s(-5, 7, z, "default:meselamp"); s(5, 7, z, "default:meselamp") end
+	q(-1, 0, 62, 3, 1, 14, "wool:red"); for z = 65, 71, 2 do for _, x in ipairs({-7, 3}) do for i = 0, 4 do s(x + i, 1, z, "stairs:stair_wood", 0) end end end
+	for x = -4, 4, 2 do s(x, 1, 75, "default:sandstonebrick"); s(x, 2, 75, "blattwerk:rathaus"); s(x, 3, 75, "default:sandstonebrick") end; schild(0, 5, 75, "Rathaus: Klickt mit rechts auf einen goldenen Schalter.")
+	for i, z in ipairs({6, 18, 30}) do for _, x in ipairs({-6, 3}) do q(x, 1, z, 4, 1, 2, "default:wood"); q(x, 4, z - 1, 4, 1, 4, "wool:" .. FARBEN[i]); for _, e in ipairs({{0, -1}, {3, -1}, {0, 2}, {3, 2}}) do q(x + e[1], 1, z + e[2], 1, 3, 1, "default:fence_wood") end end end
+	q(-2, 1, 42, 5, 1, 5, "default:stone_block", true); q(-1, 1, 43, 3, 1, 3, "default:river_water_source"); q(0, 1, 44, 1, 3, 1, "default:stonebrick"); s(0, 4, 44, "default:goldblock")
+end
 function T.dorfzukunft(z)
 	weg(-60, 14, 60, 16, "default:stone_block"); weg(-1, -20, 1, 70, "default:gravel"); turm(-24, 24, 5, 16, "wool:white", "wool:red"); haus(-19, 24, 13, 7, 6, "wool:white", "brick", "default:stone_block")
 	for i, h in ipairs({{-42, 2}, {-28, 2}, {-14, 4}, {8, 2}, {22, 4}, {38, 2}, {8, 22}, {26, 24}, {-44, 24}, {8, 40}, {-20, 42}}) do local leer = i % 3 == 0; haus(h[1], h[2], 9, 7, 3 + i % 2, leer and "default:cobble" or ({"wool:white", "wool:yellow", "default:brick"})[i % 3 + 1], leer and "wood" or "brick") end

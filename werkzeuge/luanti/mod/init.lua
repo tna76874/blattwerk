@@ -49,7 +49,7 @@ end
 local function wende_an(spieler)
 	local name = spieler:get_player_name()
 	if name == LEITUNG then return end
-	if hat(ordnung.gesperrt, name) then core.kick_player(name, "Deine Lehrkraft hat dich für diese Welt gesperrt."); return end
+	if hat(ordnung.gesperrt, name) then core.kick_player(name, "Deine Lehrkraft hat dich für diese Welt gesperrt. Im Reiter Luanti steht, wie es weitergeht."); return end
 	local rechte = {shout = true, home = true}
 	if ordnung.bauen and not ordnung.halt and not hat(ordnung.nichtbauen, name) then rechte.interact = true end
 	if ordnung.fliegen then rechte.fly = true; rechte.fast = true end
@@ -164,6 +164,8 @@ function tu.ordnung(x)
 	ordnung.gruss = ordnung.gruss or ""
 	if ordnung.zeit == "laeuft" then core.settings:set("time_speed", "48") elseif ordnung.zeit == "steht" then core.settings:set("time_speed", "0") end
 	core.settings:set("static_spawnpoint", ordnung.start and core.pos_to_string(ordnung.start) or "")
+	bw_staat.halt = ordnung.halt
+	bw_staat.richte(ordnung.staat)
 	for _, s in ipairs(core.get_connected_players()) do wende_an(s) end
 	if vorher.halt and not ordnung.halt then core.chat_send_all("Es geht weiter.") end
 end
@@ -286,6 +288,8 @@ function tu.zurueck(x, antworte)
 	weiter()
 	return false
 end
+function tu.staatlage() return bw_staat.stand() end
+function tu.staat(x) local fehler = bw_staat.leite(x); if fehler then error({t = fehler}) end end
 --- Ein Befehl wie im Chat. Was er der Lehrkraft schreibt, kommt als Antwort zurück, auch wenn sie nicht in der Welt ist.
 function tu.befehl(x)
 	local name, rest = tostring(x.t):match("^/?(%S+)%s*(.*)$")
@@ -324,3 +328,5 @@ end)
 
 dofile(core.get_modpath(core.get_current_modname()) .. "/aussehen.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/welten.lua")
+dofile(core.get_modpath(core.get_current_modname()) .. "/staat.lua")
+dofile(core.get_modpath(core.get_current_modname()) .. "/rathaus.lua")

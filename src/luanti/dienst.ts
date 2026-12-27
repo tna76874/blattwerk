@@ -1,6 +1,6 @@
 /** Luanti in der Gruppe: wer die Welt führt, wer mitspielt, wann gesichert wird, und dass sofort Schluss ist, wenn die Leitung ausschaltet.
  *  Das Spiel selbst läuft in einem eigenen Fenster (public/luanti). Es kennt weder Gruppe noch Schlüssel, nur Pakete und Dateien. Aufbau: docs/luanti/TECHNIK.md. */
-import { b64, vonB64 } from '../treff/krypto'; import type { Gruppe } from '../treff/gruppe/gruppe'; import { geht } from '../treff/gruppe/regeln'; import { neueKennung } from '../treff/gruppe/schluessel'; import { bote, register, siegel } from './anschluss'; import { type Antwort, antwortAus, type Auftrag, auftragOk, ordne, type Ordnung } from './ordnung'; import { modus, verteile } from './modi'; import { DATEIEN, type Dateien, Gescheitert, pruefeDateien, type Teilelager, type Uhr, Welt } from './welt';
+import { b64, vonB64 } from '../treff/krypto'; import type { Gruppe } from '../treff/gruppe/gruppe'; import { geht } from '../treff/gruppe/regeln'; import { neueKennung } from '../treff/gruppe/schluessel'; import { bote, register, siegel } from './anschluss'; import { type Antwort, antwortAus, type Auftrag, auftragOk, nameOk, ordne, type Ordnung } from './ordnung'; import { modus, verteile } from './modi'; import { type Auszeit, auszeitAus, type Bericht, berichtAus, heft, rechne, type Stand, texteDa } from './auszeit'; import { DATEIEN, type Dateien, Gescheitert, pruefeDateien, type Teilelager, type Uhr, Welt } from './welt';
 /** Nur die Leitung schreibt das, unter lehrkraft/welt. server: Dort liegt die Marke, immer nur an einem. */
 export interface Einstellung { id: string; server: string; art: 'bauen' | 'abenteuer'; land: 'huegel' | 'flach'; fuehren: 'alle' | 'leitung'; chat: boolean; saat: string; /** Themenwelt aus modi.ts, leer: freie Welt. */ modus?: string }
 export interface Sicherung { stand: string; name: string; zeit: number }
@@ -20,7 +20,7 @@ export class Dienst {
   /** Was die Lehrkraft festgelegt hat. */ ordnung: Ordnung = ordne(null, 'bauen'); /** Nur bei der Leitung: der Chat im Spiel, soweit er seit dem Öffnen kam. */ chat: { n: string; t: string; z: number }[] = [];
   private nr = 0; private offen = new Map<number, (a: Antwort) => void>(); private chatzahl = 0;
   constructor(readonly g: Gruppe, private u: Umgebung) {
-    this.uhr = u.uhr(); const db = g.db<unknown>('luanti'); this.spiel = g.kanal('luanti'); this.ab.push(db.hoere(() => void this.richte()), this.spiel.hoere((von, d) => this.hoere(von, d as Record<string, unknown>))); void this.richte(); void this.takt();
+    this.uhr = u.uhr(); const db = g.db<unknown>('luanti'); this.spiel = g.kanal('luanti'); this.ab.push(db.hoere(() => { void this.richte(); void this.pruefeAuszeiten(); }), this.spiel.hoere((von, d) => this.hoere(von, d as Record<string, unknown>))); void this.richte(); void this.pruefeAuszeiten(); void this.takt();
   }
   get an() { return geht(this.g.blatt.regeln.dienste, 'luanti') && !this.g.blatt.pause; }
   get spielt() { return !!this.fenster; }
@@ -43,7 +43,7 @@ export class Dienst {
   get gesperrt() { return this.ordnung.gesperrt.includes(this.g.name); }
   /** Gibt die Ordnung ans laufende Spiel und setzt eine Sperre bei der gesperrten Person selbst durch. */
   private setzeUm(e = this.einst) {
-    if (this.gesperrt && this.fenster && !this.endet) { const t = 'Deine Lehrkraft hat dich für diese Welt gesperrt.'; if (this.welt?.fuehre) void this.beende(t); else this.schliesse(t); return; }
+    if (this.gesperrt && this.fenster && !this.endet) { const t = 'Deine Lehrkraft hat dich für diese Welt gesperrt. Im Reiter „Luanti“ steht, wie es weitergeht.'; if (this.welt?.fuehre) void this.beende(t); else this.schliesse(t); return; }
     if (this.rolle !== 'fuehrt' || !this.bereit || !this.fenster) return; for (const [k, x] of this.gaeste) if (this.ordnung.gesperrt.includes(x.name)) this.gaeste.delete(k); this.fenster.an({ a: 'auftrag', chat: !!e?.chat, x: { tu: 'ordnung', nr: 0, o: this.ordnung } }); this.namen();
   }
   /** Nur die Leitung. Gilt sofort, wenn die Welt läuft, sonst ab dem nächsten Start. */
@@ -62,9 +62,24 @@ export class Dienst {
   private antworte(von: string, w: unknown) { const nr = (w as { nr?: unknown } | null)?.nr; if (typeof nr === 'number' && this.wartetAuf.get(nr) === von) this.offen.get(nr)?.(antwortAus(w)); }
   private merkeChat(w: unknown) { const c = w as { n?: unknown; t?: unknown } | null; if (typeof c?.n !== 'string' || typeof c.t !== 'string') return; this.chat.push({ n: c.n.slice(0, 20), t: c.t.slice(0, 300), z: Date.now() }); if (this.chat.length > 100) this.chat.shift(); this.geregt(); }
   /** Das Spielfenster der Leitung hat einen Knopf „Verwalten“. Es zeigt dasselbe wie der Reiter, die Aufträge gibt aber immer dieser Tab. */
-  private async vomKnopf(m: Record<string, unknown>) { const nr = m.nr, f = this.fenster; if (!this.g.leitung || !f) return; let w: unknown; try { w = m.was === 'ordnung' ? (await this.setzeOrdnung(m.x as Partial<Ordnung>), { ok: true }) : m.was === 'chat' ? (await this.stelleEin({ chat: m.x === true }), { ok: true }) : m.was === 'stand' ? { ok: true } : await this.auftrag(m.x as Auftrag); } catch (e) { w = { ok: false, t: (e as Error).message }; } f.an({ a: 'antwort', nr, w, z: this.verwaltung() }); }
+  private async vomKnopf(m: Record<string, unknown>) { const nr = m.nr, f = this.fenster; if (!this.g.leitung || !f) return; let w: unknown; try { w = m.was === 'ordnung' ? (await this.setzeOrdnung(m.x as Partial<Ordnung>), { ok: true }) : m.was === 'auszeit' ? (await this.stelleAuszeit(m.x as { n: string; z: Partial<Auszeit> | null }), { ok: true }) : m.was === 'chat' ? (await this.stelleEin({ chat: m.x === true }), { ok: true }) : m.was === 'stand' ? { ok: true } : await this.auftrag(m.x as Auftrag); } catch (e) { w = { ok: false, t: (e as Error).message }; } f.an({ a: 'antwort', nr, w, z: this.verwaltung() }); }
+  // ---- Auszeit (auszeit.ts): gesperrt wie sonst, dazu ein Eintrag, den nur die Lehrkraft und die Person lesen können
+  auszeit(n = this.g.name): Auszeit | null { return auszeitAus(this.lies('auszeit-' + n)); }
+  bericht(z: Auszeit, n = this.g.name): Bericht { return berichtAus(this.g.db('luanti').lies(n + '/auszeit', n)?.w, z.nr); }
+  /** Die Person selbst gibt ihren Stand ab. */
+  async gibAb(b: Bericht) { await this.db().setze(this.g.name + '/auszeit', b, ['lehrkraft']); }
+  /** Nur die Leitung. Erst sperren, dann den Grund schreiben: Ein Grund ohne Sperre gilt als erledigt und wird aufgeräumt. */
+  async gibAuszeit(n: string, x: Partial<Auszeit>) { if (!this.g.leitung) throw new Error('Das kann nur die Lehrkraft.'); const z = auszeitAus({ ...x, nr: neueKennung().slice(0, 16), seit: Date.now() }); if (!z || n === 'lehrkraft' || !nameOk(n)) throw new Error('Das hat nicht geklappt.'); if (!this.ordnung.gesperrt.includes(n)) await this.setzeOrdnung({ gesperrt: [...this.ordnung.gesperrt, n] }); await this.db().setze('lehrkraft/auszeit-' + n, z, [n]); this.geregt(); }
+  async beendeAuszeit(n: string) { await this.setzeOrdnung({ gesperrt: this.ordnung.gesperrt.filter(x => x !== n) }); await this.db().loesche('lehrkraft/auszeit-' + n); this.geregt(); }
+  /** Was die Lehrkraft sieht, von ihrem Browser nachgerechnet. */
+  auszeiten: { n: string; grund: string; selbst: boolean; stand: Stand; passiert: string; gut: string; fertig: boolean; zahl: number }[] = []; private prueft = false; private nochmal = false;
+  private async pruefeAuszeiten() {
+    if (!this.g.leitung) return; if (this.prueft) { this.nochmal = true; return; } this.prueft = true;
+    try { do { this.nochmal = false; await this.richte(); const l: Dienst['auszeiten'] = []; for (const e of this.db().alle()) { const n = e.k.match(/^lehrkraft\/auszeit-(.+)$/)?.[1], z = n && e.von === 'lehrkraft' ? auszeitAus(e.w) : null; if (!n || !z) continue; if (!this.ordnung.gesperrt.includes(n)) { if (Date.now() - z.seit > 5000) await this.db().loesche(e.k); continue; } const b = this.bericht(z, n), stand = rechne(await heft(), z, b); if (this.zu_) return; if (z.selbst && b.fertig && stand.geschafft && texteDa(b)) { await this.beendeAuszeit(n); continue; } l.push({ n, grund: z.grund, selbst: z.selbst, stand, passiert: b.passiert, gut: b.gut, fertig: b.fertig, zahl: z.zahl }); } this.auszeiten = l; } while (this.nochmal && !this.zu_); } catch (e) { console.warn('Luanti:', e); } finally { this.prueft = false; } this.geregt();
+  }
   /** Alles, was die Verwaltung zeigt. */
-  verwaltung() { return { ordnung: this.ordnung, chatAn: !!this.einst?.chat, art: this.einst?.art ?? 'bauen', chat: this.chat, leute: [...new Set(this.g.raum().alle.map(m => m.name))].filter(n => n !== 'lehrkraft').sort(), laeuft: this.rolle === 'fuehrt' && this.bereit || this.an && !!this.welt?.kopf?.fuehrt && this.welt.kopf.fuehrt !== this.g.name, drin: this.spielt && !!this.rolle }; }
+  stelleAuszeit(x: { n: string; z: Partial<Auszeit> | null }) { return x.z ? this.gibAuszeit(x.n, x.z) : this.beendeAuszeit(x.n); }
+  verwaltung() { return { ordnung: this.ordnung, auszeiten: this.auszeiten, chatAn: !!this.einst?.chat, art: this.einst?.art ?? 'bauen', chat: this.chat, leute: [...new Set(this.g.raum().alle.map(m => m.name))].filter(n => n !== 'lehrkraft').sort(), laeuft: this.rolle === 'fuehrt' && this.bereit || this.an && !!this.welt?.kopf?.fuehrt && this.welt.kopf.fuehrt !== this.g.name, drin: this.spielt && !!this.rolle }; }
 
   // ---- Mitspielen
   /** f: das eben geöffnete Fenster. */
@@ -96,7 +111,7 @@ export class Dienst {
     const gilt = () => this.lauf === lauf && !this.zu_, warten = async (t: string, ms: number) => { this.sag(t); await this.schlaf(ms); };
     if (this.war) await this.schlaf(this.rang() * 2500); // Nach einem Ausfall beginnen nicht alle zugleich.
     while (gilt()) {
-      const w = this.welt, e = this.einst; if (!this.an) { this.schliesse(this.g.blatt.pause ? 'Die Lehrkraft hat eine Pause eingelegt.' : 'Die Lehrkraft hat Luanti ausgeschaltet.'); return; } if (this.gesperrt) { this.schliesse('Deine Lehrkraft hat dich für diese Welt gesperrt.'); return; } if (!w || !e) { await warten('Es gibt noch keine Welt. Deine Lehrkraft legt sie an.', 2000); continue; }
+      const w = this.welt, e = this.einst; if (!this.an) { this.schliesse(this.g.blatt.pause ? 'Die Lehrkraft hat eine Pause eingelegt.' : 'Die Lehrkraft hat Luanti ausgeschaltet.'); return; } if (this.gesperrt) { this.schliesse('Deine Lehrkraft hat dich für diese Welt gesperrt. Im Reiter „Luanti“ steht, wie es weitergeht.'); return; } if (!w || !e) { await warten('Es gibt noch keine Welt. Deine Lehrkraft legt sie an.', 2000); continue; }
       try {
         const k = await w.frisches(); if (!gilt()) return; if (!k) { await warten('Es gibt noch keine Welt. Deine Lehrkraft legt sie an.', 3000); continue; }
         if (k.fuehrt && (e.fuehren !== 'leitung' || k.fuehrt === 'lehrkraft')) { if (k.fuehrt === this.g.name && k.geraet !== this.geraet && await this.frage(k)) { this.schliesse('Du spielst schon in einem anderen Fenster oder an einem anderen Gerät.'); return; } const a = k.fuehrt === this.g.name ? null : await this.frage(k); if (!gilt()) return; if (a?.bereit) { this.trittBei(k, a.geraet); return; } if (a) { await warten(`${k.fuehrt} startet gerade die Welt …`, 1500); continue; } }
@@ -158,11 +173,11 @@ export class Dienst {
   async neueWelt(y: Pick<Einstellung, 'art' | 'land' | 'fuehren' | 'chat' | 'modus'>) {
     const t = modus(y.modus), x = { ...y, modus: t?.id ?? '', ...(t ? { art: 'bauen' as const, land: 'flach' as const } : {}) };
     const server = this.g.wegstand().find(s => s.an)?.server; if (!server) throw new Error('Dafür braucht es eine Verbindung zum Server.'); const alt = this.einst; await this.g.zettel(server, 'welt-probe').lies().catch(() => { throw new Error('Der Server des Treffpunkts antwortet nicht oder ist zu alt für Luanti. Nimm die neueste Fassung.'); }); const id = neueKennung().toLowerCase().replace(/[^a-z0-9]/g, '').padEnd(8, 'x'), saat = String(crypto.getRandomValues(new Uint32Array(1))[0]);
-    const e: Einstellung = { id, server, saat, ...x }; this.schliesse(''); await this.db().setze('lehrkraft/sicherungen', []); await this.db().setze('lehrkraft/ordnung', ordne({ ...this.ordnung, halt: false, fliegen: t ? t.fliegen : undefined, zeit: '', start: t ? { x: 0, y: 9, z: t.id === 'schatzkarte' ? -24 : -38 } : null, gebiete: t ? [...(t.schutz ? [{ ...t.schutz, darf: [] }] : []), ...this.plaetze(t)] : [] }, e.art)); /* Orte gehören zur alten Welt, Absprachen mit Personen bleiben. */ await this.db().setze('lehrkraft/welt', e); await this.richte(); await this.welt!.bestimme(''); if (alt) await this.g.zettel(alt.server, 'welt-' + alt.id).setze(0, '', { chef: true }).catch(() => 0); this.geregt();
+    const e: Einstellung = { id, server, saat, ...x }; this.schliesse(''); await this.db().setze('lehrkraft/sicherungen', []); await this.db().setze('lehrkraft/ordnung', ordne({ ...this.ordnung, halt: false, staat: { ...this.ordnung.staat, an: !!t?.staat }, fliegen: t ? t.fliegen : undefined, zeit: '', start: t ? { x: 0, y: 9, z: t.id === 'schatzkarte' ? -24 : -38 } : null, gebiete: t ? [...(t.schutz ? [{ ...t.schutz, darf: [] }] : []), ...this.plaetze(t)] : [] }, e.art)); /* Orte gehören zur alten Welt, Absprachen mit Personen bleiben. */ await this.db().setze('lehrkraft/welt', e); await this.richte(); await this.welt!.bestimme(''); if (alt) await this.g.zettel(alt.server, 'welt-' + alt.id).setze(0, '', { chef: true }).catch(() => 0); this.geregt();
   }
   /** Die Plätze einer Themenwelt, reihum an alle verteilt, die gerade zur Gruppe gehören. Ohne Kinder bleibt alles offen. */
-  private plaetze(t: NonNullable<ReturnType<typeof modus>>) { const l = [...new Set(this.g.raum().alle.map(m => m.name))].filter(n => n !== 'lehrkraft').sort(); return l.length ? verteile(t, l).filter(p => p.darf.length) : []; }
-  async verteilePlaetze() { const t = modus(this.einst?.modus); if (t) await this.setzeOrdnung({ gebiete: [...this.ordnung.gebiete.filter(g => !/^Team /.test(g.name)), ...this.plaetze(t)] }); }
+  private plaetze(t: NonNullable<ReturnType<typeof modus>>) { const l = [...new Set(this.g.raum().alle.map(m => m.name))].filter(n => n !== 'lehrkraft').sort(); return l.length && !t.staat ? verteile(t, l).filter(p => p.darf.length) : []; }
+  async verteilePlaetze() { const t = modus(this.einst?.modus); if (t && !t.staat) await this.setzeOrdnung({ gebiete: [...this.ordnung.gebiete.filter(g => !/^Team /.test(g.name)), ...this.plaetze(t)] }); }
   async stelleEin(x: Partial<Pick<Einstellung, 'fuehren' | 'chat' | 'art'>>) { if (this.einst) await this.db().setze('lehrkraft/welt', { ...this.einst, ...x }); }
   async loescheWelt() { const e = this.einst; if (!e) return; this.schliesse(''); await this.db().setze('lehrkraft/sicherungen', []); await this.db().loesche('lehrkraft/welt'); await this.g.zettel(e.server, 'welt-' + e.id).setze(0, '', { chef: true }).catch(() => 0); await this.richte(); }
   /** Hebt den geltenden Stand auf, bei der Leitung und bei allen, die Stände aufbewahren. */

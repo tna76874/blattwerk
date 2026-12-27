@@ -36,3 +36,7 @@ end
 block("blatt", "Blatt", "blattwerk_blatt.png", "blattwerk_blatt_seite.png")
 block("tablet", "Tablet", "blattwerk_tablet.png", "blattwerk_tablet_seite.png")
 creative.formspec_add = creative.formspec_add .. "listcolors[#FFFFFF24;#FFC83D70;#FFFFFF38;#17324D;#FFFFFF]"
+
+-- Die technische Zeile beim Betreten (Fassung, Verzögerung, Namen) sagt Kindern nichts.
+local status = core.get_server_status
+function core.get_server_status(name, betreten) if betreten then return nil end; return status(name, betreten) end

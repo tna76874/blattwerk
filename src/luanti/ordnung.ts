@@ -3,18 +3,22 @@
 export interface Ort { x: number; y: number; z: number }
 /** Quadrat um x und z mit der halben Breite r, von ganz unten bis ganz oben. darf: wer dort trotzdem bauen kann. */
 export interface Gebiet { name: string; x: number; z: number; r: number; darf: string[] }
-export interface Ordnung { halt: boolean; bauen: boolean; fliegen: boolean; /** '': wie in dieser Art von Welt üblich */ zeit: '' | 'steht' | 'laeuft'; gruss: string; start: Ort | null; stumm: string[]; gesperrt: string[]; nichtbauen: string[]; gebiete: Gebiet[] }
+export interface Ordnung { halt: boolean; bauen: boolean; fliegen: boolean; /** '': wie in dieser Art von Welt üblich */ zeit: '' | 'steht' | 'laeuft'; gruss: string; start: Ort | null; stumm: string[]; gesperrt: string[]; nichtbauen: string[]; gebiete: Gebiet[]; staat: Staat }
+/** Der Spielstaat (mod/staat.lua): wie regiert wird, mit wie viel Geld alle beginnen und wie viele Minuten ein Monat dauert. */
+export interface Staat { an: boolean; form: typeof FORMEN[number]; start: number; monat: number }
+export const FORMEN = ['demokratie', 'los', 'direkt', 'allein'] as const;
 export const nameOk = (n: unknown): n is string => typeof n === 'string' && /^[a-z0-9-]{1,20}$/.test(n);
 const zahl = (x: unknown) => typeof x === 'number' && Number.isFinite(x) ? Math.max(-31000, Math.min(31000, Math.round(x))) : 0, text = (x: unknown, n: number) => typeof x === 'string' ? x.replace(/\p{Cc}/gu, ' ').slice(0, n) : '', namen = (x: unknown) => Array.isArray(x) ? [...new Set(x.filter(nameOk))].filter(n => n !== 'lehrkraft').slice(0, 60) : [];
+const staatAus = (x: unknown): Staat => { const s = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>, zw = (y: unknown, von: number, bis: number, sonst: number) => typeof y === 'number' && Number.isFinite(y) ? Math.max(von, Math.min(bis, Math.round(y))) : sonst; return { an: s.an === true, form: FORMEN.find(f => f === s.form) ?? 'demokratie', start: zw(s.start, 0, 500, 50), monat: zw(s.monat, 1, 60, 5) }; };
 /** Macht aus dem, was gespeichert ist, immer etwas Gültiges. */
 export function ordne(x: unknown, art: 'bauen' | 'abenteuer'): Ordnung {
   const o = (x && typeof x === 'object' ? x : {}) as Record<string, unknown>, s = o.start as Ort | null | undefined;
   return { halt: o.halt === true, bauen: o.bauen !== false, fliegen: typeof o.fliegen === 'boolean' ? o.fliegen : art !== 'abenteuer', zeit: o.zeit === 'steht' || o.zeit === 'laeuft' ? o.zeit : '', gruss: text(o.gruss, 150), start: s && typeof s === 'object' ? { x: zahl(s.x), y: zahl(s.y), z: zahl(s.z) } : null, stumm: namen(o.stumm), gesperrt: namen(o.gesperrt), nichtbauen: namen(o.nichtbauen),
-    gebiete: (Array.isArray(o.gebiete) ? o.gebiete as unknown[] : []).filter((g): g is Record<string, unknown> => !!g && typeof g === 'object').slice(0, 30).map(g => ({ name: text(g.name, 40) || 'Gebiet', x: zahl(g.x), z: zahl(g.z), r: Math.max(1, Math.min(200, zahl(g.r))), darf: namen(g.darf) })) };
+    gebiete: (Array.isArray(o.gebiete) ? o.gebiete as unknown[] : []).filter((g): g is Record<string, unknown> => !!g && typeof g === 'object').slice(0, 30).map(g => ({ name: text(g.name, 40) || 'Gebiet', x: zahl(g.x), z: zahl(g.z), r: Math.max(1, Math.min(200, zahl(g.r))), darf: namen(g.darf) })), staat: staatAus(o.staat) };
 }
 /** Ein einmaliger Auftrag ans Spiel. Welche es gibt, steht in der Mod. */
 export type Auftrag = { tu: string } & Record<string, unknown>;
-export const AUFTRAEGE = ['lage', 'raus', 'holen', 'hin', 'zumstart', 'heilen', 'leeren', 'geben', 'dinge', 'uhr', 'ruf', 'aufraeumen', 'ort', 'verlauf', 'zurueck', 'befehl'] as const;
+export const AUFTRAEGE = ['lage', 'raus', 'holen', 'hin', 'zumstart', 'heilen', 'leeren', 'geben', 'dinge', 'uhr', 'ruf', 'aufraeumen', 'ort', 'verlauf', 'zurueck', 'befehl', 'staat', 'staatlage'] as const;
 export const auftragOk = (x: unknown): x is Auftrag => !!x && typeof x === 'object' && (AUFTRAEGE as readonly unknown[]).includes((x as Auftrag).tu) && JSON.stringify(x).length < 2000;
 export interface Antwort { ok: boolean; t?: string; [k: string]: unknown }
 /** Die Antwort kommt vom Browser, in dem die Welt läuft, also vielleicht von einem veränderten Programm. Sie ist nur Text zum Anzeigen, nie etwas, das etwas auslöst. */

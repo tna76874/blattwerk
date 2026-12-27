@@ -1,0 +1,266 @@
+# Übungen zum Zusammenleben: für die Auszeit in Luanti (src/luanti/auszeit.ts) und offen unter #/ueben/zusammenleben.
+# Schreibweise: docs/UEBEN.md. s: 1 ab Klasse 5, 2 ab Klasse 7, 3 ab Klasse 9. Jede Vorlage hat mehrere Fassungen, damit nicht alle dasselbe sehen.
+regeln:
+  - s: 1
+    t: Wozu Regeln?
+    text: Welche Aussagen stimmen?
+    aussagen:
+      - '+ Eine gute Regel gilt für alle gleich. | Sonst fühlen sich manche ungerecht behandelt.'
+      - '+ Regeln kann man ändern, wenn sie nicht mehr passen. | Dazu bespricht man sie und stimmt ab.'
+      - '+ Wer eine Regel mit beschlossen hat, hält sie eher ein. | Man versteht dann, wozu sie da ist.'
+      - '+ In einem Spiel sorgen Regeln dafür, dass es für alle fair bleibt. | Ohne Regeln gewinnt meist, wer am rücksichtslosesten ist.'
+      - '- Eine Regel gilt nur, solange jemand zuschaut. | Sie gilt auch dann, wenn dich niemand sieht.'
+      - '- Wer eine Regel blöd findet, muss sie nicht einhalten. | Du kannst vorschlagen, sie zu ändern. Bis dahin gilt sie.'
+      - '- Regeln sind nur für die Jüngeren da. | Sie gelten für alle, auch für Erwachsene.'
+      - '- Wenn einer die Regel bricht, dürfen es alle anderen auch. | Dann hilft die Regel bald niemandem mehr.'
+  - s: 1
+    t: Was gehört zusammen?
+    text: Ordne jeder Regel den Grund zu.
+    paare:
+      - [Nur auf dem eigenen Grundstück bauen, Niemand verliert seine Arbeit.]
+      - ['Erst fragen, dann mitbauen', Die anderen behalten ihren Plan.]
+      - [Vorräte teilen, Alle können etwas bauen.]
+      - [Im Chat freundlich schreiben, Niemand wird verletzt.]
+      - [Bei „Pause“ sofort anhalten, Alle bekommen die Ansage mit.]
+      - [Fehler zugeben, Man kann sie schneller beheben.]
+  - s: 1
+    t: Von der Idee zur Regel
+    reihen:
+      - [Ordne die Schritte., Ein Problem fällt auf., Alle erzählen ihre Sicht., Ihr sammelt Vorschläge., Ihr stimmt ab., Die Regel wird aufgeschrieben., Nach einer Woche prüft ihr sie.]
+      - [So wird aus Ärger eine Absprache. Ordne., Zwei Teams streiten um einen Platz., Beide sagen in Ruhe ihre Wünsche., Sie suchen eine Lösung für beide., Sie schreiben die Absprache auf., Beide halten sich daran.]
+  - s: 2
+    t: Regel oder nicht?
+    text: Welche Regel ist fair, welche nicht?
+    sorten:
+      fair: [Alle reden gleich lang., Jede Gruppe bekommt gleich viel Platz., 'Wer etwas zerstört, hilft beim Aufbau.', Die Ämter wechseln jede Woche.]
+      nicht fair: [Nur die Schnellsten bestimmen., Neue dürfen nie mitreden., Für Freunde gilt die Regel nicht., 'Wer verliert, macht immer den Dienst.']
+  - s: 2
+    t: Nachgedacht
+    fragen:
+      - [Eine Regel passt nicht mehr. Was ist der beste Weg?, Eine Änderung vorschlagen und abstimmen lassen, Sie heimlich nicht mehr einhalten, Nur mit den eigenen Freunden etwas anderes ausmachen, '!So bleibt die Regel für alle verlässlich, bis ihr eine neue habt.']
+      - ['Jemand sagt: „Es steht ja nirgends, dass das verboten ist.“ Was ist die beste Antwort?', 'Wir überlegen, ob es jemandem schadet.', Dann ist es erlaubt., Dann ist es verboten., '!Nicht alles kann aufgeschrieben sein. Rücksicht gilt trotzdem.']
+      - [Warum schreibt man Absprachen auf?, Damit alle später dasselbe nachlesen können, Damit die Lehrkraft etwas zum Benoten hat, Damit man sie nicht mehr ändern kann, '!Was aufgeschrieben ist, muss man nicht aus dem Kopf wissen.']
+  - s: 3
+    t: Regeln und Folgen
+    fragen:
+      - [Welche Folge passt am besten zu einem zerstörten Bau?, Beim Wiederaufbau helfen, Einen Aufsatz über Vulkane schreiben, Eine Woche lang nicht mehr angesprochen werden, '!Eine gute Folge hat mit der Tat zu tun und macht den Schaden wieder gut.']
+      - [Wann ist eine Strafe unverhältnismäßig?, Wenn sie viel schwerer wiegt als die Tat, Wenn sie vorher bekannt war, Wenn sie für alle gleich ist, '!Verhältnismäßig heißt, dass die Folge zur Tat passt und nicht härter ist als nötig.']
+      - [Warum darf niemand Richter in eigener Sache sein?, Weil man die eigene Seite kaum gerecht beurteilt, Weil man dafür studiert haben muss, Weil es zu lange dauert, '!Deshalb entscheidet vor Gericht immer jemand, der nicht beteiligt ist.']
+eigentum:
+  - s: 1
+    t: Meins, deins, unseres
+    text: Welche Aussagen stimmen?
+    aussagen:
+      - '+ Auch ein gebautes Haus im Spiel ist die Arbeit von jemandem. | Darin stecken Zeit und Ideen.'
+      - '+ Was allen gehört, darf nicht einer allein verändern. | Das besprecht ihr vorher.'
+      - '+ Vor dem Umbauen fragst du die Person, die es gebaut hat. | Vielleicht hat sie noch etwas vor.'
+      - '+ Wer etwas ausleiht, gibt es zurück. | Darauf verlassen sich die anderen.'
+      - '- Im Spiel ist Kaputtmachen egal, es ist ja nicht echt. | Der Ärger und die verlorene Zeit sind echt.'
+      - '- Was gerade niemand benutzt, darf man wegnehmen. | Es gehört trotzdem jemandem.'
+      - '- Wenn es ein Spaß war, ist kein Schaden entstanden. | Der Schaden ist da, egal wie es gemeint war.'
+      - '- Was der Gemeinschaft gehört, gehört niemandem. | Es gehört allen, also kümmern sich alle darum.'
+  - s: 1
+    t: Schaden wiedergutmachen
+    reihen:
+      - [Du hast etwas kaputt gemacht. Ordne die Schritte., Sofort aufhören, Zur betroffenen Person gehen, 'Sagen, was du getan hast', 'Fragen, was jetzt hilft', Beim Reparieren mithelfen]
+      - [Eine Entschuldigung hat mehrere Teile. Ordne sie., 'Sagen, was du getan hast', 'Sagen, dass es dir leidtut', 'Fragen, wie es der Person geht', 'Anbieten, den Schaden zu beheben', Es beim nächsten Mal anders machen]
+  - s: 1
+    t: Darf ich das?
+    text: Was geht einfach so, wofür musst du fragen?
+    sorten:
+      geht so: [auf dem eigenen Platz bauen, die Welt anschauen, jemandem Hilfe anbieten, ein Haus loben]
+      erst fragen: [in einem fremden Haus umbauen, aus einer fremden Truhe nehmen, am gemeinsamen Rathaus weiterbauen, einen fremden Weg verlegen]
+  - s: 2
+    t: Was gehört allen?
+    text: Privat oder gemeinsam?
+    sorten:
+      privat: [dein Grundstück, dein Rucksack, eine Truhe mit deinem Namen, dein Tagebuch]
+      gemeinsam: [der Marktplatz, die Brücke über den Fluss, die Kasse des Staates, der Schulhof]
+  - s: 2
+    t: Nachgedacht
+    fragen:
+      - [Drei Leute haben eine Stunde lang gebaut. Jemand reißt alles in einer Minute ein. Was ist verloren?, Zusammen drei Stunden Arbeit, Eine Minute, Nichts, '!Drei Leute mal eine Stunde sind drei Stunden Arbeit.']
+      - ['Jemand sagt: „Die haben angefangen.“ Was stimmt?', Der eigene Schaden bleibt trotzdem ein Schaden., Dann ist Zurückschlagen in Ordnung., Dann zählt nur der erste Schaden., '!Vergeltung macht aus einem Schaden zwei.']
+      - [Was hilft einer Person nach dem Zerstören am meisten?, Zuhören und beim Wiederaufbau helfen, 'Ihr sagen, dass es nur ein Spiel ist', 'So tun, als wäre nichts', '!Erst wer zuhört, erfährt, was wirklich hilft.']
+  - s: 3
+    t: Eigentum verpflichtet
+    fragen:
+      - ['Im Grundgesetz steht: „Eigentum verpflichtet.“ Was ist gemeint?', Der Gebrauch soll auch dem Wohl aller dienen., Jeder muss etwas besitzen., Eigentum gehört am Ende dem Staat., '!So steht es in Artikel 14 des Grundgesetzes.']
+      - ['Einer Person gehört die einzige Brücke. Sie verlangt so viel Zoll, dass kaum jemand hinüberkommt. Wer kann das ändern?', Der gewählte Rat mit einem Gesetz, Wer die Brücke am schnellsten abreißt, Niemand, '!In einer Demokratie regeln Gesetze, wo Eigentum Grenzen hat.']
+streit:
+  - s: 1
+    t: Ich-Satz oder Angriff?
+    text: Wie wirkt der Satz?
+    sorten:
+      Ich-Satz: ['Ich ärgere mich, weil mein Turm weg ist.', 'Ich wünsche mir, dass du vorher fragst.', Ich war enttäuscht., Ich brauche kurz eine Pause.]
+      Angriff: [Du machst immer alles kaputt!, Mit dir kann man nicht spielen!, Du bist so gemein!, Du kapierst es nie!]
+  - s: 1
+    t: Ruhig bleiben
+    text: Welche Aussagen stimmen?
+    aussagen:
+      - '+ Wer wütend ist, darf erst einmal weggehen. | Danach redet es sich leichter.'
+      - '+ Zuhören heißt nicht, dass man zustimmt. | Es heißt, dass man die andere Sicht kennt.'
+      - '+ Bei einem Streit können beide ein bisschen recht haben. | Oft sieht jede Seite nur einen Teil.'
+      - '+ Hilfe holen ist kein Petzen. | Du willst ja, dass es aufhört.'
+      - '- Wer am lautesten ist, hat recht. | Lautstärke ist kein Argument.'
+      - '- Zurückärgern beendet den Streit am schnellsten. | Meistens wird er dadurch größer.'
+      - '- Wer sich entschuldigt, hat verloren. | Es gehört Mut dazu, und es hilft beiden.'
+      - '- Gefühle haben beim Streit nichts zu suchen. | Sie erklären oft, worum es wirklich geht.'
+  - s: 1
+    t: Streit schlichten
+    reihen:
+      - [Ordne die Schritte., Beide werden ruhig., Jede Seite erzählt ohne Unterbrechung., 'Beide sagen, was sie sich wünschen.', Ihr sammelt Lösungen., Ihr einigt euch auf eine., 'Nach einer Woche prüft ihr, ob sie hält.']
+  - s: 2
+    t: Kompromiss gesucht
+    fragen:
+      - [Team Rot will einen Park und Team Blau eine Schule. Der Platz reicht nicht für beides ganz. Was ist ein Kompromiss?, Eine kleinere Schule mit kleinem Park, Team Rot gibt ganz auf, Niemand baut dort jemals etwas, '!Bei einem Kompromiss geben beide etwas nach und bekommen etwas.']
+      - [Zwei wollen denselben Bauplatz. Welche Lösung hilft beiden?, Sie bauen dort gemeinsam., 'Wer schneller klickt, gewinnt.', Beide reißen den Bau des anderen ab., '!Wer gemeinsam plant, bekommt oft sogar etwas Besseres.']
+      - [Woran erkennst du eine gute Lösung?, Beide können damit leben., Sie war am schnellsten gefunden., Eine Seite sagt gar nichts mehr., '!Schweigen heißt nicht immer Zustimmung.']
+  - s: 2
+    t: Was steckt dahinter?
+    text: Ordne dem Satz den Wunsch zu, der dahintersteckt.
+    paare:
+      - [„Nie darf ich mitbauen!“, dazugehören]
+      - [„Das war meine Idee!“, Anerkennung]
+      - [„Hört doch mal auf!“, Ruhe]
+      - [„Ihr habt viel mehr Platz!“, Gerechtigkeit]
+      - [„Lass mich das selbst machen!“, Selbstständigkeit]
+  - s: 3
+    t: Zuschauen oder eingreifen?
+    fragen:
+      - [Eine Gruppe zerstört immer wieder den Bau derselben Person. Was ist das?, Das kann Mobbing sein. Hol eine erwachsene Person., Das ist ein normaler Streit unter Gleichen., Das regelt sich von selbst., '!Bei Mobbing sind die Kräfte ungleich und es passiert immer wieder. Die betroffene Person braucht Schutz.']
+      - [Was macht das Zuschauen und Lachen bei einer Gemeinheit?, Es macht die Sache für die betroffene Person schlimmer., Es ändert nichts., Es hilft der betroffenen Person., '!Wer lacht, gibt denen recht, die ärgern.']
+      - [Du siehst eine Gemeinheit und traust dich nicht einzugreifen. Was kannst du tun?, Hilfe holen und danach zur betroffenen Person gehen, Weiterspielen, Alles filmen und verschicken, '!Auch das ist Zivilcourage. Niemand muss sich selbst in Gefahr bringen.']
+demokratie:
+  - s: 1
+    t: So wird gewählt
+    text: Ordne jedem Grundsatz die Bedeutung zu.
+    paare:
+      - [allgemein, Alle aus der Gruppe dürfen wählen.]
+      - [frei, Niemand übt Druck aus.]
+      - [gleich, Jede Stimme zählt gleich viel.]
+      - [geheim, 'Niemand erfährt, wen du wählst.']
+      - [unmittelbar, Du wählst die Person selbst.]
+  - s: 1
+    t: Mehrheit und Minderheit
+    text: Welche Aussagen stimmen?
+    aussagen:
+      - '+ Auch wer überstimmt wurde, darf weiter seine Meinung sagen. | Vielleicht überzeugt sie beim nächsten Mal.'
+      - '+ Vor dem Abstimmen hört man sich die Gründe an. | Sonst weiß man nicht, worüber man entscheidet.'
+      - '+ Gewählte Personen sollen für alle da sein. | Auch für die, die jemand anderen gewählt haben.'
+      - '+ Ein Amt gilt nur für eine bestimmte Zeit. | Danach wird neu gewählt.'
+      - '- Die Mehrheit darf mit der Minderheit machen, was sie will. | Grundrechte gelten für alle, auch gegen die Mehrheit.'
+      - '- Wer die Wahl verliert, darf das Ergebnis ignorieren. | Ein faires Ergebnis gilt für alle.'
+      - '- Wer viel Geld hat, sollte mehr Stimmen haben. | Jede Stimme zählt gleich.'
+      - '- Wer regiert, braucht keine Kritik. | Kritik hilft, Fehler zu finden.'
+  - s: 1
+    t: Wie viele sind die Mehrheit?
+    text: 'In einer Klasse stimmen {n} Kinder ab. Wie viele Stimmen braucht ein Vorschlag mindestens, um mehr als die Hälfte zu haben?'
+    zahlen: {n: 14..32}
+    loesung: floor(n/2)+1
+    einheit: Stimmen
+    tipp: Rechne zuerst die Hälfte aus. Mehr als die Hälfte ist noch keine Gleichheit.
+  - s: 2
+    t: Wer macht was?
+    text: Ordne jeder Aufgabe das passende Organ zu.
+    paare:
+      - [Gesetze beraten und beschließen, das Parlament]
+      - [Gesetze ausführen, die Regierung]
+      - [Streit nach dem Gesetz entscheiden, das Gericht]
+      - [Das Parlament wählen, das Volk]
+      - [Über die Arbeit aller berichten, die Presse]
+  - s: 2
+    t: Demokratisch oder nicht?
+    text: Passt das zu einer Demokratie?
+    sorten:
+      demokratisch: [Ein Gericht prüft ein Gesetz., Die Zeitung kritisiert die Regierung., Das Amt endet nach der Wahlzeit., Eine Minderheit stellt einen Antrag.]
+      nicht demokratisch: [Eine Person entscheidet alles., Nur eine Partei ist erlaubt., Die Regierung verbietet Kritik., Die Stimmzettel tragen Namen.]
+  - s: 2
+    t: Vom Antrag zum Gesetz
+    reihen:
+      - [Ordne die Schritte im Spielstaat., Jemand stellt einen Antrag., Andere unterschreiben ihn., Der Rat berät darüber., Der Rat stimmt ab., Das Gesetz gilt für alle.]
+      - [Ordne die Schritte einer Wahl., Der Termin wird bekannt gegeben., Personen kandidieren., 'Sie sagen, wofür sie stehen.', Alle stimmen geheim ab., Die Stimmen werden ausgezählt., Die Gewählten nehmen das Amt an.]
+  - s: 3
+    t: Gewaltenteilung
+    fragen:
+      - ['Warum sind Parlament, Regierung und Gericht getrennt?', Damit sie sich gegenseitig kontrollieren, Damit mehr Leute Arbeit haben, Damit es schneller geht, '!Geteilte Macht lässt sich schwerer missbrauchen.']
+      - ['Der Rat beschließt, dass eine Gruppe nicht mehr reden darf. Wer kann das stoppen?', 'Das Gericht, wegen der Grundrechte', 'Niemand, weil die Mehrheit es will', Nur die betroffene Gruppe selbst, '!Auch eine Mehrheit ist an die Grundrechte gebunden.']
+      - [Die Regierung will auch das Gericht übernehmen. Was ist das Problem?, Sie würde sich dann selbst kontrollieren., Das Gericht wäre dann zu teuer., Es gäbe dann zu viele Gesetze., '!Wer sich selbst kontrolliert, wird nicht kontrolliert.']
+  - s: 3
+    t: Macht und Verantwortung
+    fragen:
+      - [Woran erkennt man Machtmissbrauch?, Ein Amt wird für den eigenen Vorteil genutzt., Eine Entscheidung ist unbeliebt., Ein Beschluss braucht lange., '!Ein Amt ist für alle da, nicht für die Person, die es hat.']
+      - [Warum müssen Ausgaben aus der gemeinsamen Kasse offen sein?, 'Damit alle prüfen können, wofür das Geld verwendet wird', Damit niemand mehr Steuern zahlt, Damit die Regierung beliebt bleibt, '!Das Geld gehört allen.']
+rechte:
+  - s: 1
+    t: Kinder haben Rechte
+    text: Ordne jedem Recht ein Beispiel zu.
+    paare:
+      - [Recht auf Mitbestimmung, Du darfst bei der Klassenregel mitreden.]
+      - [Recht auf Schutz vor Gewalt, Niemand darf dich schlagen.]
+      - [Recht auf Bildung, Du gehst zur Schule.]
+      - [Recht auf Freizeit, Du hast Zeit zum Spielen.]
+      - [Recht auf Privatsphäre, Niemand liest dein Tagebuch.]
+  - s: 1
+    t: Gleich behandelt?
+    text: Welche Aussagen stimmen?
+    aussagen:
+      - '+ Alle Menschen haben die gleiche Würde. | So beginnt das Grundgesetz.'
+      - '+ Meine Freiheit endet, wo sie anderen schadet. | Sonst wäre die Freiheit der anderen weg.'
+      - '+ Niemand darf wegen seiner Herkunft ausgeschlossen werden. | Das verbietet das Grundgesetz.'
+      - '+ Man darf eine Meinung kritisieren, ohne die Person zu beleidigen. | Kritik gilt der Sache.'
+      - '- Meinungsfreiheit heißt, dass ich andere beleidigen darf. | Eine Beleidigung verletzt die Rechte anderer.'
+      - '- Rechte muss man sich erst verdienen. | Grundrechte hat jeder Mensch von Anfang an.'
+      - '- Wer eine Regel bricht, verliert alle Rechte. | Es gibt eine Folge, aber die Grundrechte bleiben.'
+      - '- Im Internet gelten keine Gesetze. | Dort gelten dieselben wie überall.'
+  - s: 2
+    t: Welches Grundrecht?
+    text: Ordne jedem Fall das passende Grundrecht zu.
+    paare:
+      - [Du schreibst einen Leserbrief., Meinungsfreiheit]
+      - [Niemand darf deine Briefe öffnen., Briefgeheimnis]
+      - [Ihr demonstriert friedlich., Versammlungsfreiheit]
+      - [Du suchst dir deinen Beruf selbst aus., Berufsfreiheit]
+      - [Du gehst in die Kirche oder nicht., Glaubensfreiheit]
+  - s: 2
+    t: Ein faires Verfahren
+    text: Was gehört zu einem fairen Verfahren?
+    sorten:
+      fair: [Beide Seiten werden gehört., Das Urteil hat eine Begründung., 'Wer entscheidet, ist nicht beteiligt.', Die Folge passt zur Tat.]
+      nicht fair: [Das Urteil steht vorher fest., Nur eine Seite darf reden., Die Klägerin entscheidet selbst., Alle werden für eine Person bestraft.]
+  - s: 3
+    t: Wenn Rechte sich treffen
+    fragen:
+      - [Jemand schreibt Beleidigungen in den Chat und beruft sich auf die Meinungsfreiheit. Was gilt?, Die Ehre der anderen setzt der Meinungsfreiheit Grenzen., Die Meinungsfreiheit geht immer vor., Im Chat gilt kein Recht., '!So steht es in Artikel 5 Absatz 2 des Grundgesetzes.']
+      - ['Warum darf niemand für etwas bestraft werden, das vorher nicht verboten war?', Weil man sich sonst nicht danach richten konnte, Weil Strafen teuer sind, Weil nur Erwachsene bestraft werden, '!Keine Strafe ohne Gesetz: Das steht in Artikel 103 des Grundgesetzes.']
+netz:
+  - s: 1
+    t: Vor dem Abschicken
+    text: Schreiben oder lieber nicht?
+    sorten:
+      kann ich schreiben: [Kannst du mir helfen?, Dein Haus sieht toll aus!, Ich bin gerade nicht einverstanden., 'Stopp, das möchte ich nicht.']
+      lieber nicht: [Dich mag hier keiner., Ich verrate allen dein Geheimnis., 'Geh doch weg, du Loser.', Hier ist die Adresse von Ben.]
+  - s: 1
+    t: Fair online
+    text: Welche Aussagen stimmen?
+    aussagen:
+      - '+ Hinter jeder Figur sitzt ein Mensch. | Er hat echte Gefühle.'
+      - '+ Ein Witz kommt geschrieben oft anders an. | Man sieht dein Gesicht nicht.'
+      - '+ Vor dem Verschicken eines Fotos fragst du die Person darauf. | Sie hat ein Recht am eigenen Bild.'
+      - '+ Ein Bildschirmfoto kann helfen, Beleidigungen zu belegen. | Zeig es einer erwachsenen Person deines Vertrauens.'
+      - '- Mit einem Spielnamen kann man schreiben, was man will. | Verletzend ist es trotzdem.'
+      - '- Was gelöscht ist, ist sicher weg. | Andere können es längst gespeichert haben.'
+      - '- Wer beleidigt wird, muss selbst schuld sein. | Schuld hat, wer beleidigt.'
+      - '- Weiterleiten ist harmlos, ich habe es ja nicht geschrieben. | Auch damit verbreitest du es.'
+  - s: 2
+    t: Was tun?
+    fragen:
+      - [In einer Gruppe wird jemand ausgelacht. Was hilft?, Der Person beistehen und Hilfe holen, Einen lachenden Smiley schicken, Die Gruppe leise verlassen und nichts sagen, '!Schon eine freundliche Nachricht macht einen Unterschied.']
+      - [Du hast im Ärger etwas Gemeines geschrieben. Was ist der beste erste Schritt?, Es löschen und dich ehrlich entschuldigen, 'Behaupten, dein Bruder war es', Noch etwas nachlegen, '!Eine schnelle ehrliche Entschuldigung hilft am meisten.']
+      - [Jemand gibt dir im Spiel sein Passwort. Was tust du?, 'Nicht benutzen und ihm raten, es zu ändern', 'Ausprobieren, was geht', Es den anderen schicken, '!Ein Passwort ist wie ein Haustürschlüssel.']
+  - s: 3
+    t: Griefing
+    fragen:
+      - ['Griefing heißt, anderen mit Absicht das Spiel zu verderben. Was ist kein Griefing?', Ein Versehen beim Bauen sofort melden, Fremde Häuser fluten, Andere immer wieder einsperren, '!Beim Griefing geht es um die Absicht. Ein Versehen kann jedem passieren.']
+      - [Warum trifft Griefing eine ganze Gruppe?, 'Weil sich danach niemand mehr traut, etwas Großes zu bauen', Weil das Spiel dann langsamer lädt, Weil es dann keine Blöcke mehr gibt, '!Vertrauen ist schnell zerstört und braucht lange, bis es wieder da ist.']
+      - [Was ist beim Wiedergutmachen am wichtigsten?, Was die betroffene Person braucht, Dass es möglichst schnell vorbei ist, Dass niemand davon erfährt, '!Frag sie. Oft ist es etwas anderes, als man denkt.']
