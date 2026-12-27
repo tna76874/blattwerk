@@ -93,7 +93,8 @@ Beide Kanäle haben eigene Grenzen. Das Spiel nimmt anderen Anwendungen also nic
 - **Auszeit** (`src/luanti/auszeit.ts`): Sie liegt mit Unterschrift der Lehrkraft in der Datenbank der Gruppe, zusammen mit der Sperre. Der Browser der Person schickt nur ihre Antworten. Welche Aufgaben kommen, folgt aus der Nummer der Auszeit, also rechnet der Browser der Lehrkraft alles selbst nach und hebt die Sperre auf. Dafür muss sie einmal online sein.
 - **Spielstaat** (`mod/staat.lua`): Jede Handlung wird in der Welt geprüft, nie nur in der Anzeige. Bei Wahlen wird gespeichert, wer gewählt hat und wie viele Stimmen es gibt, nie die Verbindung. Wer die Welt führt und das Programm verändert, könnte sie beobachten.
 - In das Spiel kommen Aufträge über eine eigene Funktion des Programms (`bw_auftrag`), nie über den Chat. Eigenen Lua-Text ausführen, wie es Verwaltungen für öffentliche Server können, geht absichtlich nicht.
-- `/ban`, `/grant`, `/revoke`, `/msg` und `/me` gibt es nicht: Adressen wechseln hier, Rechte stehen in der Ordnung, und der ausgeschaltete Chat soll keine Lücke haben.
+- **Der Chat läuft nie über die Welt.** Das Programm gibt Getipptes an die eigene Seite (`bw_gesprochen`), der Tab mit dem Treffpunkt unterschreibt es und verschickt es wie jede Nachricht. Angezeigt wird, was dort mit gültiger Unterschrift ankommt (`bw_zeige_chat`). Wer die Welt führt, kann also niemandem Worte in den Mund legen. „Stumm“ steht unterschrieben in den Regeln der Gruppe, und jeder Browser verwirft, was trotzdem kommt.
+- `/ban`, `/grant`, `/revoke`, `/msg` und `/me` gibt es nicht: Adressen wechseln hier, Rechte stehen in der Ordnung, und am Chat der Gruppe soll nichts vorbeigehen.
 - Wer die Welt führt, sieht technisch alles in ihr. Geheimes gehört nicht hinein.
 
 ## Bauen

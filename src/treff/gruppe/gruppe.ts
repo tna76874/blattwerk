@@ -6,8 +6,8 @@ import { aes, type B, type Einladung, echt, Fluechtig, Ich, kennung, type Karte,
 import { type Funk, type Funker, funke, type Zettel } from './funk'; import { type Lager, lager } from './lager'; import { type An, type Sammlung, Verzeichnis } from './datenbank'; import { neuePin, Pforte } from './einwahl'; import { menschenAus } from './liste'; import { wuerfle } from '../krypto';
 import { geht } from './regeln'; import { kantenVon, LEITSTELLE, wegVon } from './netzplan';
 
-export interface Regeln { dienste: Record<string, boolean> }
-export interface Raumblatt { name: string; server: string[]; topologie: string; pause: boolean; aus: string[]; regeln: Regeln; karten: Karte[]; gesperrt: Record<string, number>; e: number }
+export interface Regeln { dienste: Record<string, boolean>; /** Wer nichts in den Chat schreiben darf, außer an die Leitung: Name → seit wann. */ stumm?: Record<string, number> }
+export interface Raumblatt { name: string; /** So heißt die Leitung für alle. Ihre Kennung bleibt „lehrkraft“, daran hängen Unterschriften und Rechte. */ leitname?: string; /** Kennung -> Name, wie ihn alle sehen. Setzt nur die Leitung. */ namen?: Record<string, string>; server: string[]; topologie: string; pause: boolean; aus: string[]; regeln: Regeln; karten: Karte[]; gesperrt: Record<string, number>; e: number }
 /** da: wann zum ersten Mal da. pin: kam mit PIN statt mit eigenem Link. geprueft: wann ausgewiesen. */
 export interface Mensch { id: string; name: string; echt: string; person: string; gesperrt?: number; da?: number; pin?: boolean; geprueft?: number }
 /** Verbindung zu einem Server. ich: eigene Nummer dort. */
@@ -82,9 +82,13 @@ export class Gruppe {
     if (blatt) this.lerneWege(); if (blatt && neu) { for (const g of [...this.da.values()]) if (this.blatt.gesperrt[g.id] !== undefined) this.weg(g); this.verteile(); }
   }
   private postet(k: string, von: Karte, x: Stueck, d: Record<string, never>) {
-    const an = String(d.an), alle = an === 'alle'; if (alle !== !x.an.length || !['chat', 'mail', 'spiel'].includes(d.dienst) || typeof d.inhalt !== 'string') return;
-    if (this.post.get(k)?.zeit === x.z) return; const p: Post = { nr: ++this.nr, zeit: x.z, von: von.n, an, dienst: d.dienst, inhalt: d.inhalt, geheim: { [this.name]: x.c.slice(0, 400) }, ...(Array.isArray(d.weg) ? { weg: d.weg } : {}), ...(Array.isArray(d.verpasst) ? { verpasst: d.verpasst } : {}) }; this.post.set(k, p); this.melde('post', p as never);
+    const an = String(d.an), alle = an === 'alle'; if (alle !== !x.an.length || !['chat', 'mail', 'spiel'].includes(d.dienst) || typeof d.inhalt !== 'string') return; const still = this.blatt.regeln.stumm?.[von.n]; if (d.dienst === 'chat' && !von.l && still !== undefined && x.z >= still && !this.karteVon(an)?.l) return;
+    if (this.post.get(k)?.zeit === x.z) return; const p: Post = { nr: ++this.nr, zeit: x.z, von: von.n, an, dienst: d.dienst, inhalt: d.inhalt, geheim: { [this.name]: x.c.slice(0, 400) }, ...(Array.isArray(d.weg) ? { weg: d.weg } : {}), ...(Array.isArray(d.verpasst) ? { verpasst: d.verpasst } : {}) }; this.post.set(k, p); this.melde('post', p as never); for (const f of [...this.posthoerer]) f(p);
   }
+  private posthoerer = new Set<(p: Post) => void>();
+  /** Für Anwendungen, die Nachrichten auch zeigen, zum Beispiel der Chat im Spiel. */
+  hoerePost(f: (p: Post) => void) { this.posthoerer.add(f); return () => { this.posthoerer.delete(f); }; }
+  chatverlauf(): Post[] { return [...this.post.values()].filter(p => p.dienst === 'chat').sort((a, b) => a.zeit - b.zeit); }
 
   // ---- Runden: Jeder zählt für sich und unterschreibt, zusammengesetzt wird überall gleich.
   private rundeNeu(von: Karte, x: Stueck, r: Runde, neu: boolean) {
@@ -129,7 +133,7 @@ export class Gruppe {
   private freierPlatz() { const m = this.stuecke.get(this.ich.id); let best = 'n0', z = Infinity; for (let i = 0; i < POST; i++) { const x = m?.get('n' + i); if (!x) return 'n' + i; if (x.z < z) { z = x.z; best = 'n' + i; } } return best; }
 
   async sende(an: string, dienst: string, inhalt: string) {
-    const b = this.blatt, knoten = this.knoten(); if (b.pause && !this.leitung) throw new Nein('Die Leitung hat eine Pause eingelegt'); if (!b.regeln.dienste[dienst] || dienst === 'duell') throw new Nein('Das ist in diesem Raum ausgeschaltet'); if (inhalt.length > 900_000) throw new Nein('Die Nachricht ist zu groß'); if (an !== 'alle' && (an === this.name || !this.karteVon(an))) throw new Nein('Diese Person gibt es hier nicht');
+    const b = this.blatt, knoten = this.knoten(); if (b.pause && !this.leitung) throw new Nein('Die Leitung hat eine Pause eingelegt'); if (!b.regeln.dienste[dienst] || dienst === 'duell') throw new Nein('Das ist in diesem Raum ausgeschaltet'); if (dienst === 'chat' && !this.leitung && b.regeln.stumm?.[this.name] !== undefined && !this.karteVon(an)?.l) throw new Nein('Deine Lehrkraft hat dich im Chat stumm geschaltet. An sie kannst du weiter schreiben'); if (inhalt.length > 900_000) throw new Nein('Die Nachricht ist zu groß'); if (an !== 'alle' && (an === this.name || !this.karteVon(an))) throw new Nein('Diese Person gibt es hier nicht');
     const bleibt = ['chat', 'mail', 'spiel'].includes(dienst), weg = (n: string) => wegVon(b.topologie, knoten, b.aus, this.name, n), dort = an === 'alle' || knoten.includes(an); if (!dort && dienst !== 'mail') throw new Nein(`${an} ist gerade nicht da`);
     const w = an === 'alle' ? null : weg(dort ? an : LEITSTELLE); if (an !== 'alle' && !w) throw new Nein(`Es gibt gerade keinen Weg zu ${an}`); const verpasst = an === 'alle' ? knoten.slice(1).filter(n => n !== this.name && !weg(n)) : [], klar = { t: 'post', an, dienst, inhalt, ...(w ? { weg: w } : {}), ...(verpasst.length ? { verpasst } : {}) };
     if (bleibt) { await this.schreibe(this.freierPlatz(), klar, an === 'alle' ? [] : [this.name, an]); return; }
@@ -170,11 +174,22 @@ export class Gruppe {
   /** Wer gerade da ist, je Name einmal. */
   namenDa(): string[] { const s = new Set<string>(); for (const g of this.da.values()) if (g.schl && g.karte!.n !== this.name) s.add(g.karte!.n); return [...s]; }
 
+  /** So steht ein Name auf dem Bildschirm. Nur die Leitung wählt ihn frei, deshalb steht dahinter immer, dass sie es ist. */
+  nenne(n: string, kurz = false) { const b = this.blatt, l = b.leitname; return n !== 'lehrkraft' ? b.namen && Object.hasOwn(b.namen, n) ? b.namen[n] : n : !l ? n : kurz ? l : l + ' (Leitung)'; }
+  /** Ein Name, den es noch nicht gibt. wer: für wen er ist. So kann niemand mit einer anderen Person oder der Leitung verwechselt werden. */
+  private freierName(x: string, wer: string) {
+    const n = x.replace(/[\p{Cc}\p{Cf}]/gu, '').replace(/\s+/g, ' ').trim().slice(0, 40), k = n.toLowerCase(), b = this.blatt, belegt = new Set(['alle', 'treffpunkt']); if (wer !== 'lehrkraft') { belegt.add('lehrkraft'); if (b.leitname) belegt.add(b.leitname.toLowerCase()); if (/\(leitung\)/i.test(n)) throw new Nein('„(Leitung)“ steht nur hinter deinem Namen'); }
+    for (const m of this.menschen) if (!m.gesperrt && m.name !== wer) { belegt.add(m.name.toLowerCase()); belegt.add(this.nenne(m.name).toLowerCase()); if (wer === 'lehrkraft') belegt.add(m.echt.toLowerCase()); } if (k && belegt.has(k)) throw new Nein('Diesen Namen gibt es in der Gruppe schon'); return n;
+  }
+  async setzeLeitname(x: string) { this.chef(); await this.setzeBlatt({ leitname: this.freierName(x, 'lehrkraft') }); }
+  /** Wie eine Person bei allen heißt. Leer: wieder ihr Kurzname. Die Kennung bleibt, daran hängen Schlüssel, Dateien und Bauplätze. */
+  async setzeName(wer: string, x: string) { this.chef(); if (wer === 'lehrkraft') return this.setzeLeitname(x); if (!this.menschen.some(m => m.name === wer)) throw new Nein('Diese Person gibt es nicht'); const n = this.freierName(x, wer), alt = { ...this.blatt.namen }; delete alt[wer]; await this.setzeBlatt({ namen: { ...alt, ...(n && n !== wer ? { [wer]: n } : {}) } }); }
+
   // ---- Anwesende
   private knoten() { const l = [LEITSTELLE, this.name]; for (const g of this.da.values()) if (g.schl && !l.includes(g.karte!.n)) l.push(g.karte!.n); return [l[0], ...l.slice(1).sort()]; }
   raum(): Raum {
     const b = this.blatt, l = this.knoten(), k = (n: string) => n === this.name ? this.e.karte : this.karteVon(n), m = (n: string, i: number) => ({ name: n, adresse: `10.20.${Math.floor(i / 250)}.${i % 250 + 1}`, ...(b.aus.includes(n) ? { aus: true } : {}), ...(i ? { pub: k(n)?.d, leitung: !!k(n)?.l } : {}) }), alle = new Map<string, Karte>(); for (const x of this.karten.values()) if (b.gesperrt[x.i] === undefined) alle.set(x.n, x);
-    return { raum: b.name, leitung: LEITSTELLE, topologie: b.topologie, pause: b.pause, regeln: b.regeln, mitglieder: l.map(m), kanten: kantenVon(b.topologie, l.length).map(([x, y]) => [l[x], l[y]]), alle: [...alle.values()].sort((x, y) => x.n.localeCompare(y.n)).map(x => ({ name: x.n, adresse: '', pub: x.d, leitung: !!x.l })) };
+    return { raum: b.name, leitung: LEITSTELLE, leitname: b.leitname, namen: b.namen, topologie: b.topologie, pause: b.pause, regeln: b.regeln, mitglieder: l.map(m), kanten: kantenVon(b.topologie, l.length).map(([x, y]) => [l[x], l[y]]), alle: [...alle.values()].sort((x, y) => x.n.localeCompare(y.n)).map(x => ({ name: x.n, adresse: '', pub: x.d, leitung: !!x.l })) };
   }
   private verteile() { this.melde('raum', this.raum() as never); this.geregt(); }
   anwesend(): Map<string, string> { const m = new Map<string, string>(); for (const g of this.da.values()) if (g.schl) m.set(g.id, g.wo); return m; }

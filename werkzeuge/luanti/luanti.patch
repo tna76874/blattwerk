@@ -33,6 +33,41 @@ index adc9f59a8..a1384091d 100644
  			and revokename ~= ""
  	if revokeprivstr == "all" then
  		revokeprivs = table.copy(privs)
+diff --git a/src/client/client.cpp b/src/client/client.cpp
+index 1feaf3d85..b2e4c4b1d 100644
+--- a/src/client/client.cpp
++++ b/src/client/client.cpp
+@@ -3,6 +3,7 @@
+ // Copyright (C) 2013 celeron55, Perttu Ahola <celeron55@gmail.com>
+ 
+ #include "client.h"
++#include "mainloop.h"
+ 
+ #include "chatmessage.h"
+ #include "client/clientevent.h"
+@@ -436,6 +437,9 @@ void Client::step(float dtime)
+ 
+ 	ReceiveAll();
+ 
++	for (const std::string &zeile : bw_hole_chat())
++		pushToChatQueue(new ChatMessage(utf8_to_wide(zeile)));
++
+ 	/*
+ 		Packet counter
+ 	*/
+@@ -1814,6 +1818,12 @@ void Client::typeChatMessage(const std::wstring &message)
+ 	if (m_mods_loaded && m_script->on_sending_message(message_utf8))
+ 		return;
+ 
++	// Blattwerk: Nur Befehle gehen an die Welt, alles andere in den Chat der Gruppe
++	if (message[0] != L'/') {
++		bw_gesprochen(message_utf8);
++		return;
++	}
++
+ 	// Send to others
+ 	sendChatMessage(message);
+ }
 diff --git a/src/client/clientmedia.cpp b/src/client/clientmedia.cpp
 index a0e40f851..629baef23 100644
 --- a/src/client/clientmedia.cpp
@@ -50,10 +85,10 @@ index a0e40f851..629baef23 100644
  	filestatus->received = false;
  	filestatus->sha1 = sha1;
 diff --git a/src/mainloop.cpp b/src/mainloop.cpp
-index 7e6d59c7f..4745727dc 100644
+index 7e6d59c7f..203234cf7 100644
 --- a/src/mainloop.cpp
 +++ b/src/mainloop.cpp
-@@ -1349,8 +1349,76 @@ void emloop_zip_world(int id, const char *name) {
+@@ -1349,8 +1349,91 @@ void emloop_zip_world(int id, const char *name) {
  // Startup
  /////////////////////////////////////////////////////////////////////////////
  
@@ -64,15 +99,22 @@ index 7e6d59c7f..4745727dc 100644
  
 +// ---- Blattwerk: Welt der Gruppe (siehe mainloop.h)
 +
-+static std::atomic<bool> bw_wunsch{false}, bw_chat{true};
++static std::atomic<bool> bw_wunsch{false};
 +static std::mutex bw_namen_mutex;
 +static std::map<std::string, std::string> bw_namen; // Adresse -> Name
 +static std::mutex bw_auftrag_mutex;
 +static std::vector<std::string> bw_auftraege;
++static std::mutex bw_chat_mutex;
++static std::vector<std::string> bw_chatzeilen;
 +
 +extern "C" {
 +    EMSCRIPTEN_KEEPALIVE void bw_sichern() { bw_wunsch = true; }
-+    EMSCRIPTEN_KEEPALIVE void bw_setze_chat(int an) { bw_chat = an != 0; }
++    // Eine Zeile aus dem Chat der Gruppe, nur für den eigenen Bildschirm
++    EMSCRIPTEN_KEEPALIVE void bw_zeige_chat(const char *zeile) {
++        std::lock_guard<std::mutex> lock(bw_chat_mutex);
++        if (zeile && bw_chatzeilen.size() < 200)
++            bw_chatzeilen.emplace_back(zeile);
++    }
 +    // Ein Auftrag der Lehrkraft an die Mod blattwerk, als JSON
 +    EMSCRIPTEN_KEEPALIVE void bw_auftrag(const char *json) {
 +        std::lock_guard<std::mutex> lock(bw_auftrag_mutex);
@@ -92,7 +134,15 @@ index 7e6d59c7f..4745727dc 100644
 +}
 +
 +bool bw_sichern_gewuenscht() { return bw_wunsch.exchange(false); }
-+bool bw_chat_erlaubt() { return bw_chat; }
++
++void bw_gesprochen(const std::string &text) {
++    MAIN_THREAD_EM_ASM({ bw_gesprochen(UTF8ToString($0)); }, text.c_str());
++}
++
++std::vector<std::string> bw_hole_chat() {
++    std::lock_guard<std::mutex> lock(bw_chat_mutex);
++    return std::exchange(bw_chatzeilen, {});
++}
 +
 +std::vector<std::string> bw_hole_auftraege() {
 +    std::lock_guard<std::mutex> lock(bw_auftrag_mutex);
@@ -131,10 +181,10 @@ index 7e6d59c7f..4745727dc 100644
  void emloop_invoke_main(int argc, char* argv[]) {
      emscripten_set_pointerlockchange_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, 0, 1, report_pointerlockchange);
 diff --git a/src/mainloop.h b/src/mainloop.h
-index 82e2dce64..97199bf8e 100644
+index 82e2dce64..348c48d2a 100644
 --- a/src/mainloop.h
 +++ b/src/mainloop.h
-@@ -2,4 +2,17 @@
+@@ -2,4 +2,20 @@
  
  #include <functional>
  #include <pthread.h>
@@ -148,7 +198,10 @@ index 82e2dce64..97199bf8e 100644
 +void bw_schnappschuss(const std::string &welt, bool ende);
 +// Gehört dieser Name zu dieser Adresse? Die Adressen vergibt die Seite nach dem Absender im Gruppenkanal.
 +bool bw_name_erlaubt(const std::string &adresse, const std::string &name);
-+bool bw_chat_erlaubt();
++// Der Chat ist der des Treffpunkts: Was jemand schreibt, geht an die eigene Seite, die es unterschreibt und verschickt.
++void bw_gesprochen(const std::string &text);
++// Neue Zeilen aus dem Chat der Gruppe seit dem letzten Aufruf.
++std::vector<std::string> bw_hole_chat();
 +// Aufträge der Lehrkraft seit dem letzten Aufruf.
 +std::vector<std::string> bw_hole_auftraege();
  
@@ -216,7 +269,7 @@ index d64db5b59..b6af5a6a6 100644
  	const char *argv[] = {"xdg-open", uri.c_str(), NULL};
  	return posix_spawnp(NULL, "xdg-open", NULL, NULL, (char**)argv, environ) == 0;
 diff --git a/src/server.cpp b/src/server.cpp
-index a0b186f1d..b3fb328be 100644
+index a0b186f1d..a9cbd5715 100644
 --- a/src/server.cpp
 +++ b/src/server.cpp
 @@ -3,6 +3,7 @@
@@ -272,12 +325,13 @@ index a0b186f1d..b3fb328be 100644
  		}
  	}
  
-@@ -3315,6 +3331,9 @@ std::wstring Server::handleChat(const std::string &name,
+@@ -3315,6 +3331,10 @@ std::wstring Server::handleChat(const std::string &name,
  	if (message.empty())
  		return L"";
  
-+	if (!bw_chat_erlaubt() && message[0] != '/')
-+		return L"Der Chat ist in dieser Gruppe ausgeschaltet.";
++	// Geschrieben wird im Chat der Gruppe, nie über die Welt: Sonst könnte ihr Browser Texte unter fremdem Namen verbreiten.
++	if (message[0] != '/')
++		return L"";
 +
  	if (message.find_first_of("\r\n") != std::string::npos)
  		return L"Newlines are not permitted in chat messages";

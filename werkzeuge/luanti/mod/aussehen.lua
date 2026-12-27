@@ -16,13 +16,20 @@ local function hemd(name)
 	return HEMDEN[n % #HEMDEN + 1]
 end
 
+-- Wie die Lehrkraft heißt, steht in der Ordnung (init.lua). Ihr Spielname bleibt immer derselbe.
+function bw_schild(spieler)
+	local chef = spieler:get_player_name() == LEITUNG
+	if chef and bw_unsichtbar then spieler:set_nametag_attributes({text = "", color = {a = 0, r = 0, g = 0, b = 0}, bgcolor = false}); return end
+	spieler:set_nametag_attributes({text = bw_nenne(spieler:get_player_name()), color = chef and "#17324D" or "#FFFFFF", bgcolor = chef and "#FFC83DEE" or "#17324DCC"})
+end
+
 core.register_on_joinplayer(function(spieler)
 	local name = spieler:get_player_name()
 	spieler:set_formspec_prepend(fenster)
 	spieler:hud_set_hotbar_image("gui_hotbar.png")
 	spieler:hud_set_hotbar_selected_image("gui_hotbar_selected.png")
 	player_api.set_textures(spieler, {"blattwerk_figur_" .. (name == LEITUNG and "lehrkraft" or hemd(name)) .. ".png"})
-	spieler:set_nametag_attributes({text = name == LEITUNG and "Lehrkraft" or name, color = name == LEITUNG and "#17324D" or "#FFFFFF", bgcolor = name == LEITUNG and "#FFC83DEE" or "#17324DCC"})
+	bw_schild(spieler)
 	spieler:set_sky({type = "regular", clouds = true, sky_color = {day_sky = "#6FC3F7", day_horizon = "#CFEBFB", dawn_sky = "#F9B9A0", dawn_horizon = "#FFE2B0", night_sky = "#22406B", night_horizon = "#3C5F8F", fog_sun_tint = "#FFD98A", fog_moon_tint = "#A9C4E6", fog_tint_type = "custom"}})
 	spieler:set_sun({texture = "blattwerk_sonne.png", scale = 1.6, sunrise_visible = false})
 	spieler:set_clouds({color = "#FFFFFFE8", ambient = "#DCEBF7", density = 0.3, height = 110, thickness = 8})

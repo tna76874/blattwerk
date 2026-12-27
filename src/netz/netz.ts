@@ -3,7 +3,7 @@
 import { type Mitglied, type Post, treff } from '../treff/treff';
 export type Dienst = 'chat' | 'mail' | 'spiel' | 'text' | 'web';
 export interface Nachricht { nr?: number; zeit: number; von: string; an: string; dienst: Dienst; inhalt?: string; geheim?: Record<string, string>; weg?: string[]; verpasst?: string[] }
-export interface Raum { raum: string; leitung: string; topologie: string; pause: boolean; mitglieder: Mitglied[]; kanten: [string, string][] | null }
+export interface Raum { raum: string; leitung: string; leitname?: string; namen?: Record<string, string>; topologie: string; pause: boolean; mitglieder: Mitglied[]; kanten: [string, string][] | null }
 export interface Ereignis { nr: number; n?: Nachricht }
 export interface Stand { nr: number; ich: string; raum: Raum }
 export interface Ping { ms: number; weg?: string[] }

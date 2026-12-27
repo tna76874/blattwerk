@@ -7,11 +7,12 @@ Eine Gruppe ist eine verteilte Datenbank: Jeder Browser hält alles verschlüsse
 1. **Treffpunkt → Treffpunkt aufmachen**: „Auf diesem Computer“ (Programm laden, Server starten) oder „Im Internet“ (beim Server anmelden).
 2. Gruppe anlegen, unter **Klasse** die Klassenliste laden. Jede Person bekommt einen eigenen Link als QR-Zettel, Tabelle oder zum Kopieren. Er gilt auch, wenn die Lehrkraft nicht da ist, solange der Server läuft.
 3. Ohne Zettel geht es mit **Adresse und PIN**, aber nur, solange die Lehrkraft die Seite offen hat. Die Person bekommt dabei ihren eigenen Schlüssel und kommt später ohne PIN wieder herein. Einen Code für alle gibt es nicht.
-4. „Prüfen“ klärt, wer an einem Gerät sitzt. Wer mit PIN kommt, hat seinen Namen selbst eingegeben.
-5. Unter **Regeln** den **Leitungsschlüssel** sichern. Ohne ihn lässt sich die Gruppe nach dem Verlust des Browsers nicht mehr leiten.
+4. „Name ändern“ legt fest, wie eine Person bei allen heißt: im Chat, in Runden, im Netz und im Spiel. Das hilft, wenn sich jemand mit PIN einen unpassenden Namen gegeben hat. Doppelte Namen und der Name der Leitung gehen nicht. Der Kurzname in Adressen und Dateien bleibt.
+5. „Prüfen“ klärt, wer an einem Gerät sitzt. Wer mit PIN kommt, hat seinen Namen selbst eingegeben.
+6. Unter **Regeln** den **Leitungsschlüssel** sichern. Ohne ihn lässt sich die Gruppe nach dem Verlust des Browsers nicht mehr leiten.
 6. Unter **Server** lässt sich ein zweiter eintragen, zum Beispiel einer im Internet für zu Hause.
 
-Die Leitung ist selbst Mitglied, als `lehrkraft`. Mit „Selbst mitmachen“ kommt sie an alles, was die Klasse sieht.
+Die Leitung ist selbst Mitglied. Wie sie heißt, legt sie beim Anlegen oder später unter **Klasse** fest, zum Beispiel „Frau Muster“. Nach einer Anmeldung mit dem Schulkonto steht der Name von dort schon da, eine Mailadresse wird nie übernommen. Hinter dem Namen steht immer „(Leitung)“, damit sich niemand als sie ausgeben kann. In Programmen, Adressen und Unterschriften bleibt ihre Kennung `lehrkraft`. Mit „Selbst mitmachen“ kommt sie an alles, was die Klasse sieht.
 
 ## Was die Leitung sieht
 
@@ -26,7 +27,7 @@ Das gilt für die Oberfläche. Die Leitung hat alle Schlüssel ausgegeben und k�
 
 ## Zusammen üben
 
-**Live-Runde** (alle zugleich), **Battle** (über Tage) und **Duell** (eine Person fordert eine andere oder alle heraus). Alle bekommen dieselben Aufgaben: Verteilt wird nur eine Zufallszahl, die Aufgaben entstehen daraus in jedem Browser. Ob eine Antwort stimmt, prüft der Browser der Person. Wer programmieren kann, kann also schummeln. Für Noten sind Runden nicht gedacht.
+**Live-Runde** (alle zugleich), **Battle** (über Tage) und **Duell** (eine Person fordert eine andere oder alle heraus). Alle bekommen dieselben Aufgaben: Verteilt wird nur eine Zufallszahl, die Aufgaben entstehen daraus in jedem Browser. Es zählt der erste Versuch. Die Lösung lässt sich erst öffnen, wenn er gewertet ist, „Weiß ich nicht“ zählt als falsch. Ob eine Antwort stimmt, prüft der Browser der Person. Wer programmieren kann, kann also schummeln. Für Noten sind Runden nicht gedacht.
 
 ## Beitreten
 

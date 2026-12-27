@@ -7,6 +7,12 @@ for _, name in ipairs({"setpassword", "clearpassword", "remove_player", "auth_re
 end
 
 local LEITUNG = "lehrkraft"
+bw_leitname = "Lehrkraft"
+bw_namen = {} -- Kennung -> Name, wie ihn die Leitung für alle festgelegt hat
+function bw_nenne(n) return n == "lehrkraft" and bw_leitname or bw_namen[n] or n end
+-- Beim Kommen und Gehen steht derselbe Name wie im Treffpunkt. Wer unsichtbar zuschaut, geht still.
+function core.send_join_message(n) core.chat_send_all(bw_nenne(n) .. " ist dazugekommen.") end
+function core.send_leave_message(n) if not (n == "lehrkraft" and bw_unsichtbar) then core.chat_send_all(bw_nenne(n) .. " ist gegangen.") end end
 local lager = core.get_mod_storage()
 
 -- Lava und Wasser schütten darf nur die Lehrkraft: Sonst ist schnell alles überschwemmt.
@@ -28,7 +34,7 @@ core.register_on_mods_loaded(function()
 end)
 
 -- ---- Die Ordnung: was dauerhaft gilt. Sie kommt unterschrieben von der Lehrkraft und wird bei jeder Änderung ganz neu geschickt.
-local ordnung = {halt = false, bauen = true, fliegen = core.settings:get_bool("creative_mode"), zeit = "", gruss = "", stumm = {}, gesperrt = {}, nichtbauen = {}, gebiete = {}}
+local ordnung = {halt = false, bauen = true, fliegen = core.settings:get_bool("creative_mode"), zeit = "", gruss = "", gesperrt = {}, nichtbauen = {}, gebiete = {}, steht = {}, fliegt = {}, orte = {}, giessen = true, grenze = 0}
 local tafeln = {} -- Name -> { halt = Nummer, ruf = Nummer }
 
 local function hat(liste, name)
@@ -51,15 +57,16 @@ local function wende_an(spieler)
 	if name == LEITUNG then return end
 	if hat(ordnung.gesperrt, name) then core.kick_player(name, "Deine Lehrkraft hat dich für diese Welt gesperrt. Im Reiter Luanti steht, wie es weitergeht."); return end
 	local rechte = {shout = true, home = true}
-	if ordnung.bauen and not ordnung.halt and not hat(ordnung.nichtbauen, name) then rechte.interact = true end
-	if ordnung.fliegen then rechte.fly = true; rechte.fast = true end
+	local halt = ordnung.halt or hat(ordnung.steht, name)
+	if ordnung.bauen and not halt and not hat(ordnung.nichtbauen, name) then rechte.interact = true end
+	if ordnung.fliegen or hat(ordnung.fliegt, name) then rechte.fly = true; rechte.fast = true end
 	core.set_player_privs(name, rechte)
 	local steht = spieler:get_meta():get_string("blattwerk_halt") == "1"
-	if ordnung.halt ~= steht then
-		spieler:set_physics_override(ordnung.halt and {speed = 0, jump = 0} or {speed = 1, jump = 1})
-		spieler:get_meta():set_string("blattwerk_halt", ordnung.halt and "1" or "")
-	elseif ordnung.halt then spieler:set_physics_override({speed = 0, jump = 0}) end
-	tafel(spieler, "halt", ordnung.halt and "Pause: Schau bitte zu deiner Lehrkraft." or nil)
+	if halt ~= steht then
+		spieler:set_physics_override(halt and {speed = 0, jump = 0} or {speed = 1, jump = 1})
+		spieler:get_meta():set_string("blattwerk_halt", halt and "1" or "")
+	elseif halt then spieler:set_physics_override({speed = 0, jump = 0}) end
+	tafel(spieler, "halt", halt and "Pause: Schau bitte zu deiner Lehrkraft." or nil)
 end
 
 core.register_on_joinplayer(function(spieler)
@@ -75,9 +82,48 @@ local function gebiet_an(pos)
 		if math.abs(pos.x - g.x) <= g.r and math.abs(pos.z - g.z) <= g.r then return g end
 	end
 end
+--- Die Weltgrenze: ein Quadrat um den Startpunkt. Gibt zurück, wohin man zurückgesetzt wird, wenn man draußen ist.
+local function mitte() return ordnung.start or {x = 0, y = 0, z = 0} end
+function bw_draussen(p)
+	local w = tonumber(ordnung.grenze) or 0
+	if w <= 0 then return nil end
+	local m = mitte()
+	local x, z = math.max(m.x - w, math.min(m.x + w, p.x)), math.max(m.z - w, math.min(m.z + w, p.z))
+	if x == p.x and z == p.z then return nil end
+	return {x = x + (x > p.x and 1 or x < p.x and -1 or 0), y = p.y, z = z + (z > p.z and 1 or z < p.z and -1 or 0)}
+end
+local seit = 0
+core.register_globalstep(function(dt)
+	seit = seit + dt
+	if seit < 0.5 or (tonumber(ordnung.grenze) or 0) <= 0 then return end
+	seit = 0
+	for _, s in ipairs(core.get_connected_players()) do
+		local name = s:get_player_name()
+		local ziel = name ~= LEITUNG and bw_draussen(s:get_pos())
+		if ziel then
+			core.load_area(ziel)
+			for _ = 1, 40 do -- nicht in einen Berg hinein
+				local d = core.registered_nodes[core.get_node(ziel).name]
+				if not d or not d.walkable then break end
+				ziel.y = ziel.y + 1
+			end
+			s:set_pos(ziel)
+			core.chat_send_player(name, "Hier ist die Welt für heute zu Ende.")
+		end
+	end
+end)
+-- Wasser und Lava ausschütten lässt sich abschalten: Beides verdirbt schnell, was andere gebaut haben.
+for _, was in ipairs({"bucket:bucket_water", "bucket:bucket_river_water", "bucket:bucket_lava"}) do
+	local alt = core.registered_items[was] and core.registered_items[was].on_place
+	if alt then core.override_item(was, {on_place = function(stapel, spieler, ziel)
+		if not ordnung.giessen and spieler and spieler:get_player_name() ~= LEITUNG then core.chat_send_player(spieler:get_player_name(), "Ausschütten ist gerade nicht erlaubt."); return stapel end
+		return alt(stapel, spieler, ziel)
+	end}) end
+end
 local alt_geschuetzt = core.is_protected
 function core.is_protected(pos, name)
 	if name ~= LEITUNG then
+		if bw_draussen(pos) then return true end
 		for _, g in ipairs(ordnung.gebiete) do
 			if math.abs(pos.x - g.x) <= g.r and math.abs(pos.z - g.z) <= g.r and not hat(g.darf, name) then return true end
 		end
@@ -145,7 +191,7 @@ local function leute(x)
 		return l
 	end
 	local s = core.get_player_by_name(tostring(x.n))
-	if not s then error({t = x.n .. " ist gerade nicht in der Welt."}) end
+	if not s then error({t = bw_nenne(tostring(x.n)) .. " ist gerade nicht in der Welt."}) end
 	return {s}
 end
 local function ich()
@@ -160,13 +206,16 @@ function tu.los(x) merkwort = tostring(x.merkwort) end
 function tu.ordnung(x)
 	local vorher = ordnung
 	ordnung = x.o
-	for _, k in ipairs({"stumm", "gesperrt", "nichtbauen", "gebiete"}) do ordnung[k] = ordnung[k] or {} end
+	for _, k in ipairs({"gesperrt", "nichtbauen", "gebiete", "steht", "fliegt", "orte"}) do ordnung[k] = ordnung[k] or {} end
 	ordnung.gruss = ordnung.gruss or ""
-	if ordnung.zeit == "laeuft" then core.settings:set("time_speed", "48") elseif ordnung.zeit == "steht" then core.settings:set("time_speed", "0") end
+	if ordnung.zeit == "laeuft" then core.settings:set("time_speed", tostring(math.max(1, math.floor(1440 / (tonumber(ordnung.tag) or 30) + 0.5)))) elseif ordnung.zeit == "steht" then core.settings:set("time_speed", "0") end
 	core.settings:set("static_spawnpoint", ordnung.start and core.pos_to_string(ordnung.start) or "")
+	bw_leitname = type(ordnung.leitname) == "string" and ordnung.leitname ~= "" and ordnung.leitname ~= LEITUNG and ordnung.leitname or "Lehrkraft"
+	bw_namen = type(ordnung.namen) == "table" and ordnung.namen or {}
+	core.settings:set_bool("enable_pvp", ordnung.kampf == true)
 	bw_staat.halt = ordnung.halt
 	bw_staat.richte(ordnung.staat)
-	for _, s in ipairs(core.get_connected_players()) do wende_an(s) end
+	for _, s in ipairs(core.get_connected_players()) do wende_an(s); bw_schild(s) end
 	if vorher.halt and not ordnung.halt then core.chat_send_all("Es geht weiter.") end
 end
 function tu.lage()
@@ -175,7 +224,7 @@ function tu.lage()
 		local p, i = runde(s:get_pos()), core.get_player_information(s:get_player_name()) or {}
 		table.insert(l, {n = s:get_player_name(), x = p.x, y = p.y, z = p.z, hp = s:get_hp(), ms = math.floor((i.avg_rtt or 0) * 1000)})
 	end
-	return {spieler = l, uhr = core.get_timeofday() * 24, lag = core.get_server_max_lag() or 0, seit = core.get_server_uptime()}
+	return {spieler = l, uhr = core.get_timeofday() * 24, lag = core.get_server_max_lag() or 0, unsichtbar = bw_unsichtbar == true, seit = core.get_server_uptime()}
 end
 function tu.raus(x) core.kick_player(leute(x)[1]:get_player_name(), "Deine Lehrkraft hat dich aus der Welt geschickt.") end
 function tu.holen(x)
@@ -199,6 +248,33 @@ function tu.zumstart(x)
 	end
 	for _, s in ipairs(l) do s:set_pos(p) end
 end
+--- Bringt eine Person oder alle an einen gemerkten Ort oder zu einer anderen Person.
+function tu.bringen(x)
+	local l, p = leute(x), nil
+	if x.zu then p = leute({n = x.zu})[1]:get_pos() else p = {x = tonumber(x.x), y = tonumber(x.y), z = tonumber(x.z)} end
+	if not (p.x and p.y and p.z) or math.abs(p.x) > 31000 or math.abs(p.y) > 31000 or math.abs(p.z) > 31000 then error({t = "Diesen Ort gibt es nicht."}) end
+	for _, s in ipairs(l) do s:set_pos(p) end
+	return {t = #l == 1 and "1 Person ist dort." or #l .. " Personen sind dort."}
+end
+function tu.rucksack(x)
+	local l, zahl = {}, {}
+	local i = leute(x)[1]:get_inventory()
+	for _, liste in ipairs({"main", "craft"}) do
+		for _, st in ipairs(i:get_list(liste) or {}) do if not st:is_empty() then local n = heisst(st:get_name()); if not zahl[n] then table.insert(l, n) end; zahl[n] = (zahl[n] or 0) + st:get_count() end end
+	end
+	table.sort(l)
+	for k, n in ipairs(l) do l[k] = zahl[n] .. " × " .. n end
+	return {t = #l == 0 and "Der Rucksack ist leer." or "Im Rucksack: " .. table.concat(l, ", ")}
+end
+--- Die Lehrkraft schaut zu, ohne gesehen zu werden. Gilt, bis sie es ändert oder hinausgeht.
+function tu.sicht(x)
+	local s = ich()
+	bw_unsichtbar = x.weg == true
+	s:set_properties({visual_size = bw_unsichtbar and {x = 0, y = 0} or {x = 1, y = 1}, pointable = not bw_unsichtbar, makes_footstep_sound = not bw_unsichtbar, show_on_minimap = not bw_unsichtbar})
+	bw_schild(s)
+	return {t = bw_unsichtbar and "Niemand sieht dich jetzt." or "Alle sehen dich wieder."}
+end
+core.register_on_leaveplayer(function(s) if s:get_player_name() == LEITUNG then bw_unsichtbar = false end end)
 function tu.heilen(x) for _, s in ipairs(leute(x)) do s:set_hp(20); s:set_breath(10) end end
 function tu.leeren(x)
 	for _, s in ipairs(leute(x)) do local i = s:get_inventory(); for _, liste in ipairs({"main", "craft"}) do i:set_list(liste, {}) end end
@@ -219,10 +295,11 @@ function tu.dinge()
 	return {dinge = l}
 end
 function tu.uhr(x) core.set_timeofday(math.max(0, math.min(23.99, tonumber(x.h) or 12)) / 24) end
+--- Uhrzeit und Nachricht: x.n nennt eine Person, ohne x.n geht die Nachricht an alle.
 function tu.ruf(x)
 	local t = tostring(x.t):gsub("[%c]", " ")
-	core.chat_send_all("Lehrkraft: " .. t)
-	for _, s in ipairs(core.get_connected_players()) do
+	if not x.n then core.chat_send_all(bw_leitname .. ": " .. t) else core.chat_send_player(leute(x)[1]:get_player_name(), bw_leitname .. " (nur an dich): " .. t) end
+	for _, s in ipairs(x.n and leute(x) or core.get_connected_players()) do
 		local n = s:get_player_name()
 		tafel(s, "ruf", core.wrap_text(t, 45))
 		local meine = tafeln[n].ruf
@@ -257,7 +334,7 @@ end
 --- Nimmt zurück, was eine Person in den letzten Minuten gebaut und abgebaut hat. Hat inzwischen jemand anderes dort gebaut, bleibt das stehen.
 function tu.zurueck(x, antworte)
 	local ab, l = os.time() - 60 * (tonumber(x.minuten) or 10), {}
-	rueckwaerts(function(z) if z[1] < ab then return false end; if z[2] == x.n and not z.fort then table.insert(l, z) end end)
+	rueckwaerts(function(z) if z[1] < ab then return false end; if (z[2] == x.n or x.n == "*" and z[2] ~= LEITUNG) and not z.fort then table.insert(l, z) end end)
 	local i, gut = 0, 0
 	local function weiter()
 		for _ = 1, 200 do
@@ -269,7 +346,7 @@ function tu.zurueck(x, antworte)
 					for _, y in ipairs(s) do if not y.fort then table.insert(neu, y) end end
 					if #neu < #s then seiten[k] = neu; lager:set_string("v" .. k % SEITEN, core.write_json(neu)) end
 				end
-				antworte({t = #l == 0 and "In dieser Zeit hat " .. x.n .. " nichts verändert." or gut .. " von " .. #l .. " Änderungen zurückgenommen." .. (gut < #l and " Beim Rest hat inzwischen jemand anderes gebaut." or "")})
+				antworte({t = #l == 0 and "In dieser Zeit hat " .. (x.n == "*" and "die Klasse" or bw_nenne(x.n)) .. " nichts verändert." or gut .. " von " .. #l .. " Änderungen zurückgenommen." .. (gut < #l and " Beim Rest hat inzwischen jemand anderes gebaut." or "")})
 				return
 			end
 			local p = {x = z[3], y = z[4], z = z[5]}
@@ -311,9 +388,7 @@ end
 core.register_on_chat_message(function(name, text)
 	if name ~= "" then
 		if text:sub(1, 1) == "/" then return end
-		if hat(ordnung.stumm, name) or ordnung.halt and name ~= LEITUNG then core.chat_send_player(name, "Du kannst gerade nicht schreiben."); return true end
-		gib({chat = {n = name, t = text}})
-		return
+		return true -- Der Chat ist der des Treffpunkts und läuft nie über die Welt.
 	end
 	local x = core.parse_json(text)
 	if type(x) ~= "table" or not tu[x.tu] then return true end

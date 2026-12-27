@@ -28,6 +28,8 @@ local function sichere() if dirty then lager:set_string("staat", core.write_json
 
 local function da() local l = {}; for _, s in ipairs(core.get_connected_players()) do local n = s:get_player_name(); if n ~= LEITUNG then table.insert(l, n) end end; table.sort(l); return l end
 local function hat(l, n) for i, x in ipairs(l or {}) do if x == n then return i end end end
+local function N(n) return bw_nenne and bw_nenne(n) or n end -- so heißt die Person bei allen
+local function NN(l) local r = {}; for _, n in ipairs(l) do table.insert(r, N(n)) end; return table.concat(r, ", ") end
 local function sag(n, t) core.chat_send_player(n, t) end
 local function alle(t) core.chat_send_all(t) end
 local function rund(t, n) -- sauberer, begrenzter Text; ein Umlaut wird nie zerschnitten
@@ -54,7 +56,7 @@ function tu.zahle(n, f)
 	if not buerger(an) or an == n then return "Wähle, wer das Geld bekommt." end
 	if not b then return "Gib einen ganzen Betrag ab 1 an." end
 	if konto(n) < b then return "So viel hast du nicht." end
-	local st = ueberweise(n, an, b); buch(("%s zahlt %d Taler an %s%s."):format(n, b, an, rund(f.zweck) ~= "" and " für: " .. rund(f.zweck, 60) or "")); sag(an, ("%s hat dir %d Taler gezahlt, davon %d Steuer."):format(n, b, st))
+	local st = ueberweise(n, an, b); buch(("%s zahlt %d Taler an %s%s."):format(N(n), b, N(an), rund(f.zweck) ~= "" and " für: " .. rund(f.zweck, 60) or "")); sag(an, ("%s hat dir %d Taler gezahlt, davon %d Steuer."):format(N(n), b, st))
 end
 
 -- ---- Laden der Gemeinde und Markt der Leute
@@ -78,7 +80,7 @@ end
 function tu.nimm(n, f)
 	local m, i = finde(d.markt, f.id); if not m then return "Das Angebot ist schon weg." end
 	local s, st = core.get_player_by_name(n), ItemStack(m.ware); if not s or not s:get_inventory():room_for_item("main", st) then return "Dein Rucksack ist voll." end
-	if m.von ~= n then if konto(n) < m.preis then return "Dafür fehlt dir Geld." end; ueberweise(n, m.von, m.preis); buch(("%s kauft bei %s: %s für %d Taler."):format(n, m.von, S.heisst(st:get_name()), m.preis)); sag(m.von, n .. " hat dein Angebot gekauft.") end
+	if m.von ~= n then if konto(n) < m.preis then return "Dafür fehlt dir Geld." end; ueberweise(n, m.von, m.preis); buch(("%s kauft bei %s: %s für %d Taler."):format(N(n), N(m.von), S.heisst(st:get_name()), m.preis)); sag(m.von, N(n) .. " hat dein Angebot gekauft.") end
 	s:get_inventory():add_item("main", st); table.remove(d.markt, i); dirty = true
 end
 function S.heisst(name) local x = core.registered_items[name]; return x and (core.strip_colors(core.get_translated_string("de", x.description or name)):gsub("\n.*", "")) or name end
@@ -90,12 +92,12 @@ function tu.auftrag(n, f)
 	if #d.arbeit >= 12 then return "Es gibt schon zwölf offene Aufträge." end
 	table.insert(d.arbeit, {id = neu(), text = t, lohn = l, wer = ""}); buch(("Auftrag der Regierung: %s (%d Taler)"):format(t, l), true)
 end
-function tu.uebernimm(n, f) local a = finde(d.arbeit, f.id); if not a or a.wer ~= "" then return "Den Auftrag hat schon jemand." end; if d.regierung == n then return "Die Regierung gibt sich nicht selbst Aufträge." end; a.wer = n; dirty = true; buch(n .. " übernimmt: " .. a.text) end
+function tu.uebernimm(n, f) local a = finde(d.arbeit, f.id); if not a or a.wer ~= "" then return "Den Auftrag hat schon jemand." end; if d.regierung == n then return "Die Regierung gibt sich nicht selbst Aufträge." end; a.wer = n; dirty = true; buch(N(n) .. " übernimmt: " .. a.text) end
 function tu.bezahle(n, f)
 	local a, i = finde(d.arbeit, f.id); if d.regierung ~= n or not a then return "Das kann nur die Regierung." end
 	if a.wer == "" then table.remove(d.arbeit, i); dirty = true; return end
 	if d.kasse < a.lohn then return "In der Kasse ist zu wenig Geld." end
-	d.kasse = d.kasse - a.lohn; d.konto[a.wer] = konto(a.wer) + a.lohn; table.remove(d.arbeit, i); buch(("%s bekommt %d Taler Lohn für: %s"):format(a.wer, a.lohn, a.text), true)
+	d.kasse = d.kasse - a.lohn; d.konto[a.wer] = konto(a.wer) + a.lohn; table.remove(d.arbeit, i); buch(("%s bekommt %d Taler Lohn für: %s"):format(N(a.wer), a.lohn, a.text), true)
 end
 
 -- ---- Land
@@ -104,7 +106,7 @@ function tu.land(n, f)
 	local i = ganz(f.id, 1, #W.plaetze); if not i or d.land[tostring(i)] then return "Das Grundstück ist schon vergeben." end
 	for _, x in pairs(d.land) do if x.von == n then return "Du hast schon ein Grundstück." end end
 	if konto(n) < d.regel.land then return "Dafür fehlt dir Geld." end
-	d.konto[n] = konto(n) - d.regel.land; d.kasse = d.kasse + d.regel.land; d.land[tostring(i)] = {von = n, mit = {}}; buch(("%s kauft Grundstück %d für %d Taler."):format(n, i, d.regel.land), true)
+	d.konto[n] = konto(n) - d.regel.land; d.kasse = d.kasse + d.regel.land; d.land[tostring(i)] = {von = n, mit = {}}; buch(("%s kauft Grundstück %d für %d Taler."):format(N(n), i, d.regel.land), true)
 end
 function tu.mitbauen(n, f) for _, x in pairs(d.land) do if x.von == n then if not buerger(f.an) or f.an == n then return "Wähle eine Person." end; local k = hat(x.mit, f.an); if k then table.remove(x.mit, k) else table.insert(x.mit, f.an) end; dirty = true; return end end; return "Du hast noch kein Grundstück." end
 local geschuetzt = core.is_protected
@@ -120,7 +122,7 @@ function core.is_protected(pos, n)
 	return geschuetzt(pos, n)
 end
 core.register_on_protection_violation(function(pos, n)
-	if S.an and W.modus == "staat" and n ~= "" and n ~= LEITUNG then local i = platz_an(pos); local x = i and d.land[tostring(i)]; sag(n, i and (x and "Dieses Grundstück gehört " .. x.von .. "." or "Dieses Grundstück ist noch zu haben: Rathaus, Seite Land.") or "Das ist Gemeindeland. Hier baut, wer einen Auftrag der Regierung hat.") end
+	if S.an and W.modus == "staat" and n ~= "" and n ~= LEITUNG then local i = platz_an(pos); local x = i and d.land[tostring(i)]; sag(n, i and (x and "Dieses Grundstück gehört " .. N(x.von) .. "." or "Dieses Grundstück ist noch zu haben: Rathaus, Seite Land.") or "Das ist Gemeindeland. Hier baut, wer einen Auftrag der Regierung hat.") end
 end)
 
 -- ---- Wahlen. art: rat, regierung, gericht oder frage. Erst Kandidatur, dann Wahl.
@@ -143,7 +145,7 @@ function S.wahl(art, sitze, text)
 	if art == "frage" then text = rund(text); if text == "" then return "Schreibe die Frage auf." end; d.wahl = {art = art, text = text, phase = "wahl", kand = {ja = "", nein = ""}, zahl = {}, hat = {}, ende = os.time() + DAUER}; buch("Volksabstimmung: " .. text, true); return end
 	if not AMT[art] then return "Diese Wahl gibt es nicht." end
 	sitze = ganz(sitze, 1, 15) or math.max(1, math.min(7, 2 * math.floor(#da() / 8) + 1))
-	if art == "rat" and S.form == "los" then local l = mische(da()); local r = {}; for i = 1, math.min(sitze, #l) do r[i] = l[i] end; rat_neu(r); buch("Das Los hat entschieden. Im Rat sitzen: " .. table.concat(r, ", "), true); return end
+	if art == "rat" and S.form == "los" then local l = mische(da()); local r = {}; for i = 1, math.min(sitze, #l) do r[i] = l[i] end; rat_neu(r); buch("Das Los hat entschieden. Im Rat sitzen: " .. NN(r), true); return end
 	if #waehler(art) == 0 then return art == "rat" and "Es ist niemand da, der wählen kann." or "Zuerst braucht es einen Rat." end
 	d.wahl = {art = art, sitze = art == "rat" and sitze or 1, phase = "kandidatur", kand = {}, zahl = {}, hat = {}, ende = os.time() + DAUER}; buch("Wahl: " .. AMT[art] .. ". Wer kandidiert?", true)
 end
@@ -153,15 +155,15 @@ function S.weiter()
 		if not next(w.kand) then d.wahl = nil; buch("Niemand kandidiert. Die Wahl fällt aus.", true); return end
 		w.phase = "wahl"; w.ende = os.time() + DAUER; alle("Die Wahl hat begonnen. Deine Stimme ist geheim."); return
 	end
-	local l, erg, zahl = sieger(w), {}, 0; for _, n in ipairs(l) do table.insert(erg, n .. " " .. (w.zahl[n] or 0)); zahl = zahl + (w.zahl[n] or 0) end
+	local l, erg, zahl = sieger(w), {}, 0; for _, n in ipairs(l) do table.insert(erg, N(n) .. " " .. (w.zahl[n] or 0)); zahl = zahl + (w.zahl[n] or 0) end
 	erg = table.concat(erg, ", ")
 	if w.art == "frage" then d.wahl = nil; local ja, nein = w.zahl.ja or 0, w.zahl.nein or 0; buch(("Volksabstimmung „%s“: %d ja, %d nein. %s"):format(w.text, ja, nein, ja > nein and "Angenommen." or "Abgelehnt."), true); return end
 	if zahl == 0 then d.wahl = nil; buch("Niemand hat gewählt. Die Wahl ist ungültig.", true); return end
-	if w.art == "rat" then local r = {}; for _, n in ipairs(l) do if #r < w.sitze and (w.zahl[n] or 0) > 0 then table.insert(r, n) end end; d.wahl = nil; rat_neu(r); buch("Ergebnis: " .. erg .. ". Im Rat sitzen: " .. table.concat(r, ", ") .. ".", true); return end
+	if w.art == "rat" then local r = {}; for _, n in ipairs(l) do if #r < w.sitze and (w.zahl[n] or 0) > 0 then table.insert(r, n) end end; d.wahl = nil; rat_neu(r); buch("Ergebnis: " .. erg .. ". Im Rat sitzen: " .. NN(r) .. ".", true); return end
 	if (w.zahl[l[1]] or 0) * 2 <= zahl and #l > 2 and not w.stich then -- keine absolute Mehrheit: Stichwahl
-		d.wahl = {art = w.art, sitze = 1, phase = "wahl", kand = {[l[1]] = w.kand[l[1]], [l[2]] = w.kand[l[2]]}, zahl = {}, hat = {}, stich = true, ende = os.time() + DAUER}; buch(("Ergebnis: %s. Niemand hat mehr als die Hälfte. Stichwahl zwischen %s und %s."):format(erg, l[1], l[2]), true); return
+		d.wahl = {art = w.art, sitze = 1, phase = "wahl", kand = {[l[1]] = w.kand[l[1]], [l[2]] = w.kand[l[2]]}, zahl = {}, hat = {}, stich = true, ende = os.time() + DAUER}; buch(("Ergebnis: %s. Niemand hat mehr als die Hälfte. Stichwahl zwischen %s und %s."):format(erg, N(l[1]), N(l[2])), true); return
 	end
-	d.wahl = nil; setze_amt(w.art, l[1]); buch(("Ergebnis: %s. %s: %s."):format(erg, AMT[w.art], l[1]), true)
+	d.wahl = nil; setze_amt(w.art, l[1]); buch(("Ergebnis: %s. %s: %s."):format(erg, AMT[w.art], N(l[1])), true)
 end
 function tu.kandidiere(n, f) local w = d.wahl; if not w or w.phase ~= "kandidatur" then return "Gerade kann man nicht kandidieren." end; if w.kand[n] then w.kand[n] = nil else local t = rund(f.text, 140); if t == "" then return "Schreibe in einem Satz, wofür du stehst." end; w.kand[n] = t end; dirty = true end
 function tu.waehle(n, f)
@@ -189,7 +191,7 @@ function tu.antrag(n, f)
 	local art, t = f.art, rund(f.text, 140); local a = {id = neu(), von = n, art = art, ja = 0, nein = 0, hat = {}, fuer = {n}}
 	if #d.antraege >= 8 then return "Es liegen schon acht Anträge vor." end
 	if art == "text" then if t == "" then return "Schreibe den Gesetzestext auf." end; a.text = t elseif REGELN[art] then a.wert = ganz(f.wert, REGELN[art][2], REGELN[art][3]); if not a.wert then return ("Erlaubt sind ganze Zahlen von %d bis %d."):format(REGELN[art][2], REGELN[art][3]) end else return "Wähle, worum es geht." end
-	table.insert(d.antraege, a); buch(("Antrag von %s: %s"):format(n, heisst_antrag(a)), true)
+	table.insert(d.antraege, a); buch(("Antrag von %s: %s"):format(N(n), heisst_antrag(a)), true)
 	if S.form == "allein" and d.regierung == n then entscheide(a, #d.antraege, true); return end
 	if hat(stimmberechtigt(), n) or d.regierung == n or #a.fuer >= noetig() then a.ende = os.time() + DAUER end
 end
@@ -197,23 +199,23 @@ function tu.unterstuetze(n, f) local a = finde(d.antraege, f.id); if not a or a.
 function tu.stimme(n, f)
 	local a, i = finde(d.antraege, f.id); if not a or not a.ende and S.form ~= "allein" then return "Darüber wird gerade nicht abgestimmt." end
 	if not hat(stimmberechtigt(), n) then return S.form == "allein" and "Das entscheidet nur, wer herrscht." or "Hier stimmt nur der Rat ab." end; if hat(a.hat, n) then return "Du hast schon abgestimmt." end
-	table.insert(a.hat, n); if f.ja then a.ja = a.ja + 1 else a.nein = a.nein + 1 end; buch(("%s stimmt mit %s: %s"):format(n, f.ja and "Ja" or "Nein", heisst_antrag(a))); zaehle(a, i)
+	table.insert(a.hat, n); if f.ja then a.ja = a.ja + 1 else a.nein = a.nein + 1 end; buch(("%s stimmt mit %s: %s"):format(N(n), f.ja and "Ja" or "Nein", heisst_antrag(a))); zaehle(a, i)
 end
 
 -- ---- Gericht: erst Klage, dann Antwort, dann Urteil. Ausschließen kann es niemanden, das darf nur die Lehrkraft.
 function tu.klage(n, f) local t = rund(f.text, 160); if t == "" then return "Beschreibe, was passiert ist." end; if #d.klagen >= 10 then return "Das Gericht hat schon zehn Klagen." end
 	local k = {id = neu(), von = n, text = t, antwort = "", ab = os.time() + 90}
-	if f.gegen == "gesetz" then local g = finde(d.gesetze, f.gesetz); if not g then return "Wähle ein Gesetz." end; k.gesetz = g.id; k.gegen = "Gesetz „" .. g.text .. "“"; k.ab = 0 elseif buerger(f.gegen) and f.gegen ~= n then k.gegen = f.gegen; sag(f.gegen, n .. " klagt gegen dich. Im Rathaus unter „Gericht“ kannst du antworten.") else return "Wähle, gegen wen du klagst." end
-	table.insert(d.klagen, k); buch(("%s klagt gegen %s: %s"):format(n, k.gegen, t), true) end
+	if f.gegen == "gesetz" then local g = finde(d.gesetze, f.gesetz); if not g then return "Wähle ein Gesetz." end; k.gesetz = g.id; k.gegen = "Gesetz „" .. g.text .. "“"; k.ab = 0 elseif buerger(f.gegen) and f.gegen ~= n then k.gegen = f.gegen; sag(f.gegen, N(n) .. " klagt gegen dich. Im Rathaus unter „Gericht“ kannst du antworten.") else return "Wähle, gegen wen du klagst." end
+	table.insert(d.klagen, k); buch(("%s klagt gegen %s: %s"):format(N(n), N(k.gegen), t), true) end
 function tu.antworte(n, f) local k = finde(d.klagen, f.id); if not k or k.gegen ~= n then return "Diese Klage betrifft dich nicht." end; k.antwort = rund(f.text, 160); dirty = true end
 function tu.urteile(n, f)
 	local k, i = finde(d.klagen, f.id); if d.gericht ~= n then return "Urteile spricht nur das Gericht." end; if not k then return end; if k.von == n or k.gegen == n then return "In eigener Sache darfst du nicht urteilen. Die Lehrkraft hilft weiter." end
 	local grund = rund(f.text, 160); if grund == "" then return "Ein Urteil braucht eine Begründung." end
-	if f.ja and k.antwort == "" and os.time() < k.ab then return "Zuerst muss " .. k.gegen .. " antworten können. Warte noch etwas." end
+	if f.ja and k.antwort == "" and os.time() < k.ab then return "Zuerst muss " .. N(k.gegen) .. " antworten können. Warte noch etwas." end
 	table.remove(d.klagen, i)
-	if not f.ja then buch(("Urteil: Die Klage von %s gegen %s ist abgewiesen. %s"):format(k.von, k.gegen, grund), true); return end
+	if not f.ja then buch(("Urteil: Die Klage von %s gegen %s ist abgewiesen. %s"):format(N(k.von), N(k.gegen), grund), true); return end
 	if k.gesetz then local _, j = finde(d.gesetze, k.gesetz); if j then table.remove(d.gesetze, j) end; buch(("Urteil: Das %s ist aufgehoben. %s"):format(k.gegen, grund), true); return end
-	local b = math.min(ganz(f.betrag, 0, 50) or 0, konto(k.gegen)); d.konto[k.gegen] = konto(k.gegen) - b; d.konto[k.von] = konto(k.von) + b; buch(("Urteil: %s zahlt %d Taler an %s. %s"):format(k.gegen, b, k.von, grund), true)
+	local b = math.min(ganz(f.betrag, 0, 50) or 0, konto(k.gegen)); d.konto[k.gegen] = konto(k.gegen) - b; d.konto[k.von] = konto(k.von) + b; buch(("Urteil: %s zahlt %d Taler an %s. %s"):format(N(k.gegen), b, N(k.von), grund), true)
 end
 
 -- ---- Die Zeit: Monatsende und Fristen
@@ -240,11 +242,11 @@ end
 function S.leite(x)
 	if x.was == "neu" then d = frisch(); dirty = true; for _, n in ipairs(da()) do konto(n) end; buch("Der Staat ist neu gegründet.", true); return end
 	if x.was == "wahl" then return S.wahl(x.art, x.sitze, x.text) elseif x.was == "weiter" then return S.weiter() elseif x.was == "abbruch" then d.wahl = nil; buch("Die Lehrkraft hat die Wahl abgebrochen.", true); return end
-	if x.was == "amt" then if not AMT[x.art] then return "Dieses Amt gibt es nicht." end; if x.n ~= "" and not buerger(x.n) then return "Diese Person war noch nicht in der Welt." end; if x.art == "rat" then local k = hat(d.rat, x.n); if k then table.remove(d.rat, k) else if d.gericht == x.n then d.gericht = "" end; table.insert(d.rat, x.n) end; dirty = true elseif x.n == "" then d[x.art] = ""; dirty = true else setze_amt(x.art, x.n) end; buch(("Die Lehrkraft ändert ein Amt: %s, %s."):format(AMT[x.art], x.n == "" and "niemand" or x.n), true); return end
-	if x.was == "geld" then local b = ganz(x.betrag, -9999, 9999); if not b then return "Gib einen ganzen Betrag an." end; if x.n == "kasse" then d.kasse = math.max(0, d.kasse + b) elseif buerger(x.n) then d.konto[x.n] = math.max(0, konto(x.n) + b) else return "Diese Person hat kein Konto." end; buch(("Die Lehrkraft bucht %d Taler: %s."):format(b, x.n)); return end
+	if x.was == "amt" then if not AMT[x.art] then return "Dieses Amt gibt es nicht." end; if x.n ~= "" and not buerger(x.n) then return "Diese Person war noch nicht in der Welt." end; if x.art == "rat" then local k = hat(d.rat, x.n); if k then table.remove(d.rat, k) else if d.gericht == x.n then d.gericht = "" end; table.insert(d.rat, x.n) end; dirty = true elseif x.n == "" then d[x.art] = ""; dirty = true else setze_amt(x.art, x.n) end; buch(("Die Lehrkraft ändert ein Amt: %s, %s."):format(AMT[x.art], x.n == "" and "niemand" or N(x.n)), true); return end
+	if x.was == "geld" then local b = ganz(x.betrag, -9999, 9999); if not b then return "Gib einen ganzen Betrag an." end; if x.n == "kasse" then d.kasse = math.max(0, d.kasse + b) elseif buerger(x.n) then d.konto[x.n] = math.max(0, konto(x.n) + b) else return "Diese Person hat kein Konto." end; buch(("Die Lehrkraft bucht %d Taler: %s."):format(b, x.n == "kasse" and "Kasse" or N(x.n))); return end
 	return "Das gibt es nicht."
 end
 function S.stand() local k = {}; for n, b in pairs(d.konto) do table.insert(k, {n = n, b = b, amt = amt(n)}) end; table.sort(k, function(a, b) return a.n < b.n end); local w = d.wahl; local c = {}; for i = math.max(1, #d.chronik - 99), #d.chronik do table.insert(c, d.chronik[i]) end
 	return {an = S.an, form = S.form, kasse = d.kasse, monat = d.monat, konten = k, regel = d.regel, wahl = w and {art = w.art, phase = w.phase, text = w.text, hat = #w.hat, von = #waehler(w.art), rest = math.max(0, w.ende - os.time())} or nil, chronik = c, gesetze = #d.gesetze} end
-S.sicht = {d = function() return d end, amt = amt, konto = konto, da = da, waehler = waehler, stimmberechtigt = stimmberechtigt, noetig = noetig, REGELN = REGELN, REIHE = REIHE, AMT = AMT, menge = menge, PREIS = PREIS, hat = hat, buerger = buerger}
+S.sicht = {N = N, NN = NN, d = function() return d end, amt = amt, konto = konto, da = da, waehler = waehler, stimmberechtigt = stimmberechtigt, noetig = noetig, REGELN = REGELN, REIHE = REIHE, AMT = AMT, menge = menge, PREIS = PREIS, hat = hat, buerger = buerger}
 S.sichere = sichere

@@ -48,6 +48,7 @@ Object.assign(window, {
   emloop_ready: () => da('programm'), emloop_fs_ready: () => da('platte'), emloop_fs_failed: t => abbruch(t), emloop_storage_error: t => abbruch(t), emloop_pack_progress: (_n, x) => { $('balken').value = x; }, emloop_pack_installed: n => da('paket ' + n), emloop_terminal_output: (p, n) => { new TextDecoder().decode(HEAPU8.slice(p, p + n)).split('\n').filter(Boolean).forEach(zeile); },
   emloop_worlds_listed() {}, irrlicht_first_frame: () => { $('vorn').hidden = true; passeAn(); $('canvas').focus(); },
   emloop_exited: () => { if (phase === 'spielt' && start?.rolle === 'gast') neu(); else if (phase === 'spielt') { sag({ a: 'weg' }); ende('Das Spiel ist zu Ende.'); } },
+  bw_gesprochen: t => sag({ a: 'sprich', t }),
   bw_datei: (n, b) => { if (DATEIEN.includes(n)) schnapp.push([n, b]); }, bw_schnappschuss_fertig: letzte => { const d = schnapp; schnapp = []; sag({ a: 'stand', d, ende: !!letzte }); },
 });
 function abbruch(t) { console.error(t, zeilen.slice(-30)); if (phase === 'aus') return; sag({ a: 'weg' }); phase = 'aus'; geplant = true; zeige('Das Spiel ist abgestürzt', 'Es gilt der zuletzt gesicherte Stand. Meist reicht der Arbeitsspeicher nicht: Schließe andere Programme und Tabs und starte das Spiel im Treffpunkt noch einmal.', { ohneTasten: true }); }
@@ -78,9 +79,11 @@ async function beginne(m) {
   const T = new TextEncoder(), w = 'luanti/worlds/welt/', argumente = ['./luanti', '--go', '--name', m.name, '--port', String(m.port)];
   if (m.rolle === 'fuehrt') { const l = (m.dateien || []).filter(([n, b]) => DATEIEN.includes(n) && b instanceof Uint8Array && b.length), e = m.einst || {}; l.push(['world.mt', T.encode(`gameid = minetest\nworld_name = Welt\nbackend = sqlite3\nplayer_backend = sqlite3\nauth_backend = sqlite3\nmod_storage_backend = sqlite3\ncreative_mode = ${e.art !== 'abenteuer'}\nenable_damage = ${e.art === 'abenteuer'}\nserver_announce = false\n`)]); await packeAus('stand', tar(l.map(([n, b]) => [w + n, b]))); argumente.push('--world', '/luanti/worlds/welt'); }
   else argumente.push('--address', m.ip);
-  const conf = Object.entries(einstellungen(m)).map(([k, v]) => `${k} = ${v}\n`).join(''), leer = Module.stringToNewUTF8(''), c = Module.stringToNewUTF8(conf); Module._emloop_set_conf(leer, c); _free(leer); _free(c); Module._bw_setze_chat(m.einst?.chat ? 1 : 0); namen([['127.0.0.1', m.name]]);
-  Module._emsocket_init(); const k = Module.stringToNewUTF8(kanalname), o = Module.stringToNewUTF8(''); Module._emsocket_set_proxy(k, o); passeAn(true); phase = 'spielt'; $('verwalten').hidden = m.name !== 'lehrkraft'; const v = _malloc((argumente.length + 1) * 4), feld = new Uint32Array(HEAPU8.buffer, v, argumente.length + 1); argumente.forEach((a, i) => { feld[i] = Module.stringToNewUTF8(a); }); feld[argumente.length] = 0; Module._emloop_invoke_main(argumente.length, v);
+  const conf = Object.entries(einstellungen(m)).map(([k, v]) => `${k} = ${v}\n`).join(''), leer = Module.stringToNewUTF8(''), c = Module.stringToNewUTF8(conf); Module._emloop_set_conf(leer, c); _free(leer); _free(c); namen([['127.0.0.1', m.name]]);
+  Module._emsocket_init(); const k = Module.stringToNewUTF8(kanalname), o = Module.stringToNewUTF8(''); Module._emsocket_set_proxy(k, o); passeAn(true); phase = 'spielt'; $('verwalten').hidden = m.name !== 'lehrkraft'; const v = _malloc((argumente.length + 1) * 4), feld = new Uint32Array(HEAPU8.buffer, v, argumente.length + 1); argumente.forEach((a, i) => { feld[i] = Module.stringToNewUTF8(a); }); feld[argumente.length] = 0; Module._emloop_invoke_main(argumente.length, v); zeigeChat(m.chat);
 }
+/** Zeilen aus dem Chat der Gruppe, nur auf diesem Bildschirm. */
+function zeigeChat(l) { if (phase === 'spielt' && Array.isArray(l)) for (const x of l) { const t = Module.stringToNewUTF8(String(x).slice(0, 400)); Module._bw_zeige_chat(t); _free(t); } }
 function namen(l) { const t = Module.stringToNewUTF8(l.filter(x => /^[\d.]{7,15}$/.test(x[0]) && /^[a-z0-9-]{1,20}$/.test(x[1])).map(x => x.join(' ')).join('\n')); Module._bw_setze_namen(t); _free(t); }
 /** In neuer Rolle weiter: Das Programm lässt sich nicht umstellen, also Seite neu laden. Die Dateien liegen schon im Browser. */
 function neu() { if (phase === 'aus') return; phase = 'aus'; geplant = true; location.reload(); }
@@ -89,7 +92,7 @@ function passeAn(immer) { const c = $('canvas'), x = innerWidth, y = innerHeight
 // ---- Aufträge vom Treffpunkt
 function hoere(m) {
   puls = performance.now(); if (!m || typeof m !== 'object') return; if (m.a === 'puls') sag({ a: 'puls' }); else if (m.a === 'start') void beginne(m).catch(e => abbruch(e)); else if (m.a === 'meldung') { was(m.t, m.schlimm); if (phase !== 'spielt' && phase !== 'laedt') $('text').textContent = m.t; }
-  else if (m.a === 'namen' && phase === 'spielt') namen(m.l); else if (m.a === 'auftrag' && phase === 'spielt' && start?.rolle === 'fuehrt') { if (typeof m.chat === 'boolean') Module._bw_setze_chat(m.chat ? 1 : 0); auftrag(m.x); } else if (m.a === 'antwort') { stand = m.z || stand; const f = wartet.get(m.nr); wartet.delete(m.nr); if (f) f(m.w); } else if (m.a === 'sichern') { if (phase === 'spielt') Module._bw_sichern(); } else if (m.a === 'schluss') { zeige('Einen Moment', 'Die Welt wird gesichert …', { ohneTasten: true }); document.exitPointerLock?.(); if (phase === 'spielt') Module._emloop_request_exit(); else sag({ a: 'stand', d: [], ende: true }); phase = 'schluss'; }
+  else if (m.a === 'chat') zeigeChat(m.l); else if (m.a === 'namen' && phase === 'spielt') namen(m.l); else if (m.a === 'auftrag' && phase === 'spielt' && start?.rolle === 'fuehrt') { auftrag(m.x); } else if (m.a === 'antwort') { stand = m.z || stand; const f = wartet.get(m.nr); wartet.delete(m.nr); if (f) f(m.w); } else if (m.a === 'sichern') { if (phase === 'spielt') Module._bw_sichern(); } else if (m.a === 'schluss') { zeige('Einen Moment', 'Die Welt wird gesichert …', { ohneTasten: true }); document.exitPointerLock?.(); if (phase === 'spielt') Module._emloop_request_exit(); else sag({ a: 'stand', d: [], ende: true }); phase = 'schluss'; }
   else if (m.a === 'neu') neu(); else if (m.a === 'ende') ende(m.grund);
 }
 

@@ -12,7 +12,7 @@ export class Verwalter {
   warte(ab: number, halt: AbortSignal) { return new Promise<Sicht>((ja, nein) => { if (this.nr !== ab) { ja(this.sicht()); return; } const f = () => ja(this.sicht()); this.wecker.add(f); halt.addEventListener('abort', () => { this.wecker.delete(f); nein(new Error('aus')); }, { once: true }); }); }
   async tu(was: string, d: object = {}): Promise<Sicht> {
     const g = this.g, x = d as { regeln: Regeln; topologie: string; an: boolean; name: string; minuten: number; runde: Parameters<Gruppe['neueRunde']>[0] & { id: string } }; if (!g.bereit) throw new Error('Diese Gruppe ist auf diesem Gerät noch leer. Warte, bis jemand aus der Gruppe online ist.');
-    if (was === 'regeln') await g.setzeBlatt({ regeln: x.regeln }); else if (was === 'topologie') await g.setzeBlatt({ topologie: x.topologie }); else if (was === 'pause') await g.setzeBlatt({ pause: x.an }); else if (was === 'ausfall') await g.setzeBlatt({ aus: [...g.blatt.aus.filter(n => n !== x.name), ...(x.an ? [x.name] : [])] });
+    if (was === 'regeln') await g.setzeBlatt({ regeln: { ...g.blatt.regeln, ...x.regeln } }); else if (was === 'topologie') await g.setzeBlatt({ topologie: x.topologie }); else if (was === 'pause') await g.setzeBlatt({ pause: x.an }); else if (was === 'ausfall') await g.setzeBlatt({ aus: [...g.blatt.aus.filter(n => n !== x.name), ...(x.an ? [x.name] : [])] });
     else if (was === 'runde.neu') await g.neueRunde(x.runde, x.minuten); else if (was === 'runde.ende' || was === 'runde.weg') await g.beendeRunde(x.runde.id, was === 'runde.weg'); else throw new Error('Das geht nicht'); this.nr++; return this.sicht();
   }
 }

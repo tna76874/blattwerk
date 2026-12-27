@@ -3,7 +3,7 @@
 import { eigen, TREFF, TREFF_LEITUNG } from '../dom'; import { ablage, type Inhalt } from '../notizbuch/ablage';
 import { b64, bytes, Schluessel, text, vonB64 } from './krypto'; import { geht } from './gruppe/regeln'; import type { Gruppe, Kanal } from './gruppe/gruppe'; import type { Einladung } from './gruppe/schluessel'; import type { Sammlung } from './gruppe/datenbank';
 export interface Mitglied { name: string; adresse: string; aus?: boolean; pub?: string; leitung?: boolean }
-export interface Raum { raum: string; leitung: string; topologie: string; pause: boolean; regeln: { dienste: Record<string, boolean> }; mitglieder: Mitglied[]; kanten: [string, string][]; alle: Mitglied[] }
+export interface Raum { raum: string; leitung: string; leitname?: string; namen?: Record<string, string>; topologie: string; pause: boolean; regeln: { dienste: Record<string, boolean> }; mitglieder: Mitglied[]; kanten: [string, string][]; alle: Mitglied[] }
 export interface Post { nr: number; zeit: number; von: string; an: string; dienst: string; inhalt?: string; geheim: Record<string, string>; weg?: string[]; verpasst?: string[] }
 export interface Punkte { team: number; nr: number[]; punkte: number; zuletzt: number }
 export interface Runde { id: string; art: 'battle' | 'live' | 'duell'; titel: string; themen: string[]; stufe: number; anzahl: number; saat: string; start: number; ende: number; teams: number; von?: string; an?: string; stand: Record<string, Punkte> }
@@ -23,6 +23,8 @@ class Treff {
   gruppe: Gruppe | null = null; /** Gelesen, aber noch nicht angenommen. */ einladung: Einladung | null = null; perPin = false;
   zeigeEinladung(e: Einladung | null, perPin = false) { this.einladung = e; this.perPin = perPin; this.sag('zustand'); }
   private s: Schluessel | null = null; private hoerer = new Set<(a: Anlass, neu?: Post) => void>(); private z: Record<string, number> = {}; private offen = new Set<string>(); private uhr = 0; private laeuft: Promise<void> | null = null; private reihe: Promise<unknown> = Promise.resolve(); private wo = '';
+  /** Der Name, wie er auf dem Bildschirm steht. */
+  nenne(n: string, kurz = false) { return this.gruppe?.nenne(n, kurz) ?? n; }
   hoere(f: (a: Anlass, neu?: Post) => void) { this.hoerer.add(f); return () => { this.hoerer.delete(f); }; }
   private sag(a: Anlass, neu?: Post) { for (const f of [...this.hoerer]) f(a, neu); }
   private setze(z: Zustand) { this.zustand = z; this.sag('zustand'); }
