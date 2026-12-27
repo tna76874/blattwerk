@@ -11,7 +11,7 @@ describe('Code mit Antworten', () => {
 });
 describe('Antworten ablegen', () => {
   // Jede Aufgabenart aller Fächer mit Selbsttest: richtige und falsche Antwort überstehen den Weg durch den Code.
-  it.each(['diagnose', 'diagnose-deutsch', 'diagnose-physik', 'diagnose-geografie', 'diagnose-gemeinschaftskunde', 'mathe', 'physik'])('%s', o => {
+  it.each(['diagnose', 'diagnose-deutsch', 'diagnose-physik', 'diagnose-chemie', 'diagnose-geografie', 'diagnose-gemeinschaftskunde', 'mathe', 'physik'])('%s', o => {
     for (const [id, v] of alleVorlagen(o)) for (let s = 0; s < 2; s++) { const g = zieheSicher(v, wuerfel(id + s)), z = wuerfel(id); for (const a of [musterantwort(g.u), falsch(g, z)]) {
       const k = kurz(g.u, a, g.folge), direkt = antwortAus(k, g), quer = antwortAus(ueberCode(k)[0], g); if (g.u.typ === 'eingabe' && direkt === undefined) { expect(k, id).toContain('?'); continue; } expect(direkt, `${id} ${k}`).toBeDefined(); expect(quer, `${id} ${k}`).toBeDefined(); const e = pruefe(g.u, a); expect(pruefe(g.u, direkt!), id).toEqual(e); expect(pruefe(g.u, quer!), `${id} ${k}`).toEqual(e); const Z = zeilen(g, quer); expect(Z.every(x => x.ok), `${id} ${k}`).toBe(e.ok); expect(Z.every(x => x.richtig !== '' && !/undefined|NaN/.test(x.richtig + x.gegeben)), id).toBe(true);
     } expect(antwortAus('w', g)).toBeNull(); expect(antwortAus('', g)).toBeUndefined(); expect(zeilen(g, undefined).every(x => x.gegeben === null)).toBe(true); }
@@ -48,7 +48,7 @@ describe('Übersicht für die Schulleitung', () => {
   it('Rundung', () => { expect([0, 7, 8, 52, 92, 93, 100].map(grob)).toEqual(['unter 10 %', 'unter 10 %', '10 %', '50 %', '90 %', 'über 90 %', 'über 90 %']); expect(brauchbar(E(1, [P({}), P({})]))).toBe(false); });
 });
 describe.skipIf(!existsSync(WASM))('Ganzer Durchgang mit dem Lernmodell', () => {
-  it.each([['mathe', 7], ['deutsch', 7], ['physik', 9], ['geografie', 7], ['gemeinschaftskunde', 9]] as const)('%s: Bericht auf dem Gerät, im Code und in der Datei gleich', async (fach, klasse) => {
+  it.each([['mathe', 7], ['deutsch', 7], ['physik', 9], ['chemie', 10], ['geografie', 7], ['gemeinschaftskunde', 9]] as const)('%s: Bericht auf dem Gerät, im Code und in der Datei gleich', async (fach, klasse) => {
     const k = await auf(fach), T = liesText(fach); k.neu(99, klasse); leere(); const G = spiele(k, fach, 50, i => i % 9 === 8 ? 'w' : i % 5 < 3 ? 'r' : 'f'), code = codeMitAntworten(k, TAG, tabelle()), c = liesCode(code), e = (await liesErgebnis(await auf(fach), fach, c.bericht, c.antworten))!, eigen = (await liesErgebnis(k, fach, k.bericht(TAG, 300), null, tabelle()))!;
     expect(e.posten.length).toBe(50); expect(e.gesamt).toBe(50); expect(eigen).toEqual(e); let fehler = 0, tipp = 0;
     e.posten.forEach((p, i) => { const { n, g, a, anteil } = G[i]; expect(p.v).toBe(n.v); expect(p.nr).toBe(i + 1); expect(p.frage, p.v).toBeTruthy(); expect(p.titel).toBe(g.v.t); if (p.probe) expect(p.komp).toEqual([]); else { expect(p.komp.length, p.v).toBeGreaterThan(0); for (const nr of p.komp) expect(T[nr], `${p.v} ${nr}`).toBeTruthy(); expect(p.komp.some(x => x[0] === '2') && p.komp.some(x => x[0] === '3'), p.v).toBe(true); expect(p.bereiche.length).toBeGreaterThan(0); } if (p.unbekannt) tipp++; else if (a) expect(p.zeilen.every(z => z.ok), p.v).toBe(anteil === 1); if (p.zaehlt) expect(p.urteil, p.v).toBe(a === null ? 'uebersprungen' : anteil === 1 ? 'richtig' : anteil ? 'teilweise' : 'falsch'); if (p.fehler) { fehler++; expect(['falsch', 'teilweise']).toContain(p.urteil); } });
