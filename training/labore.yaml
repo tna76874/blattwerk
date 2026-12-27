@@ -198,6 +198,45 @@ binomial:
     - {s: 1, t: Wo liegt die höchste Säule?, text: 'Eine Zufallsgröße ist binomialverteilt mit $n = {n}$ und $p = {p}$. Gib den Erwartungswert an.', zahlen: {n: 10..100/10, p: [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9]}, loesung: n*p, weg: '${n} \cdot {p} = {=n*p}$'}
     - {s: 2, t: Wie breit?, text: 'Ordne nach der Standardabweichung. Oben steht die kleinste.', zahlen: {n: 20..100/10}, ordne: [['$n = {n}$, $p = 0{,}5$', n*0.25], ['$n = {n}$, $p = 0{,}1$', n*0.09], ['$n = {n}$, $p = 0{,}7$', n*0.21], ['$n = {=2*n}$, $p = 0{,}5$', n*0.5]]}
     - {s: 3, t: Bereiche übersetzen, sorten: {'$P(X \le 5)$': [höchstens 5 Treffer, weniger als 6 Treffer], '$1 - P(X \le 5)$': [mehr als 5 Treffer, mindestens 6 Treffer], '$1 - P(X \le 4)$': [mindestens 5 Treffer, mehr als 4 Treffer]}}
+integral:
+  probiere:
+    - ['Vergrößern Sie die Zahl der Rechtecke. Was passiert mit Unter- und Obersumme?', 'Sie nähern sich von unten und von oben demselben Wert, dem Integral.']
+    - ['Wählen Sie $f(x) = 0{,}5x^2 - 2$ und $b = 2$. Warum ist die Summe negativ?', 'Die Fläche liegt unter der Achse und zählt negativ.']
+    - ['Wählen Sie die Gerade und die Höhe in der Mitte. Was fällt auf?', 'Schon ein einziges Rechteck liefert den genauen Wert, weil sich zu viel und zu wenig ausgleichen.']
+  aus: ['mathe/J1:2.1', 'mathe/J1:2.2']
+  aufgaben:
+    - {s: 1, t: Untersumme, text: 'Berechnen Sie die Untersumme von $f(x) = {m}x$ auf $[0; {n}]$ mit Rechtecken der Breite 1.', zahlen: {m: 2..9, n: 3..8}, loesung: m*n*(n-1)/2, weg: '${m} \cdot (0 + 1 + \ldots + {=n-1}) = {=m*n*(n-1)/2}$'}
+    - {s: 2, t: Zwischen Unter- und Obersumme, text: 'Berechnen Sie für $f(x) = {m}x$ auf $[0; {n}]$ bei Breite 1 die Differenz von Ober- und Untersumme.', zahlen: {m: 2..9, n: 3..8}, loesung: m*n, weg: 'Die Differenz ist die letzte Höhe mal Breite: $f({n}) \cdot 1 = {=m*n}$'}
+    - {s: 3, t: Wie viele Rechtecke?, text: 'Bei $f(x) = {m}x$ auf $[0; {b}]$ unterscheiden sich Ober- und Untersumme bei $n$ Rechtecken um $\frac{{=m*b*b}}{n}$. Bestimmen Sie das kleinste $n$, für das der Unterschied höchstens 0,1 ist.', zahlen: {m: 1..6, b: 2..6}, loesung: 10*m*b*b, weg: '$n \geq \frac{{=m*b*b}}{0{,}1} = {=10*m*b*b}$'}
+ebene:
+  probiere:
+    - ['Setzen Sie den Vorfaktor von $x_3$ auf 0. Was passiert?', 'Die Ebene wird parallel zur $x_3$-Achse, dieser Spurpunkt verschwindet.']
+    - ['Verändern Sie nur $d$. Wie bewegt sich die Ebene?', 'Sie verschiebt sich parallel. Der Normalenvektor bleibt gleich.']
+    - ['Setzen Sie $d = 0$.', 'Die Ebene geht durch den Ursprung. Alle Spurpunkte fallen dort zusammen.']
+  aus: ['mathe/J1:3.4', 'mathe/J1:3.5', 'mathe/J2:1.1']
+  aufgaben:
+    - {s: 1, t: Spurpunkt, text: 'Berechnen Sie, wo $E\colon {a}x_1 + 3x_2 - x_3 = {=a*p}$ die $x_1$-Achse schneidet.', zahlen: {a: 2..9, p: 2..9}, loesung: p, weg: '$x_2 = x_3 = 0$: ${a}x_1 = {=a*p}$, $x_1 = {p}$'}
+    - {s: 2, t: Lage erkennen, sorten: {geht durch den Ursprung: ['$x_1 + x_2 - x_3 = 0$', '$2x_1 = 5x_3$'], parallel zu einer Achse: ['$x_1 + x_2 = 4$', '$3x_2 - x_3 = 6$'], drei Spurpunkte: ['$x_1 + x_2 + x_3 = 1$', '$2x_1 - x_2 + 4x_3 = 8$']}}
+    - {s: 3, t: Abstand vom Ursprung, text: 'Bestimmen Sie $d > 0$ so, dass $E\colon 2x_1 - x_2 + 2x_3 = d$ vom Ursprung den Abstand {k} hat.', zahlen: {k: 2..15}, loesung: 3*k, weg: '$|\vec n| = 3$, also $d = 3 \cdot {k} = {=3*k}$'}
+glocke:
+  probiere:
+    - ['Verändern Sie nur $\mu$, dann nur $\sigma$.', '$\mu$ verschiebt die Kurve, $\sigma$ macht sie breiter und zugleich niedriger. Die Fläche bleibt 1.']
+    - ['Färben Sie den Bereich von $\mu - \sigma$ bis $\mu + \sigma$. Ändert sich die Wahrscheinlichkeit mit $\sigma$?', 'Nein, sie beträgt immer rund 68 %.']
+  aus: ['mathe/J2:3.1', 'mathe/J2:3.2']
+  aufgaben:
+    - {s: 1, t: Sigma-Regel, text: 'Eine Größe ist normalverteilt mit $\mu = {m}$ und $\sigma = {s}$. Geben Sie die Grenzen an, zwischen denen rund 95 % der Werte liegen ($\mu \pm 2\sigma$).', zahlen: {m: 50..100/5, s: 2..9}, felder: [{name: untere, loesung: m-2*s}, {name: obere, loesung: m+2*s}], weg: '${m} \pm 2 \cdot {s}$: ${=m-2*s}$ und ${=m+2*s}$'}
+    - {s: 2, t: Wahrscheinlichkeit, text: 'Berechnen Sie $P(X \leq {=m+d})$ für $\mu = {m}$ und $\sigma = {s}$. Runden Sie auf drei Nachkommastellen.', zahlen: {m: 20..60/10, s: 3..8, d: 2..12}, loesung: phi(d/s), toleranz: 0.0006, weg: 'Mit dem Rechner: $P(X \leq {=m+d}) \approx {=round(phi(d/s),3)}$'}
+    - {s: 3, t: Grenze gesucht, text: 'Für $\mu = {m}$ und $\sigma = {s}$ gilt $P(X \leq k) = {p}$. Berechnen Sie $k$. Runden Sie auf eine Nachkommastelle.', zahlen: {m: 50..100/10, s: 4..12, p: [0.05, 0.1, 0.2, 0.8, 0.9, 0.95]}, loesung: m+s*invphi(p), toleranz: 0.06, weg: 'Umgekehrte Normalverteilung: $k \approx {=round(m+s*invphi(p),1)}$'}
+test:
+  probiere:
+    - ['Verschieben Sie die Grenze nach rechts. Was passiert mit der Irrtumswahrscheinlichkeit?', 'Sie wird kleiner. Man lehnt seltener ab.']
+    - ['Blenden Sie die zweite Verteilung ein und verschieben Sie die Grenze.', 'Der eine Fehler wird kleiner, der andere größer.']
+    - ['Vergrößern Sie $n$ und passen Sie die Grenze an.', 'Die beiden Verteilungen trennen sich, beide Fehler können klein werden.']
+  aus: ['mathe/J2:3.3', 'mathe/J2:3.4']
+  aufgaben:
+    - {s: 1, t: Ablehnen oder nicht?, text: 'Welche Folge hat das Ergebnis?', sorten: {'$H_0$ wird verworfen': [Ergebnis im Ablehnungsbereich, 'Irrtumswahrscheinlichkeit 5 %, das Ergebnis gehört zu den extremsten 2 %'], '$H_0$ wird nicht verworfen': [Ergebnis außerhalb des Ablehnungsbereichs, Trefferzahl genau beim Erwartungswert]}}
+    - {s: 2, t: Irrtumswahrscheinlichkeit, text: 'Bei $n = {n}$ wird $H_0\colon p = 0{,}5$ ab {k} Treffern verworfen. Berechnen Sie die Irrtumswahrscheinlichkeit. Runden Sie auf drei Nachkommastellen.', zahlen: {n: 20..60/10, k: 14..38}, wenn: 'k > n/2+0.6*sqrt(n) and k < n/2+1.4*sqrt(n)', loesung: '1-binsum(n,0.5,k-1)', toleranz: 0.0006, weg: '$1 - P(X \leq {=k-1}) \approx {=round(1-binsum(n,0.5,k-1),3)}$'}
+    - {s: 3, t: Fehler 2. Art, text: '$H_0\colon p = 0{,}5$ wird bei $n = {n}$ ab {k} Treffern verworfen. Wahr ist $p = 0{,}65$. Berechnen Sie die Wahrscheinlichkeit, dass $H_0$ trotzdem nicht verworfen wird. Runden Sie auf drei Nachkommastellen.', zahlen: {n: 20..60/10, k: 14..38}, wenn: 'k > n/2+0.6*sqrt(n) and k < n/2+1.4*sqrt(n)', loesung: 'binsum(n,0.65,k-1)', toleranz: 0.0006, weg: '$P(X \leq {=k-1})$ mit $p = 0{,}65$: ${=round(binsum(n,0.65,k-1),3)}$'}
 leiter:
   probiere:
     - ['Kehre nur den Strom um, dann Strom und Feld. Was macht die Kraft?', 'Bei einer Umkehrung dreht sie sich um, bei zweien bleibt sie gleich.']

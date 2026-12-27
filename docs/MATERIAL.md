@@ -49,7 +49,7 @@ loesung: m*x + c
 - Im Text: `{m}` Zahl, `{c:+}` mit Rechenzeichen, `{c:k}` mit Klammer bei negativen Zahlen.
 - Mehrere Ergebnisse: `felder: [{name: '$m =$', loesung: m}, {name: '$c =$', loesung: c}]`
 - `toleranz`: erlaubte Abweichung, ohne Angabe 0,005. Mit 0 zählt nur der genaue Wert.
-- Terme kennen `+ - * / ^ %`, `sqrt sin cos tan ln lg log(a,b) abs round median ggt` und `pi`.
+- Terme kennen `+ - * / ^ %`, `sqrt sin cos tan ln lg log(a,b) abs round median ggt`, `phi(z)` und `invphi(p)` (Standardnormalverteilung), `binsum(n,p,k)` für $P(X \le k)$ und `pi`.
 
 ## Programmieraufgaben
 
