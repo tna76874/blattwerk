@@ -106,7 +106,30 @@ Leeren alle ihre Browser, ist die Welt weg. Hebe deshalb ab und zu eine Datei au
 
 ## Was das Gerät können muss
 
-Ein Computer mit Tastatur und Maus oder Touchpad, ein aktueller Chrome oder Edge, 4 GB Arbeitsspeicher, besser 8. Firefox und Safari fehlt eine Technik (JSPI), Tablets und Handys gehen nicht. Fehlt etwas, sagt die Seite es, statt abzustürzen. Lass die Welt auf dem stärksten Gerät laufen: Wer zuerst hineingeht, führt sie.
+- **Computer:** Chrome oder Edge ab Version 137 oder Firefox ab 153, dazu 4 GB Arbeitsspeicher, besser 8.
+- **Handy und Tablet mit Android:** Chrome ab 137, Firefox ab 153 oder Samsung Internet ab 30.
+- **iPad und iPhone:** ab iPadOS 27 und iOS 27. Älteren fehlt eine Technik (JSPI), die das Spiel braucht.
+
+Fehlt etwas, sagt die Seite es, statt abzustürzen. Lass die Welt auf dem stärksten Computer laufen: Wer dort zuerst hineingeht, führt sie.
+
+## Mit Handy oder Tablet spielen
+
+![Dorf mit Zukunft auf einem Handy im Querformat: Das Budgetfenster füllt den Bildschirm, Team Rot hat noch 850 von 1000 Talern](../bilder/luanti-handy.webp)
+
+Am besten geht es quer und im Vollbild.
+
+| Finger | Wirkung |
+|---|---|
+| linker Daumen | gehen, der Steuerkreis erscheint unter dem Daumen |
+| wischen | umschauen |
+| kurz tippen | Block setzen, Truhe oder Schild öffnen |
+| gedrückt halten | abbauen |
+| Pfeil hoch, Pfeil runter | springen, beim Fliegen steigen und sinken |
+
+- **Schreiben:** „Chat“ oben in der Leiste schreibt an die Gruppe. Tippt man im Spiel ein Textfeld an, erscheint oben eine Zeile für die Bildschirmtastatur.
+- **Roboter und Verwalten** sind dieselben Knöpfe wie am Computer. Auf kleinen Bildschirmen füllt der Editor das ganze Fenster.
+- **Die Welt führt immer ein Computer.** Ein Handy wartet, bis jemand am Computer hineingeht, denn geht sein Bildschirm aus, stünden sonst alle. Sind nur Tablets da, startet „Trotzdem hier starten“ die Welt auf einem davon.
+- **Den Tab mit dem Treffpunkt offen lassen:** Über ihn läuft die Verbindung.
 
 ## Mehr
 

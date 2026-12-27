@@ -412,4 +412,7 @@ dofile(core.get_modpath(core.get_current_modname()) .. "/aussehen.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/welten.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/staat.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/rathaus.lua")
+dofile(core.get_modpath(core.get_current_modname()) .. "/budget.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/roboter.lua")
+-- „Budget“ und „Staat“ stehen im Rucksack vorn. Auf dem Handy lägen sie sonst hinter einem Pfeil.
+core.register_on_mods_loaded(function() for _, name in ipairs({"blattwerk:staat", "blattwerk:budget"}) do for i, s in ipairs(sfinv.pages_unordered) do if s.name == name then table.insert(sfinv.pages_unordered, 1, table.remove(sfinv.pages_unordered, i)); break end end end end)

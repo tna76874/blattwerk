@@ -103,7 +103,7 @@ export class Dienst {
 
   // ---- Mitspielen
   /** f: das eben geöffnete Fenster. */
-  spiele(f: Fenster) { this.schliesse(''); this.fenster = f; this.stumm = -1; const lauf = ++this.lauf; this.war = false; this.bereit = false; this.sag('Das Spiel lädt …'); f.hoere(m => { if (this.lauf === lauf) void this.vomSpiel(m); }); this.geregt(); }
+  spiele(f: Fenster) { this.schliesse(''); this.trotzdem = false; this.fenster = f; this.stumm = -1; const lauf = ++this.lauf; this.war = false; this.bereit = false; this.sag('Das Spiel lädt …'); f.hoere(m => { if (this.lauf === lauf) void this.vomSpiel(m); }); this.geregt(); }
   /** Schließt das Spiel sofort. Wer führt, sichert dabei noch. */
   schliesse(grund: string) { const f = this.fenster; if (!f) return; if (this.welt?.fuehre) { void this.beende(grund); return; } this.lauf++; this.fenster = null; this.rolle = ''; this.host = null; this.gaeste.clear(); f.an({ a: 'ende', grund }); f.zu(); this.meldung = grund; this.schlimm = false; this.geregt(); }
   /** Führung abgeben: ein letzter Schnappschuss, sichern, dann ist jemand anderes dran. */
@@ -117,10 +117,12 @@ export class Dienst {
   private vonVorn() { this.rolle = ''; this.host = null; this.bereit = false; this.gaeste.clear(); this.war = true; this.schnapp?.(null); this.fenster?.an({ a: 'neu' }); this.geregt(); }
   /** Wie oft das Fenster hintereinander nicht geantwortet hat. -1: noch nie gehört. Stürzt der Tab ab, meldet er sich nicht ab, und ohne das bliebe die Welt an ihm hängen. */
   private stumm = -1;
+  /** Handys und Tablets führen die Welt nur, wenn jemand das ausdrücklich will: Geht der Bildschirm aus, stünden sonst alle. */
+  private mobil = false; private trotzdem = false;
   private async vomSpiel(m: Record<string, unknown>) {
     if (m.a === 'puls') { this.stumm = 0; return; } if (this.stumm > 0) this.stumm = 0;
     if (m.a === 'raus') this.verschicke(m.l); else if (m.a === 'stand') { const d = this.liesDateien(m.d); if (m.ende && this.endet) this.endet(d); else this.schnapp?.(d); }
-    else if (m.a === 'bereit') { this.bereit = false; await this.beginne(this.lauf); } else if (m.a === 'laeuft') { this.bereit = true; this.setzeUm(); this.geregt(); } else if (m.a === 'verwalte') void this.vomKnopf(m);
+    else if (m.a === 'hier') this.trotzdem = true; else if (m.a === 'bereit') { this.bereit = false; this.mobil = m.mobil === true; await this.beginne(this.lauf); } else if (m.a === 'laeuft') { this.bereit = true; this.setzeUm(); this.geregt(); } else if (m.a === 'verwalte') void this.vomKnopf(m);
     else if (m.a === 'robo') void this.robo(m); else if (m.a === 'gesagt' && this.rolle === 'fuehrt') { if (!this.ruf(m.w)) this.antworte('', m.w); } else if (m.a === 'sprich') void this.sprich(m.t);
     else if (m.a === 'beenden') void this.beende('Du hast das Spiel beendet.'); else if (m.a === 'weg') { if (this.endet) this.endet(null); else { const w = this.welt; if (w?.fuehre) { this.endet = () => 0; await w.gibAuf(); this.endet = null; } this.schliesse('Das Spielfenster ist zu.'); } }
     else if (m.a === 'getrennt' && this.rolle === 'gast') this.vonVorn();
@@ -136,6 +138,7 @@ export class Dienst {
         const k = await w.frisches(); if (!gilt()) return; if (!k) { await warten('Es gibt noch keine Welt. Deine Lehrkraft legt sie an.', 3000); continue; }
         if (k.fuehrt && (e.fuehren !== 'leitung' || k.fuehrt === 'lehrkraft')) { if (k.fuehrt === this.g.name && k.geraet !== this.geraet && await this.frage(k)) { this.schliesse('Du spielst schon in einem anderen Fenster oder an einem anderen Gerät.'); return; } const a = k.fuehrt === this.g.name ? null : await this.frage(k); if (!gilt()) return; if (a?.bereit) { this.trittBei(k, a.geraet); return; } if (a) { await warten(`${this.g.nenne(k.fuehrt, true)} startet gerade die Welt …`, 1500); continue; } }
         if (e.fuehren === 'leitung' && !this.g.leitung) { await warten('Warte auf deine Lehrkraft. In dieser Gruppe läuft die Welt nur bei ihr.', 2500); continue; }
+        if (this.mobil && !this.trotzdem) { const t = 'Gerade läuft die Welt nirgends. Am besten geht zuerst jemand an einem Computer hinein, dann bist du von selbst dabei.'; this.sag(t); this.fenster?.an({ a: 'warte', t }); await this.schlaf(2500); continue; }
         this.sag('Hole die Welt …'); const d = await w.uebernimm(); if (!gilt()) { await w.gibAuf(); return; } this.rolle = 'fuehrt'; this.host = null; this.war = false; this.sag(w.ungesichert ? 'Dein letzter Stand war nur in diesem Browser. Er wird jetzt verteilt.' : 'Die Welt startet bei dir …'); this.fenster!.an({ a: 'start', rolle: 'fuehrt', name: this.g.name, einst: e, modus: modus(e.modus), port: PORT, robo: modus(e.modus)?.hand === false, dateien: [...d], chat: this.letzterChat() }); this.namen(); void this.fuehre(lauf); this.geregt(); return;
       } catch (x) { if (!gilt()) return; const a = x instanceof Gescheitert ? x.art : ''; if (a === 'bruch') { this.sag((x as Error).message, true); await this.schlaf(4000); } else await warten(a === 'gehalten' ? 'Einen Moment, die Welt wird gerade frei …' : (x as Error).message, a === 'fehlt' ? 5000 : 2000); }
     }

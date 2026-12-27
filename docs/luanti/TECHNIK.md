@@ -105,6 +105,13 @@ Der Editor (`luanti/editor.html`, `src/luanti/editor.ts`) ist die Umgebung der P
 - Der Editor rechnet mit, damit Bedingungen sofort antworten und Fehler bei der richtigen Zeile stehen. Es entscheidet aber immer die Welt: Sie prüft Platz, Rechte und Pause bei jedem Schritt noch einmal. Wer an seinem Editor dreht, kann also nicht mehr als mit den Knöpfen.
 - `schlange.ts` bündelt die Schritte und schickt immer nur ein Paket zur Zeit.
 
+## Handy und Tablet
+
+- Die Knöpfe zeichnet Luanti selbst. Ihre Lage steht in `spiel.js` (`KNOEPFE`), damit sie nicht auf der Blockleiste liegen.
+- **Berührungen** nimmt `CIrrDeviceSDL.cpp` selbst entgegen, nicht SDL. SDL fragt bei jeder Berührung im Hauptfenster nach der Größe der Fläche und verarbeitet beim Warten schon das nächste Ereignis. So könnte das letzte „Bewegen“ nach dem „Loslassen“ ankommen, und die Figur liefe weiter.
+- **Tippen:** Im Spiel gibt es keine Bildschirmtastatur. Luanti meldet über `bw_tippen`, wo das Textfeld liegt. Tippt jemand darauf, erscheint oben eine Schreibzeile, deren Änderungen als Tasten ins Spiel gehen.
+- **Wer führt:** Handys und Tablets übernehmen die Welt nie von selbst (`mobil` in `dienst.ts`). Ohne Computer gibt es den Knopf „Trotzdem hier starten“.
+
 ## Bauen
 
 Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER public/luanti/bau` holt die Quellen in festen Fassungen und baut sie. Das dauert je nach Rechner 20 Minuten bis zwei Stunden und braucht rund 6 GB Platz. In der Pipeline macht das ein eigener Schritt, und nur, wenn sich `werkzeuge/luanti/` geändert hat. Fehlen die Dateien, sagt der Reiter „Luanti“ das, der Rest der Website geht.
@@ -112,9 +119,9 @@ Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER
 | Datei | wozu |
 |---|---|
 | `bauen.sh` | Quellen holen, Bibliotheken und Luanti bauen |
-| `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket |
+| `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket, Lage des Textfelds für die Bildschirmtastatur, Berührungen in richtiger Reihenfolge |
 | `bruecke.js` | ersetzt den Netzteil: UDP über BroadcastChannel |
-| `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten, `staat.lua`: Regeln des Spielstaats (geprüft mit `staat_test.py`), `rathaus.lua`: seine Fenster, `roboter.lua`: der Bauroboter (geprüft mit `roboter_test.py`) |
+| `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten, `staat.lua`: Regeln des Spielstaats (geprüft mit `staat_test.py`), `rathaus.lua`: seine Fenster, `budget.lua`: die Kasse im „Dorf mit Zukunft“ (Budget, Flächenzähler und Wald geprüft mit `welten_test.py`), `roboter.lua`: der Bauroboter (geprüft mit `roboter_test.py`) |
 | `aussehen/` | Bilder und Schrift im Stil von Blattwerk. `gestalt.py` zeichnet sie neu, die Ergebnisse liegen im Repo. |
 | `packen.sh` | stellt Spiel, Schriften und Lizenzen zusammen, schreibt `liste.json` |
 

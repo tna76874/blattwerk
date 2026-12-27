@@ -219,6 +219,52 @@ if W.modus == "wald" then
 	core.after(3, zaehle)
 end
 
+-- Hier zählt nur, was man selbst sammelt: Der Rucksack ist am Anfang fast leer, ein Baum braucht Zeit, verletzt wird trotzdem niemand.
+if W.modus == "wald" then
+	local frei = core.is_creative_enabled
+	function core.is_creative_enabled(n) if n and n ~= "" and n ~= "lehrkraft" then return false end; return frei(n) end
+	core.register_on_newplayer(function(sp) local i = sp:get_inventory(); i:set_list("main", {}); i:set_stack("main", 1, "default:axe_stone"); i:set_stack("main", 2, "default:torch 4") end)
+	core.register_on_mods_loaded(function() core.override_item("", {range = 5, tool_capabilities = {full_punch_interval = 0.9, max_drop_level = 0, damage_groups = {}, groupcaps = {
+		crumbly = {times = {[2] = 3, [3] = 0.7}, uses = 0, maxlevel = 1}, snappy = {times = {[3] = 0.4}, uses = 0, maxlevel = 1}, oddly_breakable_by_hand = {times = {[1] = 3.5, [2] = 2, [3] = 0.7}, uses = 0}}}}) end)
+end
+
+-- ---- Neues Quartier: Wie viel der freien Wiese ist grün, bebaut, Weg oder Wasser? Es zählt, was man von oben sieht.
+if W.modus == "quartier" then
+	local X1, X2, Z1, Z2, HOCH, art = -40, 40, 12, 92, 40, {}
+	local function sorte(id) -- g grün, w Wasser, l Luft oder durchsichtig Kleines, b alles andere
+		if art[id] then return art[id] end
+		local n = core.get_name_from_content_id(id); local d = core.registered_nodes[n] or {}; local g, a = d.groups or {}, "b"
+		if n == "air" or n == "ignore" or d.drawtype == "airlike" or g.torch or n:find("sign_") then a = "l" elseif g.water then a = "w"
+		elseif g.leaves or g.leafdecay or g.tree or g.sapling or g.flora or g.flower or g.grass or g.plant or g.soil or g.spreading_dirt_type or n:find("dirt") then a = "g" end
+		art[id] = a; return a
+	end
+	-- Gibt zurück, was in den Reihen z1 bis z2 steht. Ein Haus ist, was mindestens zwei Blöcke hoch ist, alles Flachere ist Weg oder Platz.
+	function W.zaehle_reihen(z1, z2, lies)
+		local n = {g = 0, w = 0, h = 0, p = 0}
+		for z = z1, z2 do for x = X1, X2 do
+			local was
+			for h = HOCH, 0, -1 do local id, name = lies(x, B + h, z); local a = sorte(id); if a ~= "l" then
+				if h == 0 and a == "b" and (x % 10 == 0 and (z - 12) % 10 == 0) and (name or core.get_name_from_content_id(id)) == "wool:yellow" then a = "g" end -- Messpunkte im Gras
+				was = a == "b" and (h >= 2 and "h" or "p") or a; break end end
+			n[was or "g"] = n[was or "g"] + 1
+		end end
+		return n
+	end
+	local summe, reihe = {}, Z1
+	local function weiter()
+		local z2 = math.min(reihe + 8, Z2)
+		if #core.get_connected_players() > 0 and lager:get_string("gebaut") == W.modus then
+			local vm = VoxelManip(); local a, b = vm:read_from_map({x = X1, y = B, z = reihe}, {x = X2, y = B + HOCH, z = z2}); local f, d = VoxelArea:new({MinEdge = a, MaxEdge = b}), vm:get_data()
+			local n = W.zaehle_reihen(reihe, z2, function(x, y, z) return d[f:index(x, y, z)] end); summe[reihe] = n; reihe = z2 >= Z2 and Z1 or z2 + 1
+			if reihe == Z1 then local g = {g = 0, w = 0, h = 0, p = 0}; for _, t in pairs(summe) do for k, v in pairs(t) do g[k] = g[k] + v end end
+				local ganz = (X2 - X1 + 1) * (Z2 - Z1 + 1); local function pz(v) return math.floor(v / ganz * 100 + .5) .. " %" end
+				W.zeile = "Wiese von oben:  Grün " .. pz(g.g) .. "   Häuser " .. pz(g.h) .. "   Wege und Plätze " .. pz(g.p) .. (g.w > 0 and "   Wasser " .. pz(g.w) or ""); W.zeile_kurz = W.zeile:gsub("^Wiese von oben:  ", ""):gsub("Wege und Plätze", "Wege") end
+		end
+		core.after(1, weiter)
+	end
+	core.after(4, weiter)
+end
+
 -- ---- Was in dieser Welt gilt: erlaubte Blöcke, Anzeige, Frage zum Start, geschützter Eingang
 if W.modus ~= "" then
 	local LEITUNG = "lehrkraft"
@@ -237,7 +283,7 @@ if W.modus ~= "" then
 			if n ~= "" and n ~= LEITUNG and not darf[stapel:get_name()] then core.chat_send_player(n, "Diesen Block gibt es in dieser Welt nicht."); return stapel, nil end
 			return alt(stapel, spieler, ...)
 		end
-		if W.modus ~= "bauroboter" then core.register_on_newplayer(function(sp) for i = 1, math.min(8, #reihe) do sp:get_inventory():set_stack("main", i, reihe[i]) end end) end
+		if W.modus ~= "bauroboter" and W.modus ~= "wald" then core.register_on_newplayer(function(sp) for i = 1, math.min(8, #reihe) do sp:get_inventory():set_stack("main", i, reihe[i]) end end) end
 	end
 	local alt = core.is_protected
 	function core.is_protected(pos, name)
@@ -245,20 +291,26 @@ if W.modus ~= "" then
 		return alt(pos, name)
 	end
 	local ort, tafeln = core.settings:get_bool("blattwerk_ort", false), {}
+	-- Auf Handys und Tablets ist weniger Platz: kleinere Schrift, die Zeile mittig über der Leiste
+	local function finger(n) local i = core.get_player_window_information and core.get_player_window_information(n); return i and i.touch_controls or false end
 	core.register_on_joinplayer(function(sp)
 		local n = sp:get_player_name()
-		tafeln[n] = {t = "", hud = sp:hud_add({type = "text", position = {x = 0, y = 1}, offset = {x = 18, y = -22}, alignment = {x = 1, y = -1}, number = 0xFFFFFF, text = "", size = {x = 1.4, y = 1.4}, style = 1, z_index = 800})}
-		local l = {}
-		table.insert(l, sp:hud_add({type = "text", position = {x = 0.5, y = 0.16}, alignment = {x = 0, y = 0}, number = 0xFFC83D, text = core.settings:get("blattwerk_titel") or "", size = {x = 3, y = 3}, style = 1, z_index = 850}))
-		table.insert(l, sp:hud_add({type = "text", position = {x = 0.5, y = 0.16}, offset = {x = 0, y = 52}, alignment = {x = 0, y = 0}, number = 0xFFFFFF, text = core.wrap_text(core.settings:get("blattwerk_frage") or "", 60), size = {x = 1.6, y = 1.6}, z_index = 850}))
-		core.after(12, function() local s2 = core.get_player_by_name(n); if s2 == sp or s2 then for _, h in ipairs(l) do s2:hud_remove(h) end end end)
+		tafeln[n] = {t = "", hud = sp:hud_add({type = "text", position = {x = 0, y = 1}, offset = {x = 18, y = -84}, alignment = {x = 1, y = -1}, number = 0xFFFFFF, text = "", size = {x = 1.4, y = 1.4}, style = 1, z_index = 800})}
+		core.after(1, function()
+			local s1 = core.get_player_by_name(n); if not s1 or not tafeln[n] then return end; local l, f = {}, finger(n)
+			if f then tafeln[n].finger = true; local h = tafeln[n].hud; s1:hud_change(h, "position", {x = 0.5, y = 1}); s1:hud_change(h, "offset", {x = 0, y = -78}); s1:hud_change(h, "alignment", {x = 0, y = -1}); s1:hud_change(h, "size", {x = 1.4, y = 1.4}) end
+			table.insert(l, s1:hud_add({type = "text", position = {x = 0.5, y = 0.16}, alignment = {x = 0, y = 0}, number = 0xFFC83D, text = core.settings:get("blattwerk_titel") or "", size = f and {x = 3, y = 3} or {x = 3, y = 3}, style = 1, z_index = 850}))
+			table.insert(l, s1:hud_add({type = "text", position = {x = 0.5, y = 0.16}, offset = {x = 0, y = f and 42 or 52}, alignment = {x = 0, y = 0}, number = 0xFFFFFF, text = core.wrap_text(core.settings:get("blattwerk_frage") or "", f and 45 or 60), size = f and {x = 1.4, y = 1.4} or {x = 1.6, y = 1.6}, z_index = 850}))
+			core.after(12, function() local s2 = core.get_player_by_name(n); if s2 then for _, h in ipairs(l) do s2:hud_remove(h) end end end)
+		end)
 	end)
 	core.register_on_leaveplayer(function(sp) tafeln[sp:get_player_name()] = nil end)
 	local function zeige()
 		for _, sp in ipairs(core.get_connected_players()) do
 			local e, z = tafeln[sp:get_player_name()], {}
 			if ort then local p = sp:get_pos(); table.insert(z, ("x = %d   z = %d   Höhe %d"):format(math.floor(p.x + .5), math.floor(p.z + .5), math.floor(p.y + .5) - B - 1)) end
-			if W.zeile then table.insert(z, W.zeile) end
+			if W.zeile then table.insert(z, e and e.finger and W.zeile_kurz or W.zeile) end
+			if W.zeile_fuer then local t = W.zeile_fuer(sp:get_player_name()); if t then table.insert(z, t) end end
 			local t = table.concat(z, "\n")
 			if e and e.t ~= t then e.t = t; sp:hud_change(e.hud, "text", t) end
 		end

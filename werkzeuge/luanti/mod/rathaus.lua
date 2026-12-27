@@ -33,7 +33,7 @@ end
 function Z.laden()
 	local o = {text(3.4, 1.3, "Jedes Paket kostet " .. V.PREIS .. " Taler. Das Geld geht in die Kasse.")}
 	for i, w in ipairs(S.WAREN) do local x, y = 3.4 + (i - 1) % 7 * 1.75, 1.8 + math.floor((i - 1) / 7) * 1.95; table.insert(o, ("item_image_button[%s,%s;1.5,1.5;%s;kauf_%d;]tooltip[kauf_%d;%s]"):format(x, y, w, i, i, e(V.menge(w) .. " × " .. S.heisst(w)))) end
-	return table.concat(o) .. text(3.4, 8.2, "Zeig mit der Maus auf ein Bild, dann steht dort, was es ist.")
+	return table.concat(o) .. text(3.4, 8.2, "Zeig auf ein Bild oder tippe es an, dann steht dort, was es ist.")
 end
 function Z.markt(n, d)
 	local o = {text(3.4, 1.3, "Verkaufe, was du gerade in der Hand hältst:"), feld(3.4, 2, 3, "preis", "Preis in Taler"), knopf(6.6, 2, 4, "tu_biete", "Anbieten")}
@@ -134,7 +134,7 @@ core.register_on_leaveplayer(function(sp) tafel[sp:get_player_name()] = nil end)
 local zeit = 0
 core.register_globalstep(function(dt)
 	zeit = zeit + dt; if zeit < 1 then return end; S.tick(zeit); zeit = 0
-	for _, sp in ipairs(core.get_connected_players()) do local n = sp:get_player_name(); local h, w, t = tafel[n], V.d().wahl, ""; if S.an and n ~= LEITUNG then t = V.konto(n) .. " Taler" .. (V.amt(n) ~= "" and "\n" .. V.amt(n) or "") .. (w and "\nWahl im Rathaus (Taste I)" or "") end; if h and h.t ~= t then h.t = t; sp:hud_change(h.id, "text", t) end end
+	for _, sp in ipairs(core.get_connected_players()) do local n = sp:get_player_name(); local h, w, t = tafel[n], V.d().wahl, ""; if S.an and n ~= LEITUNG then t = V.konto(n) .. " Taler" .. (V.amt(n) ~= "" and "\n" .. V.amt(n) or "") .. (w and "\nWahl im Rathaus (Rucksack)" or "") end; if h and h.t ~= t then h.t = t; sp:hud_change(h.id, "text", t) end end
 end)
 local function immer() S.sichere(); core.after(5, immer) end
 core.after(5, immer); core.register_on_shutdown(S.sichere)

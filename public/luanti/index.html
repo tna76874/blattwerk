@@ -9,30 +9,38 @@
 <title>Luanti – Blattwerk</title>
 <style>
 @font-face{font-family:"Atkinson Hyperlegible";src:url(bild/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400}@font-face{font-family:"Atkinson Hyperlegible";src:url(bild/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700}
+html{--oben:48px}html.mobil{--oben:42px;touch-action:none;overscroll-behavior:none}
 :root{--dk:#17324d;--gelb:#ffc83d;--blau:#1f5fc4;--li:#d5dfe8;--grau:#52687c;--grund:#e6eef5;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--dk)}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--grund)}
-#leiste{position:absolute;inset:0 0 auto 0;height:48px;display:flex;align-items:center;gap:.7rem;padding:0 .7rem;background:var(--dk);color:#fff;border-bottom:3px solid var(--gelb);font-size:16px}
+#leiste{position:absolute;inset:0 0 auto 0;height:var(--oben);display:flex;align-items:center;gap:.7rem;padding:0 .7rem;background:var(--dk);color:#fff;border-bottom:3px solid var(--gelb);font-size:16px}
 .marke{flex:none;height:36px;padding:2px 10px 2px 6px;border-radius:11px;background:#fff}.marke img{display:block;height:32px}#was{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#was.schlimm{color:var(--gelb);font-weight:700}
 button{font:inherit;font-weight:700;min-height:2.4rem;padding:.3rem 1rem;border:2px solid var(--li);border-bottom-width:4px;border-radius:13px;background:#fff;color:var(--dk);cursor:pointer}button:hover{background:#edf3f8}button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}button:focus-visible{outline:3px solid #e08a00;outline-offset:1px}button.haupt{background:var(--blau);border-color:var(--blau);border-bottom-color:#0005;color:#fff;padding:.5rem 1.3rem}
 #leiste button{min-height:0;height:34px;padding:0 .8rem;border-width:0 0 3px;border-color:#0003;border-radius:11px}#verwalten{background:var(--gelb)!important}
-#canvas{position:absolute;top:48px;left:0;outline:0;background:#9fd6f7}
-#vorn{position:absolute;inset:48px 0 0 0;display:flex;overflow:auto;padding:1.2rem;background:linear-gradient(#8fd0f7,#dff1fb 60%,#bfe6c8 60%,#a5d9b2)}
+#canvas{position:absolute;top:var(--oben);left:0;touch-action:none;outline:0;background:#9fd6f7}
+#vorn{position:absolute;inset:var(--oben) 0 0 0;touch-action:pan-y;display:flex;overflow:auto;padding:1.2rem;background:linear-gradient(#8fd0f7,#dff1fb 60%,#bfe6c8 60%,#a5d9b2)}
 #karte{margin:auto;background:#fff;border-radius:28px;padding:0 1.8rem 1.6rem;max-width:42rem;width:100%;box-shadow:0 10px 0 #17324d22}#karte .bild{display:block;height:min(30vh,15rem);margin:-.4rem auto 0;max-width:100%}
 #karte h1{margin:.2rem 0 .3rem;font-size:1.9rem;line-height:1.15;text-align:center;text-wrap:balance}#text{margin:.2rem 0 .9rem;text-align:center}#knoepfe{display:flex;justify-content:center;margin:.6rem 0 0}
 progress{appearance:none;display:block;width:100%;height:1.3rem;border:0;border-radius:99px;overflow:hidden;background:var(--grund)}progress::-webkit-progress-bar{background:var(--grund)}progress::-webkit-progress-value{background:var(--gelb);border-radius:99px;transition:width .2s}
-#tasten{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.55rem;margin-top:1.1rem}#tasten div{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:var(--grund);border-radius:16px;padding:.65rem .5rem;text-align:center;line-height:1.25}kbd{font:inherit;font-weight:700;font-size:.92rem;background:#fff;border:2px solid var(--dk);border-bottom-width:4px;border-radius:8px;padding:0 .5rem;margin:0 1px}
-#amt{position:absolute;inset:48px 0 0 auto;width:min(100%,46rem);background:#fff;overflow:auto;padding:0 1.2rem 1.5rem;box-shadow:-4px 0 18px #0006}#amtskopf{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:.7rem 0;font-size:1.2rem}#amtsblatt button{border:2px solid var(--dk)}#amt button:disabled{opacity:.45;cursor:default}
-#robo{position:absolute;top:48px;right:0;height:calc(100% - 48px);box-sizing:border-box;border:0;border-left:3px solid var(--gelb);background:var(--dk)}
+#tasten,#tippen{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.55rem;margin-top:1.1rem}#tasten div,#tippen div{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:var(--grund);border-radius:16px;padding:.65rem .5rem;text-align:center;line-height:1.25}kbd{font:inherit;font-weight:700;font-size:.92rem;background:#fff;border:2px solid var(--dk);border-bottom-width:4px;border-radius:8px;padding:0 .5rem;margin:0 1px}
+#amt{position:absolute;inset:var(--oben) 0 0 auto;touch-action:pan-y;width:min(100%,46rem);background:#fff;overflow:auto;padding:0 1.2rem 1.5rem;box-shadow:-4px 0 18px #0006}#amtskopf{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:.7rem 0;font-size:1.2rem}#amtsblatt button{border:2px solid var(--dk)}#amt button:disabled{opacity:.45;cursor:default}
+#robo{position:absolute;top:var(--oben);right:0;height:calc(100% - var(--oben));box-sizing:border-box;border:0;border-left:3px solid var(--gelb);background:var(--dk)}
+#tipp{position:absolute;inset:var(--oben) 0 auto 0;display:flex;gap:.5rem;padding:.5rem;background:#fff;border-bottom:3px solid var(--gelb);box-shadow:0 4px 14px #0005}#tipp input{flex:1;min-width:0;font:inherit;font-size:18px;padding:.3rem .8rem;border:2px solid var(--li);border-radius:12px}
+#dreh{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1rem;padding:1.5rem;text-align:center;background:var(--dk);color:#fff;font-size:1.3rem;font-weight:700}#dreh i{display:block;width:5.4rem;height:3.2rem;border:5px solid var(--gelb);border-radius:12px;animation:dreh 2.4s ease-in-out infinite}@keyframes dreh{0%,25%{transform:rotate(-90deg)}60%,100%{transform:none}}@media (prefers-reduced-motion:reduce){#dreh i{animation:none}}
+.mobil .marke{display:none}.mobil #leiste{gap:.4rem;padding:0 max(.4rem,env(safe-area-inset-right)) 0 max(.4rem,env(safe-area-inset-left))}.mobil #leiste button{height:34px;padding:0 .7rem}.mobil #vorn{padding:.6rem}
+@media (max-width:640px){.mobil #was{font-size:0}}@media (max-height:480px){#karte{padding:0 1.2rem .9rem;border-radius:20px}#karte .bild{height:22vh}#karte h1{font-size:1.4rem}#text{margin-bottom:.5rem}#tasten,#tippen{margin-top:.6rem}}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="leiste"><span class="marke"><img src="bild/logo.svg" alt="Blattwerk"></span><span id="was" role="status"></span><button id="roboter" type="button" title="Taste F9" hidden>Roboter</button><button id="verwalten" type="button" title="Taste F10" hidden>Verwalten</button><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
+<div id="leiste"><span class="marke"><img src="bild/logo.svg" alt="Blattwerk"></span><span id="was" role="status"></span><button id="roboter" type="button" title="Taste F9" hidden>Roboter</button><button id="verwalten" type="button" title="Taste F10" hidden>Verwalten</button><button id="chat" type="button" hidden>Chat</button><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
 <canvas id="canvas" tabindex="-1" width="800" height="600"></canvas>
 <div id="vorn"><div id="karte">
 <img id="bild" class="bild" src="bild/welt.svg" alt=""><h1 id="titel">Luanti</h1><p id="text">Einen Moment …</p><progress id="balken" max="1" value="0"></progress>
 <div id="tasten"><div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>gehen</div><div><kbd>Leertaste</kbd>springen</div><div><kbd>Maus links</kbd>abbauen</div><div><kbd>Maus rechts</kbd>bauen</div><div><kbd>I</kbd>Rucksack</div><div><kbd>T</kbd>Chat der Gruppe</div><div><kbd>Esc</kbd>Maus loslassen</div></div>
+<div id="tippen" hidden><div><kbd>linker Daumen</kbd>gehen</div><div><kbd>wischen</kbd>umschauen</div><div><kbd>kurz tippen</kbd>bauen, benutzen</div><div><kbd>gedrückt halten</kbd>abbauen</div><div><kbd>Pfeil hoch</kbd>springen</div><div><kbd>Rucksack</kbd>Blöcke holen</div></div>
 <p id="knoepfe"></p></div></div>
+<form id="tipp" hidden><input id="tippfeld" type="text" autocomplete="off" autocapitalize="sentences" maxlength="200" aria-label="Text"><button id="tippweg" type="button" aria-label="Zeichen löschen">⌫</button><button class="haupt" id="tippok">Fertig</button></form>
+<div id="dreh" hidden><i></i><span>Dreh dein Gerät quer</span><button id="hochkant" type="button">Trotzdem so spielen</button></div>
 <div id="amt" role="dialog" aria-label="Welt verwalten" hidden><div id="amtskopf"><b>Welt verwalten</b><button id="amtzu" type="button" class="haupt">Zurück zum Spiel</button></div><div id="amtsblatt"></div></div>
 <iframe id="robo" title="Bauroboter programmieren" hidden></iframe>
 <noscript>Dafür muss JavaScript an sein.</noscript>

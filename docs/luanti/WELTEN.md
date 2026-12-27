@@ -113,4 +113,7 @@ Klasse 9–10: Mathe. Warum steht bei der Pyramide ein Drittel in der Formel?
 - **Bauplätze** gehen reihum an alle, die beim Anlegen zur Gruppe gehören. Kommen Kinder dazu, verteilt „Bauplätze neu verteilen“ sie neu. Was gebaut ist, bleibt stehen.
 - **Gesperrte Flächen:** Beim „Wald für alle“ ist die Schonung geschützt, beim „Neuen Quartier“ die freie Wiese. Zum Freigeben löschst du das Gebiet in der Verwaltung.
 - **Eingang:** Der Platz mit den beiden Figuren lässt sich nicht verändern.
-- **Anzeige:** Bei Schatzkarte, Schulhaus, Laufstrecke und Quartier stehen unten links die Koordinaten, beim Wald die Zahl der Bäume.
+- **Anzeige:** Bei Schatzkarte, Schulhaus, Laufstrecke und Quartier stehen unten die Koordinaten, beim Wald die Zahl der Bäume.
+- **Wald: nur, was man sammelt.** Die Klasse beginnt mit einem Beil und vier Fackeln. Holz, Setzlinge und alles Weitere muss sie sammeln und herstellen. Verletzt wird niemand.
+- **Quartier: Flächen werden mitgezählt.** Unten steht, wie viel Prozent der freien Wiese grün, bebaut, Weg oder Wasser sind. Es zählt, was man von oben sieht: Ein Baum über einem Weg ist grün, ein Haus ist mindestens zwei Blöcke hoch.
+- **Dorf: Budget je Team.** Im Rucksack unter „Budget“ wählt jedes Team seine Farbe und bucht Maßnahmen, bevor es baut. Mehr als 1000 Taler gehen nicht, Gestrichenes gibt das Geld zurück. Du siehst dort alle Teams und kannst den Betrag ändern.

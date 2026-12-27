@@ -18,7 +18,7 @@ for i, p in ipairs(bw_welten.plaetze) do local t = lager:get_string("robo" .. i)
 local function ort(r, h, a, v) return {x = r.p.x - r.p.r + (a or r.a), y = B + (h or r.h + 1), z = r.p.z - r.p.r + (v or r.v)} end
 local baut = core.is_protected
 function core.is_protected(pos, name) if name == LEITUNG then return baut(pos, name) end; return true end -- Von Hand baut hier niemand.
-core.register_on_protection_violation(function(_, name) if name ~= "" then core.chat_send_player(name, "Hier baut nur der Roboter. Klicke ihn mit der rechten Maustaste an.") end end)
+core.register_on_protection_violation(function(_, name) if name ~= "" then core.chat_send_player(name, "Hier baut nur der Roboter. Öffne ihn oben mit „Roboter“.") end end)
 local function darf(r, n) return n == LEITUNG or not baut({x = r.p.x, y = B + 1, z = r.p.z}, n) end
 local function leer(k) local d = core.registered_nodes[k]; return d ~= nil and (k == "air" or d.buildable_to == true) end
 local function setze(r, pos, k) local alt = core.get_node(pos); if alt.name == k then return end; core.set_node(pos, {name = k}); bw_merke(r.wer, pos, alt, {name = k}) end
@@ -100,10 +100,10 @@ core.register_on_joinplayer(function(sp) if sp:get_player_name() ~= LEITUNG then
 -- ---- Die Figur
 local function klick(self, sp)
 	local r = alle[self.i or 0]; if not r or not sp or not sp:is_player() then return end; local n = sp:get_player_name()
-	if darf(r, n) then oeffne(n, r) else core.chat_send_player(n, "Das ist der Roboter von " .. heisst(r) .. ". Deiner öffnet sich mit F9.") end
+	if darf(r, n) then oeffne(n, r) else core.chat_send_player(n, "Das ist der Roboter von " .. heisst(r) .. ". Deiner öffnet sich oben mit „Roboter“.") end
 end
 core.register_entity("blattwerk:roboter", {
-	initial_properties = {visual = "cube", visual_size = {x = .85, y = .85, z = .85}, physical = false, static_save = false, glow = 6, nametag_color = "#FFC83D", nametag_bgcolor = "#17324DCC", selectionbox = {-.45, -.45, -.45, .45, .45, .45}, infotext = "Programmieren: rechte Maustaste oder F9",
+	initial_properties = {visual = "cube", visual_size = {x = .85, y = .85, z = .85}, physical = false, static_save = false, glow = 6, nametag_color = "#FFC83D", nametag_bgcolor = "#17324DCC", selectionbox = {-.45, -.45, -.45, .45, .45, .45}, infotext = "Programmieren: antippen, rechte Maustaste oder F9",
 		textures = {"blattwerk_tablet_seite.png", "blattwerk_tablet_seite.png", "blattwerk_tablet_seite.png", "blattwerk_tablet_seite.png", "blattwerk_tablet.png", "blattwerk_tablet_seite.png"}},
 	on_activate = function(self, daten) self.i = tonumber(daten); if not alle[self.i or 0] or lebt(alle[self.i]) then self.object:remove() end end,
 	on_rightclick = klick, on_punch = function(self, sp) klick(self, sp); return true end,
@@ -127,7 +127,7 @@ end)
 
 -- Der Rucksack ist hier leer: Er zeigt nur, wie man zum Roboter kommt. Die Lehrkraft behält alles.
 sfinv.register_page("blattwerk:roboter", {title = "Roboter",
-	get = function(_, sp, kontext) return sfinv.make_formspec(sp, kontext, "label[0.4,0.6;" .. core.formspec_escape("Dein Team baut mit einem Roboter. Er steht auf eurem Platz.\nZum Programmieren klickst du ihn mit der rechten\nMaustaste an oder drückst F9.") .. "]button[0.4,2.4;4,1;hin;Zum Roboter gehen]", false) end,
+	get = function(_, sp, kontext) return sfinv.make_formspec(sp, kontext, "label[0.4,0.6;" .. core.formspec_escape("Dein Team baut mit einem Roboter. Er steht auf eurem Platz.\nZum Programmieren drückst du oben auf „Roboter“.\nOder du klickst ihn mit der rechten Maustaste an.") .. "]button[0.4,2.4;4,1;hin;Zum Roboter gehen]", false) end,
 	on_player_receive_fields = function(_, sp, _, f) if f.hin then local n = sp:get_player_name(); local r = meiner(n); if r then core.close_formspec(n, ""); pcall(tu.hin, n, r) end; return true end end})
 core.register_on_mods_loaded(function()
 	for name, s in pairs(sfinv.pages) do if name ~= "blattwerk:roboter" then local alt = s.is_in_nav; s.is_in_nav = function(self, sp, ...) if sp:get_player_name() ~= LEITUNG then return false end; return alt == nil or alt(self, sp, ...) end end end

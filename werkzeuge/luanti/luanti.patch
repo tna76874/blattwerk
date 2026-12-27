@@ -33,6 +33,98 @@ index adc9f59a8..a1384091d 100644
  			and revokename ~= ""
  	if revokeprivstr == "all" then
  		revokeprivs = table.copy(privs)
+diff --git a/irr/src/CIrrDeviceSDL.cpp b/irr/src/CIrrDeviceSDL.cpp
+index a67a52736..6e419cf09 100644
+--- a/irr/src/CIrrDeviceSDL.cpp
++++ b/irr/src/CIrrDeviceSDL.cpp
+@@ -113,7 +113,7 @@ static int SDLDeviceInstances = 0;
+ 
+ extern "C" {
+ 	EMSCRIPTEN_KEEPALIVE
+-	void irrlicht_resize(int width, int height);
++	void irrlicht_resize(int width, int height, double ratio);
+ 
+ 	// Generate a synthetic paste event (Ctrl+V) directly to Luanti.
+ 	// Whatever irrlicht_set_clipboard() set last will be pasted.
+@@ -128,7 +128,49 @@ static bool canvas_updated = false;
+ // Set by the browser thread, consumed by the thread running the device.
+ static std::atomic<bool> paste_requested{false};
+ 
+-void irrlicht_resize(int width, int height) {
++// Pixels per CSS pixel, as the page draws the canvas.
++static double canvas_ratio = 1.0;
++
++// SDL asks the browser thread for the size of the canvas on every touch. While it waits,
++// it already handles the next event, so the last move can arrive after the release. SDL
++// then takes it for a new finger that is never lifted. Touches therefore come in here.
++static bool handle_touch(int type, const EmscriptenTouchEvent *e, void *)
++{
++	if (canvas_width <= 0 || canvas_height <= 0)
++		return false;
++	for (int i = 0; i < e->numTouches; i++) {
++		const EmscriptenTouchPoint &t = e->touches[i];
++		if (!t.isChanged)
++			continue;
++		SDL_Event event;
++		SDL_zero(event);
++		event.type = type == EMSCRIPTEN_EVENT_TOUCHSTART ? SDL_FINGERDOWN :
++				type == EMSCRIPTEN_EVENT_TOUCHMOVE ? SDL_FINGERMOTION : SDL_FINGERUP;
++		event.tfinger.touchId = 1;
++		event.tfinger.fingerId = t.identifier;
++		event.tfinger.x = t.targetX * canvas_ratio / canvas_width;
++		event.tfinger.y = t.targetY * canvas_ratio / canvas_height;
++		event.tfinger.pressure = 1.0f;
++		SDL_PushEvent(&event);
++	}
++	return true;
++}
++
++static void take_over_touches()
++{
++	const char *c = "#canvas";
++	emscripten_set_touchstart_callback(c, nullptr, false, nullptr);
++	emscripten_set_touchmove_callback(c, nullptr, false, nullptr);
++	emscripten_set_touchend_callback(c, nullptr, false, nullptr);
++	emscripten_set_touchcancel_callback(c, nullptr, false, nullptr);
++	emscripten_set_touchstart_callback(c, nullptr, false, handle_touch);
++	emscripten_set_touchmove_callback(c, nullptr, false, handle_touch);
++	emscripten_set_touchend_callback(c, nullptr, false, handle_touch);
++	emscripten_set_touchcancel_callback(c, nullptr, false, handle_touch);
++}
++
++void irrlicht_resize(int width, int height, double ratio) {
++	canvas_ratio = ratio;
+ 	if (canvas_width != width || canvas_height != height) {
+ 		canvas_width = width;
+ 		canvas_height = height;
+@@ -364,10 +406,17 @@ void CIrrDeviceSDL::resetReceiveTextInputEvents()
+ 			SDL_SetTextInputRect(&rect);
+ #endif
+ 			SDL_StartTextInput(Window);
++#ifdef _IRR_EMSCRIPTEN_PLATFORM_
++			// Blattwerk: Die Seite zeigt auf Handys und Tablets eine Zeile mit Bildschirmtastatur.
++			MAIN_THREAD_ASYNC_EM_ASM({ if (self.bw_tippen) self.bw_tippen($0, $1, $2, $3); }, rect.x, rect.y, rect.w, rect.h);
++#endif
+ 		}
+ 	} else {
+ 		if (SDL_TextInputActive(Window))
+ 			SDL_StopTextInput(Window);
++#ifdef _IRR_EMSCRIPTEN_PLATFORM_
++			MAIN_THREAD_ASYNC_EM_ASM({ if (self.bw_tippen) self.bw_tippen(); });
++#endif
+ 	}
+ }
+ 
+@@ -724,6 +773,9 @@ bool CIrrDeviceSDL::createWindowWithContext()
+ 		os::Printer::log("Could not create window", SDL_GetError(), ELL_WARNING);
+ 		return false;
+ 	}
++#ifdef _IRR_EMSCRIPTEN_PLATFORM_
++	take_over_touches();
++#endif
+ 
+ 	Context = SDL_GL_CreateContext(Window);
+ 	if (!Context) {
 diff --git a/src/client/client.cpp b/src/client/client.cpp
 index 1feaf3d85..b2e4c4b1d 100644
 --- a/src/client/client.cpp
