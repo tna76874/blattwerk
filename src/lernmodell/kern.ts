@@ -9,8 +9,8 @@ function roh(): Promise<ArrayBuffer | null> { return (rohP ??= (async () => { tr
 export const MODELLE: string[] = [];
 const KANDIDATEN = ['mathe', 'deutsch', 'informatik', 'physik', 'biologie', 'chemie', 'geografie', 'gemeinschaftskunde'];
 const BEGINN: Record<string, number> = { physik: 7, chemie: 8, gemeinschaftskunde: 8 };
-/** Klassenstufen, die man vor dem Selbsttest antippen kann. 12 steht für J1 und J2: Das Lernmodell reicht bis Klasse 11 und beginnt dann dort. */
-export const stufenVon = (fach: string): number[] => [5, 6, 7, 8, 9, 10, 11, 12].filter(k => k >= (BEGINN[fach] ?? 5));
+/** Klassenstufen, die man vor dem Selbsttest antippen kann, siehe los/stufe.ts. letzte: höchste Stufe des Lernmodells im Fach. Endet es mit Klasse 11, steht 12 für J1 und J2, und es beginnt dann mit Klasse 11. */
+export const stufenVon = (fach: string, letzte = 11): number[] => [5, 6, 7, 8, 9, 10, 11, 12, 13].filter(k => k >= (BEGINN[fach] ?? 5) && k <= Math.max(letzte, 12));
 let modelleP: Promise<void> | undefined;
 /** Bestimmt einmal, welche Fächer verfügbar sind: Die Wasm einmal übersetzen, je Fach öffnen. */
 export function bereiteModelle(host: string = location.hostname): Promise<void> { return (modelleP ??= (async () => { const b = await roh(); if (!b) return; const mod = await WebAssembly.compile(b); const enc = new TextEncoder(); for (const f of KANDIDATEN) { const r = (await WebAssembly.instantiate(mod, {})).exports as unknown as Roh; const s = enc.encode(host + '\t' + f); const o = r.platz(s.length); new Uint8Array(r.memory.buffer, o, s.length).set(s); if (r.oeffne(s.length)) MODELLE.push(f); } })()); }
@@ -39,6 +39,8 @@ export interface Einordnung { lage: -1 | 0 | 1; jahre: number; bis: number; frue
 /** karte: zufällige Nummer des Durchgangs. gesamt: alle Aufgaben des Durchgangs, der Bericht enthält nur die letzten. bereiche: erst die prozessbezogenen mit nr, dann die Inhaltsbereiche. null: Aufgabe gibt es nicht mehr. */
 export interface Einzelbericht { karte: number; punkte: number; /** zu dieser Klasse zählt der Bericht */ klasse: number; /** im Test angegeben, bei alten Berichten geschätzt */ angabe: number; gesamt: number; bereiche: { nr: string; name: string }[]; fragen: (Einzelfrage | null)[]; einordnung?: Einordnung; /** ab Fassung 5 */ hinweise?: Hinweise; /** zuletzt gewählte andere Sprache, 0 keine */ sprache?: number }
 export interface Kern {
+  /** Erste und letzte Stufe, die das Lernmodell in diesem Fach kennt. 12 und 13 sind J1 und J2, siehe los/stufe.ts. */
+  umfang: [number, number];
   /** Prüfsumme der Moduldatei, damit man Ergebnisse einer Fassung zuordnen kann */
   fassung: string;
   /** klasse: aus dem Link der Lehrkraft, oder vor dem Selbsttest angetippt. Ohne Angabe findet das Lernmodell sie selbst heraus, mit Angabe verschiebt es sie, wenn die Antworten nicht passen. */
@@ -65,14 +67,14 @@ export interface Kern {
 export function summe(v: unknown): number { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(JSON.stringify(v))) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x; }
 /** Tage seit 1970 nach der Uhr im Gerät. */
 export const heute = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
-interface Roh { memory: WebAssembly.Memory; platz(n: number): number; ort(): number; oeffne(n: number): number; neu(s: number, k: number): void; sprache(n: number): void; sichern(): number; laden(n: number): number; verbinde(n: number, t: number): number; naechste(t: number): number; antwort(t: number, n: number): number; stand(t: number): number; bericht(t: number, n: number): number; klasse(n: number, k: number, t: number): number; einzel(n: number, k: number, t: number): number }
+interface Roh { memory: WebAssembly.Memory; platz(n: number): number; ort(): number; oeffne(n: number): number; umfang(): number; neu(s: number, k: number): void; sprache(n: number): void; sichern(): number; laden(n: number): number; verbinde(n: number, t: number): number; naechste(t: number): number; antwort(t: number, n: number): number; stand(t: number): number; bericht(t: number, n: number): number; klasse(n: number, k: number, t: number): number; einzel(n: number, k: number, t: number): number }
 export async function lade(fach = 'mathe', host: string = location.hostname): Promise<Kern | null> { const b = await roh(); return b ? ausBytes(b, host, fach) : null; }
 export async function ausBytes(wasm: BufferSource, host: string, fach = 'mathe'): Promise<Kern | null> {
   const r = (await WebAssembly.instantiate(wasm, {})).instance.exports as unknown as Roh, rein = (b: Uint8Array) => { const o = r.platz(b.length); new Uint8Array(r.memory.buffer, o, b.length).set(b); return b.length; }, raus = (n: number) => new Uint8Array(r.memory.buffer, r.ort(), n).slice(), json = <T>(n: number) => JSON.parse(new TextDecoder().decode(raus(n))) as T, text = (s: string) => rein(new TextEncoder().encode(s)), sauber = (s: unknown) => String(s).replace(/[\t\n]/g, ' ');
-  if (!r.oeffne(text(host + '\t' + fach))) return null;
+  if (!r.oeffne(text(host + '\t' + fach))) return null; const um = r.umfang();
   const B = new Uint8Array(ArrayBuffer.isView(wasm) ? wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength) : wasm); let pz = 0x811c9dc5; for (let i = 0; i < B.length; i++) pz = Math.imul(pz ^ B[i], 0x01000193) >>> 0;
   return {
-    fassung: pz.toString(16).padStart(8, '0'), neu: (s, k = 0) => r.neu(s >>> 0, k), sprache: n => r.sprache(n), sichern: () => raus(r.sichern()), laden: b => !!r.laden(rein(b)), verbinde: (f, b, t) => { const n = new TextEncoder().encode(f), g = new Uint8Array(1 + n.length + b.length); g[0] = n.length; g.set(n, 1); g.set(b, 1 + n.length); return !!r.verbinde(rein(g), t); }, naechste: t => json(r.naechste(t)), stand: t => json(r.stand(t)), bericht: (t, n = 60) => raus(r.bericht(t, n)), einzel: (b, k = 0, t = heute()) => json(r.einzel(rein(b), k, t)),
+    umfang: [um >> 8, um & 255], fassung: pz.toString(16).padStart(8, '0'), neu: (s, k = 0) => r.neu(s >>> 0, k), sprache: n => r.sprache(n), sichern: () => raus(r.sichern()), laden: b => !!r.laden(rein(b)), verbinde: (f, b, t) => { const n = new TextEncoder().encode(f), g = new Uint8Array(1 + n.length + b.length); g[0] = n.length; g.set(n, 1); g.set(b, 1 + n.length); return !!r.verbinde(rein(g), t); }, naechste: t => json(r.naechste(t)), stand: t => json(r.stand(t)), bericht: (t, n = 60) => raus(r.bericht(t, n)), einzel: (b, k = 0, t = heute()) => json(r.einzel(rein(b), k, t)),
     antwort: (t, a) => { const s = a.signale; return json(r.antwort(t, text([a.v, a.anteil, a.angesehen ? 1 : 0, [s.ms, s.erste, s.tasten, s.geloescht, s.wechsel, s.weg, s.umweg, s.kehren, s.besucht, s.zurueck, s.ruhe, s.daneben, s.gleich].map(x => Math.round(x ?? 0) || 0).join('\t'), s.optionen.map(x => Math.round(x) || 0).join('\t'), Object.entries(a.werte).map(([k, w]) => `${k}=${sauber(w)}`).join('\t'), a.eingaben.map(sauber).join('\t'), a.sprache ?? 0].join('\n')))); },
     klasse: (B, k = 0, t = heute()) => { const g = new Uint8Array(B.reduce((n, b) => n + 2 + b.length, 0)); let o = 0; for (const b of B) { g[o] = b.length & 255; g[o + 1] = b.length >> 8; g.set(b, o + 2); o += 2 + b.length; } return json(r.klasse(rein(g), k, t)); },
   };

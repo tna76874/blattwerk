@@ -73,3 +73,11 @@ describe.skipIf(!existsSync(WASM))('Ergebnisse aus der Zeit vor dem Einzelberich
     const l = await auf(fach); expect(l.laden(ausText(A.stand))).toBe(true); const n = (await liesErgebnis(l, fach, l.bericht(TAG), null, A.verlauf))!; expect(n.posten.map(p => p.urteil)).toEqual(m.posten.map(p => p.urteil)); expect(n.posten[0].frage).toBeTruthy();
   });
 });
+describe.skipIf(!existsSync(WASM))('Ergebnisse aus der Zeit, als Physik mit Klasse 11 endete', () => {
+  const A = (JSON.parse(readFileSync('tests/daten/alte-codes.json', 'utf8')) as Record<string, { code: string; stand: string; verlauf: string; aufgaben: string[]; urteile: string[] }>)['physik ohne J1 und J2'];
+  it('Code, Klassenbild, gespeicherter Stand und PDF', async () => {
+    const k = await auf('physik'), c = liesCode(A.code), e = (await liesErgebnis(k, 'physik', c.bericht, c.antworten))!; expect(e.posten.map(p => p.v)).toEqual(A.aufgaben); expect(e.posten.map(p => p.urteil)).toEqual(A.urteile); expect(k.klasse([c.bericht])).toMatchObject({ anzahl: 1, unlesbar: 0 });
+    const l = await auf('physik'); expect(l.laden(ausText(A.stand))).toBe(true); expect(l.stand(TAG).antworten).toBe(50); const n = (await liesErgebnis(l, 'physik', l.bericht(TAG, 300), null, A.verlauf))!; expect(n.posten.map(p => p.urteil)).toEqual(A.urteile);
+    const pdf = (await liesPdf(berichtPdf({ kann: [], naechstes: [], antworten: 50 }, c.bericht, 'https://beispiel.de/', A.verlauf, c.bericht, 'physik', A.code)))!; expect((await liesErgebnis(k, pdf.fach, pdf.daten, null, pdf.verlauf))!.posten.map(p => p.urteil)).toEqual(A.urteile);
+  }, 30000);
+});

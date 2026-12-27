@@ -251,7 +251,7 @@ bewegung:
     - ['Stelle $a = 0$ ein. Wie sehen beide Diagramme aus?', 'Das $t$-$s$-Diagramm ist eine steigende Gerade, das $t$-$v$-Diagramm eine waagerechte.']
     - ['Wähle $v_0 = 12$ m/s und $a = -2$ m/s². Wann steht der Wagen?', 'Nach 6 s ist $v = 0$. Danach würde er rückwärts fahren.']
     - ['Verdopple die Startgeschwindigkeit beim Bremsen. Wie weit rollt der Wagen?', 'Viermal so weit. Der Bremsweg wächst quadratisch.']
-  aus: ['physik/8:3.3', 'physik/11:1.1']
+  aus: ['physik/8:3.3', 'physik/11:1.1', 'physik/11:1.2']
   aufgaben:
     - {s: 1, t: Diagramm und Bewegung, paare: [['waagerechte Linie im $t$-$s$-Diagramm', der Wagen steht], ['waagerechte Linie im $t$-$v$-Diagramm', gleich bleibende Geschwindigkeit], ['steigende Gerade im $t$-$v$-Diagramm', gleichmäßiges Anfahren], ['fallende Gerade im $t$-$v$-Diagramm bis 0', gleichmäßiges Bremsen]]}
     - {s: 2, t: Fläche im Diagramm, text: 'Ein Wagen fährt {t} s lang mit {v} m/s und bremst dann in {b} s gleichmäßig bis zum Stand. Berechne den gesamten Weg.', zahlen: {t: 2..10, v: 4..20/2, b: 2..8}, loesung: v*t+v*b/2, einheit: m, tipp: 'Rechteck und Dreieck unter dem Graphen', weg: '${v} \cdot {t} + \frac{{v} \cdot {b}}{2} = {=v*t+v*b/2}$'}
@@ -306,6 +306,7 @@ wurf:
     - ['Wirf aus 0 m Höhe mit verschiedenen Winkeln. Wann fliegt der Ball am weitesten?', 'Bei 45°. Aus größerer Höhe ist der beste Winkel etwas flacher.']
     - ['Vergleiche die Weiten bei 30° und 60°.', 'Vom Boden aus sind sie gleich. Der steile Wurf fliegt höher und länger, aber langsamer nach vorn.']
     - ['Wirf waagerecht (0°) aus 10 m Höhe mit verschiedenen Geschwindigkeiten. Ändert sich die Flugzeit?', 'Nein. Sie hängt nur von der Höhe ab.']
+  aus: ['physik/11:1.4']
   aufgaben:
     - {s: 1, t: Waagerecht und senkrecht, sorten: {bleibt gleich: [Geschwindigkeit in waagerechter Richtung, Beschleunigung nach unten], ändert sich: [Geschwindigkeit in senkrechter Richtung, Höhe des Balls, Richtung der Bewegung]}, text: 'Ein Ball fliegt ohne Luftwiderstand. Sortiere ein.'}
     - {s: 1, t: Weite beim waagerechten Wurf, text: 'Ein Ball rollt mit {v} m/s vom Tisch und fällt {t} s lang. Berechne, wie weit er in waagerechter Richtung kommt.', zahlen: {v: 1..12, t: [0.4, 0.5, 0.6, 0.8, 1.2, 1.5]}, loesung: v*t, einheit: m, weg: '${v} \cdot {t} = {=v*t}$'}
@@ -1281,3 +1282,43 @@ abfrage:
     - {s: 1, t: Zeilen zählen, text: 'Eine Tabelle hat {n} Zeilen. Bei {k} davon ist `alter > 3` erfüllt. Geben Sie an, wie viele Zeilen `select name from tier where not (alter > 3);` liefert. Alle Alter sind eingetragen.', zahlen: {n: 20..60, k: 3..18}, loesung: n-k, weg: '${n} - {k} = {=n-k}$'}
     - {s: 2, t: Oder, text: 'In einer Tabelle sind {a} Hunde und {b} Tiere aus Ulm. {c} Hunde sind aus Ulm. Bestimmen Sie die Zahl der Zeilen bei `where art = ''Hund'' or ort = ''Ulm''`.', zahlen: {a: 10..30, b: 10..30, c: 2..9}, loesung: a+b-c, weg: '${a} + {b} - {c} = {=a+b-c}$, sonst zählen die Ulmer Hunde doppelt.'}
     - {s: 3, t: Kreuzprodukt, text: 'Tabelle A hat {a} Zeilen, Tabelle B hat {b}. Berechnen Sie die Zahl der Zeilen von `select * from A, B;`.', zahlen: {a: 5..40, b: 3..30}, loesung: a*b, weg: 'Jede Zeile wird mit jeder verbunden: ${a} \cdot {b} = {=a*b}$'}
+hang:
+  probiere:
+    - ['Verdopple die Masse ohne Reibung. Was ändert sich an den Kräften, was an der Beschleunigung?', 'Alle Kräfte verdoppeln sich. Die Beschleunigung bleibt gleich, denn auch die Trägheit ist doppelt so groß.']
+    - ['Vergrößere den Winkel. Wie ändern sich Hangabtriebskraft und Kraft auf die Unterlage?', 'Die Hangabtriebskraft wächst, die Kraft auf die Unterlage nimmt ab. Zusammen ergeben beide immer die Gewichtskraft.']
+    - ['Suche für Holz den Winkel, ab dem der Klotz rutscht. Hängt er von der Masse ab?', 'Bei etwa 22° beginnt er zu rutschen, unabhängig von der Masse.']
+  aus: ['physik/11:2.1', 'physik/11:2.2']
+  aufgaben:
+    - {s: 1, t: Hangabtriebskraft, text: 'Ein Klotz mit {m} kg liegt auf einer Ebene mit {w}° Neigung. Berechne die Hangabtriebskraft.', zahlen: {m: 1..10, w: 10..40/5}, loesung: 'm*9.81*sin(w*pi/180)', einheit: N, toleranz: 0.0501, tipp: 'Gewichtskraft mal Sinus', weg: '${m} \cdot 9{,}81 \cdot \sin({w}°) = {=round(m*9.81*sin(w*pi/180), 2)}$'}
+    - {s: 2, t: Beschleunigung am Hang, text: 'Ein Schlitten gleitet reibungsfrei einen Hang mit {w}° Neigung hinab. Berechne seine Beschleunigung.', zahlen: {w: 5..40/5}, loesung: '9.81*sin(w*pi/180)', einheit: m/s², toleranz: 0.0501, tipp: 'Die Masse kürzt sich weg.', weg: '$9{,}81 \cdot \sin({w}°) = {=round(9.81*sin(w*pi/180), 2)}$'}
+    - {s: 3, t: Winkel gesucht, text: 'Auf einen Klotz mit der Gewichtskraft {G} N wirkt die Hangabtriebskraft {H} N. Berechne den Neigungswinkel in Grad.', zahlen: {G: 20..60/5, H: 4..18}, loesung: 'asin(H/G)*180/pi', einheit: °, toleranz: 0.0501, tipp: '$\sin(\alpha) = \frac{F_\mathrm{H}}{F_\mathrm{G}}$', weg: '$\sin(\alpha) = \frac{{H}}{{G}}$, also $\alpha = {=round(asin(H/G)*180/pi, 1)}°$'}
+kreisbahn:
+  probiere:
+    - ['Verdopple die Geschwindigkeit. Wie ändert sich die Kraft?', 'Sie wird viermal so groß, denn die Geschwindigkeit steht im Quadrat.']
+    - ['Schneide die Schnur durch. Welchen Weg nimmt die Kugel?', 'Sie fliegt geradeaus in die Richtung, die ihre Geschwindigkeit in diesem Moment hat, also tangential.']
+    - ['Verkleinere bei gleicher Geschwindigkeit den Radius. Was ändert sich?', 'Die Kraft wächst und ein Umlauf dauert kürzer.']
+  aus: ['physik/11:1.5', 'physik/11:2.4']
+  aufgaben:
+    - {s: 1, t: Bahngeschwindigkeit, text: 'Ein Punkt kreist im Abstand {r} m und braucht {T} s für einen Umlauf. Berechne seine Bahngeschwindigkeit.', zahlen: {r: 1..8, T: 2..9}, loesung: 2*pi*r/T, einheit: m/s, toleranz: 0.0501, weg: '$\frac{2 \cdot \pi \cdot {r}}{{T}} = {=round(2*pi*r/T, 2)}$'}
+    - {s: 2, t: Zentripetalkraft, text: 'Eine Kugel mit {m} kg kreist mit {v} m/s auf einem Kreis mit {r} m Radius. Berechne die Zentripetalkraft.', zahlen: {m: 1..6, v: 2..9, r: 2..5}, loesung: m*v^2/r, einheit: N, toleranz: 0.0501, weg: '$\frac{{m} \cdot {v}^2}{{r}} = {=round(m*v^2/r, 2)}$'}
+    - {s: 3, t: Größte Geschwindigkeit, text: 'Eine Schnur hält {F} N aus. Eine Kugel mit {m} kg kreist daran im Abstand {r} m. Berechne die größte mögliche Geschwindigkeit.', zahlen: {F: 20..80/5, m: 1..4, r: 1..3}, loesung: sqrt(F*r/m), einheit: m/s, toleranz: 0.0501, weg: '$v = \sqrt{\frac{{F} \cdot {r}}{{m}}} = {=round(sqrt(F*r/m), 2)}$'}
+achterbahn:
+  probiere:
+    - ['Stelle den Hügel höher als den Start. Was macht der Wagen?', 'Er kehrt auf der Höhe um, auf der er losgefahren ist, und rollt zurück.']
+    - ['Gib dem Wagen eine Startgeschwindigkeit. Wie hoch darf der Hügel jetzt sein?', 'Etwas höher als der Start, nämlich um $\frac{v_0^2}{2g}$.']
+    - ['Schalte die Reibung ein. Was passiert mit der Summe der drei Säulen?', 'Sie bleibt gleich. Die mechanische Energie nimmt ab, die thermische wächst.']
+  aus: ['physik/11:3.1', 'physik/11:3.2']
+  aufgaben:
+    - {s: 1, t: Geschwindigkeit im Tal, text: 'Ein Wagen startet aus der Ruhe in {h} m Höhe. Berechne seine Geschwindigkeit im Tal (ohne Reibung).', zahlen: {h: 5..40}, loesung: sqrt(19.62*h), einheit: m/s, toleranz: 0.0501, tipp: '$v = \sqrt{2 \cdot g \cdot h}$', weg: '$\sqrt{2 \cdot 9{,}81 \cdot {h}} = {=round(sqrt(19.62*h), 2)}$'}
+    - {s: 2, t: Auf dem Hügel, text: 'Ein Wagen startet aus der Ruhe in {h} m Höhe und fährt über einen {k} m hohen Hügel. Berechne seine Geschwindigkeit oben auf dem Hügel (ohne Reibung).', zahlen: {h: 25..40, k: 8..20}, loesung: sqrt(19.62*(h-k)), einheit: m/s, toleranz: 0.0501, tipp: 'Nur der Höhenunterschied zählt.', weg: '$\sqrt{2 \cdot 9{,}81 \cdot ({h} - {k})} = {=round(sqrt(19.62*(h-k)), 2)}$'}
+    - {s: 3, t: Verlust durch Reibung, text: 'Ein Wagen mit {m} kg startet aus der Ruhe in {h} m Höhe und ist unten {v} m/s schnell. Berechne, wie viel Energie in thermische Energie umgewandelt wurde. Gib sie in kJ an.', zahlen: {m: 200..600/50, h: 20..30, v: 12..18}, loesung: 'm*(9.81*h-v^2/2)/1000', einheit: kJ, toleranz: 0.0501, weg: 'Lageenergie {=round(m*9.81*h/1000, 2)} kJ minus Bewegungsenergie {=round(m*v^2/2000, 2)} kJ ergibt {=round(m*(9.81*h-v^2/2)/1000, 2)} kJ.'}
+stoss:
+  probiere:
+    - ['Lass gleich schwere Wagen elastisch stoßen, Wagen 2 ruht. Was geschieht?', 'Wagen 1 bleibt stehen, Wagen 2 fährt mit seiner Geschwindigkeit weiter.']
+    - ['Vergleiche den Pfeil für die Summe vor und nach jedem Stoß.', 'Er ändert sich nie. Der Gesamtimpuls bleibt erhalten, elastisch wie inelastisch.']
+    - ['Lass einen leichten Wagen elastisch auf einen schweren ruhenden stoßen.', 'Der leichte prallt zurück, der schwere rollt langsam los.']
+  aus: ['physik/11:3.3', 'physik/11:3.4']
+  aufgaben:
+    - {s: 1, t: Impuls, text: 'Ein Wagen mit {m} kg fährt mit {v} m/s. Berechne seinen Impuls in kg·m/s.', zahlen: {m: 2..12, v: 2..9}, loesung: m*v, einheit: kg·m/s, weg: '${m} \cdot {v} = {=m*v}$'}
+    - {s: 2, t: Gemeinsam weiter, text: 'Ein Wagen ({a} kg, {v} m/s) stößt auf einen ruhenden Wagen ({b} kg) und bleibt an ihm hängen. Berechne die gemeinsame Geschwindigkeit.', zahlen: {a: 1..6, b: 1..6, v: 2..9}, loesung: a*v/(a+b), einheit: m/s, toleranz: 0.0501, weg: '$\frac{{a} \cdot {v}}{{a} + {b}} = {=round(a*v/(a+b), 2)}$'}
+    - {s: 3, t: Gegeneinander, text: 'Zwei Wagen fahren aufeinander zu: {a} kg mit {v} m/s nach rechts, {b} kg mit {w} m/s nach links. Sie haften aneinander. Berechne die Geschwindigkeit danach (nach links negativ).', zahlen: {a: 2..6, v: 2..8, b: 2..6, w: 2..8}, loesung: (a*v-b*w)/(a+b), einheit: m/s, toleranz: 0.0501, weg: '$\frac{{a} \cdot {v} - {b} \cdot {w}}{{a} + {b}} = {=round((a*v-b*w)/(a+b), 2)}$'}
