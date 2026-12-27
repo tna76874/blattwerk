@@ -7,7 +7,7 @@ let rohP: Promise<ArrayBuffer | null> | undefined;
 function roh(): Promise<ArrayBuffer | null> { return (rohP ??= (async () => { try { if (!QUELLE) return null; const a = await fetch(await QUELLE()); return a.ok ? await a.arrayBuffer() : null; } catch (e) { console.warn('Lernmodell nicht geladen', e); return null; } })()); }
 /** Fächer, die die eine Wasm hier öffnen kann. Erst nach bereiteModelle() gefüllt. */
 export const MODELLE: string[] = [];
-const KANDIDATEN = ['mathe', 'deutsch', 'informatik', 'physik', 'biologie', 'chemie', 'geografie'];
+const KANDIDATEN = ['mathe', 'deutsch', 'informatik', 'physik', 'biologie', 'chemie', 'geografie', 'gemeinschaftskunde'];
 let modelleP: Promise<void> | undefined;
 /** Bestimmt einmal, welche Fächer verfügbar sind: Die Wasm einmal übersetzen, je Fach öffnen. */
 export function bereiteModelle(host: string = location.hostname): Promise<void> { return (modelleP ??= (async () => { const b = await roh(); if (!b) return; const mod = await WebAssembly.compile(b); const enc = new TextEncoder(); for (const f of KANDIDATEN) { const r = (await WebAssembly.instantiate(mod, {})).exports as unknown as Roh; const s = enc.encode(host + '\t' + f); const o = r.platz(s.length); new Uint8Array(r.memory.buffer, o, s.length).set(s); if (r.oeffne(s.length)) MODELLE.push(f); } })()); }
