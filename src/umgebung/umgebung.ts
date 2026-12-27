@@ -6,7 +6,7 @@ import { indentUnit, syntaxHighlighting, defaultHighlightStyle } from '@codemirr
 import { BlockAnsicht } from './bloecke'; import { Struktogramm } from './struktogramm';
 import { lies } from '../python/lesen'; import { schreibe } from '../python/schreiben'; import { PyFehler, type Anweisung } from '../python/baum';
 import { alsText, fuehreAus, typ, type Schritt, type Wert } from '../python/ausfuehren';
-import { neueWelt, zielbild } from '../uebungen/pruefen'; import type { Ansicht, Programm } from '../uebungen/typen'; import { h, speicher } from '../dom';
+import { neueWelt, zielbild } from '../uebungen/pruefen'; import type { Welt } from './welten'; import type { Ansicht, Programm } from '../uebungen/typen'; import { h, speicher } from '../dom';
 
 const setzeZeile = StateEffect.define<{ z: number; art: string } | null>();
 const markierung = StateField.define<DecorationSet>({ create: () => Decoration.none, update(d, tr) { d = d.map(tr.changes); for (const e of tr.effects) if (e.is(setzeZeile)) d = e.value && e.value.z >= 1 && e.value.z <= tr.state.doc.lines ? Decoration.set([Decoration.line({ class: e.value.art }).range(tr.state.doc.line(e.value.z).from)]) : Decoration.none; return d; }, provide: f => EditorView.decorations.from(f) });
@@ -18,25 +18,29 @@ const TEMPO = [900, 450, 180, 45, 0];
 
 export class Umgebung {
   el = h('div', { class: 'umgebung' }); private text = ''; private p: Anweisung[] = []; private ids = new Map<number, string>(); private spalten = new Map<Ansicht, HTMLElement>(); private bl?: BlockAnsicht; private st?: Struktogramm; private ed?: EditorView; private quelle = '';
-  private welt; private lauf?: Generator<Schritt, unknown, string | undefined>; private uhr = 0; private feld = 0; private wartet = false; private info = h('div', { class: 'meldung', role: 'status' }); private aus = h('pre', { class: 'konsole', 'aria-label': 'Ausgabe' }); private varis = h('div', { class: 'varis' }); private leinwand = h('canvas', { width: '800', height: '600', role: 'img', 'aria-label': 'Bühne' }); private start; private stop; private tempo;
-  constructor(private u: Programm, code?: string, private o: { aenderung?: (t: string) => void; hoehe?: number } = {}) {
-    this.welt = neueWelt(u, 0, zielbild(u)); const arten = u.ansicht?.length ? u.ansicht : ['bloecke', 'text', 'struktogramm'] as Ansicht[], merk = speicher.lies<Ansicht[]>('ansichten', ['bloecke', 'text']), schmal = matchMedia('(max-width:760px)'), reiter: [HTMLElement, HTMLElement][] = [], wahl = h('div', { class: 'reiterleiste', role: 'group', 'aria-label': 'Ansichten' }), alle = u.ansicht?.length ? u.ansicht : arten.filter(a => merk.includes(a)), an = schmal.matches ? alle.slice(0, 1) : alle, feld = h('div', { class: 'ansichten' });
+  private welt: Welt; private lauf?: Generator<Schritt, unknown, string | undefined>; private uhr = 0; private feld = 0; private wartet = false; private info = h('div', { class: 'meldung', role: 'status' }); private aus = h('pre', { class: 'konsole', 'aria-label': 'Ausgabe' }); private varis = h('div', { class: 'varis' }); private leinwand = h('canvas', { width: '800', height: '600', role: 'img', 'aria-label': 'Bühne' }); private start; private stop; private tempo;
+  constructor(private u: Programm, code?: string, private o: { aenderung?: (t: string) => void; hoehe?: number; /** Eigene Welt je Lauf, etwa der Bauroboter in Luanti. */ welt?: () => Welt; } = {}) {
+    this.welt = this.macheWelt(); const arten = u.ansicht?.length ? u.ansicht : ['bloecke', 'text', 'struktogramm'] as Ansicht[], merk = speicher.lies<Ansicht[]>('ansichten', ['bloecke', 'text']), schmal = matchMedia('(max-width:760px)'), reiter: [HTMLElement, HTMLElement][] = [], wahl = h('div', { class: 'reiterleiste', role: 'group', 'aria-label': 'Ansichten' }), alle = u.ansicht?.length ? u.ansicht : arten.filter(a => merk.includes(a)), an = schmal.matches ? alle.slice(0, 1) : alle, feld = h('div', { class: 'ansichten' });
     const kn = (t: string, f: () => void, k = '') => h('button', { type: 'button', class: k, onclick: f }, t); this.start = kn('▶ Start', () => this.schalte(), 'haupt'); this.stop = kn('■ Zurück', () => this.zurueck());
     this.tempo = h('input', { type: 'range', min: '0', max: '4', value: String(speicher.lies('tempo', 2)), 'aria-label': 'Tempo', onchange: () => speicher.setze('tempo', Number(this.tempo.value)) });
     const kopf = h('div', { class: 'leiste' }, this.start, kn('Schritt', () => this.einSchritt()), this.stop, h('label', { class: 'tempo' }, 'Tempo ', this.tempo), h('span', { class: 'luft' }));
     for (const a of arten) { const s = h('section', { class: 'ansicht ' + a, 'aria-label': NAMEN[a] }, h('h4', {}, NAMEN[a]), h('div', { class: 'inhalt' })); this.spalten.set(a, s); s.hidden = !an.includes(a); feld.append(s); if (arten.length > 1) { const c = h('button', { type: 'button', class: 'reiter', 'aria-pressed': String(!s.hidden), onclick: () => { const offen = [...this.spalten.entries()].filter(([, x]) => !x.hidden); if (schmal.matches) { if (!s.hidden) return; offen.forEach(([, x]) => { x.hidden = true; }); s.hidden = false; } else { if (!s.hidden && offen.length === 1) return; s.hidden = !s.hidden; if (!u.ansicht) speicher.setze('ansichten', arten.filter(x => !this.spalten.get(x)!.hidden)); } reiter.forEach(([k, x]) => k.setAttribute('aria-pressed', String(!x.hidden))); this.baue(a); this.zeige(a); } }, NAMEN[a]); reiter.push([c, s]); wahl.append(c); } }
     const buehne = h('div', { class: 'buehne ' + u.welt }); if ((u.karten?.length ?? 0) > 1) buehne.append(h('div', { class: 'felder' }, ...u.karten!.map((_, i) => kn('Feld ' + (i + 1), () => { this.feld = i; this.zurueck(); buehne.querySelectorAll('.felder button').forEach((b, j) => b.classList.toggle('aktiv', i === j)); }, i ? 'klein' : 'klein aktiv'))));
-    if (u.welt !== 'konsole') buehne.append(this.leinwand); if (u.welt !== 'gitter') buehne.append(this.aus); buehne.append(this.varis);
+    if (u.welt !== 'konsole' && u.welt !== 'bau') buehne.append(this.leinwand); if (u.welt !== 'gitter') buehne.append(this.aus); buehne.append(this.varis);
     if (arten.length > 1) kopf.append(wahl); this.el.append(kopf, h('div', { class: 'arbeitsflaeche' }, buehne, feld), this.info); this.el.style.setProperty('--hoehe', (o.hoehe ?? 400) + 'px');
     if (u.welt === 'turtle') { const [b, hh] = u.feld ?? [400, 300]; this.leinwand.height = Math.round(800 * hh / b); } if (u.welt === 'gitter') { const g = this.welt as unknown as { b: number; h: number }; this.leinwand.height = Math.round(800 * g.h / g.b); }
     this.setze(code ?? u.start ?? '', ''); requestAnimationFrame(() => { for (const a of this.spalten.keys()) if (!this.spalten.get(a)!.hidden) { this.baue(a); this.zeige(a); } this.male(); });
   }
+  private macheWelt(): Welt { return this.o.welt?.() ?? neueWelt(this.u, this.feld, zielbild(this.u)); }
+  /** Hält von außen an, zum Beispiel wenn der Roboter im Spiel nicht weiterkommt. */
+  stopp(t: string) { this.halt(); this.lauf = undefined; this.sage(t, 'schlecht'); }
+  get laeuft() { return !!this.uhr; }
   code() { return this.text; }
   neuerCode(t: string) { this.zurueck(); this.setze(t, ''); this.o.aenderung?.(t); }
   private baue(a: Ansicht) {
     const el = this.spalten.get(a)!.querySelector<HTMLElement>('.inhalt')!; if (el.childElementCount) return; const er = this.u.bausteine;
     if (a === 'bloecke') this.bl = new BlockAnsicht(el, { welt: this.u.welt, bausteine: er, aenderung: p => this.vonBaum(p, 'bloecke') }); if (a === 'text') this.ed = editor(el, this.text, t => { if (this.quelle !== 'still') this.vonText(t); }, () => this.schalte());
-    if (a === 'struktogramm') { this.st = new Struktogramm({ bausteine: er, erste: this.u.welt === 'turtle' ? 'turtle.forward(50)' : this.u.welt === 'gitter' ? 'vor()' : undefined, aenderung: p => this.vonBaum(p, 'struktogramm') }); el.append(this.st.el); }
+    if (a === 'struktogramm') { this.st = new Struktogramm({ bausteine: er, erste: this.u.welt === 'turtle' ? 'turtle.forward(50)' : ['gitter', 'bau'].includes(this.u.welt) ? 'vor()' : undefined, aenderung: p => this.vonBaum(p, 'struktogramm') }); el.append(this.st.el); }
   }
   private zeige(a: Ansicht) { if (this.spalten.get(a)!.hidden) return; if (a === 'bloecke') this.bl?.zeige(this.p); if (a === 'struktogramm') this.st?.zeige(this.p); if (a === 'text' && this.ed && this.ed.state.doc.toString() !== this.text) { const q = this.quelle; this.quelle = 'still'; this.ed.dispatch({ changes: { from: 0, to: this.ed.state.doc.length, insert: this.text } }); this.quelle = q; } }
   private nummern() { const geh = (p: Anweisung[]) => p.forEach(a => { a.id = 'z' + a.z; if ('k' in a) geh(a.k); if (a.t === 'wenn') geh(a.s); }); geh(this.p); this.ids = new Map(); }
@@ -44,9 +48,9 @@ export class Umgebung {
   private vonText(t: string) { this.halt(); this.quelle = 'text'; this.setze(t, 'text'); this.quelle = ''; this.o.aenderung?.(t); }
   private vonBaum(p: Anweisung[], von: Ansicht) { const { text, ids } = schreibe(p); if (text === this.text && !this.el.classList.contains('kaputt')) return; this.halt(); this.text = text; this.el.classList.remove('kaputt'); this.sage('', ''); try { this.p = lies(text); this.nummern(); } catch { this.p = p; } this.ids = ids; for (const a of this.spalten.keys()) if (a !== von) this.zeige(a); this.o.aenderung?.(text); }
   sage(t: string, art = 'gut') { this.info.textContent = t; this.info.className = 'meldung ' + (t ? art : ''); }
-  private male() { const c = this.leinwand.getContext('2d'); if (c && this.u.welt !== 'konsole') this.welt.zeichne(c, this.leinwand.width, this.leinwand.height); }
+  private male() { const c = this.leinwand.getContext('2d'); if (c && this.u.welt !== 'konsole' && this.u.welt !== 'bau') this.welt.zeichne(c, this.leinwand.width, this.leinwand.height); }
   private halt() { clearTimeout(this.uhr); this.uhr = 0; this.start.textContent = '▶ Start'; }
-  zurueck() { this.halt(); this.lauf = undefined; this.wartet = false; this.welt = neueWelt(this.u, this.feld, zielbild(this.u)); this.aus.replaceChildren(); this.varis.replaceChildren(); this.marke(0); this.sage('', ''); this.male(); }
+  zurueck() { this.halt(); this.lauf = undefined; this.wartet = false; this.welt = this.macheWelt(); this.aus.replaceChildren(); this.varis.replaceChildren(); this.marke(0); this.sage('', ''); this.male(); }
   private beginne() { this.zurueck(); try { this.lauf = fuehreAus(lies(this.text), { befehle: this.welt.befehle, drucke: t => { this.aus.append(t + '\n'); this.aus.scrollTop = this.aus.scrollHeight; } }); return true; } catch (e) { this.fehler(e); return false; } }
   private schalte() { if (this.uhr) { this.halt(); return; } if (this.wartet) return; if (!this.lauf && !this.beginne()) return; this.start.textContent = '❚❚ Pause'; this.takt(); }
   private takt() { const ms = TEMPO[Number(this.tempo.value)]; let n = ms ? 1 : 400; while (n--) if (!this.weiter()) return; this.uhr = window.setTimeout(() => this.takt(), ms); }

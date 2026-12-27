@@ -69,6 +69,9 @@ local function wende_an(spieler)
 	tafel(spieler, "halt", halt and "Pause: Schau bitte zu deiner Lehrkraft." or nil)
 end
 
+--- Wer gerade nicht bauen soll, dessen Roboter wartet.
+function bw_ruht(n) return ordnung.halt or not ordnung.bauen or hat(ordnung.steht, n) or hat(ordnung.nichtbauen, n) end
+
 core.register_on_joinplayer(function(spieler)
 	tafeln[spieler:get_player_name()] = {}
 	wende_an(spieler)
@@ -153,6 +156,7 @@ local function merke(name, pos, alt, neu)
 	table.insert(seiten[nr], {os.time(), name, pos.x, pos.y, pos.z, alt.name, alt.param2 or 0, neu.name, neu.param2 or 0})
 	geaendert = true
 end
+bw_merke = merke
 local function lege_ab()
 	if geaendert then lager:set_string("v" .. nr % SEITEN, core.write_json(seiten[nr])); geaendert = false end
 end
@@ -183,6 +187,8 @@ local LEER = {air = true, ["default:water_flowing"] = true, ["default:river_wate
 -- ---- Aufträge der Lehrkraft. Sie kommen über das Programm, nicht über den Chat: Nur es kann eine Nachricht ohne Namen schicken.
 local merkwort = nil
 local function gib(t) if merkwort then print("BW1 " .. merkwort .. " " .. core.write_json(t)) end end
+--- Ruf an die Seite neben dem Spiel, ohne dass sie gefragt hat (Bauroboter)
+function bw_ruf(x) gib(x) end
 local function runde(p) return {x = math.floor(p.x + 0.5), y = math.floor(p.y + 0.5), z = math.floor(p.z + 0.5)} end
 local function leute(x)
 	if x.n == "*" then
@@ -365,6 +371,7 @@ function tu.zurueck(x, antworte)
 	weiter()
 	return false
 end
+function tu.robo(x) return bw_roboter.tu(x) end
 function tu.staatlage() return bw_staat.stand() end
 function tu.staat(x) local fehler = bw_staat.leite(x); if fehler then error({t = fehler}) end end
 --- Ein Befehl wie im Chat. Was er der Lehrkraft schreibt, kommt als Antwort zurück, auch wenn sie nicht in der Welt ist.
@@ -405,3 +412,4 @@ dofile(core.get_modpath(core.get_current_modname()) .. "/aussehen.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/welten.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/staat.lua")
 dofile(core.get_modpath(core.get_current_modname()) .. "/rathaus.lua")
+dofile(core.get_modpath(core.get_current_modname()) .. "/roboter.lua")

@@ -93,6 +93,11 @@ function T.bitmauer()
 	for i, c in ipairs({"B", "L", "A", "T", "T"}) do byte(-8, 1 + (5 - i) * 2 + 1, 66, c:byte()) end; q(-9, 1, 66, 18, 1, 1, "default:meselamp"); q(-9, 12, 66, 18, 1, 1, "wool:blue"); q(-9, 1, 66, 1, 12, 1, "wool:blue"); q(8, 1, 66, 1, 12, 1, "wool:blue")
 	for _, p in ipairs(W.plaetze) do for i = 0, 7 do s(p.x - 4 + i, 0, p.z, i % 2 == 0 and "default:stone_block" or "default:silver_sandstone_block"); schild(p.x - 4 + i, 1, p.z - 1, tostring(2 ^ (7 - i))) end end
 end
+function T.bauroboter() -- Drei Vorbilder hinten: Reihe, Mauer mit Fenstern, Turm
+	q(-14, 1, 66, 10, 1, 1, "wool:red"); q(-1, 1, 66, 7, 5, 1, "wool:yellow"); for i = 1, 5, 2 do s(-1 + i, 3, 66, "default:glass") end
+	for h = 1, 8 do q(10, h, 66, 5, 1, 5, h % 2 == 1 and "wool:blue" or "wool:white", true) end; for h = 3, 7, 2 do s(12, h, 66, "default:glass") end
+	schild(-10, 2, 65, "10 Blöcke"); schild(2, 7, 65, "7 breit, 5 hoch")
+end
 function T.wald(z)
 	local l = {}
 	for x = -40, 40, 7 do for y = 2, 70, 7 do local a, b = x + z:next(-2, 2), y + z:next(-2, 2); if math.abs(a) > 4 and z:next(1, 10) > 2 then baum(a, b, z:next(5, 7)); table.insert(l, a .. "," .. b) end end end
@@ -232,7 +237,7 @@ if W.modus ~= "" then
 			if n ~= "" and n ~= LEITUNG and not darf[stapel:get_name()] then core.chat_send_player(n, "Diesen Block gibt es in dieser Welt nicht."); return stapel, nil end
 			return alt(stapel, spieler, ...)
 		end
-		core.register_on_newplayer(function(sp) for i = 1, math.min(8, #reihe) do sp:get_inventory():set_stack("main", i, reihe[i]) end end)
+		if W.modus ~= "bauroboter" then core.register_on_newplayer(function(sp) for i = 1, math.min(8, #reihe) do sp:get_inventory():set_stack("main", i, reihe[i]) end end) end
 	end
 	local alt = core.is_protected
 	function core.is_protected(pos, name)

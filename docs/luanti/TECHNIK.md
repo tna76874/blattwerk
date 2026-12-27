@@ -97,6 +97,14 @@ Beide Kanäle haben eigene Grenzen. Das Spiel nimmt anderen Anwendungen also nic
 - `/ban`, `/grant`, `/revoke`, `/msg` und `/me` gibt es nicht: Adressen wechseln hier, Rechte stehen in der Ordnung, und am Chat der Gruppe soll nichts vorbeigehen.
 - Wer die Welt führt, sieht technisch alles in ihr. Geheimes gehört nicht hinein.
 
+## Bauroboter
+
+Der Editor (`luanti/editor.html`, `src/luanti/editor.ts`) ist die Umgebung der Programmierseite in einem Rahmen im Spielfenster. So landen seine Tasten nicht im Spiel. Das Programm läuft dort und nirgends sonst: In die Welt gehen nur einzelne Schritte, je ein Zeichen (`src/luanti/bauwelt.ts`).
+
+- Der Weg: Editor, Spielfenster, Treffpunkt-Tab, verschlüsselt zum Browser, in dem die Welt läuft, dort `roboter.lua`. Den Namen setzt der Treffpunkt aus der Verschlüsselung, nie der Editor.
+- Der Editor rechnet mit, damit Bedingungen sofort antworten und Fehler bei der richtigen Zeile stehen. Es entscheidet aber immer die Welt: Sie prüft Platz, Rechte und Pause bei jedem Schritt noch einmal. Wer an seinem Editor dreht, kann also nicht mehr als mit den Knöpfen.
+- `schlange.ts` bündelt die Schritte und schickt immer nur ein Paket zur Zeit.
+
 ## Bauen
 
 Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER public/luanti/bau` holt die Quellen in festen Fassungen und baut sie. Das dauert je nach Rechner 20 Minuten bis zwei Stunden und braucht rund 6 GB Platz. In der Pipeline macht das ein eigener Schritt, und nur, wenn sich `werkzeuge/luanti/` geändert hat. Fehlen die Dateien, sagt der Reiter „Luanti“ das, der Rest der Website geht.
@@ -106,7 +114,7 @@ Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER
 | `bauen.sh` | Quellen holen, Bibliotheken und Luanti bauen |
 | `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket |
 | `bruecke.js` | ersetzt den Netzteil: UDP über BroadcastChannel |
-| `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten, `staat.lua`: Regeln des Spielstaats (geprüft mit `staat_test.py`), `rathaus.lua`: seine Fenster |
+| `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten, `staat.lua`: Regeln des Spielstaats (geprüft mit `staat_test.py`), `rathaus.lua`: seine Fenster, `roboter.lua`: der Bauroboter (geprüft mit `roboter_test.py`) |
 | `aussehen/` | Bilder und Schrift im Stil von Blattwerk. `gestalt.py` zeichnet sie neu, die Ergebnisse liegen im Repo. |
 | `packen.sh` | stellt Spiel, Schriften und Lizenzen zusammen, schreibt `liste.json` |
 

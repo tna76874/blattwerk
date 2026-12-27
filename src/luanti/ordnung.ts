@@ -22,6 +22,9 @@ export function ordne(x: unknown, art: 'bauen' | 'abenteuer'): Ordnung {
 export type Auftrag = { tu: string } & Record<string, unknown>;
 export const AUFTRAEGE = ['lage', 'raus', 'holen', 'hin', 'zumstart', 'heilen', 'leeren', 'geben', 'dinge', 'uhr', 'ruf', 'aufraeumen', 'ort', 'verlauf', 'zurueck', 'befehl', 'rucksack', 'bringen', 'sicht', 'staat', 'staatlage'] as const;
 export const auftragOk = (x: unknown): x is Auftrag => !!x && typeof x === 'object' && (AUFTRAEGE as readonly unknown[]).includes((x as Auftrag).tu) && JSON.stringify(x).length < 2000;
+/** Was der Editor des Bauroboters vom Spiel wollen darf. Den Namen setzt immer der Treffpunkt, nie der Editor. */
+export interface Robo { was: string; f?: string; text?: string }
+export const roboAus = (x: unknown): Robo | null => { const r = x as Robo; if (!r || typeof r !== 'object' || !['auf', 'zu', 'stand', 'karte', 'text', 'los', 'folge', 'halt', 'leeren', 'hin'].includes(r.was)) return null; return { was: r.was, ...(typeof r.f === 'string' && /^[a-zA-Z]{1,1000}$/.test(r.f) ? { f: r.f } : {}), ...(typeof r.text === 'string' && r.text.length <= 8000 ? { text: r.text } : {}) }; };
 export interface Antwort { ok: boolean; t?: string; [k: string]: unknown }
 /** Die Antwort kommt vom Browser, in dem die Welt läuft, also vielleicht von einem veränderten Programm. Sie ist nur Text zum Anzeigen, nie etwas, das etwas auslöst. */
 export const antwortAus = (x: unknown): Antwort => x && typeof x === 'object' && JSON.stringify(x).length < 100_000 ? { ...x, ok: (x as Antwort).ok === true, t: typeof (x as Antwort).t === 'string' ? (x as Antwort).t!.slice(0, 8000) : undefined } : { ok: false, t: 'Die Antwort war unlesbar.' };

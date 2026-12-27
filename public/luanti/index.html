@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <!-- Das Spiel spricht nur mit dieser Website, nie mit anderen Servern. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src blob:; frame-src 'self'; base-uri 'none'; form-action 'none'">
 <title>Luanti – Blattwerk</title>
 <style>
 @font-face{font-family:"Atkinson Hyperlegible";src:url(bild/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400}@font-face{font-family:"Atkinson Hyperlegible";src:url(bild/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700}
@@ -22,17 +22,19 @@ button{font:inherit;font-weight:700;min-height:2.4rem;padding:.3rem 1rem;border:
 progress{appearance:none;display:block;width:100%;height:1.3rem;border:0;border-radius:99px;overflow:hidden;background:var(--grund)}progress::-webkit-progress-bar{background:var(--grund)}progress::-webkit-progress-value{background:var(--gelb);border-radius:99px;transition:width .2s}
 #tasten{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.55rem;margin-top:1.1rem}#tasten div{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:var(--grund);border-radius:16px;padding:.65rem .5rem;text-align:center;line-height:1.25}kbd{font:inherit;font-weight:700;font-size:.92rem;background:#fff;border:2px solid var(--dk);border-bottom-width:4px;border-radius:8px;padding:0 .5rem;margin:0 1px}
 #amt{position:absolute;inset:48px 0 0 auto;width:min(100%,46rem);background:#fff;overflow:auto;padding:0 1.2rem 1.5rem;box-shadow:-4px 0 18px #0006}#amtskopf{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:.7rem 0;font-size:1.2rem}#amtsblatt button{border:2px solid var(--dk)}#amt button:disabled{opacity:.45;cursor:default}
+#robo{position:absolute;top:48px;right:0;height:calc(100% - 48px);box-sizing:border-box;border:0;border-left:3px solid var(--gelb);background:var(--dk)}
 [hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="leiste"><span class="marke"><img src="bild/logo.svg" alt="Blattwerk"></span><span id="was" role="status"></span><button id="verwalten" type="button" title="Taste F10" hidden>Verwalten</button><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
+<div id="leiste"><span class="marke"><img src="bild/logo.svg" alt="Blattwerk"></span><span id="was" role="status"></span><button id="roboter" type="button" title="Taste F9" hidden>Roboter</button><button id="verwalten" type="button" title="Taste F10" hidden>Verwalten</button><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
 <canvas id="canvas" tabindex="-1" width="800" height="600"></canvas>
 <div id="vorn"><div id="karte">
 <img id="bild" class="bild" src="bild/welt.svg" alt=""><h1 id="titel">Luanti</h1><p id="text">Einen Moment …</p><progress id="balken" max="1" value="0"></progress>
 <div id="tasten"><div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>gehen</div><div><kbd>Leertaste</kbd>springen</div><div><kbd>Maus links</kbd>abbauen</div><div><kbd>Maus rechts</kbd>bauen</div><div><kbd>I</kbd>Rucksack</div><div><kbd>T</kbd>Chat der Gruppe</div><div><kbd>Esc</kbd>Maus loslassen</div></div>
 <p id="knoepfe"></p></div></div>
 <div id="amt" role="dialog" aria-label="Welt verwalten" hidden><div id="amtskopf"><b>Welt verwalten</b><button id="amtzu" type="button" class="haupt">Zurück zum Spiel</button></div><div id="amtsblatt"></div></div>
+<iframe id="robo" title="Bauroboter programmieren" hidden></iframe>
 <noscript>Dafür muss JavaScript an sein.</noscript>
 <script src="spiel.js"></script>
 </body>

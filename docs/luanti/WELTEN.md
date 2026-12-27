@@ -34,6 +34,14 @@ Klasse 7–8: Physik. Kann man eine Bewegung als Bild zeichnen?
 
 ![Laufstrecke: die Welt mit einer Klasse](../bilder/luanti-welt-laufstrecke.webp)
 
+## Bauroboter
+
+Klasse 7: Informatik. Wie sagt man einer Maschine, was sie bauen soll?
+
+![Bauroboter: die Welt mit einer Klasse](../bilder/luanti-welt-bauroboter.webp)
+
+Von Hand baut hier niemand. Wie man den Roboter programmiert, steht in der [Anleitung](README.md#der-bauroboter).
+
 ## Bitmauer
 
 Klasse 7: Informatik. Wie speichert man eine Zahl mit nur zwei Farben?

@@ -1,7 +1,7 @@
 import type { Strecke } from '../umgebung/welten';
 export type Ansicht = 'bloecke' | 'text' | 'struktogramm';
 interface Kern { typ: string; titel?: string; text?: string; punkte?: number; stufe?: 1 | 2 | 3; hilfe?: string[]; /** Auftrag, der zuerst auf Papier erledigt wird */ papier?: string; /** Aufgabe auf dem Arbeitsblatt */ blatt?: string; salz?: string; pruef?: string[][]; geheim?: string[] }
-export interface Programm extends Kern { typ: 'programm'; welt: 'turtle' | 'gitter' | 'konsole'; start?: string; loesung?: string; ansicht?: Ansicht[]; bausteine?: string[]; karten?: string[]; feld?: [number, number]; startpunkt?: number[]; eingaben?: string[][]; muss?: string[]; verboten?: string[]; max?: number; frei?: boolean; zielbild?: Strecke[] }
+export interface Programm extends Kern { typ: 'programm'; welt: 'turtle' | 'gitter' | 'konsole' | 'bau'; start?: string; loesung?: string; ansicht?: Ansicht[]; bausteine?: string[]; karten?: string[]; feld?: [number, number]; startpunkt?: number[]; eingaben?: string[][]; muss?: string[]; verboten?: string[]; max?: number; frei?: boolean; zielbild?: Strecke[] }
 export interface AusgabeFrage extends Kern { typ: 'ausgabe'; code: string; ansicht?: Ansicht; loesung?: string }
 export interface Auswahl extends Kern { typ: 'auswahl'; optionen: string[]; richtig?: number | number[]; erklaerung?: string }
 export interface WahrFalsch extends Kern { typ: 'wahrfalsch'; aussagen: { a: string; w?: boolean; b?: string }[] }

@@ -118,7 +118,7 @@ const thema = Blockly.Theme.defineTheme('werkstatt', { name: 'werkstatt', base: 
 export class BlockAnsicht {
   ws: Blockly.WorkspaceSvg; private still = false;
   constructor(el: HTMLElement, o: { welt: string; bausteine?: string[]; fest?: boolean; aenderung?: (p: Anweisung[]) => void }) {
-    this.ws = Blockly.inject(el, { renderer: 'zelos', theme: thema, media: import.meta.env.BASE_URL + 'blockly/', readOnly: o.fest, ...(o.fest ? {} : { toolbox: palette(o.welt, o.bausteine) as never, trashcan: true }), sounds: false, move: { scrollbars: true, drag: true, wheel: !o.fest }, zoom: { controls: !o.fest, wheel: false, startScale: .72, minScale: .4, maxScale: 1.4 } });
+    this.ws = Blockly.inject(el, { renderer: 'zelos', theme: thema, media: (document.documentElement.dataset.wurzel ?? import.meta.env.BASE_URL) + 'blockly/', readOnly: o.fest, ...(o.fest ? {} : { toolbox: palette(o.welt, o.bausteine) as never, trashcan: true }), sounds: false, move: { scrollbars: true, drag: true, wheel: !o.fest }, zoom: { controls: !o.fest, wheel: false, startScale: .72, minScale: .4, maxScale: 1.4 } });
     this.ws.addChangeListener(e => { if (this.still || e.isUiEvent || this.ws.isDragging() || e.type === Blockly.Events.FINISHED_LOADING) return; const s = this.stapel(); this.ws.getTopBlocks(false).forEach(b => b.setDisabledReason(b !== s, 'lose')); o.aenderung?.(folgeVon(s)); });
     const ro = new ResizeObserver(() => { if (el.isConnected) Blockly.svgResize(this.ws); }); ro.observe(el);
   }

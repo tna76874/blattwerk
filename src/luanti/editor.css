@@ -1,0 +1,16 @@
+/* Sieht aus wie die Fenster im Spiel: dunkelblau, gelbe Überschrift, die Arbeitsflächen hell. */
+body.robospiel{margin:0;padding:0;height:100vh;overflow:hidden;background:var(--dk);color:#fff}
+body.robospiel::before,body.robospiel::after{content:none}
+.robospiel #app{display:flex;flex-direction:column;height:100%;max-width:none;margin:0;padding:.55rem .7rem .7rem;gap:.45rem;box-sizing:border-box;outline:0}
+.robospiel .rkopf{display:flex;flex-wrap:wrap;align-items:center;gap:.4rem}.robospiel .rkopf h1{flex:1;margin:0;font-size:1.2rem;line-height:1.2;color:var(--gelb,#ffc83d);white-space:nowrap}.robospiel .rkopf small{display:block;font-size:.85rem;font-weight:400;color:#cfdce8;white-space:normal}
+.robospiel .rkopf button{min-height:2.2rem;padding:.15rem .7rem;font-size:.92rem}
+.robospiel button.haupt{background:var(--gelb,#ffc83d);color:var(--dk);border-color:var(--gelb,#ffc83d)}
+.robospiel .umgebung{flex:1;min-height:0;display:flex;flex-direction:column;gap:.45rem;margin:0;padding:0;border:0;background:none;box-shadow:none}
+.robospiel .umgebung>.leiste{margin:0}.robospiel .umgebung>.leiste,.robospiel .umgebung .tempo{color:#fff}
+.robospiel .arbeitsflaeche{flex:1;min-height:0;display:flex;flex-direction:column-reverse;gap:.45rem;align-items:stretch}.robospiel .ansichten{flex:1;min-height:0}.robospiel .ansicht{color:var(--dk);background:#fff;min-height:0}.robospiel .ansicht h4{display:none}.robospiel .ansicht .inhalt{flex:1;height:auto;min-height:0}
+.robospiel .buehne{flex:none}.robospiel .buehne .konsole{min-height:0;max-height:5.5rem;margin:0;background:#0e2033}.robospiel .buehne .konsole:empty{display:none}.robospiel .varis{margin-top:.3rem}.robospiel .varis span{color:var(--dk)}
+.robospiel .meldung:empty{display:none}.robospiel .umgebung>.meldung{margin:0}
+.robospiel .umgebung .meldung{color:var(--dk)}
+.robospiel button[aria-pressed=true],.robospiel button[aria-selected=true],.robospiel button.an,.robospiel button.aktiv{background:var(--gelb,#ffc83d);color:var(--dk);border-color:var(--gelb,#ffc83d)}
+.robospiel .rkopf{flex-wrap:nowrap}.robospiel .rkopf h1{white-space:normal;font-size:1.1rem}.robospiel .rkopf button{white-space:nowrap}
+.robospiel .umgebung>.leiste button,.robospiel .ansichten button,.robospiel [role=tablist] button{min-height:2.3rem;padding:.2rem .85rem;font-size:.98rem}

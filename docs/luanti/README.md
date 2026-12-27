@@ -85,6 +85,19 @@ Die Themenwelt **Unser Staat** hat ein Rathaus. Wer dort einen Schalter anklickt
 
 Unter „Staat“ in der Verwaltung kannst du eine Wahl ansetzen oder abbrechen, Ämter neu besetzen, Geld ausgleichen oder neu beginnen. Eingeschaltet lässt sich der Staat auch in jeder anderen Welt, ein Rathaus steht dort aber nicht, es geht dann über den Rucksack.
 
+## Der Bauroboter
+
+In der Welt „Bauroboter“ steht auf jedem Bauplatz ein Roboter, den das Team programmiert. Ein Klick mit der rechten Maustaste auf die Figur, der Knopf „Roboter“ oder die Taste F9 öffnet den Editor neben der Welt. Das Spiel läuft links weiter, Esc schließt den Editor wieder.
+
+![Links baut der Roboter eine gelbe Wand mit drei Fenstern, rechts steht das Programm als Struktogramm](../bilder/luanti-roboter-editor.webp)
+
+- **Blöcke, Python oder Struktogramm:** Es ist derselbe Editor wie auf der Programmierseite. Alle drei Ansichten zeigen dasselbe Programm.
+- **Start, Schritt, Zurück:** Der Roboter beginnt immer an derselben Ecke seines Platzes und baut mit, während das Programm läuft. „Zurück“ stellt ihn an den Anfang, Gebautes bleibt stehen. „Platz leeren“ räumt ab.
+- **Befehle:** `vor()`, `zurueck()`, `hoch()`, `runter()`, `links()`, `rechts()`, `setze('rot')`, `entferne()`, dazu die Fragen `vorne_frei()` und `block_unten()`. Gesetzt wird immer unter dem Roboter. Es gibt 15 Blöcke, zum Beispiel rot, glas und licht.
+- **Ein Programm je Team:** Alle im Team sehen dieselbe Fassung. Laufen lassen kann ihn immer nur eine Person zur Zeit. Schreiben zwei gleichzeitig, gilt, was zuletzt geändert wurde.
+- **Grenzen:** Der Roboter verlässt seinen Platz nie und kommt höchstens 20 Schichten hoch. Nach 4000 Schritten ist Schluss, falls eine Wiederholung nicht aufhört.
+- **Du als Lehrkraft** kannst jeden Roboter öffnen und weiter von Hand bauen. „Anhalten“ hält auch die Roboter an, und zurücknehmen lässt sich ihr Bauen wie jedes andere.
+
 ## Was höchstens verloren geht
 
 Der Stand wird etwa alle 30 Sekunden gesichert. Stürzt der Browser ab, in dem die Welt läuft, fehlt das seitdem Gebaute, also meist unter einer Minute. Spielt jemand ganz allein und ist sonst niemand online, liegt der neue Stand nur in diesem Browser. Er gilt, solange inzwischen niemand anderes weiterspielt.
