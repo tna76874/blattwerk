@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'; import { b64, PinSeite, Schluessel } from '../src/treff/krypto'; import { getippt, istServer, kurz, liesServer, serverName, vereine } from '../src/treff/adresse';
+import { describe, expect, it } from 'vitest'; import { b64, PinSeite, Schluessel } from '../src/treff/krypto'; import { amServer, getippt, istServer, kurz, liesServer, serverName, vereine } from '../src/treff/adresse';
 const hex = (b: Uint8Array) => Buffer.from(b).toString('hex'), voll = (x: number, n: number) => new Uint8Array(n).fill(x);
 describe('Einwahl mit PIN', () => {
   // Feste Werte: Ändert sich hier etwas, verstehen sich alte und neue Seiten nicht mehr.
@@ -16,5 +16,6 @@ describe('Adressen', () => {
   it('liest beide Arten und lehnt Verdorbenes ab', () => { expect(liesServer(`h~10.1.2.3:8766,192.168.0.4:8766~${f}`)).toEqual({ art: 'netz', adressen: ['10.1.2.3:8766', '192.168.0.4:8766'], finger: f }); expect(liesServer('treff.schule.de')).toMatchObject({ art: 'internet', finger: '' }); expect(serverName('treff.schule.de')).toBe('treff.schule.de'); expect(serverName(`h~10.1.2.3~${f}`)).toBe(f); expect(istServer('h~10.1.2.3~')).toBe(false);
     for (const t of ['', 'h', `h~boese.example~${f}`, `h~10.1.2.3\r\na=x~${f}`, `h~10.1.2.3~${f}~x`, 'boese.example/x', 'a b.de', 'x~a.de', 'a.de#x', 'nutzer@a.de']) expect(liesServer(t), t).toBeNull(); });
   it('versteht Getipptes', () => { expect(getippt(' 10.1.2.3 ')).toBe('h~10.1.2.3:8766~'); expect(getippt('https://Treff.Schule.de/7b')).toBe('treff.schule.de'); expect(getippt('localhost:8099')).toBe('localhost:8099'); for (const t of ['', 'hallo', 'a@b.de', 'javascript:alert(1)']) expect(getippt(t), t).toBeNull(); expect(kurz(`h~10.1.2.3:8766~${f}`)).toBe('10.1.2.3'); });
+  it('sagt, ob eine Gruppe sich am ausgewählten Server trifft', () => { const w = [{ server: 'a.de', an: true }, { server: `h~10.1.2.3:8766~${f}`, an: false }]; expect(amServer(w, 'a.de')).toBe('da'); expect(amServer(w, `h~10.9.9.9:8766~${f}`)).toBe('zu'); expect(amServer(w, `h~10.1.2.3:8766~${g}`)).toBe('fehlt'); expect(amServer(w, undefined)).toBe(''); });
   it('führt Adressen desselben Servers zusammen', () => { expect(vereine([`h~10.1.2.3:8766~${f}`, 'a.de'], [`h~10.1.2.4:8766~${f}`, `h~10.1.2.3:8766~${g}`, 'a.de', 'boese/x'])).toEqual([`h~10.1.2.3:8766,10.1.2.4:8766~${f}`, 'a.de', `h~10.1.2.3:8766~${g}`]); });
 });

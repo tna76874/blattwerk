@@ -10,6 +10,8 @@ export const schreibeServer = (adressen: string[], finger: string) => `h~${adres
 export const istServer = (t: string) => { const o = liesServer(t); return !!o && (o.art === 'internet' || !!o.finger); };
 /** Der Name steht in jeder Unterschrift, damit sie bei keinem anderen Server gilt. */
 export const serverName = (t: string) => { const o = liesServer(t); return o?.finger || t; };
+/** Trifft sich die Gruppe an dem Server, der oben ausgewählt ist? fehlt: Sie kennt ihn noch nicht. zu: Sie kennt ihn, ist dort aber nicht verbunden. */
+export function amServer(wege: { server: string; an: boolean }[], server: string | undefined): 'fehlt' | 'zu' | 'da' | '' { if (!server) return ''; const w = wege.find(x => serverName(x.server) === serverName(server)); return !w ? 'fehlt' : w.an ? 'da' : 'zu'; }
 /** Für Menschen: 10.1.2.3 oder treff.schule.de */
 export const kurz = (t: string) => { const o = liesServer(t); return o ? o.adressen.map(a => a.replace(/:8766$/, '')).join(' oder ') : t; };
 export const webAdresse = (domain: string, ws = false) => `${ws ? 'ws' : 'http'}${LOKAL.test(domain) ? '' : 's'}://${domain}`;

@@ -10,7 +10,7 @@ Eine Gruppe ist eine verteilte Datenbank: Jeder Browser hält alles verschlüsse
 4. „Name ändern“ legt fest, wie eine Person bei allen heißt: im Chat, in Runden, im Netz und im Spiel. Das hilft, wenn sich jemand mit PIN einen unpassenden Namen gegeben hat. Doppelte Namen und der Name der Leitung gehen nicht. Der Kurzname in Adressen und Dateien bleibt.
 5. „Prüfen“ klärt, wer an einem Gerät sitzt. Wer mit PIN kommt, hat seinen Namen selbst eingegeben.
 6. Unter **Regeln** den **Leitungsschlüssel** sichern. Ohne ihn lässt sich die Gruppe nach dem Verlust des Browsers nicht mehr leiten.
-6. Unter **Server** lässt sich ein zweiter eintragen, zum Beispiel einer im Internet für zu Hause.
+6. Dieselbe Gruppe kann sich an mehreren Servern treffen, im Unterricht auf deinem Computer, zu Hause im Internet: oben den anderen Server auswählen, dann in der Gruppe auf **„Auch … öffnen“** klicken. Personen, Links und Inhalte bleiben. Wer dabei nicht online ist, erfährt es am bisherigen Server oder über einen neuen Link. Unter **Server** siehst du alle und nimmst einen wieder heraus.
 
 Die Leitung ist selbst Mitglied. Wie sie heißt, legt sie beim Anlegen oder später unter **Klasse** fest, zum Beispiel „Frau Muster“. Nach einer Anmeldung mit dem Schulkonto steht der Name von dort schon da, eine Mailadresse wird nie übernommen. Hinter dem Namen steht immer „(Leitung)“, damit sich niemand als sie ausgeben kann. In Programmen, Adressen und Unterschriften bleibt ihre Kennung `lehrkraft`. Mit „Selbst mitmachen“ kommt sie an alles, was die Klasse sieht.
 
