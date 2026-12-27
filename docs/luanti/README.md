@@ -7,7 +7,7 @@
 ## In drei Schritten
 
 - **Aus, bis du es einschaltest.** Unter **Regeln** steht der Schalter „Luanti“. Auch in Gruppen, die es schon länger gibt, ist er aus.
-- Danach erscheint der Reiter **Luanti**. Dort legst du die Welt an: Bauen oder Abenteuer, Hügel oder flache Wiese, mit oder ohne Chat, und ob sie bei allen laufen darf oder nur bei dir.
+- Danach erscheint der Reiter **Luanti**. Dort legst du die Welt an: eine freie Welt oder eine von 15 [Themenwelten](WELTEN.md) für den Unterricht, mit oder ohne Chat, und ob sie bei allen laufen darf oder nur bei dir.
 - Die Klasse klickt auf **Mitspielen**. Der Name im Spiel ist der Name in der Gruppe.
 - **Ausschalten geht jederzeit** und wirkt sofort: Laufende Spiele enden, der Stand wird vorher noch gesichert. „Pause“ hält das Spiel genauso an.
 - Du kannst Stände aufheben, zu ihnen zurückkehren, die Welt als Datei speichern und laden oder löschen.
@@ -58,4 +58,5 @@ Ein Computer mit Tastatur und Maus oder Touchpad, ein aktueller Chrome oder Edge
 
 ## Mehr
 
+- [Galerie: die 15 Themenwelten](WELTEN.md)
 - [Technik, Sicherheit, Lizenzen und Bauen](TECHNIK.md)

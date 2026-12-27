@@ -9,6 +9,10 @@ rm -rf "$L"/{bin,unix,doc,client/serverlist,clientmods,mods,worlds,games/devtest
 find "$L/locale" -mindepth 1 -maxdepth 1 -type d ! -name de -exec rm -rf {} +; rm -f "$L"/fonts/DroidSansFallback*
 cp -a "$A/spiel" "$L/games/minetest_game"; G=$L/games/minetest_game; rm -rf "$G"/{.git,.github,.luacheckrc,.gitignore,.cdb.json,utils,screenshot.png,mods/tnt}
 cp -a "$HIER/mod" "$G/mods/blattwerk"; find "$G" "$L/builtin" -name '*.tr' ! -name '*.de.tr' -delete; find "$G" "$L/builtin" -name '*.po' ! -name '*de.po' -delete; find "$G" -name '*.blend' -delete
+# Das Aussehen von Blattwerk: gleichnamige Bilder ersetzen die des Spiels, die übrigen gehören zur eigenen Mod.
+mkdir -p "$G/mods/blattwerk/textures"; for f in "$HIER"/aussehen/texturen/*.png; do n=$(basename "$f"); z=$(find "$G/mods" -path '*/textures/*' -name "$n" | head -1); cp "$f" "${z:-$G/mods/blattwerk/textures/$n}"; done
+cp "$HIER"/aussehen/programm/*.png "$L/textures/base/pack/"; cp "$HIER"/aussehen/schrift/*.ttf "$L/fonts/"; cp "$HIER/aussehen/schrift/AtkinsonHyperlegible-LIZENZ.txt" "$L/fonts/AtkinsonHyperlegible-LICENSE.txt"
+cp "$HIER/aussehen/schrift/AtkinsonHyperlegible-LIZENZ.txt" "$L/lizenzen/atkinson.txt"; cp "$HIER/aussehen/LIZENZ.txt" "$L/lizenzen/aussehen.txt"
 # Mitspielende laden Bilder und Klänge nicht voneinander, sondern haben sie schon: Sie liegen unter ihrer Prüfsumme im Zwischenspeicher.
 find "$G/mods" "$L/builtin" -type f \( -path '*/textures/*' -o -path '*/sounds/*' -o -path '*/media/*' -o -path '*/models/*' -o -path '*/locale/*' \) -print0 | while IFS= read -r -d '' f; do s=$(sha1sum "$f" | cut -d' ' -f1); [ -e "$L/cache/media/$s" ] || cp "$f" "$L/cache/media/$s"; done
 cp "$A/luanti/LICENSE.txt" "$L/lizenzen/luanti.txt"; cp "$A/luanti/COPYING.LESSER" "$L/lizenzen/LGPL-2.1.txt"; cp "$A/port/LICENSE" "$L/lizenzen/luanti-wasm.txt"; cp "$A/webshims/LICENSE" "$L/lizenzen/webshims.txt" 2>/dev/null || true

@@ -211,7 +211,7 @@ end
 function tu.dinge()
 	local l = {}
 	for name, d in pairs(core.registered_items) do
-		if name ~= "" and d.description ~= "" and (d.groups or {}).not_in_creative_inventory ~= 1 and not name:find("^stairs:") then table.insert(l, {name, heisst(name)}) end
+		if name ~= "" and d.description ~= "" and ((d.groups or {}).not_in_creative_inventory ~= 1 or d._bw_verborgen) and not name:find("^stairs:") then table.insert(l, {name, heisst(name)}) end
 	end
 	table.sort(l, function(a, b) return a[2] < b[2] end)
 	return {dinge = l}
@@ -321,3 +321,6 @@ core.register_on_chat_message(function(name, text)
 	elseif w ~= false then antworte(w) end
 	return true
 end)
+
+dofile(core.get_modpath(core.get_current_modname()) .. "/aussehen.lua")
+dofile(core.get_modpath(core.get_current_modname()) .. "/welten.lua")

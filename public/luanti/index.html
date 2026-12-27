@@ -5,27 +5,32 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <!-- Das Spiel spricht nur mit dieser Website, nie mit anderen Servern. -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src blob:; base-uri 'none'; form-action 'none'">
 <title>Luanti – Blattwerk</title>
 <style>
-:root{--dk:#17324d;--gelb:#ffc83d;--grund:#e6eef5;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--dk)}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(bild/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400}@font-face{font-family:"Atkinson Hyperlegible";src:url(bild/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700}
+:root{--dk:#17324d;--gelb:#ffc83d;--blau:#1f5fc4;--li:#d5dfe8;--grau:#52687c;--grund:#e6eef5;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--dk)}
 *{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--grund)}
-#leiste{position:absolute;inset:0 0 auto 0;height:38px;display:flex;align-items:center;gap:.8rem;padding:0 .8rem;background:var(--dk);color:#fff;font-size:15px}
-#leiste b{white-space:nowrap}#was{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#was.schlimm{color:var(--gelb);font-weight:700}
-button{font:inherit;border:0;border-radius:10px;padding:.2rem .8rem;background:#fff;color:var(--dk);cursor:pointer}button:focus-visible{outline:3px solid var(--gelb)}button.haupt{background:var(--dk);color:#fff;padding:.5rem 1.1rem;font-weight:700}
-#canvas{position:absolute;top:38px;left:0;outline:0;background:#000}
-#vorn{position:absolute;inset:38px 0 0 0;display:flex;align-items:center;justify-content:center;background:var(--grund);overflow:auto;padding:1rem}
-#karte{background:#fff;border-radius:18px;padding:1.4rem 1.7rem;max-width:36rem;width:100%}#karte h1{margin:0 0 .6rem;font-size:1.5rem}#karte dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;margin:.8rem 0}#karte dt{font-weight:700}#karte dd{margin:0}
-#amt{position:absolute;inset:38px 0 0 auto;width:min(100%,46rem);background:#fff;overflow:auto;padding:0 1.2rem 1.5rem;box-shadow:-4px 0 18px #0006}#amtskopf{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:.7rem 0;font-size:1.2rem}#amtsblatt button{border:2px solid var(--dk)}#amt button:disabled{opacity:.45;cursor:default}
-progress{width:100%;height:1rem;accent-color:var(--dk)}[hidden]{display:none!important}
+#leiste{position:absolute;inset:0 0 auto 0;height:48px;display:flex;align-items:center;gap:.7rem;padding:0 .7rem;background:var(--dk);color:#fff;border-bottom:3px solid var(--gelb);font-size:16px}
+.marke{flex:none;height:36px;padding:2px 10px 2px 6px;border-radius:11px;background:#fff}.marke img{display:block;height:32px}#was{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#was.schlimm{color:var(--gelb);font-weight:700}
+button{font:inherit;font-weight:700;min-height:2.4rem;padding:.3rem 1rem;border:2px solid var(--li);border-bottom-width:4px;border-radius:13px;background:#fff;color:var(--dk);cursor:pointer}button:hover{background:#edf3f8}button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}button:focus-visible{outline:3px solid #e08a00;outline-offset:1px}button.haupt{background:var(--blau);border-color:var(--blau);border-bottom-color:#0005;color:#fff;padding:.5rem 1.3rem}
+#leiste button{min-height:0;height:34px;padding:0 .8rem;border-width:0 0 3px;border-color:#0003;border-radius:11px}#verwalten{background:var(--gelb)!important}
+#canvas{position:absolute;top:48px;left:0;outline:0;background:#9fd6f7}
+#vorn{position:absolute;inset:48px 0 0 0;display:flex;overflow:auto;padding:1.2rem;background:linear-gradient(#8fd0f7,#dff1fb 60%,#bfe6c8 60%,#a5d9b2)}
+#karte{margin:auto;background:#fff;border-radius:28px;padding:0 1.8rem 1.6rem;max-width:42rem;width:100%;box-shadow:0 10px 0 #17324d22}#karte .bild{display:block;height:min(30vh,15rem);margin:-.4rem auto 0;max-width:100%}
+#karte h1{margin:.2rem 0 .3rem;font-size:1.9rem;line-height:1.15;text-align:center;text-wrap:balance}#text{margin:.2rem 0 .9rem;text-align:center}#knoepfe{display:flex;justify-content:center;margin:.6rem 0 0}
+progress{appearance:none;display:block;width:100%;height:1.3rem;border:0;border-radius:99px;overflow:hidden;background:var(--grund)}progress::-webkit-progress-bar{background:var(--grund)}progress::-webkit-progress-value{background:var(--gelb);border-radius:99px;transition:width .2s}
+#tasten{display:grid;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr));gap:.55rem;margin-top:1.1rem}#tasten div{display:flex;flex-direction:column;align-items:center;gap:.3rem;background:var(--grund);border-radius:16px;padding:.65rem .5rem;text-align:center;line-height:1.25}kbd{font:inherit;font-weight:700;font-size:.92rem;background:#fff;border:2px solid var(--dk);border-bottom-width:4px;border-radius:8px;padding:0 .5rem;margin:0 1px}
+#amt{position:absolute;inset:48px 0 0 auto;width:min(100%,46rem);background:#fff;overflow:auto;padding:0 1.2rem 1.5rem;box-shadow:-4px 0 18px #0006}#amtskopf{position:sticky;top:0;z-index:1;display:flex;justify-content:space-between;align-items:center;background:#fff;padding:.7rem 0;font-size:1.2rem}#amtsblatt button{border:2px solid var(--dk)}#amt button:disabled{opacity:.45;cursor:default}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
-<div id="leiste"><b>Luanti</b><span id="was" role="status"></span><button id="verwalten" type="button" title="Taste F10" hidden>Verwalten</button><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
+<div id="leiste"><span class="marke"><img src="bild/logo.svg" alt="Blattwerk"></span><span id="was" role="status"></span><button id="verwalten" type="button" title="Taste F10" hidden>Verwalten</button><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
 <canvas id="canvas" tabindex="-1" width="800" height="600"></canvas>
 <div id="vorn"><div id="karte">
-<h1 id="titel">Luanti</h1><p id="text">Einen Moment …</p><progress id="balken" max="1" value="0"></progress>
-<div id="tasten"><dl><dt>W A S D</dt><dd>gehen</dd><dt>Leertaste</dt><dd>springen</dd><dt>Maus</dt><dd>umsehen, links abbauen, rechts bauen</dd><dt>I</dt><dd>Rucksack</dd><dt>Esc</dt><dd>Maus loslassen, Menü</dd></dl></div>
+<img id="bild" class="bild" src="bild/welt.svg" alt=""><h1 id="titel">Luanti</h1><p id="text">Einen Moment …</p><progress id="balken" max="1" value="0"></progress>
+<div id="tasten"><div><span><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd></span>gehen</div><div><kbd>Leertaste</kbd>springen</div><div><kbd>Maus links</kbd>abbauen</div><div><kbd>Maus rechts</kbd>bauen</div><div><kbd>I</kbd>Rucksack</div><div><kbd>Esc</kbd>Maus loslassen</div></div>
 <p id="knoepfe"></p></div></div>
 <div id="amt" role="dialog" aria-label="Welt verwalten" hidden><div id="amtskopf"><b>Welt verwalten</b><button id="amtzu" type="button" class="haupt">Zurück zum Spiel</button></div><div id="amtsblatt"></div></div>
 <noscript>Dafür muss JavaScript an sein.</noscript>

@@ -103,7 +103,8 @@ Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER
 | `bauen.sh` | Quellen holen, Bibliotheken und Luanti bauen |
 | `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket |
 | `bruecke.js` | ersetzt den Netzteil: UDP über BroadcastChannel |
-| `mod/` | Regeln und Verwaltung im Spiel |
+| `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten |
+| `aussehen/` | Bilder und Schrift im Stil von Blattwerk. `gestalt.py` zeichnet sie neu, die Ergebnisse liegen im Repo. |
 | `packen.sh` | stellt Spiel, Schriften und Lizenzen zusammen, schreibt `liste.json` |
 
 ## Herkunft und Lizenzen
