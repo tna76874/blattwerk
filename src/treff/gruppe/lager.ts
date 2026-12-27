@@ -1,6 +1,6 @@
 /** Was eine Gruppe in diesem Browser ablegt (IndexedDB): versiegelte Stücke von allen, damit niemand Zentrales sie aufbewahren muss.
  *  Schlüssel liegen nur dabei, wenn jemand „auf diesem Gerät merken“ wählt. Sonst bleibt hier nur Geheimtext. */
-import type { Stueck } from './schluessel';
+import type { Stueck } from './schluessel'; import { vergissWelt } from './weltlager';
 /** einladung und wurzel fehlen, wenn das Gerät sich nichts merken soll. */
 export interface Gemerkt { id: string; server: string[]; name?: string; einladung?: string; wurzel?: string }
 export interface Lager {
@@ -25,7 +25,7 @@ export class Datenbank implements Lager {
   async setze(g: string, x: Stueck) { const s = await this.fach('stuecke', 'readwrite'); s.put(x, [g, x.a, x.p]); await fertig(s.transaction); }
   async karten(g: string) { return await wert((await this.fach('karten')).getAll(this.bereich(g))) as string[]; }
   async setzeKarte(g: string, i: string, z: string) { const s = await this.fach('karten', 'readwrite'); s.put(z, [g, i]); await fertig(s.transaction); }
-  async loesche(g: string) { const t = (await this.db).transaction(['gruppen', 'stuecke', 'karten'], 'readwrite'); t.objectStore('gruppen').delete(g); t.objectStore('stuecke').delete(this.bereich(g)); t.objectStore('karten').delete(this.bereich(g)); await fertig(t); }
+  async loesche(g: string) { const t = (await this.db).transaction(['gruppen', 'stuecke', 'karten'], 'readwrite'); t.objectStore('gruppen').delete(g); t.objectStore('stuecke').delete(this.bereich(g)); t.objectStore('karten').delete(this.bereich(g)); await fertig(t); vergissWelt(g); }
 }
 /** Für Tests und Browser ohne Datenbank (privates Fenster): hält nur, solange der Tab offen ist. */
 export class Kurzlager implements Lager {

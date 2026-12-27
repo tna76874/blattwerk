@@ -112,6 +112,8 @@ export class Welt {
     if (!sicher && !this.b.istLeitung(this.b.ich)) { if (ende) { const a = await this.schreibe(basis, { amt: this.kopf!.amt, fuehrt: '', geraet: '', stand: this.kopf!.stand }, { frei: true }); this.fuehre = false; if (a.ok) await entwirf(s, a.m!.nr); } return 'entwurf'; }
     if (ende) { this.fuehre = false; } const k = this.kopf!, a = await this.schreibe(basis, { amt: k.amt, fuehrt: ende ? '' : this.b.ich, geraet: ende ? '' : this.geraet, stand: s }, { frei: ende }); if (!a.ok) { if (!ende) this.verliere('Die Welt führt jetzt jemand anderes.'); throw new Gescheitert('gehalten', 'Ich führe die Welt nicht mehr.'); } this.ungesichert = false; await this.l.setzeNotiz('entwurf', null); return 'gilt';
   }
+  /** Führung ohne neuen Stand abgeben. Ein Entwurf in diesem Browser gilt weiter, bis jemand anderes übernimmt. */
+  async gibAuf() { if (!this.fuehre) return; this.fuehre = false; const k = this.kopf!, e = await this.l.notiz<{ nr: number; stand: string }>('entwurf'), alt = this.marke!; try { const a = await this.schreibe(alt, { amt: k.amt, fuehrt: '', geraet: '', stand: k.stand }, { frei: true }); if (a.ok && e?.nr === alt.nr) await this.l.setzeNotiz('entwurf', { nr: a.m!.nr, stand: e.stand }); } catch { /* dann läuft sie von selbst ab */ } }
   /** Bittet andere, alle Teile aufzuheben. true, sobald zwei andere Geräte alles sicher abgelegt haben, nach einigen Sekunden reicht auch eines. */
   private async verteile(s: string, runden: number) {
     for (let i = 0; i < runden && this.fuehre; i++) { for (const n of this.halter()) if (!this.habe.get(s)?.has(n)) this.b.an(n, { t: 'halte', s }); const bis = this.u.jetzt() + GEDULD; while (this.u.jetzt() < bis && this.fuehre) { if ((this.habe.get(s)?.size ?? 0) >= Math.min(2, Math.max(1, this.halter().length))) return true; if (!this.halter().length) break; await this.schlaf(100); } if (this.habe.get(s)?.size) return true; if (!this.halter().length) return false; } return !!this.habe.get(s)?.size;
@@ -121,6 +123,9 @@ export class Welt {
   private reihe() { const wert = (n: string) => { let h = 7; for (const c of this.id + n) h = Math.imul(h ^ c.charCodeAt(0), 0x01000193) >>> 0; return h; }; return [...new Set([...this.b.anwesend(), this.b.ich])].sort((a, b) => Number(this.b.istLeitung(b)) - Number(this.b.istLeitung(a)) || wert(a) - wert(b) || (a < b ? -1 : 1)); }
   /** Hebt den gültigen Stand mit auf, auch ohne selbst zu spielen. */
   private async haltMit() { const s = this.kopf?.stand; if (!s || this.fuehre || !this.reihe().slice(0, 7).includes(this.b.ich)) return; try { await this.hole(s); } catch { /* beim nächsten Stand wieder */ } }
+
+  /** Ab und zu: nachsehen, ob es Neues gibt, und fehlende Teile nachholen. */
+  async pflege() { if (this.fuehre || !await this.frisches()) return; await this.haltMit(); void this.raeumeAuf(); }
 
   // ---- Teile
   private async verzeichnis(s: string): Promise<Verzeichnis | null> { const z = await this.l.hole(s); if (!z) return null; const v = JSON.parse(new TextDecoder().decode(await this.s.teilAuf(z, MAX_VERZEICHNIS))) as Verzeichnis; pruefeVerzeichnis(v); return v; }

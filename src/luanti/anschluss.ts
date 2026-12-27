@@ -1,0 +1,18 @@
+/** Verbindet die Logik der Welt (welt.ts) mit der Gruppe: Verschlüsselung, Nachrichten, Marke beim Server und eine Uhr. */
+import { b64, b64url, vonB64 } from '../treff/krypto'; import type { Gruppe } from '../treff/gruppe/gruppe'; import type { B } from '../treff/gruppe/schluessel'; import type { Bote, Kopf, Nachricht, Register, Siegel, Uhr } from './welt';
+const ZWECK = 'luanti teil', strom = async (b: Uint8Array, s: ReadableWritablePair<Uint8Array, BufferSource>, hoechst = Infinity) => { const l: Uint8Array[] = [], r = new Blob([b as B]).stream().pipeThrough(s).getReader(); let n = 0; for (;;) { const { done, value } = await r.read(); if (done) break; n += value.length; if (n > hoechst) { void r.cancel().catch(() => 0); throw new Error('Ein Teil ist zu groß'); } l.push(value); } const e = new Uint8Array(n); n = 0; for (const x of l) { e.set(x, n); n += x.length; } return e; };
+const hash = async (b: Uint8Array | string) => b64url(new Uint8Array(await crypto.subtle.digest('SHA-256', (typeof b === 'string' ? new TextEncoder().encode(b) : b) as B)));
+const kopfForm = (k: unknown): k is Kopf => { const x = k as Kopf; return !!x && typeof x === 'object' && [x.welt, x.fuehrt, x.geraet, x.stand, x.vor].every(t => typeof t === 'string' && t.length <= 80) && Number.isSafeInteger(x.nr) && x.nr > 0 && Number.isSafeInteger(x.amt) && x.amt >= 0 && /^([\w-]{43})?$/.test(x.stand); };
+export const siegel = (g: Gruppe, welt: string): Siegel => ({
+  kopfZu: k => g.siegle('welt ' + welt, k.nr, k), kopfAuf: async d => { const x = await g.entsiegle('welt ' + welt, d); return x && kopfForm(x.w) && x.w.nr === x.nr ? { kopf: x.w, von: x.von, chef: x.chef } : null; }, hash,
+  teilZu: async b => g.verschliesseRaum(await strom(b, new CompressionStream('deflate-raw')) as B, ZWECK), teilAuf: async (b, hoechst) => strom(await g.oeffneRaum(b as B, ZWECK), new DecompressionStream('deflate-raw'), hoechst),
+});
+export const register = (g: Gruppe, server: string, welt: string): Register => { const z = g.zettel(server, 'welt-' + welt), m = (x: { nr: number; marke: string }) => x.marke ? { nr: x.nr, d: x.marke } : null; return { lies: async () => m(await z.lies()), halte: async nr => (await z.halte(nr)).ok, setze: async (nr, d, o) => { const a = await z.setze(nr, d, o); return { ok: a.ok, m: m(a), grund: a.grund }; }, hoere: f => z.hoere(x => { if (x.marke) f({ nr: x.nr, d: x.marke }); }) }; };
+export function bote(g: Gruppe): Bote {
+  const k = g.kanal('luanti-welt'); return { ich: g.name, istLeitung: n => n === 'lehrkraft', anwesend: () => g.namenDa(), an: (wem, m) => { k.an(wem, m.t === 'teil' ? { ...m, d: b64(m.d) } : m); },
+    hoere: f => k.hoere((von, m) => { const x = m as { t?: unknown; d?: unknown } | null; if (x?.t === 'teil') { let d: Uint8Array; try { d = vonB64(String(x.d)); } catch { return; } f(von, { ...x, d } as Nachricht); } else f(von, m); }) };
+}
+export function uhr(): Uhr & { zu(): void } {
+  const l = new Map<number, () => void>(); let nr = 0, w: Worker | null = null; try { w = new Worker(new URL('./uhr.worker.ts', import.meta.url), { type: 'module' }); w.onmessage = (e: MessageEvent<number>) => { const f = l.get(e.data); l.delete(e.data); f?.(); }; w.onerror = () => { w = null; for (const f of l.values()) setTimeout(f, 1000); l.clear(); }; } catch { w = null; }
+  return { jetzt: () => performance.timeOrigin + performance.now(), nach: (ms, f) => { if (!w) { const u = setTimeout(f, ms); return () => clearTimeout(u); } const n = ++nr; l.set(n, f); w.postMessage([n, ms]); return () => { if (l.delete(n)) w?.postMessage([n, -1]); }; }, zu: () => { w?.terminate(); l.clear(); } };
+}

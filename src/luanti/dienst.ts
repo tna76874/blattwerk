@@ -1,0 +1,144 @@
+/** Luanti in der Gruppe: wer die Welt führt, wer mitspielt, wann gesichert wird, und dass sofort Schluss ist, wenn die Leitung ausschaltet.
+ *  Das Spiel selbst läuft in einem eigenen Fenster (public/luanti). Es kennt weder Gruppe noch Schlüssel, nur Pakete und Dateien. Aufbau: docs/LUANTI.md. */
+import { b64, vonB64 } from '../treff/krypto'; import type { Gruppe } from '../treff/gruppe/gruppe'; import { geht } from '../treff/gruppe/regeln'; import { neueKennung } from '../treff/gruppe/schluessel'; import { bote, register, siegel } from './anschluss'; import { DATEIEN, type Dateien, Gescheitert, pruefeDateien, type Teilelager, type Uhr, Welt } from './welt';
+/** Nur die Leitung schreibt das, unter lehrkraft/welt. server: Dort liegt die Marke, immer nur an einem. */
+export interface Einstellung { id: string; server: string; art: 'bauen' | 'abenteuer'; land: 'huegel' | 'flach'; fuehren: 'alle' | 'leitung'; chat: boolean; saat: string }
+export interface Sicherung { stand: string; name: string; zeit: number }
+export type Rolle = '' | 'fuehrt' | 'gast';
+/** Ein UDP-Paket: Port dort, Port hier, Inhalt. */
+type Paket = [number, number, string];
+/** Das Fenster mit dem Spiel. */
+export interface Fenster { an(m: object): void; hoere(f: (m: Record<string, unknown>) => void): void; zu(): void }
+export interface Umgebung { lager: (gruppe: string, welt: string) => Promise<Teilelager & { zu(): void }>; uhr: () => Uhr & { zu(): void } }
+export const PORT = 30000, FUEHRUNG = '10.77.0.1'; const SICHERN = 30_000, STILLE = 12_000, FRAGE = 3000, STUECK = 60_000, name = (n: string) => /^[a-z0-9-]{1,20}$/.test(n);
+const einstellungOk = (e: unknown): e is Einstellung => { const x = e as Einstellung; return !!x && typeof x.id === 'string' && /^[a-z0-9-]{4,30}$/.test(x.id) && typeof x.server === 'string' && typeof x.saat === 'string' && /^\d{1,15}$/.test(x.saat); };
+
+export class Dienst {
+  welt: Welt | null = null; einst: Einstellung | null = null; rolle: Rolle = ''; meldung = ''; schlimm = false; /** Zeit der letzten geltenden Sicherung in dieser Sitzung. */ gesichert = 0; allein = false; /** Wer gerade mitspielt, soweit bekannt. */ spieler: string[] = []; ladung = 0;
+  geregt: () => void = () => 0; private lager: (Teilelager & { zu(): void }) | null = null; private uhr: Uhr & { zu(): void }; private ab: (() => void)[] = []; private zu_ = false; private fenster: Fenster | null = null; private lauf = 0; private geraet = neueKennung(); private spiel; private baut: Promise<unknown> = Promise.resolve();
+  private bereit = false; private host: { name: string; amt: number; geraet: string } | null = null; private gehoert = 0; private antwort: ((m: { bereit: boolean; geraet: string }) => void) | null = null; private gaeste = new Map<string, { name: string; geraet: string; ip: string; zuletzt: number }>(); private endet: ((d: Dateien | null) => void) | null = null; private schnapp: ((d: Dateien | null) => void) | null = null; private war = false; private raus = new Map<string, { m: Paket[]; l: number }>(); private wach: (() => void) | null = null;
+  constructor(readonly g: Gruppe, private u: Umgebung) {
+    this.uhr = u.uhr(); const db = g.db<unknown>('luanti'); this.spiel = g.kanal('luanti'); this.ab.push(db.hoere(() => void this.richte()), this.spiel.hoere((von, d) => this.hoere(von, d as Record<string, unknown>))); void this.richte(); void this.takt();
+  }
+  get an() { return geht(this.g.blatt.regeln.dienste, 'luanti') && !this.g.blatt.pause; }
+  get spielt() { return !!this.fenster; }
+  zu() { this.zu_ = true; this.schliesse('Du hast dich abgemeldet.'); this.ab.splice(0).forEach(f => f()); this.welt?.zu(); this.lager?.zu(); this.uhr.zu(); }
+  private sag(t: string, schlimm = false) { if (t === this.meldung && schlimm === this.schlimm) return; this.meldung = t; this.schlimm = schlimm; this.fenster?.an({ a: 'meldung', t, schlimm }); this.geregt(); }
+  private schlaf(ms: number) { return new Promise<void>(ja => { const f = () => { ab(); this.wach = null; ja(); }, ab = this.uhr.nach(ms, f); this.wach = f; }); }
+  private lies<T>(k: string) { const e = this.g.db<T>('luanti').lies('lehrkraft/' + k, 'lehrkraft'); return e?.w; }
+
+  // ---- Welt öffnen, sobald die Leitung eine angelegt hat
+  richte(): Promise<void> { const r = this.baut.then(() => this.richte_()).catch(e => { console.warn('Luanti:', e); }); this.baut = r; return r; }
+  private async richte_() {
+    if (this.zu_) return; const e = this.lies<Einstellung>('welt'), neu = einstellungOk(e) ? e : null, gleich = this.einst?.id === neu?.id && this.einst?.server === neu?.server; this.einst = neu; if (gleich) { this.geregt(); return; }
+    if (this.welt) { this.welt.zu(); this.welt = null; this.lager?.zu(); this.lager = null; this.schliesse('Die Lehrkraft hat die Welt gewechselt.'); } if (!neu) { this.geregt(); return; }
+    this.lager = await this.u.lager(this.g.id, neu.id); const w = this.welt = new Welt(neu.id, this.geraet, register(this.g, neu.server, neu.id), siegel(this.g, neu.id), this.lager, bote(this.g), this.uhr, () => this.sicherungen().map(x => x.stand));
+    w.anders = () => { this.wach?.(); this.geregt(); }; w.weg = grund => { this.gaeste.clear(); this.rolle = ''; if (this.fenster && !this.endet) { this.sag(grund); this.vonVorn(); } this.geregt(); }; w.fortschritt = (da, von) => this.sag(`Hole die Welt von den anderen … ${Math.floor(100 * da / von)} %`); this.geregt();
+  }
+  sicherungen(): Sicherung[] { return (this.lies<Sicherung[]>('sicherungen') ?? []).filter(x => typeof x?.stand === 'string' && typeof x.name === 'string'); }
+
+  // ---- Mitspielen
+  /** f: das eben geöffnete Fenster. */
+  spiele(f: Fenster) { this.schliesse(''); this.fenster = f; const lauf = ++this.lauf; this.war = false; this.bereit = false; this.sag('Das Spiel lädt …'); f.hoere(m => { if (this.lauf === lauf) void this.vomSpiel(m); }); this.geregt(); }
+  /** Schließt das Spiel sofort. Wer führt, sichert dabei noch. */
+  schliesse(grund: string) { const f = this.fenster; if (!f) return; if (this.welt?.fuehre) { void this.beende(grund); return; } this.lauf++; this.fenster = null; this.rolle = ''; this.host = null; this.gaeste.clear(); f.an({ a: 'ende', grund }); f.zu(); this.meldung = grund; this.schlimm = false; this.geregt(); }
+  /** Führung abgeben: ein letzter Schnappschuss, sichern, dann ist jemand anderes dran. */
+  async beende(grund: string) {
+    const f = this.fenster, w = this.welt; if (!f) return; if (!w?.fuehre || this.endet) { if (!this.endet) this.schliesse(grund); return; } this.sag('Sichere die Welt …'); this.rolle = ''; this.gaeste.clear(); // ab jetzt nimmt das Spiel keine Pakete mehr an
+    const d = await new Promise<Dateien | null>(ja => { const ab = this.uhr.nach(20_000, () => ja(null)); this.endet = x => { ab(); ja(x); }; f.an({ a: 'schluss' }); }); let t = grund;
+    try { if (d && w.fuehre) { const e = await w.sichere(d, true); if (e === 'entwurf') t += ' Es war niemand sonst da: Dein letzter Stand liegt nur in diesem Browser und gilt, solange niemand anderes weiterspielt.'; else this.gesichert = Date.now(); } else t += ' Das letzte Sichern hat nicht geklappt. Es gilt der Stand davor.'; } catch (e) { t += ' ' + (e as Error).message; }
+    this.endet = null; w.fuehre = false; this.schliesse(t.trim());
+  }
+  /** Das Fenster lädt sich neu und fängt in der neuen Rolle an. */
+  private vonVorn() { this.rolle = ''; this.host = null; this.bereit = false; this.gaeste.clear(); this.war = true; this.schnapp?.(null); this.fenster?.an({ a: 'neu' }); this.geregt(); }
+  private async vomSpiel(m: Record<string, unknown>) {
+    if (m.a === 'raus') this.verschicke(m.l); else if (m.a === 'stand') { const d = this.liesDateien(m.d); if (m.ende && this.endet) this.endet(d); else this.schnapp?.(d); }
+    else if (m.a === 'bereit') { this.bereit = false; await this.beginne(this.lauf); } else if (m.a === 'laeuft') { this.bereit = true; this.geregt(); }
+    else if (m.a === 'beenden') void this.beende('Du hast das Spiel beendet.'); else if (m.a === 'weg') { if (this.endet) this.endet(null); else { const w = this.welt; if (w?.fuehre) { this.endet = () => 0; await w.gibAuf(); this.endet = null; } this.schliesse('Das Spielfenster ist zu.'); } }
+    else if (m.a === 'getrennt' && this.rolle === 'gast') this.vonVorn();
+  }
+  private liesDateien(x: unknown): Dateien | null { try { const d: Dateien = new Map((x as [string, Uint8Array][]).filter(([n]) => (DATEIEN as readonly string[]).includes(n))); pruefeDateien(d); return d.has('map.sqlite') ? d : null; } catch (e) { console.warn('Luanti:', e); return null; } }
+  /** Findet heraus, wer führt. Ist da jemand, spiele ich dort mit. Sonst übernehme ich. */
+  private async beginne(lauf: number) {
+    const gilt = () => this.lauf === lauf && !this.zu_, warten = async (t: string, ms: number) => { this.sag(t); await this.schlaf(ms); };
+    if (this.war) await this.schlaf(this.rang() * 2500); // Nach einem Ausfall beginnen nicht alle zugleich.
+    while (gilt()) {
+      const w = this.welt, e = this.einst; if (!this.an) { this.schliesse(this.g.blatt.pause ? 'Die Lehrkraft hat eine Pause eingelegt.' : 'Die Lehrkraft hat Luanti ausgeschaltet.'); return; } if (!w || !e) { await warten('Es gibt noch keine Welt. Deine Lehrkraft legt sie an.', 2000); continue; }
+      try {
+        const k = await w.frisches(); if (!gilt()) return; if (!k) { await warten('Es gibt noch keine Welt. Deine Lehrkraft legt sie an.', 3000); continue; }
+        if (k.fuehrt && (e.fuehren !== 'leitung' || k.fuehrt === 'lehrkraft')) { if (k.fuehrt === this.g.name && k.geraet !== this.geraet && await this.frage(k)) { this.schliesse('Du spielst schon in einem anderen Fenster oder an einem anderen Gerät.'); return; } const a = k.fuehrt === this.g.name ? null : await this.frage(k); if (!gilt()) return; if (a?.bereit) { this.trittBei(k, a.geraet); return; } if (a) { await warten(`${k.fuehrt} startet gerade die Welt …`, 1500); continue; } }
+        if (e.fuehren === 'leitung' && !this.g.leitung) { await warten('Warte auf deine Lehrkraft. In dieser Gruppe läuft die Welt nur bei ihr.', 2500); continue; }
+        this.sag('Hole die Welt …'); const d = await w.uebernimm(); if (!gilt()) { await w.gibAuf(); return; } this.rolle = 'fuehrt'; this.host = null; this.war = false; this.sag(w.ungesichert ? 'Dein letzter Stand war nur in diesem Browser. Er wird jetzt verteilt.' : 'Die Welt startet bei dir …'); this.fenster!.an({ a: 'start', rolle: 'fuehrt', name: this.g.name, einst: e, port: PORT, dateien: [...d] }); this.namen(); void this.fuehre(lauf); this.geregt(); return;
+      } catch (x) { if (!gilt()) return; const a = x instanceof Gescheitert ? x.art : ''; if (a === 'bruch') { this.sag((x as Error).message, true); await this.schlaf(4000); } else await warten(a === 'gehalten' ? 'Einen Moment, die Welt wird gerade frei …' : (x as Error).message, a === 'fehlt' ? 5000 : 2000); }
+    }
+  }
+  private rang() { return [...this.g.namenDa(), this.g.name].sort((a, b) => Number(b === 'lehrkraft') - Number(a === 'lehrkraft') || (a < b ? -1 : 1)).indexOf(this.g.name) % 8; }
+  private frage(k: { fuehrt: string; amt: number; geraet: string }) { return new Promise<{ bereit: boolean; geraet: string } | null>(ja => { let ab = () => 0 as unknown; const fertig = (x: { bereit: boolean; geraet: string } | null) => { ab(); this.antwort = null; ja(x); }; ab = this.uhr.nach(FRAGE, () => fertig(null)); this.antwort = x => { if (x.geraet === k.geraet) fertig(x); }; if (k.fuehrt === this.g.name || !this.spiel.an(k.fuehrt, { t: 'frag', amt: k.amt, g: this.geraet })) if (k.fuehrt !== this.g.name) fertig(null); }); }
+  private trittBei(k: { fuehrt: string; amt: number }, geraet: string) { this.rolle = 'gast'; this.host = { name: k.fuehrt, amt: k.amt, geraet }; this.gehoert = this.uhr.jetzt(); this.war = false; this.sag(`Du spielst mit. Die Welt läuft bei ${k.fuehrt}.`); this.fenster!.an({ a: 'start', rolle: 'gast', name: this.g.name, einst: this.einst, ip: FUEHRUNG, port: PORT }); this.geregt(); }
+
+  // ---- Führen
+  private async fuehre(lauf: number) {
+    const w = this.welt!; let pause = SICHERN; while (this.lauf === lauf && w.fuehre && !this.endet) { await new Promise<void>(ja => { this.uhr.nach(this.bereit ? pause : 1000, ja); }); if (this.lauf !== lauf || !w.fuehre || this.endet || !this.bereit) continue; await this.sichere().catch(() => 0); pause = SICHERN; }
+  }
+  /** Schnappschuss aus dem laufenden Spiel holen und verteilen. */
+  async sichere() {
+    const w = this.welt, f = this.fenster; if (!w?.fuehre || !f || !this.bereit) return; const d = await new Promise<Dateien | null>(ja => { const ab = this.uhr.nach(15_000, () => ja(null)); this.schnapp = x => { ab(); ja(x); }; f.an({ a: 'sichern' }); }); this.schnapp = null; if (!d || !w.fuehre || this.endet) return;
+    try { const e = await w.sichere(d); this.allein = e === 'entwurf'; if (e !== 'entwurf') { this.gesichert = Date.now(); this.sag('Die Welt läuft bei dir. Lass dieses Fenster und den Treffpunkt offen.'); } else this.sag('Es ist niemand sonst da. Der Stand liegt nur in diesem Browser.'); } catch (e) { if (e instanceof Gescheitert && e.art === 'voll') this.sag(e.message + ' Neues wird nicht mehr gesichert.', true); else console.warn('Luanti:', e); } this.geregt();
+  }
+  /** Das Spiel lässt nur diese Namen herein, jeden nur unter seiner Adresse. Beides kommt vom Treffpunkt, nicht vom Paket. */
+  private namen() { this.fenster?.an({ a: 'namen', l: [['127.0.0.1', this.g.name], ...[...this.gaeste.values()].map(x => [x.ip, x.name])] }); this.spieler = [...new Set([...this.gaeste.values()].map(x => x.name))]; }
+  private gast(von: string, geraet: string) {
+    const k = von + ' ' + geraet; let x = this.gaeste.get(k); if (!x) { if (this.gaeste.size >= 60 || !name(von)) return null; const belegt = new Set([...this.gaeste.values()].map(y => y.ip)); let ip = ''; for (let i = 2; i < 250; i++) if (!belegt.has(ip = `10.77.1.${i}`)) break; x = { name: von, geraet, ip, zuletzt: 0 }; this.gaeste.set(k, x); this.namen(); this.geregt(); } x.zuletzt = this.uhr.jetzt(); return x;
+  }
+
+  // ---- Pakete. Von wem etwas kommt, sagt die Verschlüsselung der Gruppe, nie der Inhalt.
+  private hoere(von: string, m: Record<string, unknown>) {
+    if (!m || typeof m !== 'object' || !this.an) return; const w = this.welt, geraet = typeof m.g === 'string' && /^[\w-]{8,30}$/.test(m.g) ? m.g : ''; if (!geraet || !w) return;
+    if (m.t === 'frag') { if (this.rolle === 'fuehrt' && w.fuehre && m.amt === w.kopf!.amt) { this.spiel.an(von, { t: 'bin', amt: m.amt, g: this.geraet, z: geraet, b: this.bereit }); if (this.gaeste.has(von + ' ' + geraet)) this.gast(von, geraet); } return; }
+    if (m.t === 'bin') { if (m.z !== this.geraet) return; if (this.host && von === this.host.name && geraet === this.host.geraet && m.amt === this.host.amt) this.gehoert = this.uhr.jetzt(); this.antwort?.({ bereit: m.b === true, geraet }); return; }
+    if (m.t !== 'p' || !this.bereit && this.rolle === 'fuehrt' || !Array.isArray(m.l) || m.l.length > 500) return; let ip: string;
+    if (this.rolle === 'fuehrt' && w.fuehre) { if (m.amt !== w.kopf!.amt) return; const x = this.gast(von, geraet); if (!x) return; ip = x.ip; } else if (this.rolle === 'gast' && this.host && von === this.host.name && geraet === this.host.geraet && m.amt === this.host.amt && m.z === this.geraet) { ip = FUEHRUNG; this.gehoert = this.uhr.jetzt(); } else return;
+    const port = (x: unknown): x is number => Number.isInteger(x) && (x as number) > 0 && (x as number) < 65536, l: [string, number, number, Uint8Array][] = []; for (const p of m.l as Paket[]) { if (!Array.isArray(p) || !port(p[0]) || !port(p[1]) || typeof p[2] !== 'string' || p[2].length > 4000 || this.rolle === 'fuehrt' && p[0] !== PORT) continue; try { l.push([ip, p[0], p[1], vonB64(p[2])]); } catch { /* unlesbar */ } } if (l.length) this.fenster?.an({ a: 'rein', l });
+  }
+  private verschicke(l: unknown) {
+    if (!Array.isArray(l) || !this.rolle || !this.an) return; const amt = this.rolle === 'gast' ? this.host?.amt : this.welt?.kopf?.amt, ziele = new Map<string, { wem: string; z: string }>(); if (this.rolle === 'gast' && this.host) ziele.set(FUEHRUNG, { wem: this.host.name, z: this.host.geraet }); else for (const x of this.gaeste.values()) ziele.set(x.ip, { wem: x.name, z: x.geraet });
+    this.raus.clear(); const los = (ip: string) => { const r = this.raus.get(ip), z = ziele.get(ip); if (r?.m.length && z) this.spiel.an(z.wem, { t: 'p', amt, g: this.geraet, z: z.z, l: r.m }); this.raus.delete(ip); };
+    for (const [ip, port, von, d] of l as [string, number, number, Uint8Array][]) { if (!ziele.has(ip) || !(d instanceof Uint8Array)) continue; let r = this.raus.get(ip) ?? { m: [], l: 0 }; if (r.l + d.length > STUECK || r.m.length >= 400) { los(ip); r = { m: [], l: 0 }; } this.raus.set(ip, r); r.m.push([port, von, b64(d)]); r.l += d.length; } for (const ip of [...this.raus.keys()]) los(ip);
+  }
+
+  // ---- Jede Sekunde nachsehen
+  private async takt() {
+    let n = 0, war = false; while (!this.zu_) {
+      await new Promise<void>(ja => { this.uhr.nach(1000, ja); }); const w = this.welt; if (this.zu_) return; if (this.fenster && !this.an && !this.endet) this.pruefeRegel(); this.fenster?.an({ a: 'puls' }); if (w?.fuehre) void w.takt(); else if (this.g.verbunden && (n++ % 60 === 0 || !war)) { void w?.pflege().then(() => this.riegle()).catch(() => 0); } war = this.g.verbunden;
+      if (this.rolle === 'gast' && this.host) { if (w?.kopf && (w.kopf.amt !== this.host.amt || w.bruch)) this.vonVorn(); else if (this.uhr.jetzt() - this.gehoert > STILLE) { this.sag(`${this.host.name} antwortet nicht mehr.`); this.vonVorn(); } else this.spiel.an(this.host.name, { t: 'frag', amt: this.host.amt, g: this.geraet }); }
+      if (this.rolle === 'fuehrt') { const j = this.uhr.jetzt(); let weg = false; for (const [k, x] of this.gaeste) if (j - x.zuletzt > 30_000) { this.gaeste.delete(k); weg = true; } if (weg) { this.namen(); this.geregt(); } }
+    }
+  }
+  /** Sofort aufrufen, wenn sich die Regeln der Gruppe geändert haben. */
+  pruefeRegel() { void this.riegle(); if (this.an || !this.fenster) { this.geregt(); return; } const grund = this.g.blatt.pause ? 'Die Lehrkraft hat eine Pause eingelegt.' : 'Die Lehrkraft hat Luanti ausgeschaltet.'; if (this.welt?.fuehre) void this.beende(grund); else this.schliesse(grund); }
+
+  // ---- Nur die Leitung
+  private db() { return this.g.db<unknown>('luanti'); }
+  async neueWelt(x: Pick<Einstellung, 'art' | 'land' | 'fuehren' | 'chat'>) {
+    const server = this.g.wegstand().find(s => s.an)?.server; if (!server) throw new Error('Dafür braucht es eine Verbindung zum Server.'); const alt = this.einst, id = neueKennung().toLowerCase().replace(/[^a-z0-9]/g, '').padEnd(8, 'x'), saat = String(crypto.getRandomValues(new Uint32Array(1))[0]);
+    const e: Einstellung = { id, server, saat, ...x }; this.schliesse(''); await this.db().setze('lehrkraft/sicherungen', []); await this.db().setze('lehrkraft/welt', e); await this.richte(); await this.welt!.bestimme(''); if (alt) await this.g.zettel(alt.server, 'welt-' + alt.id).setze(0, '', { chef: true }).catch(() => 0); this.geregt();
+  }
+  async stelleEin(x: Partial<Pick<Einstellung, 'fuehren' | 'chat' | 'art'>>) { if (this.einst) await this.db().setze('lehrkraft/welt', { ...this.einst, ...x }); }
+  async loescheWelt() { const e = this.einst; if (!e) return; this.schliesse(''); await this.db().setze('lehrkraft/sicherungen', []); await this.db().loesche('lehrkraft/welt'); await this.g.zettel(e.server, 'welt-' + e.id).setze(0, '', { chef: true }).catch(() => 0); await this.richte(); }
+  /** Hebt den geltenden Stand auf, bei der Leitung und bei allen, die Stände aufbewahren. */
+  async hebeAuf(name: string) { const w = this.welt; if (!w) return; if (w.fuehre) await this.sichere(); const k = await w.frisches(); if (!k?.stand) throw new Error('In dieser Welt war noch niemand.'); await w.hole(k.stand); const l = this.sicherungen(); if (l.length >= 6) throw new Error('Sechs Sicherungen sind das Höchste. Lösche zuerst eine.'); await this.db().setze('lehrkraft/sicherungen', [...l.filter(x => x.stand !== k.stand), { stand: k.stand, name: name.slice(0, 40), zeit: Date.now() }]); }
+  async wirfWeg(stand: string) { await this.db().setze('lehrkraft/sicherungen', this.sicherungen().filter(x => x.stand !== stand)); }
+  async setzeZurueck(stand: string) { if (!this.welt) return; await this.welt.bestimme(stand); }
+  private riegelt = false; private async riegle() { const k = this.welt?.kopf; if (!this.g.leitung || this.riegelt || !k || !this.welt!.bruch && !!k.zu === !geht(this.g.blatt.regeln.dienste, 'luanti')) return; this.riegelt = true; try { if (this.welt!.bruch && k.zu) await this.welt!.bestimme(k.stand); /* Jemand hat trotz Sperre geschrieben: Es gilt wieder der letzte Stand davor. */ await this.riegel(); } catch (e) { console.warn('Luanti:', e); } finally { this.riegelt = false; this.geregt(); } }
+  /** Ist Luanti aus, wird die Welt verschlossen: Was danach noch jemand schreibt, gilt nicht. Vorher bekommt, wer führt, Zeit zum Sichern. */
+  async riegel() { const w = this.welt; if (!w || !this.g.leitung) return; const soll = !geht(this.g.blatt.regeln.dienste, 'luanti'); if (soll) for (let i = 0; i < 40 && w.kopf?.fuehrt && !geht(this.g.blatt.regeln.dienste, 'luanti'); i++) await new Promise<void>(ja => { this.uhr.nach(1000, ja); }); if (this.zu_ || this.welt !== w || soll !== !geht(this.g.blatt.regeln.dienste, 'luanti')) return; await w.verschliesse(soll); }
+  /** Eine Datei mit der ganzen Welt, zum Aufbewahren außerhalb der Gruppe. */
+  async alsDatei(): Promise<Uint8Array<ArrayBuffer>> { const w = this.welt, k = await w?.frisches(); if (!w || !k?.stand) throw new Error('In dieser Welt war noch niemand.'); return packe(await w.oeffne(k.stand)); }
+  async ausDatei(b: Uint8Array) { if (!this.welt) throw new Error('Lege zuerst eine Welt an.'); await this.welt.setzeEin(entpacke(b)); }
+}
+const KENNUNG = 'blattwerk-welt 1\n';
+export function packe(d: Dateien): Uint8Array<ArrayBuffer> { const kopf = new TextEncoder().encode(KENNUNG + JSON.stringify([...d].map(([n, b]) => [n, b.length])) + '\n'), e = new Uint8Array([...d.values()].reduce((s, b) => s + b.length, kopf.length)); e.set(kopf); let i = kopf.length; for (const b of d.values()) { e.set(b, i); i += b.length; } return e; }
+export function entpacke(b: Uint8Array): Dateien {
+  const nein = () => new Error('Das ist keine gesicherte Welt.'), a = KENNUNG.length; if (new TextDecoder().decode(b.subarray(0, a)) !== KENNUNG) throw nein(); const i = b.indexOf(10, a); if (i < 0 || i > a + 2000) throw nein(); let l: [string, number][]; try { l = JSON.parse(new TextDecoder().decode(b.subarray(a, i))) as [string, number][]; } catch { throw nein(); }
+  const d: Dateien = new Map(); let p = i + 1; if (!Array.isArray(l)) throw nein(); for (const x of l) { if (!Array.isArray(x) || typeof x[0] !== 'string' || d.has(x[0]) || !Number.isSafeInteger(x[1]) || x[1] < 0 || p + x[1] > b.length) throw nein(); d.set(x[0], b.slice(p, p + x[1])); p += x[1]; } if (p !== b.length) throw nein(); pruefeDateien(d); return d;
+}
