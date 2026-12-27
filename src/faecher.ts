@@ -9,6 +9,8 @@ export const FAECHER: Fach[] = [
   { id: 'deutsch', kuerzel: 'D', name: 'Deutsch', werkstatt: 'Deutsch-Werkstatt', satz: 'Texte verstehen, Sätze bauen, richtig schreiben', symbol: '<path d="M24 13C19 9 12 8 6 9v28c6-1 13 0 18 4 5-4 12-5 18-4V9c-6-1-13 0-18 4z"/><path d="M24 13v28M12 18h6M12 26h6M30 18h6M30 26h6" class="dick"/>' },
   { id: 'englisch', kuerzel: 'E', name: 'Englisch', werkstatt: 'Englisch-Werkstatt', satz: 'Lesen, sprechen, schreiben, die Welt verstehen', symbol: '<path d="M9 8h22a4 4 0 0 1 4 4v11a4 4 0 0 1-4 4H20l-8 7v-7H9a4 4 0 0 1-4-4V12a4 4 0 0 1 4-4z"/><path d="M13 15h14M13 20h9" class="dick"/><path d="M40 19a4 4 0 0 1 3 4v10a4 4 0 0 1-4 4h-1v5l-6-5h-8"/>' },
   { id: 'musik', kuerzel: 'N', name: 'Musik', werkstatt: 'Musik-Werkstatt', satz: 'Noten lesen, Klänge hören, selbst musizieren', symbol: '<path d="M19 36V13l20-5v23M19 20l20-5" class="dick"/><circle cx="14" cy="36" r="5" class="voll"/><circle cx="34" cy="31" r="5" class="voll"/>' },
+  { id: 'geografie', kuerzel: 'G', name: 'Geografie', werkstatt: 'Geografie-Werkstatt', satz: 'Karten lesen, Räume verstehen, Zukunft gestalten', symbol: '<circle cx="24" cy="24" r="17"/><path d="M7 24h34M24 7c-11 10-11 24 0 34c11-10 11-24 0-34" /><path d="M10 15h28M10 33h28" class="dick"/>' },
+  { id: 'gemeinschaftskunde', kuerzel: 'GK', name: 'Gemeinschaftskunde', werkstatt: 'Demokratie-Werkstatt', satz: 'Mitreden, abwägen, mitentscheiden', symbol: '<path d="M7 23h34v18H7zM4 23h40"/><path d="M18 23V7h12v16"/><path d="M20 14l3 3 5-6M18 30h12" class="dick"/>' },
 ];
 export const fach = (id: string) => FAECHER.find(f => f.id === id);
 export interface Ort { fach: string; klasse: string; nr: string; teil?: number }

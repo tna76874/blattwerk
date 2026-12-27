@@ -1067,3 +1067,93 @@ klangfarbe:
   aufgaben:
     - {s: 1, t: Was ist gleich?, fragen: [[Eine Flöte und eine Geige spielen denselben Ton. Worin unterscheiden sie sich?, in der Mischung der Teiltöne, in der Grundfrequenz, im Tempo, '!Das ist die Klangfarbe.'], [Wie liegt der 2. Teilton über dem Grundton?, eine Oktave, eine Quinte, eine Terz, '!Er hat die doppelte Frequenz.'], [Was bestimmt die Tonhöhe?, die Grundfrequenz, die Lautstärke, die Zahl der Teiltöne, '!Mehr Schwingungen je Sekunde klingen höher.']]}
     - {s: 2, t: Teiltöne berechnen, text: 'Der Grundton hat {g} Hz. Welche Frequenz hat der {n}. Teilton?', zahlen: {g: [110, 220, 262, 330, 440], n: 2..6}, loesung: g*n, einheit: Hz, tipp: 'Teiltöne sind Vielfache des Grundtons.', weg: '{n} · {g} Hz = {=g*n} Hz'}
+sonnenstand:
+  probiere:
+    - ['Lass den Ort auf 49° Nord und gehe durch alle Monate. Wann ist der Tag am längsten, wann am kürzesten?', 'Am längsten im Juni mit rund 16 Stunden, am kürzesten im Dezember mit rund 8 Stunden.']
+    - ['Stelle den Ort auf den Äquator und ändere den Monat. Was passiert mit der Tageslänge?', 'Fast nichts. Am Äquator dauert der Tag das ganze Jahr rund 12 Stunden.']
+    - ['Vergleiche 49° Nord und 49° Süd im Dezember. Was fällt dir auf?', 'Im Norden ist der Tag kurz, im Süden lang. Dort ist im Dezember Sommer.']
+  aus: ['geografie/5:1.1', 'geografie/7:1.1']
+  aufgaben:
+    - {s: 1, t: Warum gibt es Jahreszeiten?, fragen: [[Warum gibt es Jahreszeiten?, weil die Erdachse schräg steht, weil die Erde im Sommer näher an der Sonne ist, weil die Sonne im Winter kälter ist, '!Im Juni neigt sich die Nordhalbkugel zur Sonne.'], [Wie lange braucht die Erde für eine Drehung um sich selbst?, rund 24 Stunden, rund 1 Monat, rund 1 Jahr, '!So entstehen Tag und Nacht.'], [Was ist die Polarnacht?, Die Sonne geht einen Tag oder länger nicht auf., Die Sonne geht nicht unter., Der Mond ist nicht zu sehen., '!Es gibt sie nur in der Nähe der Pole.']]}
+    - {s: 2, t: Wie lang ist die Nacht?, text: 'An einem Tag scheint die Sonne {t} Stunden lang. Wie viele Stunden dauert die Nacht?', zahlen: {t: 7..17}, loesung: 24-t, einheit: h, tipp: 'Tag und Nacht ergeben zusammen 24 Stunden.', weg: '24 h − {t} h = {=24-t} h'}
+hoehenlinien:
+  probiere:
+    - ['Ziehe die Schnittlinie langsam von oben nach unten. Wie verändert sich der Schnitt?', 'Der Berg im Schnitt wächst und schrumpft. Am höchsten ist er, wenn die Linie über den Gipfel läuft.']
+    - ['Suche eine Stelle, an der die Höhenlinien eng liegen. Wie sieht der Hang dort im Schnitt aus?', 'Er ist steil. Wo die Linien weit auseinanderliegen, ist das Gelände flach.']
+    - ['Lass das Wasser steigen. Welche Form hat die Küste jedes Mal?', 'Sie folgt genau einer Höhenlinie. Eine Höhenlinie verbindet Punkte gleicher Höhe.']
+  aus: ['geografie/5:1.5']
+  aufgaben:
+    - {s: 1, t: Höhenlinien verstehen, fragen: [[Was verbindet eine Höhenlinie?, Punkte gleicher Höhe, alle Gipfel, Orte mit gleichem Wetter, '!Auf einer Höhenlinie geht man weder bergauf noch bergab.'], [Die Höhenlinien liegen sehr eng. Was heißt das?, Der Hang ist steil., Das Gelände ist flach., Dort ist ein See., '!Auf kurzer Strecke geht es weit nach oben.'], [Können sich zwei verschiedene Höhenlinien kreuzen?, 'nein', 'ja, auf jedem Gipfel', 'ja, in jedem Tal', '!Ein Punkt kann nicht zwei Höhen haben.']]}
+    - {s: 2, t: Höhenunterschied, text: 'Der Abstand zwischen zwei Höhenlinien beträgt {a} m. Du überquerst beim Aufstieg {n} Abstände. Wie viele Meter bist du gestiegen?', zahlen: {a: [5, 10, 20, 25], n: 3..12}, loesung: a*n, einheit: m, tipp: 'Jeder Abstand bringt gleich viele Meter.', weg: '{n} · {a} m = {=a*n} m'}
+klimadiagramm:
+  probiere:
+    - ['Vergleiche Singapur und Moskau. Welche Temperaturlinie ist fast gerade?', 'Die von Singapur. Nahe am Äquator gibt es kaum Jahreszeiten.']
+    - ['Suche in Niamey die Regenzeit. In welchen Monaten liegt sie?', 'Vor allem von Juni bis September. Von November bis März fällt dort fast kein Regen.']
+    - ['Darwin liegt auf der Südhalbkugel. Woran siehst du das?', 'Die kühlsten Monate sind Juni und Juli. Die Temperaturlinie hat in der Mitte des Jahres eine Delle.']
+  aus: ['geografie/6:2.1', 'geografie/7:1.3']
+  aufgaben:
+    - {s: 1, t: Diagramme lesen, fragen: [[Was zeigen die Säulen?, den Niederschlag, die Temperatur, den Wind, '!Die Temperatur steht als Linie im Diagramm.'], [Wann ist ein Monat arid?, 'wenn die Säule unter der Temperaturlinie bleibt', 'wenn es kälter als 0 °C ist', 'wenn mehr als 100 mm fallen', '!Dann kann mehr verdunsten, als an Niederschlag fällt.'], [Wo liegen die Temperaturen das ganze Jahr nah beieinander?, am Äquator, in Sibirien, in der Arktis, '!Dort steht die Sonne mittags immer hoch.']]}
+    - {s: 2, t: Jahresschwankung, text: 'Der wärmste Monat hat {w} °C, der kälteste {k} °C. Wie groß ist die Schwankung in Grad?', zahlen: {w: 16..36, k: 1..12}, loesung: w-k, tipp: 'Ziehe die kleinere Temperatur von der größeren ab.', weg: '{w} − {k} = {=w-k}'}
+klimaziel:
+  probiere:
+    - ['Lass das Ende bei 2070 und verschiebe nur den Beginn. Wie ändert sich die graue Fläche?', 'Jedes Jahr später vergrößert sie deutlich. Früh anzufangen spart viel Kohlenstoffdioxid.']
+    - ['Finde zwei verschiedene Wege, die zur gleichen Erwärmung führen. Was haben sie gemeinsam?', 'Die graue Fläche ist gleich groß. Es zählt die gesamte Menge, nicht nur das Zieljahr.']
+    - ['Stelle den Ausstoß im Jahr 2050 auf null. Sinkt danach die Temperatur wieder?', 'In diesem Modell bleibt sie gleich. Kohlenstoffdioxid bleibt sehr lange in der Luft.']
+  aus: ['geografie/8:1.4', 'geografie/J1:1.3']
+  aufgaben:
+    - {s: 1, t: Worauf kommt es an?, fragen: [['Was bestimmt vor allem, wie warm es wird?', die gesamte Menge an CO₂, nur der Ausstoß im letzten Jahr, die Zahl der Länder, '!Alles Kohlenstoffdioxid sammelt sich in der Luft.'], ['Was heißt „klimaneutral“?', 'Es kommt nicht mehr dazu, als wieder gebunden wird.', Es gibt gar kein CO₂ mehr in der Luft., Alle fahren mit dem Rad., '!Reste müssen zum Beispiel Wälder oder Moore aufnehmen.'], ['Zwei Länder sind 2050 bei null. Eines hat früh begonnen, eines spät. Welches hat mehr ausgestoßen?', das spätere, das frühere, beide gleich viel, '!Seine Fläche unter der Kurve ist größer.']]}
+    - {s: 3, t: Restmenge berechnen, text: 'Ein Land stößt {a} Mio. t CO₂ im Jahr aus und senkt den Ausstoß gleichmäßig in {n} Jahren auf null. Wie viele Mio. t kommen in dieser Zeit noch dazu?', zahlen: {a: [20, 40, 60, 100, 200, 600], n: [10, 20, 30]}, loesung: a*n/2, tipp: 'Die Fläche ist ein Dreieck.', weg: '{a} · {n} : 2 = {=a*n/2}'}
+plattengrenze:
+  probiere:
+    - ['Lass die Platten auseinandergehen. Wo ist der Meeresboden am jüngsten?', 'Direkt am Rücken in der Mitte. Nach außen wird das Gestein immer älter.']
+    - ['Lass die Platten gegeneinander laufen. Welche taucht ab und warum?', 'Die Platte unter dem Ozean. Sie besteht aus schwererem Gestein als der Kontinent.']
+    - ['Lass die Platten aneinander vorbeigleiten. Welche Gefahr besteht dort?', 'Starke Erdbeben, wenn sich verhakte Platten ruckartig lösen. Vulkane gibt es dort kaum.']
+  aus: ['geografie/9:1.2', 'geografie/9:1.4']
+  aufgaben:
+    - {s: 1, t: Plattengrenzen, sorten: {auseinander: [Mittelatlantischer Rücken, neuer Meeresboden entsteht, Ostafrikanischer Graben], gegeneinander: [Tiefseegraben entsteht, Anden, Himalaya]}}
+    - {s: 2, t: Wie weit in Millionen Jahren?, text: 'Zwei Platten entfernen sich um {v} cm im Jahr. Um wie viele Kilometer sind sie nach {t} Millionen Jahren weiter auseinander?', zahlen: {v: 2..10, t: 2..12}, loesung: 10*v*t, einheit: km, tipp: '1 cm im Jahr sind in einer Million Jahren 10 km.', weg: '{v} · 10 km · {t} = {=10*v*t} km'}
+wahlkreise:
+  probiere:
+    - ['Teile senkrecht und dann waagerecht. Wie viele Sitze bekommt Partei Kreis jeweils?', 'Senkrecht zwei, waagerecht keinen. Die Stimmen sind beide Male gleich.']
+    - ['Warum gewinnt eine Partei mehr, wenn ihre Gegner in wenigen Kreisen sehr hoch siegen?', 'Jede Stimme über die Mehrheit hinaus bringt nichts mehr. Sie fehlt in anderen Kreisen.']
+    - ['Wer sollte die Grenzen ziehen dürfen?', 'Am besten eine unabhängige Kommission mit festen Regeln. Wer selbst gewählt werden will, hat ein eigenes Interesse.']
+  aus: ['gemeinschaftskunde/9:2.4', 'gemeinschaftskunde/J1:1.4']
+  aufgaben:
+    - {s: 1, t: Mehrheitswahl verstehen, fragen: [[Wer gewinnt den Wahlkreis bei der Mehrheitswahl?, wer die meisten Stimmen hat, wer zuletzt gewonnen hat, wer mehr Mitglieder hat, '!Alle anderen Stimmen bleiben ohne Sitz.'], ['Was ändert sich, wenn man nur die Grenzen verschiebt?', die Zahl der Sitze, die Zahl der Stimmen, die Zahl der Wahlberechtigten, '!Deshalb sind Grenzen eine Machtfrage.']]}
+    - {s: 2, t: Verlorene Stimmen, text: 'In einem Wahlkreis stimmen {n} Menschen ab. Der Sieger bekommt {p} %. Wie viele Stimmen bleiben ohne Sitz?', zahlen: {n: [200, 400, 600, 1000, 1200], p: [35, 40, 45, 55]}, loesung: n*(100-p)/100, tipp: 'Zuerst den Anteil der übrigen Stimmen bestimmen.', weg: '{n} · {=100-p} % = {=n*(100-p)/100}'}
+sitzverteilung:
+  probiere:
+    - ['Ziehe eine Partei langsam unter 5 %. Was geschieht mit den Sitzen der anderen?', 'Sie bekommen mehr Sitze, obwohl ihre Stimmen gleich bleiben.']
+    - ['Suche alle Koalitionen, die eine Mehrheit haben. Welche Partei wird fast immer gebraucht?', 'Am Anfang meist Partei A oder B. Ohne beide reicht es nicht.']
+    - ['Warum gibt es eine Hürde?', 'Sie soll verhindern, dass das Parlament in viele kleine Gruppen zerfällt. Dafür zählen manche Stimmen am Ende nicht.']
+  aus: ['gemeinschaftskunde/9:2.4', 'gemeinschaftskunde/9:2.8', 'gemeinschaftskunde/10:1.8', 'gemeinschaftskunde/J1:1.4']
+  aufgaben:
+    - {s: 1, t: Mehrheit im Parlament, text: 'Ein Parlament hat {n} Sitze. Wie viele Sitze braucht eine Koalition mindestens für die absolute Mehrheit?', zahlen: {n: [100, 120, 150, 154, 200, 260, 320, 480, 630, 720]}, loesung: n/2+1, tipp: 'Mehr als die Hälfte.', weg: '{n} : 2 + 1 = {=n/2+1}'}
+    - {s: 2, t: Hürde verstehen, text: Was stimmt?, aussagen: ['+ Stimmen für Parteien unter 5 % bekommen meist keinen Sitz. | Dafür gibt es Ausnahmen wie gewonnene Wahlkreise.', '- Mit 48 % der Stimmen kann keine Partei die Mehrheit der Sitze haben. | Doch, wenn viele Stimmen an der Hürde scheitern.', '+ Eine Koalition braucht mehr als die Hälfte der Sitze für eine sichere Mehrheit. | Sonst regiert eine Minderheit.', '- Bei Verhältniswahl entscheidet allein die Zahl der gewonnenen Wahlkreise. | Die Sitze richten sich nach dem Anteil der Stimmen.']}
+sicherheitsrat:
+  probiere:
+    - ['Setze alle auf Ja und dann ein ständiges Mitglied auf Nein. Was passiert?', 'Der Beschluss scheitert an einem einzigen Nein. Das ist das Veto.']
+    - ['Setze ein ständiges Mitglied auf Enthaltung statt auf Nein. Was ändert sich?', 'Der Beschluss gilt, wenn neun andere zustimmen. Enthaltung ist kein Veto.']
+    - ['Können die zehn gewählten Mitglieder gemeinsam etwas verhindern?', 'Ja. Wenn sieben von ihnen nicht zustimmen, kommen höchstens acht Ja-Stimmen zusammen.']
+  aus: ['gemeinschaftskunde/11:2.2', 'gemeinschaftskunde/11:2.5', 'gemeinschaftskunde/J2:2.4']
+  aufgaben:
+    - {s: 1, t: Wer hat ein Veto?, sorten: {ständiges Mitglied: [China, Frankreich, Großbritannien, Russland, USA], kein ständiges Mitglied: [Deutschland, Indien, Brasilien, Japan]}}
+    - {s: 2, t: Angenommen oder nicht?, fragen: [['10 Ja, 5 Enthaltungen, kein Nein: Was gilt?', angenommen, gescheitert, noch einmal abstimmen, '!Neun Ja-Stimmen reichen, Enthaltungen schaden nicht.'], ['14 Ja, 1 Nein von Frankreich: Was gilt?', gescheitert, angenommen, unentschieden, '!Frankreich hat ein Veto.'], ['8 Ja, 7 Enthaltungen: Was gilt?', gescheitert, angenommen, verschoben, '!Es fehlt eine Ja-Stimme.']]}
+umverteilung:
+  probiere:
+    - ['Setze den Freibetrag auf 0 € und den Steuersatz auf 50 %. Wer gewinnt, wer verliert?', 'Haushalt 1, 2 und 3 haben mehr, Haushalt 5 deutlich weniger. Haushalt 4 bleibt gleich, weil er genau das Durchschnittseinkommen hat.']
+    - ['Erhöhe nur den Freibetrag. Wer zahlt dann noch Steuern?', 'Nur Haushalte über dem Freibetrag. Die Einnahmen sinken, die Hilfe für alle auch.']
+    - ['Welche Annahme des Modells ist fraglich?', 'Dass alle gleich viel arbeiten, egal wie hoch die Steuer ist. In Wirklichkeit streitet man darüber, wie stark Menschen reagieren.']
+  aus: ['gemeinschaftskunde/11:1.6', 'gemeinschaftskunde/J1:3.5', 'gemeinschaftskunde/J1:3.2']
+  aufgaben:
+    - {s: 1, t: Steuer mit Freibetrag, text: 'Jemand verdient {e} € im Monat. Bis {f} € ist alles steuerfrei, darüber gilt ein Steuersatz von {p} %. Wie hoch ist die Steuer?', zahlen: {e: [2000, 3000, 4000, 5000], f: [1000, 1500], p: [10, 20, 30]}, loesung: (e-f)*p/100, einheit: €, tipp: 'Nur der Teil über dem Freibetrag zählt.', weg: '({e} € − {f} €) · {p} % = {=(e-f)*p/100} €'}
+    - {s: 2, t: Verteilung messen, text: Was stimmt?, aussagen: ['+ Ein Gini-Wert von 0 bedeutet völlige Gleichheit. | Ein Wert von 1 hieße: Einer hat alles.', '- Der Gini-Wert zeigt, ob ein Land reich ist. | Er misst nur die Verteilung.', '+ Steigen alle Einkommen auf das Doppelte, bleibt der Gini-Wert gleich. | Die Anteile ändern sich nicht.', '- Ein Gini-Wert von 0,3 heißt: 30 Prozent der Menschen sind arm. | Er beschreibt die Verteilung aller Einkommen, keine Armutsquote.']}
+zinspolitik:
+  probiere:
+    - ['Lass den Zins sechs Halbjahre lang bei 2 %. Was passiert mit der Inflation?', 'Sie steigt weiter. Der Zins liegt unter der Inflation, Kredite sind also billig.']
+    - ['Stelle 12 % ein und warte. Welche Nebenwirkung siehst du?', 'Die Inflation fällt schnell, aber die Arbeitslosigkeit steigt stark.']
+    - ['Warum muss man den Zins senken, bevor das Ziel erreicht ist?', 'Die Wirkung kommt verzögert. Wer zu lange bremst, landet bei sinkenden Preisen.']
+  aus: ['gemeinschaftskunde/J2:1.5']
+  aufgaben:
+    - {s: 2, t: Realer Zins, text: 'Der Zins auf dem Sparkonto beträgt {z} %, die Preise steigen um {p} %. Wie hoch ist der reale Zins ungefähr in Prozent?', zahlen: {z: 3..9, p: 1..3}, loesung: z-p, einheit: '%', tipp: 'Zieh die Inflation vom Zins ab.', weg: '{z} % − {p} % = {=z-p} %'}
+    - {s: 2, t: Wirkung des Leitzinses, fragen: [[Die Zentralbank erhöht den Zins. Was passiert zuerst?, Kredite werden teurer, Löhne steigen, Preise verdoppeln sich, '!Darum wird weniger gebaut und gekauft.'], [Wann senkt sie den Zins eher?, in einer Rezession, bei hoher Inflation, bei Vollbeschäftigung, '!Billige Kredite sollen die Nachfrage beleben.']]}

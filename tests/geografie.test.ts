@@ -1,0 +1,8 @@
+import { describe, expect, it } from 'vitest';
+import { arid, ausstoss, erwaermung, gelaende, neigung, ORTE, tag } from '../src/labor/geografie';
+describe('Labore Geografie', () => {
+  it('Sonnenstand', () => { expect(neigung(2)).toBeCloseTo(0); expect(neigung(5)).toBeCloseTo(23.44); expect(tag(0, 5).stunden).toBeCloseTo(12); expect(tag(48.8, 5).stunden).toBeGreaterThan(15.5); expect(tag(48.8, 5).stunden).toBeLessThan(16.2); expect(tag(80, 11).stunden).toBe(0); expect(tag(80, 5).stunden).toBe(24); expect(tag(48.8, 5).hoehe).toBeCloseTo(64.64, 1); expect(tag(-40, 11).stunden).toBeGreaterThan(14); });
+  it('Gelände: großer Gipfel um 104 m, kleiner unter 80 m, Sattel unter 50 m', () => { let g = 0, k = 0; for (let i = 0; i <= 100; i++) for (let j = 0; j <= 100; j++) { const m = gelaende(i / 100, j / 100); if (i < 50) g = Math.max(g, m); else if (i > 60) k = Math.max(k, m); } expect(g).toBeGreaterThan(101); expect(g).toBeLessThan(105); expect(k).toBeGreaterThan(70); expect(k).toBeLessThan(80); });
+  it('Klimadaten vollständig, aride Monate passen zum Ort', () => { for (const [, , T, N] of ORTE) { expect(T).toHaveLength(12); expect(N).toHaveLength(12); } const a = Object.fromEntries(ORTE.map(o => [o[0].split(',')[0], arid(o[2], o[3])])); expect(a.Assuan).toBe(12); expect(a.Singapur).toBe(0); expect(a.Berlin).toBe(0); expect(a.Sevilla).toBeGreaterThanOrEqual(4); expect(Object.values(a).filter(x => x === 12)).toHaveLength(1); });
+  it('Klimaziel ist lösbar', () => { expect(ausstoss(2050, 2030, 2070)).toBe(20); expect(erwaermung(2100, 2026, 2045)).toBeLessThan(1.5); expect(erwaermung(2100, 2040, 2060)).toBeLessThan(2); expect(erwaermung(2100, 2040, 2045)).toBeGreaterThan(1.5); });
+});
