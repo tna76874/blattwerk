@@ -34,8 +34,10 @@ export interface Klassenbild { /** Brauchbare Berichte. Unter 5 bleiben alle Lis
 export interface Einzelfrage { v: string; summe: number; y: number; ernst: number; weiss: boolean; saat?: number; komp: string[]; bereiche: number[]; fehler?: { name: string; satz: string; hilfe: string }; /** ungefähre Lesemenge */ zeichen?: number; /** Lesecheck, zählt nicht für das Fach */ probe?: boolean; /** Leitperspektive, Kürzel */ leit?: string; /** in dieser Sprache gezeigt, fehlt bei Deutsch */ sprache?: number; /** 1 unsicher, 2 lange keine Regung, 4 wohl wahllos geklickt, auch zusammen */ wie?: number }
 /** Starke Hinweise eines Durchgangs, nie eine Diagnose. sprache: Das Fach gelingt in einer anderen Sprache, auf Deutsch nicht. */
 export interface Hinweise { lesen: boolean; schreiben: boolean; sprache: boolean }
+/** Vergleich mit der angegebenen Klasse, eine Schätzung. lage: −1 arbeitet sicher auf Stoff früherer Klassen, 0 passt oder unklar, 1 ist weiter. jahre: ungefähr. frueher und danach: [gezählte Aufgaben, ganz gelöst] aus den Klassen bis `bis` und aus den späteren bis zur eigenen. */
+export interface Einordnung { lage: -1 | 0 | 1; jahre: number; bis: number; frueher: [number, number]; danach: [number, number] }
 /** karte: zufällige Nummer des Durchgangs. gesamt: alle Aufgaben des Durchgangs, der Bericht enthält nur die letzten. bereiche: erst die prozessbezogenen mit nr, dann die Inhaltsbereiche. null: Aufgabe gibt es nicht mehr. */
-export interface Einzelbericht { karte: number; punkte: number; klasse: number; gesamt: number; bereiche: { nr: string; name: string }[]; fragen: (Einzelfrage | null)[]; /** ab Fassung 5 */ hinweise?: Hinweise; /** zuletzt gewählte andere Sprache, 0 keine */ sprache?: number }
+export interface Einzelbericht { karte: number; punkte: number; klasse: number; gesamt: number; bereiche: { nr: string; name: string }[]; fragen: (Einzelfrage | null)[]; einordnung?: Einordnung; /** ab Fassung 5 */ hinweise?: Hinweise; /** zuletzt gewählte andere Sprache, 0 keine */ sprache?: number }
 export interface Kern {
   /** Prüfsumme der Moduldatei, damit man Ergebnisse einer Fassung zuordnen kann */
   fassung: string;
@@ -56,20 +58,20 @@ export interface Kern {
   bericht(tag: number, antworten?: number): Uint8Array<ArrayBuffer>;
   klasse(berichte: Uint8Array[], klasse?: number, tag?: number): Klassenbild;
   /** Ein Bericht, Antwort für Antwort. null: beschädigt oder aus einer fremden Fassung. */
-  einzel(bericht: Uint8Array): Einzelbericht | null;
+  einzel(bericht: Uint8Array, tag?: number): Einzelbericht | null;
 }
 /** Prüfsumme (FNV-1a) einer Vorlage aus der YAML-Datei. */
 export function summe(v: unknown): number { let x = 0x811c9dc5; for (const b of new TextEncoder().encode(JSON.stringify(v))) x = Math.imul(x ^ b, 0x01000193) >>> 0; return x; }
 /** Tage seit 1970 nach der Uhr im Gerät. */
 export const heute = (d = new Date()) => Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 864e5);
-interface Roh { memory: WebAssembly.Memory; platz(n: number): number; ort(): number; oeffne(n: number): number; neu(s: number, k: number): void; sprache(n: number): void; sichern(): number; laden(n: number): number; verbinde(n: number, t: number): number; naechste(t: number): number; antwort(t: number, n: number): number; stand(t: number): number; bericht(t: number, n: number): number; klasse(n: number, k: number, t: number): number; einzel(n: number): number }
+interface Roh { memory: WebAssembly.Memory; platz(n: number): number; ort(): number; oeffne(n: number): number; neu(s: number, k: number): void; sprache(n: number): void; sichern(): number; laden(n: number): number; verbinde(n: number, t: number): number; naechste(t: number): number; antwort(t: number, n: number): number; stand(t: number): number; bericht(t: number, n: number): number; klasse(n: number, k: number, t: number): number; einzel(n: number, t: number): number }
 export async function lade(fach = 'mathe', host: string = location.hostname): Promise<Kern | null> { const b = await roh(); return b ? ausBytes(b, host, fach) : null; }
 export async function ausBytes(wasm: BufferSource, host: string, fach = 'mathe'): Promise<Kern | null> {
   const r = (await WebAssembly.instantiate(wasm, {})).instance.exports as unknown as Roh, rein = (b: Uint8Array) => { const o = r.platz(b.length); new Uint8Array(r.memory.buffer, o, b.length).set(b); return b.length; }, raus = (n: number) => new Uint8Array(r.memory.buffer, r.ort(), n).slice(), json = <T>(n: number) => JSON.parse(new TextDecoder().decode(raus(n))) as T, text = (s: string) => rein(new TextEncoder().encode(s)), sauber = (s: unknown) => String(s).replace(/[\t\n]/g, ' ');
   if (!r.oeffne(text(host + '\t' + fach))) return null;
   const B = new Uint8Array(ArrayBuffer.isView(wasm) ? wasm.buffer.slice(wasm.byteOffset, wasm.byteOffset + wasm.byteLength) : wasm); let pz = 0x811c9dc5; for (let i = 0; i < B.length; i++) pz = Math.imul(pz ^ B[i], 0x01000193) >>> 0;
   return {
-    fassung: pz.toString(16).padStart(8, '0'), neu: (s, k = 0) => r.neu(s >>> 0, k), sprache: n => r.sprache(n), sichern: () => raus(r.sichern()), laden: b => !!r.laden(rein(b)), verbinde: (f, b, t) => { const n = new TextEncoder().encode(f), g = new Uint8Array(1 + n.length + b.length); g[0] = n.length; g.set(n, 1); g.set(b, 1 + n.length); return !!r.verbinde(rein(g), t); }, naechste: t => json(r.naechste(t)), stand: t => json(r.stand(t)), bericht: (t, n = 60) => raus(r.bericht(t, n)), einzel: b => json(r.einzel(rein(b))),
+    fassung: pz.toString(16).padStart(8, '0'), neu: (s, k = 0) => r.neu(s >>> 0, k), sprache: n => r.sprache(n), sichern: () => raus(r.sichern()), laden: b => !!r.laden(rein(b)), verbinde: (f, b, t) => { const n = new TextEncoder().encode(f), g = new Uint8Array(1 + n.length + b.length); g[0] = n.length; g.set(n, 1); g.set(b, 1 + n.length); return !!r.verbinde(rein(g), t); }, naechste: t => json(r.naechste(t)), stand: t => json(r.stand(t)), bericht: (t, n = 60) => raus(r.bericht(t, n)), einzel: (b, t = heute()) => json(r.einzel(rein(b), t)),
     antwort: (t, a) => { const s = a.signale; return json(r.antwort(t, text([a.v, a.anteil, a.angesehen ? 1 : 0, [s.ms, s.erste, s.tasten, s.geloescht, s.wechsel, s.weg, s.umweg, s.kehren, s.besucht, s.zurueck, s.ruhe, s.daneben, s.gleich].map(x => Math.round(x ?? 0) || 0).join('\t'), s.optionen.map(x => Math.round(x) || 0).join('\t'), Object.entries(a.werte).map(([k, w]) => `${k}=${sauber(w)}`).join('\t'), a.eingaben.map(sauber).join('\t'), a.sprache ?? 0].join('\n')))); },
     klasse: (B, k = 0, t = heute()) => { const g = new Uint8Array(B.reduce((n, b) => n + 2 + b.length, 0)); let o = 0; for (const b of B) { g[o] = b.length & 255; g[o + 1] = b.length >> 8; g.set(b, o + 2); o += 2 + b.length; } return json(r.klasse(rein(g), k, t)); },
   };

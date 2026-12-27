@@ -34,6 +34,10 @@ Bleibt die Website auf dem alten Stand, ist der Lauf im privaten Repo rot oder d
   sonst der mit den meisten ernsthaften Antworten). Das Klassenbild meldet solche Fälle mit der ID. Haben zwei Personen kurz nacheinander am selben
   Rechner gearbeitet, trennt die Lehrkraft sie dort mit einem Knopf. **Grenze:** Ein anderer Browser, ein anderes Gerät oder ein privates Fenster ergibt
   immer eine neue ID. Das lässt sich ohne Anmeldung nicht erkennen.
+- **Andere Stufe als die Klasse:** Passt der Test die Fragen nach unten an und gelingt dort das meiste, steht das im Einzelbericht der Lehrkraft, mit
+  den gezählten Aufgaben („Arbeitet sicher auf Stoff bis Klasse 6, etwa ein Jahr zurück“), und als Liste mit IDs im Klassenbild. Die Zuordnung bleibt
+  immer die angegebene Klasse. Das Kind liest nur, worauf es aufbauen kann. Gedruckt
+  wird der Kasten der Lehrkraft nicht. Fachvorsitz und Schulleitung bekommen es nicht.
 - **Fragenpflege:** Ab fünf Berichten sichert „Fragen und Kompetenzen“ eine JSON-Datei mit Summen je Frage (gestellt, gelöst, übersprungen, geraten), ohne
   Person, ID, Datum und Antworttexte. Damit lassen sich im privaten Repo schlechte Fragen finden.
 - **Lesecheck:** In jedem Fach kommen zwei kurze Proben, bei Auffälligkeiten mehr. Sie zählen nicht für das Fach. Einen starken Hinweis
