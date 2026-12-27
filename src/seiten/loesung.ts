@@ -2,7 +2,7 @@ import { h } from '../dom'; import { hatMaterial } from '../treff/anmeldung'; im
 /** Nummern der Blätter, zu denen es verschlüsselte Lösungen gibt. */
 const DA = import.meta.glob<string>('../../loesungen/*.json', { query: '?url', import: 'default' });
 /** „7-2.3“, „M7-3.1a“. Ein Übungsteil dahinter („7-2.3-1“) wird überlesen. */
-export const liesBlatt = (s: string) => { const m = s.replace(/\s/g, '').replace(/^blatt/i, '').replace(',', '.').match(/^([a-z]?)(j?\d+)-(\d+\.\d+)([ab]?)(?:-\d+)?$/i); return m ? `${m[1].toUpperCase().replace(/^I$/, '')}${m[2].toUpperCase()}-${m[3]}${m[4].toLowerCase()}` : null; };
+export const liesBlatt = (s: string) => { const m = s.replace(/\s/g, '').replace(/^blatt/i, '').replace(',', '.').match(/^(gk|ge|[a-z])?(j?\d+)-(\d+\.\d+)([ab]?)(?:-\d+)?$/i); return m ? `${(m[1] ?? '').toUpperCase().replace(/^I$/, '')}${m[2].toUpperCase()}-${m[3]}${m[4].toLowerCase()}` : null; };
 /** Ältere Ausdrucke tragen nur „1.1a“. Dann kommen mehrere Blätter in Frage: eins je Fach und Klasse. */
 export const kurzeNummer = (s: string) => s.replace(/\s/g, '').replace(/^blatt/i, '').replace(',', '.').match(/^\d+\.\d+[ab]?$/i)?.[0].toLowerCase() ?? null;
 export const passende = (s: string) => { const k = kurzeNummer(s); return k ? Object.keys(DA).map(p => p.replace(/^.*\/|\.json$/g, '')).filter(b => [k, k + 'a', k + 'b'].includes(b.slice(b.indexOf('-') + 1))).sort((x, y) => x.localeCompare(y, 'de', { numeric: true })) : []; };
