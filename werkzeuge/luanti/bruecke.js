@@ -35,7 +35,7 @@ class ProxyLink {
     send() {}
     sendto(data, ip, port) {
         if (!bwKanal || !this.udp) return;
-        if (!bwRaus.length) setTimeout(() => { bwKanal.postMessage({ a: "raus", l: bwRaus }); bwRaus = []; }, 5);
+        if (!bwRaus.length) setTimeout(() => { bwKanal.postMessage({ a: "raus", l: bwRaus }); bwRaus = []; }, 25); // gebündelt, damit wenige große Nachrichten durchs Netz gehen
         bwRaus.push([ip, port, this.port, new Uint8Array(data)]);
     }
     close() {

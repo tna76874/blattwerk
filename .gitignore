@@ -15,3 +15,6 @@ Abgabe_*.json
 
 # Lernmodell: eigenes Werk, kommt als Release aus dem privaten Repo (docs/LERNMODELL.md)
 src/lernmodell/*.wasm
+
+# Luanti: wird aus den Quellen gebaut (werkzeuge/luanti/bauen.sh, docs/LUANTI.md)
+public/luanti/bau/

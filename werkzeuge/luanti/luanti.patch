@@ -94,7 +94,7 @@ index 7e6d59c7f..6dc0831d0 100644
 +
 +void bw_schnappschuss(const std::string &welt, bool ende) {
 +    // Nur diese Dateien machen den Spielstand aus. world.mt schreibt die Seite, sie wandert nie durch die Gruppe.
-+    static const char *dateien[] = {"map.sqlite", "players.sqlite", "auth.sqlite", "mod_storage.sqlite",
++    static const char *dateien[] = {"map.sqlite", "players.sqlite", "mod_storage.sqlite",
 +            "map_meta.txt", "env_meta.txt", "force_loaded.txt", "beds_spawns"};
 +    auto inhalte = std::make_shared<std::vector<std::pair<std::string, std::string>>>();
 +    for (const char *name : dateien) {

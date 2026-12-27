@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<!-- Das Spiel spricht nur mit dieser Website, nie mit anderen Servern. -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; media-src blob:; base-uri 'none'; form-action 'none'">
+<title>Luanti – Blattwerk</title>
+<style>
+:root{--dk:#17324d;--gelb:#ffc83d;--grund:#e6eef5;font:17px/1.5 "Atkinson Hyperlegible",system-ui,sans-serif;color:var(--dk)}
+*{box-sizing:border-box}html,body{margin:0;height:100%;overflow:hidden;background:var(--grund)}
+#leiste{position:absolute;inset:0 0 auto 0;height:38px;display:flex;align-items:center;gap:.8rem;padding:0 .8rem;background:var(--dk);color:#fff;font-size:15px}
+#leiste b{white-space:nowrap}#was{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#was.schlimm{color:var(--gelb);font-weight:700}
+button{font:inherit;border:0;border-radius:10px;padding:.2rem .8rem;background:#fff;color:var(--dk);cursor:pointer}button:focus-visible{outline:3px solid var(--gelb)}button.haupt{background:var(--dk);color:#fff;padding:.5rem 1.1rem;font-weight:700}
+#canvas{position:absolute;top:38px;left:0;outline:0;background:#000}
+#vorn{position:absolute;inset:38px 0 0 0;display:flex;align-items:center;justify-content:center;background:var(--grund);overflow:auto;padding:1rem}
+#karte{background:#fff;border-radius:18px;padding:1.4rem 1.7rem;max-width:36rem;width:100%}#karte h1{margin:0 0 .6rem;font-size:1.5rem}#karte dl{display:grid;grid-template-columns:auto 1fr;gap:.15rem 1rem;margin:.8rem 0}#karte dt{font-weight:700}#karte dd{margin:0}
+progress{width:100%;height:1rem;accent-color:var(--dk)}[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<div id="leiste"><b>Luanti</b><span id="was" role="status"></span><button id="voll" type="button">Vollbild</button><button id="schluss" type="button">Beenden</button></div>
+<canvas id="canvas" tabindex="-1" width="800" height="600"></canvas>
+<div id="vorn"><div id="karte">
+<h1 id="titel">Luanti</h1><p id="text">Einen Moment …</p><progress id="balken" max="1" value="0"></progress>
+<div id="tasten"><dl><dt>W A S D</dt><dd>gehen</dd><dt>Leertaste</dt><dd>springen</dd><dt>Maus</dt><dd>umsehen, links abbauen, rechts bauen</dd><dt>I</dt><dd>Rucksack</dd><dt>Esc</dt><dd>Maus loslassen, Menü</dd></dl></div>
+<p id="knoepfe"></p></div></div>
+<noscript>Dafür muss JavaScript an sein.</noscript>
+<script src="spiel.js"></script>
+</body>
+</html>

@@ -1,0 +1,111 @@
+'use strict';
+/* Das Fenster mit dem Spiel. Es kennt weder Gruppe noch Schlüssel: Pakete, Dateien der Welt und Aufträge kommen vom Tab mit dem Treffpunkt (src/luanti/dienst.ts)
+   über einen BroadcastChannel, dessen Name in der Adresse steht. Fehlt der Treffpunkt, ist Schluss. Aufbau: docs/LUANTI.md */
+const $ = id => document.getElementById(id), kanalname = location.hash.slice(1), DATEIEN = ['map.sqlite', 'players.sqlite', 'mod_storage.sqlite', 'map_meta.txt', 'env_meta.txt', 'force_loaded.txt', 'beds_spawns'];
+const kanal = /^luanti-[\w-]{8,40}$/.test(kanalname) ? new BroadcastChannel(kanalname) : null, sag = (m, u) => kanal && kanal.postMessage(m, u);
+let phase = 'laedt', geplant = false, puls = 0, start = null, spielBereit = null, schnapp = [], zeilen = [];
+const zeige = (titel, text, o = {}) => { $('vorn').hidden = false; $('titel').textContent = titel; $('text').textContent = text; $('balken').hidden = !o.balken; $('tasten').hidden = !!o.ohneTasten; $('knoepfe').replaceChildren(...(o.knoepfe || []).map(([t, f]) => { const b = document.createElement('button'); b.className = 'haupt'; b.textContent = t; b.onclick = f; return b; })); };
+const was = (t, schlimm) => { $('was').textContent = t; $('was').className = schlimm ? 'schlimm' : ''; };
+/** Beendet alles in diesem Fenster. Neu laden ist der einzige Weg, der sicher jeden Faden des Spiels stoppt. */
+function ende(grund) { if (phase === 'aus') return; phase = 'aus'; geplant = true; try { sessionStorage.setItem('luanti-ende', grund || 'Das Spiel ist zu Ende.'); } catch { /* dann ohne Text */ } location.replace('./#ende'); location.reload(); }
+
+// ---- Was der Browser können muss
+function fehlt() {
+  if (!window.WebAssembly || !window.BroadcastChannel || !window.crypto || !crypto.subtle) return 'Dieser Browser ist zu alt oder die Seite wurde ohne https geöffnet.';
+  if (!window.OffscreenCanvas || !HTMLCanvasElement.prototype.transferControlToOffscreen) return 'Dieser Browser kann nicht im Hintergrund zeichnen.';
+  if (!('Suspending' in WebAssembly)) return 'Diesem Browser fehlt eine Technik, die das Spiel braucht (JSPI).';
+  const g = document.createElement('canvas').getContext('webgl2'); if (!g) return 'Dieser Browser oder diese Grafikkarte kann kein WebGL 2.'; g.getExtension('WEBGL_lose_context')?.loseContext();
+  if (!window.matchMedia('(any-pointer: fine)').matches) return 'Das Spiel braucht Tastatur und Maus oder Touchpad.';
+  return '';
+}
+/** Mehrere Rechenkerne gibt es nur auf abgeschotteten Seiten. Schickt der Webserver die Kopfzeilen nicht, hilft ein Service Worker, einmal neu laden genügt. */
+async function schotte() {
+  if (window.crossOriginIsolated) { try { sessionStorage.removeItem('luanti-neu'); } catch { /* egal */ } return true; } if (!navigator.serviceWorker) return false; let schon = '1'; try { schon = sessionStorage.getItem('luanti-neu') || ''; } catch { /* egal */ }
+  if (schon.length >= 2) return false; await navigator.serviceWorker.register('sw.js', { scope: './' }); await navigator.serviceWorker.ready; sessionStorage.setItem('luanti-neu', schon + '1'); geplant = true; location.reload(); return new Promise(() => 0);
+}
+
+// ---- Dateien laden, prüfen, aufheben
+async function hole() {
+  let l; const lager = await caches.open('blattwerk-luanti'); try { const a = await fetch('bau/liste.json', { cache: 'no-cache' }); if (!a.ok) throw new Error(String(a.status)); l = await a.json(); await lager.put('liste', new Response(JSON.stringify(l))); } catch { const a = await lager.match('liste'); if (!a) throw new Error('fehlt'); l = await a.json(); }
+  const namen = Object.keys(l), gesamt = namen.reduce((s, n) => s + l[n].groesse, 0); let da = 0; const e = {}, gut = new Set(['liste', ...namen.map(n => 'd-' + l[n].sha256)].map(k => new URL(k, location.href).href.split('#')[0]));
+  for (const n of namen) {
+    const { groesse, sha256 } = l[n], k = 'd-' + sha256; let b = null; const alt = await lager.match(k); if (alt) { b = new Uint8Array(await alt.arrayBuffer()); da += groesse; if (b.length !== groesse) { b = null; da -= groesse; } }
+    if (!b) { const a = await fetch('bau/' + n + '?' + sha256.slice(0, 12)); if (!a.ok || !a.body) throw new Error('fehlt'); b = new Uint8Array(groesse); let i = 0; const r = a.body.getReader(); for (;;) { const { done, value } = await r.read(); if (done) break; if (i + value.length > groesse) throw new Error('groesse'); b.set(value, i); i += value.length; da += value.length; $('balken').value = da / gesamt; $('text').textContent = `Lädt einmalig ${Math.round(gesamt / 1e6)} MB, danach liegt das Spiel in diesem Browser. ${Math.floor(100 * da / gesamt)} %`; }
+      const h = [...new Uint8Array(await crypto.subtle.digest('SHA-256', b))].map(x => x.toString(16).padStart(2, '0')).join(''); if (i !== groesse || h !== sha256) throw new Error('pruefsumme'); await lager.put(k, new Response(b)).catch(() => 0); }
+    e[n] = b; $('balken').value = da / gesamt;
+  }
+  for (const q of await lager.keys()) if (!gut.has(q.url.split('#')[0])) await lager.delete(q); return e;
+}
+
+// ---- Das Programm
+const adresse = (b, art) => URL.createObjectURL(new Blob([b], { type: art })), warte = {}, kommt = n => new Promise(ja => { warte[n] = ja; }), da = (n, x) => { const f = warte[n]; delete warte[n]; if (f) f(x); };
+function zeile(t) { zeilen.push(t); if (zeilen.length > 400) zeilen.shift(); if (/Server for gameid=/.test(t) && phase === 'spielt') sag({ a: 'laeuft' }); if (location.search === '?protokoll') console.log(t); }
+/* Diese Namen ruft das Programm auf. */
+Object.assign(window, {
+  emloop_ready: () => da('programm'), emloop_fs_ready: () => da('platte'), emloop_fs_failed: t => abbruch(t), emloop_storage_error: t => abbruch(t), emloop_pack_progress: (_n, x) => { $('balken').value = x; }, emloop_pack_installed: n => da('paket ' + n), emloop_terminal_output: (p, n) => { new TextDecoder().decode(HEAPU8.slice(p, p + n)).split('\n').filter(Boolean).forEach(zeile); },
+  emloop_worlds_listed() {}, irrlicht_first_frame: () => { $('vorn').hidden = true; passeAn(); $('canvas').focus(); },
+  emloop_exited: () => { if (phase === 'spielt' && start?.rolle === 'gast') neu(); else if (phase === 'spielt') { sag({ a: 'weg' }); ende('Das Spiel ist zu Ende.'); } },
+  bw_datei: (n, b) => { if (DATEIEN.includes(n)) schnapp.push([n, b]); }, bw_schnappschuss_fertig: letzte => { const d = schnapp; schnapp = []; sag({ a: 'stand', d, ende: !!letzte }); },
+});
+function abbruch(t) { console.error(t, zeilen.slice(-30)); if (phase === 'aus') return; sag({ a: 'weg' }); phase = 'aus'; geplant = true; zeige('Das Spiel ist abgestürzt', 'Es gilt der zuletzt gesicherte Stand. Meist reicht der Arbeitsspeicher nicht: Schließe andere Programme und Tabs und starte das Spiel im Treffpunkt noch einmal.', { ohneTasten: true }); }
+async function lade(d) {
+  const js = adresse(d['luanti.js'], 'text/javascript'), wasm = adresse(d['luanti.wasm'], 'application/wasm'), melde = `(t => { try { postMessage({ bwZeile: String(t) }); } catch {} })`;
+  const W = window.Worker; window.Worker = class extends W { constructor(...a) { super(...a); this.addEventListener('message', e => { if (e.data && e.data.bwZeile !== undefined) zeile(e.data.bwZeile); }); } };
+  window.Module = { canvas: $('canvas'), print: zeile, printErr: zeile, setStatus() {}, locateFile: n => n.endsWith('.wasm') ? wasm : n, mainScriptUrlOrBlob: new Blob([`var Module = typeof Module != "undefined" ? Module : {}; Module.print = Module.printErr = ${melde}; importScripts(${JSON.stringify(js)});`], { type: 'text/javascript' }), onAbort: t => abbruch('Abbruch: ' + t) };
+  const p = kommt('programm'), s = document.createElement('script'); s.src = js; s.onerror = () => abbruch('luanti.js'); document.head.append(s); await p; const platte = kommt('platte'); Module._emloop_init_fs(0); await platte; await packeAus('welt', d['welt.pack']);
+}
+function packeAus(n, b) { const p = kommt('paket ' + n), z = Module._malloc(b.length); HEAPU8.set(b, z); const t = Module.stringToNewUTF8(n); Module._emloop_install_pack(t, z, b.length); Module._free(t); return p; }
+/** Eine einfache Archivdatei (tar) mit den Dateien der Welt. */
+function tar(l) {
+  const T = new TextEncoder(), teile = [], N = 512; for (const [n, b] of l) { const k = new Uint8Array(N), s = (o, t) => k.set(T.encode(t), o); s(0, n); s(100, '0000644\0'); s(108, '0000000\0'); s(116, '0000000\0'); s(124, b.length.toString(8).padStart(11, '0') + '\0'); s(136, '00000000000\0'); s(148, '        '); s(156, '0'); s(257, 'ustar\x0000'); s(148, k.reduce((x, y) => x + y, 0).toString(8).padStart(6, '0') + '\0 '); teile.push(k, b, new Uint8Array((N - b.length % N) % N)); }
+  teile.push(new Uint8Array(2 * N)); const e = new Uint8Array(teile.reduce((x, y) => x + y.length, 0)); let i = 0; for (const t of teile) { e.set(t, i); i += t.length; } return e;
+}
+/** Einstellungen fürs Programm. Sparsam genug für einfache Schulgeräte, ohne Verbindung nach draußen, ohne fremden Programmtext. */
+function einstellungen(m) {
+  const e = m.einst || {}, wahr = x => x ? 'true' : 'false', stark = (navigator.hardwareConcurrency || 2) > 4 && (navigator.deviceMemory || 4) >= 8, m1 = m.rolle === 'fuehrt'; return {
+    language: 'de', name: m.name, enable_ipv6: 'false', ipv6_server: 'false', bind_address: '0.0.0.0', server_announce: 'false', serverlist_url: '', contentdb_url: '', update_last_checked: 'disabled', enable_remote_media_server: 'false', enable_client_modding: 'false', csm_restriction_flags: '63', 'secure.enable_security': 'true', 'secure.trusted_mods': '', 'secure.http_mods': '', enable_mod_channels: 'false', enable_local_map_saving: 'false', enable_rollback_recording: 'false',
+    creative_mode: wahr(e.art !== 'abenteuer'), enable_damage: wahr(e.art === 'abenteuer'), enable_pvp: 'false', enable_fire: 'false', enable_tnt: 'false', mg_name: e.land === 'flach' ? 'flat' : 'v7', fixed_map_seed: String(e.saat || '1'), mapgen_limit: '256', max_users: '45', default_privs: 'interact, shout' + (e.art !== 'abenteuer' ? ', fly, fast, home' : ', home'), default_password: '', disallow_empty_password: 'false', strict_protocol_version_checking: 'true', static_spawnpoint: '', time_speed: '48', motd: '',
+    server_map_save_interval: '5.3', sqlite_synchronous: '0', num_emerge_threads: '1', max_block_send_distance: '5', max_block_generate_distance: '5', max_simultaneous_block_sends_per_client: '16', active_block_range: '2', active_object_send_range_blocks: '4', client_mapblock_limit: '3000', dedicated_server_step: '0.1', chat_message_max_size: '200',
+    viewing_range: stark ? '80' : '50', fps_max: m1 && !stark ? '25' : stark ? '45' : '30', fps_max_unfocused: '10', enable_shaders: 'true', smooth_lighting: wahr(stark), leaves_style: 'simple', enable_clouds: wahr(stark), enable_particles: wahr(stark), enable_dynamic_shadows: 'false', enable_waving_water: 'false', enable_post_processing: 'false', antialiasing: 'none', texture_min_size: '16', undersampling: '1', video_driver: 'ogles2', touch_controls: 'false', menu_clouds: 'false', main_menu_script: '', show_debug: 'false', keymap_console: '', keymap_cmd: '', enable_console: 'false', debug_log_level: 'action', screen_w: '800', screen_h: '600', no_mtg_notification: 'true', no_keycode_migration_warning: 'true',
+  };
+}
+async function beginne(m) {
+  if (phase !== 'bereit') return; phase = 'startet'; start = m; zeige('Luanti', m.rolle === 'fuehrt' ? 'Die Welt startet bei dir …' : 'Verbinde mit der Welt …', { balken: true }); if (!/^[a-z0-9-]{1,20}$/.test(m.name)) return abbruch('Name');
+  const T = new TextEncoder(), w = 'luanti/worlds/welt/', argumente = ['./luanti', '--go', '--name', m.name, '--port', String(m.port)];
+  if (m.rolle === 'fuehrt') { const l = (m.dateien || []).filter(([n, b]) => DATEIEN.includes(n) && b instanceof Uint8Array && b.length), e = m.einst || {}; l.push(['world.mt', T.encode(`gameid = minetest\nworld_name = Welt\nbackend = sqlite3\nplayer_backend = sqlite3\nauth_backend = sqlite3\nmod_storage_backend = sqlite3\ncreative_mode = ${e.art !== 'abenteuer'}\nenable_damage = ${e.art === 'abenteuer'}\nserver_announce = false\n`)]); await packeAus('stand', tar(l.map(([n, b]) => [w + n, b]))); argumente.push('--world', '/luanti/worlds/welt'); }
+  else argumente.push('--address', m.ip);
+  const conf = Object.entries(einstellungen(m)).map(([k, v]) => `${k} = ${v}\n`).join(''), leer = Module.stringToNewUTF8(''), c = Module.stringToNewUTF8(conf); Module._emloop_set_conf(leer, c); Module._free(leer); Module._free(c); Module._bw_setze_chat(m.einst?.chat ? 1 : 0); namen([['127.0.0.1', m.name]]);
+  Module._emsocket_init(); const k = Module.stringToNewUTF8(kanalname), o = Module.stringToNewUTF8(''); Module._emsocket_set_proxy(k, o); passeAn(true); phase = 'spielt'; const v = Module._malloc((argumente.length + 1) * 4), feld = new Uint32Array(HEAPU8.buffer, v, argumente.length + 1); argumente.forEach((a, i) => { feld[i] = Module.stringToNewUTF8(a); }); feld[argumente.length] = 0; Module._emloop_invoke_main(argumente.length, v);
+}
+function namen(l) { const t = Module.stringToNewUTF8(l.filter(x => /^[\d.]{7,15}$/.test(x[0]) && /^[a-z0-9-]{1,20}$/.test(x[1])).map(x => x.join(' ')).join('\n')); Module._bw_setze_namen(t); Module._free(t); }
+/** In neuer Rolle weiter: Das Programm lässt sich nicht umstellen, also Seite neu laden. Die Dateien liegen schon im Browser. */
+function neu() { if (phase === 'aus') return; phase = 'aus'; geplant = true; location.reload(); }
+function passeAn(immer) { const c = $('canvas'), x = innerWidth, y = innerHeight - 38, d = Math.min(devicePixelRatio || 1, 1.5); c.style.setProperty('width', x + 'px', 'important'); c.style.setProperty('height', y + 'px', 'important'); if (window.Module?._irrlicht_resize && (immer || phase === 'spielt')) Module._irrlicht_resize(Math.floor(x * d), Math.floor(y * d)); }
+
+// ---- Aufträge vom Treffpunkt
+function hoere(m) {
+  puls = performance.now(); if (!m || typeof m !== 'object') return; if (m.a === 'start') void beginne(m).catch(e => abbruch(e)); else if (m.a === 'meldung') { was(m.t, m.schlimm); if (phase !== 'spielt' && phase !== 'laedt') $('text').textContent = m.t; }
+  else if (m.a === 'namen' && phase === 'spielt') namen(m.l); else if (m.a === 'sichern') { if (phase === 'spielt') Module._bw_sichern(); } else if (m.a === 'schluss') { zeige('Einen Moment', 'Die Welt wird gesichert …', { ohneTasten: true }); document.exitPointerLock?.(); if (phase === 'spielt') Module._emloop_request_exit(); else sag({ a: 'stand', d: [], ende: true }); phase = 'schluss'; }
+  else if (m.a === 'neu') neu(); else if (m.a === 'ende') ende(m.grund);
+}
+
+// ---- Tasten und Maus
+const HALT = new Set(['F1', 'F2', 'F3', 'F4', 'F5', 'F6', 'F7', 'F8', 'F9', 'F10', 'F12', 'Tab', 'Backspace', 'ArrowUp', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Space']); let zuletztEsc = 0, zuletztFrei = 0;
+document.addEventListener('keydown', e => { if (phase === 'spielt' && e.target?.tagName !== 'BUTTON' && HALT.has(e.code)) e.preventDefault(); }); addEventListener('resize', () => passeAn());
+/* Bei gefangener Maus schluckt der Browser das erste Esc. Das Spiel bekommt es deshalb von hier. */
+const frei = document.exitPointerLock?.bind(document); if (frei) document.exitPointerLock = () => { if (document.pointerLockElement) zuletztFrei = performance.now(); frei(); };
+addEventListener('keydown', e => { if (e.code !== 'Escape' || !e.isTrusted) return; const j = performance.now(); if (j - zuletztEsc < 250) { e.preventDefault(); e.stopImmediatePropagation(); } zuletztEsc = j; }, true);
+document.addEventListener('pointerlockchange', () => { const j = performance.now(); if (document.pointerLockElement || phase !== 'spielt' || j - zuletztFrei < 250 || j - zuletztEsc < 250) return; zuletztEsc = j; const o = { key: 'Escape', code: 'Escape', keyCode: 27, which: 27, bubbles: true, cancelable: true }; dispatchEvent(new KeyboardEvent('keydown', o)); setTimeout(() => dispatchEvent(new KeyboardEvent('keyup', o)), 30); });
+$('canvas').oncontextmenu = e => e.preventDefault(); $('voll').onclick = () => { void (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen()).catch(() => 0); $('canvas').focus(); };
+$('schluss').onclick = () => { if (phase === 'spielt' || phase === 'startet' || phase === 'bereit') { sag({ a: 'beenden' }); was('Beende …'); } else ende(''); };
+addEventListener('beforeunload', e => { if (!geplant && phase === 'spielt' && start?.rolle === 'fuehrt') e.preventDefault(); }); addEventListener('pagehide', () => { if (!geplant) sag({ a: 'weg' }); });
+
+// ---- Los
+(async () => {
+  const schluss = kanalname === 'ende'; if (schluss || !kanal) { let t = ''; try { t = sessionStorage.getItem('luanti-ende') || ''; sessionStorage.removeItem('luanti-ende'); } catch { /* egal */ } $('leiste').hidden = true; zeige(schluss ? 'Ende' : 'Luanti', (t || (schluss ? 'Das Spiel ist zu Ende.' : 'Das Spiel startest du im Treffpunkt deiner Gruppe.')) + (schluss ? ' Du kannst dieses Fenster schließen.' : ''), { ohneTasten: true, knoepfe: schluss ? [['Fenster schließen', () => window.close()]] : [] }); return; }
+  const nein = t => { phase = 'aus'; geplant = true; sag({ a: 'weg' }); zeige('Hier läuft das Spiel nicht', t, { ohneTasten: true }); };
+  zeige('Luanti', 'Das Spiel lädt …', { balken: true }); const f = fehlt(); if (f) return nein(f + ' Nimm einen aktuellen Chrome oder Edge an einem Computer.'); try { if (!await schotte()) return nein('Diese Website gibt dem Spiel nicht genug Rechte. Nimm einen aktuellen Chrome oder Edge und kein privates Fenster.'); } catch { return nein('Dieser Browser lässt das Spiel nicht zu. Vielleicht ist es ein privates Fenster.'); }
+  kanal.onmessage = e => hoere(e.data); puls = performance.now(); setInterval(() => { if (phase !== 'aus' && performance.now() - puls > 15000) ende('Der Tab mit dem Treffpunkt ist zu oder schläft. Öffne das Spiel dort noch einmal.'); }, 2000);
+  let d; try { d = await hole(); } catch (e) { return nein(String(e.message) === 'fehlt' ? 'Diese Website enthält das Spiel nicht, oder du bist offline.' : 'Das Spiel ließ sich nicht vollständig laden. Versuche es noch einmal.'); }
+  zeige('Luanti', 'Packe das Spiel aus …', { balken: true }); await lade(d); if (phase !== 'laedt') return; phase = 'bereit'; $('text').textContent = 'Suche die Welt …'; sag({ a: 'bereit' });
+})().catch(e => abbruch(e));

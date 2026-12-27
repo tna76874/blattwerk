@@ -1,7 +1,7 @@
 /** Der eigene Platz in einer Gruppe: Hineinkommen, Arbeitsstand, Nachrichten und Runden, für die Oberfläche aufbereitet. Alles liegt verschlüsselt in
  *  den Browsern der Gruppe (gruppe/gruppe.ts). Eigene Anwendungen bekommen mit treff.db('name') ihr Fach darin (gruppe/datenbank.ts). */
 import { eigen, TREFF, TREFF_LEITUNG } from '../dom'; import { ablage, type Inhalt } from '../notizbuch/ablage';
-import { b64, bytes, Schluessel, text, vonB64 } from './krypto'; import type { Gruppe, Kanal } from './gruppe/gruppe'; import type { Einladung } from './gruppe/schluessel'; import type { Sammlung } from './gruppe/datenbank';
+import { b64, bytes, Schluessel, text, vonB64 } from './krypto'; import { geht } from './gruppe/regeln'; import type { Gruppe, Kanal } from './gruppe/gruppe'; import type { Einladung } from './gruppe/schluessel'; import type { Sammlung } from './gruppe/datenbank';
 export interface Mitglied { name: string; adresse: string; aus?: boolean; pub?: string; leitung?: boolean }
 export interface Raum { raum: string; leitung: string; topologie: string; pause: boolean; regeln: { dienste: Record<string, boolean> }; mitglieder: Mitglied[]; kanten: [string, string][]; alle: Mitglied[] }
 export interface Post { nr: number; zeit: number; von: string; an: string; dienst: string; inhalt?: string; geheim: Record<string, string>; weg?: string[]; verpasst?: string[] }
@@ -114,4 +114,7 @@ class Treff {
   async holeNetz(methode: string, pfad: string, frage: string, b: Uint8Array) { const r = await this.frage<{ art: string; inhalt: string }>('netz', { methode, pfad, frage, inhalt: b64(b) }); return { art: r.art, inhalt: vonB64(r.inhalt) }; }
 }
 export const treff = new Treff();
+/** Hat die Leitung Luanti eingeschaltet, hebt jeder Browser der Gruppe den Spielstand mit auf, egal welche Seite offen ist (src/luanti/start.ts). Beim Ausschalten sorgt derselbe Dienst dafür, dass sofort Schluss ist. */
+let luanti: Promise<typeof import('../luanti/start')> | null = null;
+treff.hoere(a => { if (a !== 'raum' && a !== 'zustand' || typeof indexedDB === 'undefined') return; const g = treff.zustand === 'drin' ? treff.gruppe : null; if (g && (luanti || geht(g.blatt.regeln.dienste, 'luanti'))) void (luanti ??= import('../luanti/start')).then(m => { if (treff.gruppe === g) m.starte(g); }).catch(e => console.error(e)); else if (!g) void luanti?.then(m => { if (!treff.gruppe) m.beende(); }); });
 if (typeof document !== 'undefined') document.addEventListener('visibilitychange', () => { if (document.hidden && treff.angemeldet) void treff.sichere(); });
