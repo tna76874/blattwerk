@@ -8,6 +8,9 @@ function roh(): Promise<ArrayBuffer | null> { return (rohP ??= (async () => { tr
 /** Fächer, die die eine Wasm hier öffnen kann. Erst nach bereiteModelle() gefüllt. */
 export const MODELLE: string[] = [];
 const KANDIDATEN = ['mathe', 'deutsch', 'informatik', 'physik', 'biologie', 'chemie', 'geografie', 'gemeinschaftskunde'];
+const BEGINN: Record<string, number> = { physik: 7, chemie: 8, gemeinschaftskunde: 8 };
+/** Klassenstufen, die man vor dem Selbsttest antippen kann. 12 steht für J1 und J2: Das Lernmodell reicht bis Klasse 11 und beginnt dann dort. */
+export const stufenVon = (fach: string): number[] => [5, 6, 7, 8, 9, 10, 11, 12].filter(k => k >= (BEGINN[fach] ?? 5));
 let modelleP: Promise<void> | undefined;
 /** Bestimmt einmal, welche Fächer verfügbar sind: Die Wasm einmal übersetzen, je Fach öffnen. */
 export function bereiteModelle(host: string = location.hostname): Promise<void> { return (modelleP ??= (async () => { const b = await roh(); if (!b) return; const mod = await WebAssembly.compile(b); const enc = new TextEncoder(); for (const f of KANDIDATEN) { const r = (await WebAssembly.instantiate(mod, {})).exports as unknown as Roh; const s = enc.encode(host + '\t' + f); const o = r.platz(s.length); new Uint8Array(r.memory.buffer, o, s.length).set(s); if (r.oeffne(s.length)) MODELLE.push(f); } })()); }
@@ -36,7 +39,7 @@ export interface Einzelbericht { karte: number; punkte: number; klasse: number; 
 export interface Kern {
   /** Prüfsumme der Moduldatei, damit man Ergebnisse einer Fassung zuordnen kann */
   fassung: string;
-  /** klasse: aus dem Link der Lehrkraft, sonst findet das Lernmodell sie selbst heraus. */
+  /** klasse: aus dem Link der Lehrkraft, oder vor dem Selbsttest angetippt. Ohne Angabe findet das Lernmodell sie selbst heraus, mit Angabe verschiebt es sie, wenn die Antworten nicht passen. */
   neu(saat: number, klasse?: number): void;
   /** Der ganze Verlauf als Bytes, zum Speichern im Browser. */
   sichern(): Uint8Array<ArrayBuffer>;

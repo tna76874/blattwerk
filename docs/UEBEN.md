@@ -91,12 +91,16 @@ Es gibt sie je Fach getrennt, mit eigenem Stand, eigenem Code und eigenem Klasse
 |---|---|
 | `#/los/mathe`, `#/los/deutsch` | endlos üben, Klasse und Niveau findet das Lernmodell selbst |
 | `#/los/9`, `#/los/deutsch/9` | Test für Klasse 9, ohne Zwischenseiten |
-| `#/los/0`, `#/los/deutsch/0` | Test ohne feste Klassenstufe |
+| `#/los/0`, `#/los/deutsch/0` | Test, vor der ersten Aufgabe tippt jedes Kind seine Klasse an |
 | `#/stand/mathe`, `#/stand/mathe/9` | eigener Bericht zu jeder Frage, auch zum Drucken |
 | `#/klassenbild/mathe`, `#/klassenbild/deutsch` | Testlink zeigen, Codes scannen, auswerten |
 | `#/fachbericht/mathe`, `#/fachbericht/deutsch` | Fachvorsitz: Klassenberichte und Einzelblätter zusammenführen |
 
 Ein Fach erscheint, sobald es `src/lernmodell/<fach>.wasm` gibt. Diese Dateien liegen nur übersetzt vor, ihr Quelltext gehört nicht zu diesem Projekt, und sie laufen nur auf freigegebenen Adressen, nicht auf `localhost`. Sie wählen jede einzelne Aufgabe aus. Ohne sie gibt es die Seiten nicht.
+
+**Klasse.** Die Angabe ist der Ausgangspunkt, kein fester Rahmen. Passen die Antworten nicht dazu, verschiebt das Lernmodell die Höhe, nach oben leichter als nach unten. Der Link für eine bestimmte Klasse fragt nicht nach.
+
+**Immer andere Aufgaben.** Der Test läuft offen im Klassenzimmer. Zahlen werden gewürfelt, Aussagen und Paare aus einem Vorrat gezogen, und das Lernmodell stellt nicht allen dieselben Fragen. `tests/vielfalt.test.ts` prüft, dass zwölf Kinder mindestens vier verschiedene Fassungen sehen.
 
 **Flagge.** Jede ernsthafte Antwort zieht eine Flagge höher, egal ob richtig oder falsch. „Weiß ich nicht“ zählt auch, solange es nicht die Regel ist. Passen Antworten nicht zusammen oder sieht es nach wahllosem Klicken aus, sinkt sie wieder. Oben (nach etwa 40 Aufgaben) ist das Bild vom Lernstand genau genug, und alle wichtigen Kompetenzbereiche kamen vor. Einen Code gibt es schon ab 5 Aufgaben als Zwischenstand. Gibt dieselbe Person später noch einmal ab, ersetzt der neue Stand den alten. Das erkennt Blattwerk an der zufälligen ID des Durchgangs.
 

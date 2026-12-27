@@ -1157,3 +1157,48 @@ zinspolitik:
   aufgaben:
     - {s: 2, t: Realer Zins, text: 'Der Zins auf dem Sparkonto beträgt {z} %, die Preise steigen um {p} %. Wie hoch ist der reale Zins ungefähr in Prozent?', zahlen: {z: 3..9, p: 1..3}, loesung: z-p, einheit: '%', tipp: 'Zieh die Inflation vom Zins ab.', weg: '{z} % − {p} % = {=z-p} %'}
     - {s: 2, t: Wirkung des Leitzinses, fragen: [[Die Zentralbank erhöht den Zins. Was passiert zuerst?, Kredite werden teurer, Löhne steigen, Preise verdoppeln sich, '!Darum wird weniger gebaut und gekauft.'], [Wann senkt sie den Zins eher?, in einer Rezession, bei hoher Inflation, bei Vollbeschäftigung, '!Billige Kredite sollen die Nachfrage beleben.']]}
+zeitleiste:
+  probiere:
+    - ['Ordne „Von Ägypten bis heute“. Lebte Kleopatra näher an den Pyramiden oder an der Mondlandung?', 'Näher an der Mondlandung. Zwischen Cheops und Kleopatra liegen rund 2500 Jahre, zwischen ihr und uns etwa 2000.']
+    - ['Vergleiche die drei Zeiträume. Warum sind die Abstände verschieden breit?', 'Der Maßstab ändert sich. Gleich lange Striche stehen für 3000, 550 oder 100 Jahre.']
+    - ['Welches Ereignis würdest du ergänzen, und warum?', 'Jede Zeitleiste ist eine Auswahl. Sie zeigt, was jemand für wichtig hält.']
+  aus: ['geschichte/7:1.1', 'geschichte/8:2.1']
+  aufgaben:
+    - {s: 1, t: Jahre dazwischen, text: 'Ein Tempel wird im Jahr {a} v. Chr. gebaut und im Jahr {b} n. Chr. zerstört. Wie viele Jahre stand er ungefähr?', zahlen: {a: '100..900/50', b: '100..500/50'}, loesung: a+b, einheit: Jahre, tipp: 'Zähle bis Christi Geburt und dann weiter.', weg: '{a} + {b} = {=a+b}'}
+    - {s: 2, t: Jahrhunderte, fragen: [[In welchem Jahrhundert liegt das Jahr 1848?, im 19., im 18., im 20., '!Das erste Jahrhundert begann mit dem Jahr 1.'], [Was war zuerst?, 300 v. Chr., 100 v. Chr., 100 n. Chr., '!Vor Christi Geburt zählt man rückwärts.']]}
+dreifelder:
+  probiere:
+    - ['Lass sechs Jahre lang nur Winterkorn wachsen. Was geschieht?', 'Das erste Jahr ist sehr gut, dann bricht die Ernte ein. Der Boden ist ausgelaugt.']
+    - ['Vergleiche zwei Felder im Wechsel mit drei Feldern der Reihe nach. Was ist besser?', 'Mit drei Feldern wird jedes Jahr genug geerntet, weil immer nur ein Drittel ruht.']
+    - ['Warum mussten sich alle im Dorf absprechen?', 'Das Vieh weidete auf der Brache. Wer dort säte, dessen Korn wurde gefressen.']
+  aus: ['geschichte/8:1.1']
+  aufgaben:
+    - {s: 1, t: Wie viel ruht?, text: 'Ein Dorf hat {n} Hektar Acker in drei gleich großen Feldern. Wie viele Hektar tragen in einem Jahr Korn?', zahlen: {n: '60..300/30'}, loesung: n*2/3, einheit: Hektar, tipp: 'Ein Drittel ruht als Brache.', weg: '{n} : 3 · 2 = {=n*2/3}'}
+    - {s: 2, t: Sinn der Brache, text: Was stimmt?, aussagen: ['+ Auf der Brache weidet das Vieh und düngt sie. | Der Boden erholt sich.', '- Brache heißt, dass ein Feld für immer aufgegeben ist. | Es ruht nur ein Jahr.', '+ Winterkorn wird im Herbst gesät. | Geerntet wird im Sommer darauf.', '- Jede Familie konnte frei wählen, was sie anbaut. | Es gab gemeinsame Regeln, den Flurzwang.']}
+juli1914:
+  probiere:
+    - ['Ändere jede Entscheidung einzeln und stelle sie zurück. Welche hat die größte Wirkung?', 'Die frühen in Berlin und Sankt Petersburg. Je später, desto weniger ändert sich.']
+    - ['Italien war mit Berlin und Wien verbündet und blieb 1914 neutral. Was zeigt das?', 'Ein Bündnis zwang niemanden. Italien sah den Angriff nicht als Verteidigungsfall.']
+    - ['Was lässt dieses Schema weg?', 'Zum Beispiel Mobilmachungspläne, Zeitdruck, falsche Annahmen und die Menschen, die gegen den Krieg demonstrierten.']
+  aus: ['geschichte/9:3.2']
+  aufgaben:
+    - {s: 1, t: Anlass und Ursache, fragen: [[Was war das Attentat von Sarajevo?, der Anlass des Krieges, die einzige Ursache, das Ende des Krieges, '!Die Ursachen lagen tiefer, etwa in Rüstung und Misstrauen.'], [Warum trat Großbritannien offiziell in den Krieg ein?, wegen des Einmarschs in Belgien, wegen des Attentats, wegen Italien, '!Belgiens Neutralität war zugesichert.']]}
+    - {s: 2, t: Entscheidungen, text: Was stimmt?, aussagen: ['+ Deutschland sagte Österreich-Ungarn volle Unterstützung zu. | Man nennt das „Blankoscheck“.', '- Die Bündnisse lösten den Krieg automatisch aus. | Regierungen trafen Entscheidungen, Italien blieb neutral.', '+ Auch 1914 gab es Vorschläge für Verhandlungen. | London schlug eine Konferenz vor.', '- Belgien griff Deutschland an. | Deutsche Truppen marschierten in das neutrale Land ein.']}
+reichstag:
+  probiere:
+    - ['Gehe die Wahlen der Reihe nach durch. Was passiert mit SPD, Zentrum und DDP zusammen?', 'Im Januar 1919 haben sie drei Viertel der Sitze, 1932 weit weniger als die Hälfte.']
+    - ['Suche für Juli 1932 eine Mehrheit ohne NSDAP. Warum gab es sie nicht?', 'Sie braucht die KPD, und diese wollte die Republik selbst abschaffen. Auch die DNVP lehnte sie ab.']
+    - ['Warum reicht Rechnen allein nicht, um eine Regierung zu bilden?', 'Parteien müssen einen Kompromiss wollen. Gemeinsam gegen etwas zu sein genügt nicht.']
+  aus: ['geschichte/9:3.7', 'geschichte/9:3.8', 'geschichte/J1:2.2']
+  aufgaben:
+    - {s: 1, t: Mehrheit berechnen, text: 'Ein Reichstag hat {n} Sitze. Wie viele Sitze braucht eine Koalition mindestens für die Mehrheit?', zahlen: {n: [452, 460, 466, 472, 490, 502, 540, 584, 608, 646]}, loesung: n/2+1, tipp: 'Mehr als die Hälfte.', weg: '{n} : 2 + 1 = {=n/2+1}'}
+    - {s: 2, t: Warum scheiterte die Republik?, text: Was stimmt?, aussagen: ['+ Ab 1930 regierten Kanzler mit Notverordnungen. | Der Reichstag fand keine Mehrheit mehr.', '- Die NSDAP hatte bei freien Wahlen die Mehrheit der Sitze. | Im Juli 1932 waren es 230 von 608.', '+ Im November 1932 verlor die NSDAP Stimmen. | Trotzdem wurde Hitler im Januar 1933 ernannt.', '- Weimar war von Anfang an zum Scheitern verurteilt. | Es gab ruhige Jahre und andere Möglichkeiten.']}
+inflation1923:
+  probiere:
+    - ['Stelle Oktober ein und warte drei Tage. Was bleibt vom Lohn?', 'Etwa zwei der zehn Brote. Deshalb wurde Lohn zuletzt täglich ausgezahlt und sofort ausgegeben.']
+    - ['Was wurde aus dem Sparbuch von 1914?', 'Es war nichts mehr wert. Wer gespart hatte, verlor alles.']
+    - ['Wer hatte Vorteile von der Inflation?', 'Wer Schulden hatte, zum Beispiel für ein Haus oder einen Betrieb, und der Staat selbst.']
+  aus: ['geschichte/9:3.6', 'geschichte/9:3.7']
+  aufgaben:
+    - {s: 1, t: Preise vervielfachen, text: 'Ein Brot kostet {a} Mark. Einen Monat später kostet es das {f}-Fache. Wie viel Mark sind das?', zahlen: {a: [200, 500, 800, 1500], f: [3, 5, 20]}, loesung: a*f, einheit: Mark, tipp: 'Alter Preis mal Faktor.', weg: '{a} · {f} = {=a*f}'}
+    - {s: 2, t: Gewinner und Verlierer, fragen: [[Wer verlor 1923 am meisten?, Menschen mit Ersparnissen, Menschen mit Schulden, Besitzer von Fabriken, '!Das Geld auf dem Konto wurde wertlos.'], [Womit endete die Inflation?, mit einer neuen Währung, mit höheren Löhnen, mit mehr Papiergeld, '!Im November 1923 kam die Rentenmark.']]}

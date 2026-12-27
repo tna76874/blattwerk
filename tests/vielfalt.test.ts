@@ -1,0 +1,6 @@
+import { readdirSync, readFileSync } from 'node:fs'; import { describe, expect, it } from 'vitest';
+import { liesHeft, ziehe, type Vorlage } from '../src/ueben/ziehen'; import { wuerfel } from '../src/uebungen/siegel';
+/** „Wo stehe ich?“ läuft offen im Klassenzimmer. Fragen mit Zahlen, Aussagen, Paaren oder Sorten müssen deshalb bei jedem Kind anders aussehen. */
+const fassung = (v: Vorlage, k: number) => { const g = ziehe(v, wuerfel('v' + k * 7919)), u = g.u as unknown as Record<string, unknown>; return v.aussagen ? JSON.stringify([...g.folge!].sort()) : v.sorten || v.paare ? JSON.stringify([...(u.paare as unknown[])].map(x => JSON.stringify(x)).sort()) : JSON.stringify([u.text, v.reihen ? u.zeilen : 0, g.werte, g.fall]); };
+describe.each(readdirSync('training').filter(o => /^diagnose/.test(o)))('Vielfalt %s', o => { it.each(readdirSync('training/' + o))('%s', d => {
+  const schlecht: string[] = []; for (const [t, l] of Object.entries(liesHeft(readFileSync(`training/${o}/${d}`, 'utf8')))) l.forEach((v, i) => { if (!(v.aussagen || v.paare || v.sorten || (v.zahlen && !v.fragen))) return; const m = new Set(Array.from({ length: 12 }, (_, k) => fassung(v, k))); if (m.size < 4) schlecht.push(`${t}:${i} ${v.t}: nur ${m.size} Fassungen bei 12 Kindern`); }); expect(schlecht).toEqual([]); }, 60000); });

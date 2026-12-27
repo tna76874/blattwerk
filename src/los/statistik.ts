@@ -52,3 +52,11 @@ export const schaetzung = (B: Ergebnis['bereiche'], bild: Klassenbild): Schaetzu
 export function uebersicht(B: Ergebnis['bereiche'], P: Personenzahlen[], S: Schaetzung): Leitungszeile[] {
   return B.map((b, i) => { const Q = P.map(z => z[i]).filter(z => z?.[0]).map(([n, r]) => 100 * r / n), genug = Q.length >= MIND, s = S[i]; return { ...b, kinder: genug ? Q.length : null, geloest: genug ? grob(Q.reduce((a, x) => a + x, 0) / Q.length) : null, stand: genug && s ? spanne(s.von, s.bis) : null }; });
 }
+/** Zahlen je Frage für die Fragenpflege: nur Summen, keine Person, keine Kennung, kein Datum. Damit prüft werkzeug/fragen.mjs, ob eine Frage zu leicht, zu schwer oder missverständlich ist.
+ *  trennt: Lösen sie eher die, die auch sonst schwere Fragen schaffen? −1 bis 1. Jede Person bekommt passende Fragen, deshalb zählt nicht die Quote, sondern wie schwer die übrigen Fragen waren und ob sie gelangen. */
+export function fragenpflege(E: Ergebnis[], fach: string): string {
+  const wert = (p: Posten) => Number(/^d?(\d+)/.exec(p.v)?.[1] ?? 0) + .3 * (p.stufe - 2) + (p.urteil === 'richtig' ? .5 : -.5), G = E.filter(brauchbar), M = new Map<string, Fund[]>();
+  G.forEach((e, wer) => e.posten.filter(p => !p.probe).forEach(p => { const k = `${p.v} ${p.fassung}`; M.set(k, [...M.get(k) ?? [], { p, wer }]); }));
+  const trennt = (F: Fund[]) => { const P = F.filter(x => x.p.zaehlt).map(({ p, wer }) => { const R = G[wer].posten.filter(q => q !== p && q.zaehlt).map(wert); return [p.urteil === 'richtig' ? 1 : 0, R.reduce((a, b) => a + b, 0) / Math.max(1, R.length)]; }), n = P.length; if (n < 10) return null; const m = [0, 1].map(i => P.reduce((a, x) => a + x[i], 0) / n), s = (i: number, j: number) => P.reduce((a, x) => a + (x[i] - m[i]) * (x[j] - m[j]), 0), d = Math.sqrt(s(0, 0) * s(1, 1)); return d > 1e-9 ? Math.round(1000 * s(0, 1) / d) / 1000 : null; };
+  return JSON.stringify({ art: 'blattwerk-fragenpflege', fassung: 1, fach, berichte: G.length, fragen: [...M].map(([k, F]) => { const z = zaehle(F); return { v: k.split(' ')[0], fassung: Number(k.split(' ')[1]), n: z.n - z.uebersprungen, richtig: z.richtig, teilweise: z.teilweise, falsch: z.falsch, uebersprungen: z.uebersprungen, fluechtig: F.filter(x => x.p.urteil === 'fluechtig').length, trennt: trennt(F) }; }).sort((a, b) => a.v.localeCompare(b.v, 'de', { numeric: true })) });
+}

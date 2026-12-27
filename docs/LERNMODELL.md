@@ -34,6 +34,8 @@ Bleibt die Website auf dem alten Stand, ist der Lauf im privaten Repo rot oder d
   sonst der mit den meisten ernsthaften Antworten). Das Klassenbild meldet solche Fälle mit der ID. Haben zwei Personen kurz nacheinander am selben
   Rechner gearbeitet, trennt die Lehrkraft sie dort mit einem Knopf. **Grenze:** Ein anderer Browser, ein anderes Gerät oder ein privates Fenster ergibt
   immer eine neue ID. Das lässt sich ohne Anmeldung nicht erkennen.
+- **Fragenpflege:** Ab fünf Berichten sichert „Fragen und Kompetenzen“ eine JSON-Datei mit Summen je Frage (gestellt, gelöst, übersprungen, geraten), ohne
+  Person, ID, Datum und Antworttexte. Damit lassen sich im privaten Repo schlechte Fragen finden.
 - **Lesecheck:** In jedem Fach kommen zwei kurze Proben, bei Auffälligkeiten mehr. Sie zählen nicht für das Fach. Einen starken Hinweis
   sehen das Kind und die Lehrkraft, nicht aber Fachvorsitz und Schulleitung. Was geprüft wird, mit Quellen: [LESECHECK.md](LESECHECK.md).
 - **Sprache:** Mathe und Physik sind auf eine andere Sprache umstellbar, mit Gegenprobe auf Deutsch, siehe [SPRACHEN.md](SPRACHEN.md).

@@ -11,7 +11,7 @@ describe.skipIf(!existsSync(WASM))('Ein Netz über alle Fächer', () => {
   it('öffnet nicht auf localhost', async () => { for (const o of ['localhost', '127.0.0.1', '']) for (const f of ['mathe', 'deutsch', 'physik']) expect(await ausBytes(readFileSync(WASM), o, f)).toBeNull(); expect(await auf('mathe')).toBeTruthy(); });
   it('Scheitern nur an langen Aufgaben führt zum Lesen in Deutsch, allgemeine Schwäche nicht', async () => {
     let gut = 0, falsch = 0; const alle: string[] = [];
-    for (let s = 1; s <= 8; s++) { const a = await auf('mathe'), b = await auf('mathe'); a.neu(s); b.neu(s); uebe(a, 45, (v, i) => !lang(v) && i % 9 !== 4); uebe(b, 45, (_, i) => (i * 7 + s) % 5 < 2); const x = a.stand(tag).anderswo; if (x.some(y => y.fach === 'deutsch')) { gut++; alle.push(alsText(a.sichern())); } falsch += b.stand(tag).anderswo.length; }
+    for (let s = 1; s <= 8; s++) { const a = await auf('mathe'), b = await auf('mathe'); a.neu(s, 7); b.neu(s, 7); uebe(a, 45, (v, i) => !lang(v) && i % 9 !== 4); uebe(b, 45, (_, i) => (i * 7 + s) % 5 < 2); const x = a.stand(tag).anderswo; if (x.some(y => y.fach === 'deutsch')) { gut++; alle.push(alsText(a.sichern())); } falsch += b.stand(tag).anderswo.length; }
     expect(gut).toBeGreaterThanOrEqual(6); expect(falsch).toBeLessThanOrEqual(1); if (process.env.STAENDE) writeFileSync(process.env.STAENDE, JSON.stringify(alle));
   }, 40000);
   it('nimmt nur echte Stände an und übersteht neu() und laden()', async () => {
