@@ -94,7 +94,7 @@ Eine Website ohne Server kann andere Fenster oder veränderte Dateien nicht verh
 
 ## Datenschutz
 
-Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt seinen Stand verschlüsselt in den Browsern der Gruppe auf. Nur das Notizbuch lädt Zusatzpakete wie `matplotlib` von jsDelivr, und zwar erst, wenn ein Programm sie importiert.
+Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt seinen Stand verschlüsselt in den Browsern der Gruppe auf. Unter „Medien“ spricht der Browser nach einmaliger Zustimmung mediathekviewweb.de, tagesschau, SWR und Planet Schule an, siehe [docs/MEDIEN.md](docs/MEDIEN.md). Sonst lädt nur das Notizbuch Zusatzpakete wie `matplotlib` von jsDelivr, und zwar erst, wenn ein Programm sie importiert.
 
 ## Lizenz
 

@@ -2,7 +2,7 @@
 
 Ein Rundgang mit Bildern. Alle Kinder und Ergebnisse darauf sind erfunden. `node werkzeuge/bilder.mjs` nimmt die Bilder neu auf.
 
-**Inhalt:** [Start](#start) · [Üben](#üben) · [Labore](#labore) · [Programmieren](#programmieren-und-netzwerke) · [Treffpunkt](#treffpunkt) · [Wo stehe ich?](#wo-stehe-ich) · [Für Lehrkräfte](#für-lehrkräfte) · [Datenschutz](#datenschutz)
+**Inhalt:** [Start](#start) · [Üben](#üben) · [Labore](#labore) · [Medien](#medien) · [Programmieren](#programmieren-und-netzwerke) · [Treffpunkt](#treffpunkt) · [Wo stehe ich?](#wo-stehe-ich) · [Für Lehrkräfte](#für-lehrkräfte) · [Datenschutz](#datenschutz)
 
 ## Start
 
@@ -36,6 +36,18 @@ Gezeichnete Versuche zum Ausprobieren, mit Forscheraufträgen und Übungen: Regl
 | Mathe: Gleichungswaage | Physik: Stromkreis |
 |---|---|
 | ![Balkenwaage mit x-Blöcken und Gewichten](bilder/labor-waage.webp) | ![Reihenschaltung mit zwei Lampen und Batterie](bilder/labor-stromkreis.webp) |
+
+## Medien
+
+Ausgesuchte Filme, Artikel, Töne und Lernspiele aus öffentlich-rechtlichen Angeboten, geordnet nach Fach, Klasse und Thema. Immer dabei: Quelle, Datum, Lizenz und wohin der Verweis führt.
+
+![Medien nach Fächern mit Eingabefeld für den Mediencode](bilder/medien.webp)
+
+- **Mediencode:** fünf Zeichen vom Arbeitsblatt, zum Beispiel `R73WP`, auf dem Blatt mit dem Medien-Zeichen davor. Er führt zu einem Beitrag, zu einer Suche oder zu einer Nachrichtenliste. Das Feld auf der Startseite versteht ihn auch.
+- **Aktuelles:** Schlagzeilen und Videos zum Thema, frisch vom Anbieter. Blattwerk fragt vorher einmal, die Erlaubnis lässt sich zurücknehmen.
+- Mehr dazu: [MEDIEN.md](MEDIEN.md).
+
+![Ein Thema mit ausgesuchten Beiträgen und der Frage vor dem ersten Abruf](bilder/medien-thema.webp)
 
 ## Programmieren und Netzwerke
 
@@ -139,6 +151,7 @@ Der Fachvorsitz führt die Berichte mehrerer Klassen zusammen und druckt daraus 
 
 ## Datenschutz
 
+- Unter „Medien“ fragt der Browser erst nach einem Ja bei fremden Anbietern an: Suchwörter gehen an mediathekviewweb.de, Schlagzeilen kommen von tagesschau, SWR und Planet Schule. Sie sehen dabei die IP-Adresse.
 - Keine Anmeldung. Stand und Antworten bleiben im Browser, bis jemand den Code oder die Datei weitergibt.
 - Im Code stehen eine zufällige ID, die Zeit und die Antworten, aber kein Name.
 - Mehr zu Bericht und Code: [LERNMODELL.md](LERNMODELL.md).
