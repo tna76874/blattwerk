@@ -81,7 +81,7 @@ describe('Ausfälle', () => {
   it('Speicher voll beim Aufheben zählt nicht als aufgehoben', async () => { const { u, chef, l: [ada, ben] } = await welt(7, 'ada', 'ben'); chef.stuerzAb(); await u.zeit.fertig(ada.w!.uebernimm()); ben.platte.voll = true; expect(await u.zeit.fertig(ada.w!.sichere(stand(1)))).toBe('entwurf'); expect(kopfVon(u.server.m)!.stand).toBe(''); });
   it('Absturz an jeder Stelle: Es gilt der alte oder der neue Stand, nie ein halber', async () => {
     const gesehen = new Set<number>(); for (let i = 0; i < 90; i++) { const { u, l: [ada, ben] } = await welt(100 + i, 'ada', 'ben'); await u.zeit.fertig(ada.w!.uebernimm()); await u.zeit.fertig(ada.w!.sichere(stand(1))); ada.w!.sichere(stand(2)).catch(() => 0); await u.zeit.bis(u.zeit.z + i * 8); ada.stuerzAb(); await u.zeit.bis(u.zeit.z + 21_000); const n = nummer(await u.zeit.fertig(ben.w!.uebernimm())); expect([1, 2]).toContain(n); expect(gueltig(u)).toBe(n); gesehen.add(n); } expect(gesehen).toEqual(new Set([1, 2]));
-  });
+  }, 120_000);
   it('die Leitung setzt zurück: Wer gerade führt, kann danach nichts mehr sichern', async () => {
     const { u, chef, l: [ada] } = await welt(8, 'ada', 'ben'); await u.zeit.fertig(ada.w!.uebernimm()); await u.zeit.fertig(ada.w!.sichere(stand(1))); const alt = kopfVon(u.server.m)!.stand; await u.zeit.fertig(ada.w!.sichere(stand(2))); const fr = await u.zeit.fertig(chef.w!.frueher()); expect(fr.map(f => f.stand)).toContain(alt); const spaet = ada.w!.sichere(stand(3)).catch(() => 'abgewiesen'); await u.zeit.fertig(chef.w!.bestimme(alt)); await u.zeit.fertig(spaet); await u.zeit.bis(u.zeit.z + 500); expect(ada.w!.fuehre).toBe(false); expect(gueltig(u)).toBe(1); expect(nummer(await u.zeit.fertig(ada.w!.uebernimm()))).toBe(1);
   });

@@ -77,7 +77,7 @@ Geprüft wird das in `tests/luanti-welt.test.ts`, ohne das Spiel: Abstürze nach
 | | |
 |---|---|
 | Welt | 512 × 512 × 512 Blöcke, höchstens 64 MB. Danach wird nichts Neues mehr gesichert, das Spiel sagt es. |
-| Aufbewahrt | bei der Leitung, bei allen, die spielen, und bei bis zu sechs weiteren. Je Browser höchstens rund 9000 Teile, dazu 16 frühere Stände, soweit Platz ist, und sechs von der Leitung aufgehobene |
+| Aufbewahrt | bei der Leitung, bei der Person, die führt, und bei bis zu sechs weiteren, die gerade da sind. Je Browser höchstens rund 9000 Teile, dazu 16 frühere Stände, soweit Platz ist, und sechs von der Leitung aufgehobene |
 | Kanal `luanti` | 80 Pakete je Sekunde und Person, zu je höchstens 120 000 Zeichen, zusammen 2 Millionen Zeichen je Sekunde |
 | Kanal `luanti-welt` | 60 Pakete je Sekunde. Ist Luanti aus, geht er nur noch zur Leitung, damit der letzte Stand ankommt. |
 
