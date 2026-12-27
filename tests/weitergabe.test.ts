@@ -33,5 +33,9 @@ describe.skipIf(!existsSync(WASM))('Vom Gerät bis zum Fachvorsitz', () => {
   it('im Bericht steht die angegebene Klasse, auch wenn die Antworten nach einer anderen aussehen', async () => {
     for (const [klasse, art] of [[6, 'r'], [10, 'f']] as const) { const k = await auf('mathe'); k.neu(3, klasse); leere(); spiele(k, 'mathe', 40, () => art); expect((await liesErgebnis(k, 'mathe', k.bericht(TAG, 60), [], null))!.klasse).toBe(klasse); } leere();
   }, 60000);
+  it('die Lehrkraft überschreibt die angetippte Klasse, Antworten und ID bleiben', async () => {
+    const k = await auf('mathe'); k.neu(5, 6); leere(); spiele(k, 'mathe', 30, i => i % 4 ? 'r' : 'f'); const b = k.bericht(TAG, 60), lies = (n?: number) => liesErgebnis(k, 'mathe', b, [], null, { id: id(5), zeit: 1 }, n), a = (await lies())!, f = (await lies(8))!; leere();
+    expect([a.klasse, a.angabe]).toEqual([6, undefined]); expect([f.klasse, f.angabe]).toEqual([8, 6]); expect(f.posten).toEqual(a.posten); expect(f.nummer).toBe(a.nummer); expect(f.einordnung!.bis).toBeGreaterThanOrEqual(6); expect((await lies(99))!.klasse).toBe(6);
+  });
   it('Original-PDF trägt ID und Zeit', async () => { const k = await auf('mathe'); k.neu(4, 7); leere(); spiele(k, 'mathe', 12, () => 'r'); const s = { id: id(4), zeit: 29712345 }, p = berichtPdf({ kann: [], naechstes: [], antworten: 12 }, k.bericht(TAG), 'https://x.de/', tabelle(), k.bericht(TAG, 300), 'mathe', codeMitAntworten(k, TAG, tabelle(), 60, s), s); expect((await liesPdf(p))!.sitzung).toEqual(s); expect(Buffer.from(p).toString('latin1')).toContain(zeigeId(s.id)); leere(); });
 });
