@@ -45,7 +45,7 @@ export class Dienst {
     if (this.zu_) return; const e = this.lies<Einstellung>('welt'), neu = einstellungOk(e) ? e : null; this.ordnung = ordne(this.lies('ordnung'), neu?.art ?? 'bauen'); this.setzeUm(); this.richteFern(); const gleich = this.einst?.id === neu?.id && this.einst?.server === neu?.server; this.einst = neu; if (gleich) { this.geregt(); return; }
     if (this.welt) { this.welt.zu(); this.welt = null; this.lager?.zu(); this.lager = null; this.schliesse('Die Lehrkraft hat die Welt gewechselt.'); } if (!neu) { this.geregt(); return; }
     this.lager = await this.u.lager(this.g.id, neu.id); const w = this.welt = new Welt(neu.id, this.geraet, register(this.g, neu.server, neu.id), siegel(this.g, neu.id), this.lager, bote(this.g), this.uhr, () => this.sicherungen().map(x => x.stand));
-    w.anders = () => { this.wach?.(); this.geregt(); }; w.weg = grund => { this.gaeste.clear(); this.rolle = ''; if (this.fenster && !this.endet) { this.sag(grund); this.vonVorn(); } this.geregt(); }; w.fortschritt = (da, von) => { if (!this.rolle) this.sag(`Hole die Welt von den anderen … ${Math.floor(100 * da / von)} %`); }; this.geregt();
+    w.anders = () => { this.wach?.(); this.geregt(); }; w.weg = grund => { this.gaeste.clear(); this.rolle = ''; if (this.fenster && !this.endet) { this.sag(grund); this.vonVorn(); } this.geregt(); }; w.fortschritt = (da, von) => { if (!this.rolle && !this.fern.ziel) this.sag(`Hole die Welt von den anderen … ${Math.floor(100 * da / von)} %`); }; this.geregt();
   }
   /** Die Lehrkraft hat zwischen eigener Welt und Luanti-Server gewechselt: Wer spielt, hört am alten Ort auf. */
   private get fernziel() { const z = this.fern.ziel; return z ? `${z.server} ${z.id}` : ''; }
@@ -201,7 +201,7 @@ export class Dienst {
     }
   }
   /** Sofort aufrufen, wenn sich die Regeln der Gruppe geändert haben. */
-  pruefeRegel() { void this.riegle(); void this.fern.gleicheAb(); if (this.genannt !== JSON.stringify(this.anzeige)) this.setzeUm(); if (this.an || !this.fenster) { this.geregt(); return; } const grund = this.warum; if (this.welt?.fuehre) void this.beende(grund); else this.schliesse(grund); }
+  pruefeRegel() { void this.riegle(); void this.fern.gleicheAb(); if (this.genannt !== JSON.stringify(this.anzeige)) this.setzeUm(); if (this.an || !this.fenster) { if (this.an && !this.fenster && /^Die Lehrkraft hat (eine Pause|Luanti ausg)/.test(this.meldung)) this.meldung = ''; this.geregt(); return; } const grund = this.warum; if (this.welt?.fuehre) void this.beende(grund); else this.schliesse(grund); }
 
   // ---- Nur die Leitung
   private db() { return this.g.db<unknown>('luanti'); }

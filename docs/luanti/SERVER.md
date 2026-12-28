@@ -22,13 +22,15 @@ Steht dein Server nicht in der Liste, muss ihn jemand freigeben: im Internet der
 
 Jedes Kind bekommt nur sein eigenes Konto. Fehlt es oder stimmt das Passwort nicht, sagt das Spiel es, und das Kind kann Name und Passwort selbst eintippen. Ein Passwort ändern kann im Spiel niemand.
 
+![Im Reiter Luanti steht, auf welchem Luanti-Server ihr spielt, darunter hinter jedem Namen das Konto](../bilder/luanti-server-konten.webp)
+
 ## Was anders ist als in eurer Welt
 
 | | |
 |---|---|
 | Chat | Im Spiel erscheint nur der Chat eurer Gruppe. Den Chat des Luanti-Servers sehen Kinder nicht und können dort nicht schreiben. |
 | Befehle | Nur du kannst welche schicken, am Computer mit der Taste `/`. Die Antwort siehst du für einige Sekunden. Für Kinder gehen auch harmlose wie `/spawn` nicht. |
-| Trennen | „Mitspielende verwalten“ zeigt, wer spielt. Du kannst einzelne oder alle hinauswerfen, sperren, stumm schalten oder eine Auszeit mit Übungen geben. Das setzt der Treffpunkt durch. |
+| Trennen | Unter „Wer mitspielt“ oder im Spiel mit **Verwalten** siehst du, wer da ist. Du kannst einzelne oder alle hinauswerfen, sperren, stumm schalten oder eine Auszeit mit Übungen geben. Das setzt der Treffpunkt durch. |
 | Ausschalten | „Luanti“ unter **Regeln** und „Pause“ trennen alle. |
 | Links | Knöpfe des Luanti-Servers, die Webseiten öffnen würden, tun nichts. |
 | Nicht dabei | Themenwelten, Bauroboter, Taler, Tageszeit, Anhalten, Holen, Zurücknehmen. Das bräuchte eine Mod auf dem fremden Server. Dort gelten seine eigenen Regeln. |
