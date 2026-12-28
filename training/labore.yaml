@@ -1242,6 +1242,51 @@ inflation1923:
   aufgaben:
     - {s: 1, t: Preise vervielfachen, text: 'Ein Brot kostet {a} Mark. Einen Monat später kostet es das {f}-Fache. Wie viel Mark sind das?', zahlen: {a: [200, 500, 800, 1500], f: [3, 5, 20]}, loesung: a*f, einheit: Mark, tipp: 'Alter Preis mal Faktor.', weg: '{a} · {f} = {=a*f}'}
     - {s: 2, t: Gewinner und Verlierer, fragen: [[Wer verlor 1923 am meisten?, Menschen mit Ersparnissen, Menschen mit Schulden, Besitzer von Fabriken, '!Das Geld auf dem Konto wurde wertlos.'], [Womit endete die Inflation?, mit einer neuen Währung, mit höheren Löhnen, mit mehr Papiergeld, '!Im November 1923 kam die Rentenmark.']]}
+marktpreis:
+  probiere:
+    - ['Stelle den Preis auf 9 €. Was geschieht mit dem Eis, und was werden die Eisdielen tun?', 'Es wird mehr hergestellt als gekauft. Um das Eis loszuwerden, senken sie den Preis.']
+    - ['Verschiebe nur die Lust auf Eis. In welche Richtung bewegt sich der Gleichgewichtspreis?', 'Mehr Nachfrage hebt den Preis, weniger senkt ihn. Auch die verkaufte Menge ändert sich.']
+    - ['Setze einen sehr niedrigen Preis fest. Wer hat etwas davon und wer nicht?', 'Wer noch Eis bekommt, zahlt wenig. Viele gehen leer aus, weil sich das Herstellen kaum lohnt.']
+  aus: ['wbs/8:2.2', 'wbs/8:2.3']
+  aufgaben:
+    - {s: 1, t: Mangel oder Überschuss, text: 'Zu einem Preis wollen Kunden {d} Portionen kaufen, angeboten werden {a}. Wie viele Portionen fehlen?', zahlen: {d: '60..100/10', a: '20..50/10'}, loesung: d-a, einheit: Portionen, tipp: 'Vergleiche die gewollte mit der angebotenen Menge.', weg: '{d} − {a} = {=d-a}'}
+    - {s: 2, t: Was ändert den Preis?, fragen: [[Eine Hitzewelle kommt. Was passiert mit dem Preis für Eis?, Er steigt., Er sinkt., Er bleibt immer gleich., '!Mehr Menschen wollen Eis, die Nachfrage steigt.'], [Eine Maschine macht die Herstellung billiger. Was passiert mit dem Preis?, Er sinkt., Er steigt., Er verdoppelt sich., '!Zu jedem Preis wird mehr angeboten.']]}
+fischteich:
+  probiere:
+    - ['Vier Boote fangen je 5 Tonnen. Erhöhe nur um eine Tonne je Boot. Was passiert nach einigen Jahren?', 'Der Bestand schrumpft jedes Jahr etwas mehr. Eine kleine Änderung wirkt erst spät, dann aber schnell.']
+    - ['Warum lohnt es sich für ein einzelnes Boot trotzdem, mehr zu fangen?', 'Den zusätzlichen Fang behält es allein, den Schaden tragen alle. So versagt der Markt.']
+    - ['Welche Regel würdest du vorschlagen, und wer soll sie überprüfen?', 'Zum Beispiel eine Fangmenge je Boot, Schonzeiten oder Lizenzen. Ohne Kontrolle hält sich vielleicht nicht jeder daran.']
+  aus: ['wbs/8:2.5']
+  aufgaben:
+    - {s: 1, t: Fang zusammenzählen, text: '{b} Boote fangen je {f} Tonnen. Es wachsen im Jahr {n} Tonnen nach. Um wie viele Tonnen schrumpft der Bestand?', zahlen: {b: 5..8, f: 5..7, n: [18, 20, 22]}, loesung: b*f-n, einheit: Tonnen, tipp: 'Erst den ganzen Fang berechnen, dann den Nachwuchs abziehen.', weg: '{b} · {f} − {n} = {=b*f-n}'}
+    - {s: 2, t: Gemeinsames Gut, text: Was stimmt?, aussagen: ['+ Wer mehr fängt, hat den Vorteil allein. | Den Schaden tragen alle.', '- Der Preis sorgt immer dafür, dass genug Fische übrig bleiben. | Niemand bezahlt für den Schaden am Bestand.', '+ Eine Fangmenge für alle kann den Bestand schützen. | Sie muss aber überprüft werden.', '- Ein großer Fang im ersten Jahr zeigt, dass alles in Ordnung ist. | Der Bestand kann dabei schon schrumpfen.']}
+ratenkauf:
+  probiere:
+    - ['Stelle 15 € im Monat ein. Warum werden die Schulden nicht kleiner?', 'Die Zinsen betragen im ersten Monat schon 18 €. Die Rate deckt sie nicht.']
+    - ['Verdopple die Rate von 40 € auf 80 €. Sinken die Zinsen nur auf die Hälfte?', 'Sie sinken auf weniger als die Hälfte, weil die Schulden viel schneller verschwinden.']
+    - ['Wie könntest du dasselbe Handy ohne Zinsen bekommen?', 'Erst sparen, dann kaufen, oder ein gebrauchtes Gerät nehmen.']
+  aus: ['wbs/8:1.7']
+  aufgaben:
+    - {s: 1, t: Zinsen im ersten Monat, text: 'Du hast {k} € Schulden. Der Zins beträgt {z} % im Monat. Wie viel Euro Zinsen fallen im ersten Monat an?', zahlen: {k: '300..1200/100', z: [1, 2]}, loesung: k*z/100, einheit: '€', tipp: '1 % ist ein Hundertstel.', weg: '{k} · {z} : 100 = {=k*z/100}'}
+    - {s: 2, t: Was kosten die Raten?, text: 'Ein Roller kostet bar {b} €. Auf Raten zahlt man {n}-mal {r} €. Wie viel Euro mehr sind das?', zahlen: {b: [400, 450, 500], n: [12, 24], r: [45, 50]}, loesung: n*r-b, einheit: '€', tipp: 'Rechne zuerst alle Raten zusammen.', weg: '{n} · {r} − {b} = {=n*r-b}'}
+schuelerfirma:
+  probiere:
+    - ['Erhöhe den Preis langsam von 9 € auf 25 €. Wann ist der Gewinn am größten?', 'In der Mitte. Bei niedrigem Preis bleibt je Tasche wenig, bei hohem kauft kaum noch jemand.']
+    - ['Verdopple die festen Kosten. Ändert sich der beste Preis?', 'Nein. Der Gewinn sinkt um denselben Betrag, egal welcher Preis gilt.']
+    - ['Was fehlt in diesem Modell?', 'Zum Beispiel eure Arbeitszeit, Taschen, die übrig bleiben, und andere Firmen mit ähnlichen Angeboten.']
+  aus: ['wbs/9:4.3', 'wbs/9:4.6']
+  aufgaben:
+    - {s: 1, t: Gewinn berechnen, text: 'Ihr verkauft {n} Taschen für je {p} €. Jede kostet euch {k} €, dazu kommen {f} € feste Kosten. Wie hoch ist der Gewinn?', zahlen: {n: [40, 50, 60], p: [14, 15, 16], k: [6, 8], f: [100, 150]}, loesung: n*(p-k)-f, einheit: '€', tipp: 'Wie viel bleibt je Tasche übrig?', weg: '{n} · ({p} − {k}) − {f} = {=n*(p-k)-f}'}
+    - {s: 2, t: Gewinnschwelle, text: 'Die festen Kosten betragen {f} €. An jeder Tasche bleiben {d} € übrig. Ab wie vielen verkauften Taschen sind die Kosten gedeckt?', zahlen: {f: [120, 180, 240, 300, 360], d: [4, 5, 6]}, loesung: f/d, einheit: Taschen, tipp: 'Wie oft passt der Rest je Tasche in die festen Kosten?', weg: '{f} : {d} = {=f/d}'}
+steuertarif:
+  probiere:
+    - ['Erhöhe das Einkommen um 1000 €. Wie viel bleibt davon übrig?', 'Immer ein Teil. Der höhere Satz gilt nur für die zusätzlichen Euro, nicht für das ganze Einkommen.']
+    - ['Warum liegt der Durchschnitt immer unter dem Satz auf den nächsten Euro?', 'Die ersten Euro sind steuerfrei, die folgenden niedriger besteuert. Das zieht den Durchschnitt nach unten.']
+    - ['Was müsste man ändern, damit alle denselben Anteil zahlen? Wen träfe das?', 'Ein einziger Satz ohne Freibetrag. Menschen mit kleinem Einkommen würden mehr zahlen als heute.']
+  aus: ['wbs/11:1.5']
+  aufgaben:
+    - {s: 1, t: Durchschnitt, text: 'Jemand verdient {e} € und zahlt {p} % davon als Steuer. Wie viel Euro sind das?', zahlen: {e: '20000..60000/10000', p: [10, 15, 20]}, loesung: e*p/100, einheit: '€', tipp: '10 % sind ein Zehntel.', weg: '{e} · {p} : 100 = {=e*p/100}'}
+    - {s: 2, t: Tarif in Stufen, text: 'Vereinfachter Tarif: Bis {g} € zahlt man nichts, darüber {p} %. Wie viel Steuer zahlt man bei {e} €?', zahlen: {g: [10000, 12000], p: [20, 25, 30], e: [30000, 40000, 50000]}, loesung: (e-g)*p/100, einheit: '€', tipp: 'Nur der Teil über der Grenze zählt.', weg: '({e} − {g}) · {p} : 100 = {=(e-g)*p/100}'}
 teilnetz:
   probiere:
     - ['Verlängern Sie die Netzmaske um 1. Was passiert mit den Blöcken?', 'Jeder Block wird halbiert. Es gibt doppelt so viele Teilnetze mit etwa halb so vielen Geräten.']
