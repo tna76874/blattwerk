@@ -70,7 +70,7 @@ Eine Klasse verbindet sich zum gemeinsamen Üben, für Duelle, Chat und Pinnwand
 
 ## Wo stehe ich?
 
-Ein Selbsttest in Mathe, Deutsch, Informatik, Physik, Chemie, Biologie, Geografie und Gemeinschaftskunde. Jede Antwort bestimmt, welche Frage als Nächstes am meisten hilft. Es gibt keine Note.
+Ein Selbsttest in Mathe, Deutsch, Englisch, Informatik, Physik, Chemie, Biologie, Geografie und Gemeinschaftskunde. Jede Antwort bestimmt, welche Frage als Nächstes am meisten hilft. Es gibt keine Note.
 
 ![Übersicht der Fächer mit Stand und nächsten Schritten](bilder/stand.webp)
 
