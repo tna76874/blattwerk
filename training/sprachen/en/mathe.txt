@@ -1989,3 +1989,118 @@
 0fkgdui	After <1> h the water is falling at that moment by 2 cm per hour.
 1bafg3p	After <1> h the water level is −2 cm.
 046s9p0	In <1> h the water has fallen by 2 cm.
+1a55rti	The derivative is the instantaneous rate of change.
+1ilq2ww	At which point does <1> have gradient 0?
+0es7t1p	At the vertex the tangent is horizontal.
+1rlhgg0	The orange line is the tangent at <1>. What is <2>? ![Parabola with a tangent at the point (1|<3>), the tangent has gradient <4>]<5>
+073wsur	<1> is the gradient of the tangent: one to the right, <2> up. Result: <3>
+14o23u6	Differentiate: <1>
+0s2cjd5	Exponent to the front, then one less.
+11ben5b	<1> becomes <2>.
+0fbu6my	<1>. Which derivative is right?
+1ewk1bm	First multiply out: <1>.
+03chur0	Why does the number <2> disappear when you differentiate <1>?
+0tshhpt	Shifting upwards does not change the gradient.
+0vdq577	Because <1> is too small compared with <2>.
+1qh7l8p	Because <1> times 0 is zero.
+0x7vj7f	The graph is only shifted, every tangent stays equally steep.
+1g1z3rm	<1> and <2>. What is the equation of the tangent at <3>?
+0wm3tuf	Gradient <1> through the point <2>.
+08kxeo8	A tangent has gradient <1>. What is the gradient of the line perpendicular to it?
+0ykribz	The product of the gradients is <1>.
+0dm2d77	What is the equation of the orange tangent? ![Parabola x squared with a tangent at the point (<1>|<2>)]<3>
+09pk9qx	Gradient <1>, and the line goes through <2>.
+119bz79	The graph of <1> has a **maximum** at <2>. What does the graph of <3> do there?
+088ic9l	It has a maximum too.
+1xy7fca	It has a minimum.
+1oeuj9q	At the maximum the gradient is 0 and changes from plus to minus.
+04fo63h	A line has gradient 1. Does its angle double when the gradient is 2?
+0myj02d	No, it only grows to about 63°.
+15b46t7	Yes, to 90°.
+00wxl82	Yes, to 2°.
+014h79l	A line makes an angle of 45° with the horizontal. What is its gradient?
+0y1pehc	How do you work out the angle <1> from the gradient <2>?
+02vu4jf	Gradient is the difference in height divided by the step to the right, so opposite divided by adjacent.
+1bxc48u	This is the graph of <1>. Which graph belongs to <2>? ![Parabola with its lowest point at x equals <3>]<4>
+0v56inz	![Rising straight line, zero at <1>]<2>
+08ai7j4	![Falling straight line, zero at <1>]<2>
+0xufcpv	![Parabola, shifted upwards]<1>
+1r3hjr4	To the left of the lowest point <1> falls, so <2> is negative there. On the right <3> is positive.
+17yv175	<1> and <2>. What is the first coordinate of <3>?
+02uyc6t	End minus start: <1> − <2>. Result: <3>
+1x3rb9i	How long is the vector <1>?
+191g1ix	Add the squares, then take the root: <1>.
+1c1t0jy	Where does <1> lie?
+0rnlidc	in the <1>-plane
+1dijy96	on the <1>-axis
+0v9ta8n	<1> means: not forwards or backwards.
+15a90nr	How do you check whether a parallelogram ABCD in space is a **rectangle**?
+0ft5h3j	check whether both diagonals are equally long
+1jsb6db	check whether opposite sides are equally long
+0jlp5dw	check whether all points lie in one plane
+0h2xuvm	Every parallelogram has equal opposite sides.
+0fqt3wp	How do you check whether a triangle ABC in space is **isosceles**?
+19eq703	work out the three side lengths and compare them
+0fs2pi1	compare the coordinates of the points
+0pp89pz	check whether two vectors are equal
+0vb0ziz	The lengths matter, not the directions.
+1cxxfnl	How do you check whether a triangle ABC in space has a **right angle** at C?
+0idxs7p	check whether <1> is true
+1x5gqp7	check whether two sides are equally long
+05e0ioe	Converse of Pythagoras' theorem: <1> is opposite C.
+0mlwtz2	Which vector is parallel to <1>?
+15eu1wp	All coordinates multiplied by the same number, here <1>.
+1ycz61c	<1> and <2>. What is the first coordinate of the midpoint?
+1j1e6kv	Mean of the coordinates.
+1nk1q8x	Which vector leads from A to B? ![Coordinate system with A(<1>|<2>) and B(<3>|<4>)]<5>
+1u2mt8u	End minus start: <1> to the right, <2> up or down.
+1i7elm6	<1>. What stays the same if you replace <2> by <3>?
+1fwh3s0	the whole line
+1l3o68q	only the point, the direction changes
+1eamxj7	nothing, it becomes <1> times as long
+14ig7c0	A line is infinitely long, only the direction matters.
+0rpl5pj	<1>. What does <2> tell you?
+1s7levf	a point on the line
+1ekyfza	the direction of the line
+050f2jj	the length of the line
+1tgrnkw	For <1> you land exactly on this point.
+0o91hhi	<1>. May you replace <2> by <3> without changing the line?
+0gsuxqs	Yes, that is also a point on the line.
+1g2g6ul	No, there is only one position vector.
+1m9rwby	No, the direction changes.
+15p9b0h	Any point on the line can be the starting point.
+187xnwq	For <1> the three rows give <2>, <3> and <4>. Does the point lie on the line?
+0k7x1f7	no
+1bhhf1a	yes, two out of three are enough
+1bpm9fd	yes, with <1>
+031bfxq	All three rows must give the same value.
+10r0mvf	A drone flies along <1> (<2> in s, lengths in m). What does <3> mean?
+1s9iyij	It flies <1> m every second.
+1c5uq4s	It starts at a height of <1> m.
+0b0v1dn	It flies <1> m in total.
+0mxtu2p	In one second exactly one <1> is added.
+1jct7ae	Two lines in space are not parallel. Do they intersect?
+1csg7xw	Not necessarily, they can be skew.
+1lnu4tb	In space they can pass each other without meeting.
+1ih3bx7	Two lines in space have no point in common. Are they parallel?
+12p3e7v	A road and a bridge above it do not meet and are still not parallel.
+12sgoxj	Where do skew lines exist?
+1ioiqwf	only in space
+1mqdb4v	in the plane too
+1banwi9	nowhere
+161lktw	In the plane two lines intersect, are parallel or are the same.
+0x504i8	Two lines have parallel direction vectors. What is possible?
+0q1yfvj	parallel or identical
+1y3uh89	only parallel
+1r5e9yx	skew
+0swmxsd	Test a point to see whether it is the same line.
+01d0ebi	The direction vectors of two lines are **not** parallel. What is possible?
+0sxgpq0	a point of intersection, or skew
+13mrpsf	only a point of intersection
+0rh3i9a	identical
+1rno5vp	The system of equations shows whether there is a point of intersection.
+0spcbp8	Direction vectors parallel, and a point of <1> also lies on <2>. How do <3> and <4> lie?
+0u5lv6h	They intersect in exactly one point.
+1r7emnr	Same direction and a point in common: the same line.
+14wzg6u	When you equate two lines, two rows give <1> and <2>. What do you need the **third row** for?
+19ucjcq	It shows whether the lines really meet.

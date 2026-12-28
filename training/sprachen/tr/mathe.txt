@@ -1989,3 +1989,118 @@
 0fkgdui	<1> h sonra su o anda saatte 2 cm alçalıyor.
 1bafg3p	<1> h sonra su seviyesi −2 cm'dir.
 046s9p0	<1> h içinde su 2 cm alçaldı.
+1a55rti	Türev anlık değişimdir.
+1ilq2ww	<1> hangi noktada 0 eğimine sahiptir?
+0es7t1p	Tepe noktasında teğet yataydır.
+1rlhgg0	Turuncu doğru <1> noktasındaki teğettir. <2> kaçtır? ![(1|<3>) noktasında teğeti olan parabol, teğetin eğimi <4>]<5>
+073wsur	<1> teğetin eğimidir: bir sağa, <2> yukarı. Sonuç: <3>
+14o23u6	Türevini al: <1>
+0s2cjd5	Üs öne gelir, sonra bir azalır.
+11ben5b	<1>, <2> olur.
+0fbu6my	<1>. Hangi türev doğrudur?
+1ewk1bm	Önce parantezi aç: <1>.
+03chur0	<1> ifadesinin türevi alınırken <2> sayısı neden kaybolur?
+0tshhpt	Yukarı kaydırmak eğimi değiştirmez.
+0vdq577	Çünkü <1>, <2> ile karşılaştırıldığında çok küçüktür.
+1qh7l8p	Çünkü <1> çarpı 0 sıfır eder.
+0x7vj7f	Grafik yalnızca kayar, her teğetin dikliği aynı kalır.
+1g1z3rm	<1> ve <2>. <3> noktasındaki teğetin denklemi nedir?
+0wm3tuf	<2> noktasından geçen, eğimi <1>.
+08kxeo8	Bir teğetin eğimi <1>. Ona dik doğrunun eğimi nedir?
+0ykribz	Eğimlerin çarpımı <1>.
+0dm2d77	Turuncu teğetin denklemi nedir? ![(<1>|<2>) noktasında teğeti olan x kare parabolü]<3>
+09pk9qx	Eğim <1> ve doğru <2> noktasından geçer.
+119bz79	<1> grafiğinin <2> noktasında bir **maksimumu** var. <3> grafiği orada ne yapar?
+088ic9l	Onun da maksimumu vardır.
+1xy7fca	Minimumu vardır.
+1oeuj9q	Maksimumda eğim 0'dır ve artıdan eksiye geçer.
+04fo63h	Bir doğrunun eğimi 1. Eğim 2 olunca eğim açısı iki katına çıkar mı?
+0myj02d	Hayır, yalnızca yaklaşık 63°'ye çıkar.
+15b46t7	Evet, 90°'ye.
+00wxl82	Evet, 2°'ye.
+014h79l	Bir doğrunun eğim açısı 45°. Eğimi nedir?
+0y1pehc	Eğim açısı <1>, <2> eğiminden nasıl hesaplanır?
+02vu4jf	Eğim, yükseklik farkı bölü sağa adımdır, yani karşı dik kenar bölü komşu dik kenar.
+1bxc48u	Bu <1> grafiğidir. <2> için hangi grafik uygundur? ![En alçak noktası x eşittir <3> olan parabol]<4>
+0v56inz	![Yükselen doğru, sıfır yeri <1>]<2>
+08ai7j4	![Alçalan doğru, sıfır yeri <1>]<2>
+0xufcpv	![Yukarı kaydırılmış parabol]<1>
+1r3hjr4	En alçak noktanın solunda <1> azalır, bu yüzden <2> orada negatiftir. Sağda <3> pozitiftir.
+17yv175	<1> ve <2>. <3> vektörünün birinci koordinatı nedir?
+02uyc6t	Bitiş eksi başlangıç: <1> − <2>. Sonuç: <3>
+1x3rb9i	<1> vektörünün uzunluğu nedir?
+191g1ix	Kareleri topla, sonra kökünü al: <1>.
+1c1t0jy	<1> nerededir?
+0rnlidc	<1> düzleminde
+1dijy96	<1> ekseninde
+0v9ta8n	<1> demek: öne ya da arkaya değil.
+15a90nr	Uzaydaki bir ABCD paralelkenarının **dikdörtgen** olup olmadığı nasıl denetlenir?
+0ft5h3j	iki köşegenin eşit uzunlukta olup olmadığına bakmak
+1jsb6db	karşılıklı kenarların eşit uzunlukta olup olmadığına bakmak
+0jlp5dw	tüm noktaların bir düzlemde olup olmadığına bakmak
+0h2xuvm	Her paralelkenarda karşılıklı kenarlar eşittir.
+0fqt3wp	Uzaydaki bir ABC üçgeninin **ikizkenar** olup olmadığı nasıl denetlenir?
+19eq703	üç kenar uzunluğunu hesaplayıp karşılaştırmak
+0fs2pi1	noktaların koordinatlarını karşılaştırmak
+0pp89pz	iki vektörün eşit olup olmadığına bakmak
+0vb0ziz	Önemli olan uzunluklardır, yönler değil.
+1cxxfnl	Uzaydaki bir ABC üçgeninin C köşesinde **dik açılı** olup olmadığı nasıl denetlenir?
+0idxs7p	<1> geçerli mi diye bakmak
+1x5gqp7	iki kenarın eşit uzunlukta olup olmadığına bakmak
+05e0ioe	Pisagor teoreminin tersi: <1>, C'nin karşısındadır.
+0mlwtz2	Hangi vektör <1> vektörüne paraleldir?
+15eu1wp	Tüm koordinatlar aynı sayıyla çarpılır, burada <1>.
+1ycz61c	<1> ve <2>. Orta noktanın birinci koordinatı nedir?
+1j1e6kv	Koordinatların ortalaması.
+1nk1q8x	A'dan B'ye hangi vektör götürür? ![A(<1>|<2>) ve B(<3>|<4>) noktalı koordinat sistemi]<5>
+1u2mt8u	Bitiş eksi başlangıç: <1> sağa, <2> yukarı ya da aşağı.
+1i7elm6	<1>. <2> yerine <3> konursa ne aynı kalır?
+1fwh3s0	doğrunun tamamı
+1l3o68q	yalnızca nokta, yön değişir
+1eamxj7	hiçbir şey, <1> kat uzar
+14ig7c0	Bir doğru sonsuz uzundur, yalnızca yön önemlidir.
+0rpl5pj	<1>. <2> neyi gösterir?
+1s7levf	doğru üzerinde bir noktayı
+1ekyfza	doğrunun yönünü
+050f2jj	doğrunun uzunluğunu
+1tgrnkw	<1> için tam bu noktaya gelinir.
+0o91hhi	<1>. Doğruyu değiştirmeden <2> yerine <3> konabilir mi?
+0gsuxqs	Evet, o da doğrunun bir noktasıdır.
+1g2g6ul	Hayır, dayanak vektörü tektir.
+1m9rwby	Hayır, yön değişir.
+15p9b0h	Doğrunun her noktası dayanak noktası olabilir.
+187xnwq	<1> için üç satırdan <2>, <3> ve <4> çıkıyor. Nokta doğru üzerinde midir?
+0k7x1f7	hayır
+1bhhf1a	evet, üçte ikisi yeterli
+1bpm9fd	evet, <1> ile
+031bfxq	Üç satırın hepsi aynı değeri vermelidir.
+10r0mvf	Bir dron <1> üzerinde uçuyor (<2> s olarak, uzunluklar m olarak). <3> ne anlama gelir?
+1s9iyij	Her saniye <1> m uçar.
+1c5uq4s	<1> m yükseklikten başlar.
+0b0v1dn	Toplam <1> m uçar.
+0mxtu2p	Bir saniyede tam bir kez <1> eklenir.
+1jct7ae	Uzayda iki doğru paralel değil. Kesişirler mi?
+1csg7xw	Her zaman değil, aykırı olabilirler.
+1lnu4tb	Uzayda birbirlerinin yanından geçebilirler.
+1ih3bx7	Uzayda iki doğrunun ortak noktası yok. Paralel midirler?
+12p3e7v	Bir yol ile üstündeki köprü karşılaşmaz ama paralel de değildir.
+12sgoxj	Aykırı doğrular nerede bulunur?
+1ioiqwf	yalnızca uzayda
+1mqdb4v	düzlemde de
+1banwi9	hiçbir yerde
+161lktw	Düzlemde iki doğru kesişir, paraleldir ya da aynıdır.
+0x504i8	İki doğrunun yön vektörleri paralel. Ne olabilir?
+0q1yfvj	paralel ya da aynı
+1y3uh89	yalnızca paralel
+1r5e9yx	aykırı
+0swmxsd	Aynı doğru olup olmadığı bir nokta denenerek anlaşılır.
+01d0ebi	İki doğrunun yön vektörleri paralel **değil**. Ne olabilir?
+0sxgpq0	kesişim noktası ya da aykırı
+13mrpsf	yalnızca bir kesişim noktası
+0rh3i9a	aynı
+1rno5vp	Kesişim noktası olup olmadığını denklem sistemi gösterir.
+0spcbp8	Yön vektörleri paralel ve <1> doğrusunun bir noktası <2> üzerinde de var. <3> ile <4> nasıl durur?
+0u5lv6h	Tam bir noktada kesişirler.
+1r7emnr	Aynı yön ve ortak bir nokta: aynı doğru.
+14wzg6u	İki doğru eşitlenince iki satır <1> ve <2> verir. **Üçüncü satır** ne işe yarar?
+19ucjcq	Doğruların gerçekten kesişip kesişmediğini gösterir.
