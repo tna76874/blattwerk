@@ -1659,3 +1659,113 @@
 16ij9v5	It is exactly 1.
 0poztl3	It is 0,25.
 0b1aucb	Sine does not grow in proportion to the angle: <1>.
+0jwqvdc	It is greater than 0,5.
+1nmude6	It is also 0,5.
+1dfygd7	Smaller angle, larger cosine: <1>.
+0tl2uc7	It is much greater than 2.
+14yo50k	It is a little less than 2.
+0dvdybh	<1>. The tangent grows faster and faster.
+05dtf8q	Which ratio is <1>? ![Right triangle, α at the bottom left, right angle at the bottom right. Bottom <2> cm, right <3> cm, slanted <4> cm]<5>
+1lzashy	opposite (<1> cm) divided by hypotenuse (<2> cm)
+1f4pnms	Why is <1> the same in **every** right triangle?
+0xbcxcm	All these triangles are similar to each other.
+1b4wilo	All these triangles are congruent.
+03079ht	The calculator always rounds in the same way.
+1izcm13	When you enlarge a figure, the ratios of the sides stay the same.
+0yt84s2	A road has a gradient of **100 %**. What is the angle of the slope?
+0xe2k8f	100 m up for 100 m horizontally: <1>.
+01k43po	A road has a gradient of **12 %**. What does that mean?
+1foh5as	12 m up for 100 m horizontally
+1hjv0pp	an angle of 12°
+1ukwmmt	12 % of 90°
+10pe8wa	The angle is only about 6,8°.
+0c2vv1g	Can a road have a gradient of more than 100 %?
+18ir40v	Yes, then it is steeper than 45°.
+1cq8pik	No, 100 % is vertical.
+1a1q0cy	No, more than everything is impossible.
+1hr2l4s	With 200 % it goes 200 m up for 100 m horizontally.
+0rh6nbf	You stand <1> m from a tower and see the top at 45°. How far does it rise above your eyes?
+1iacugp	<1>, so equally long.
+0gxxm5c	A ramp rises by 1 m over a length of <1> m (measured along the slope). How do you work out the angle?
+1pwhye6	The ramp is the hypotenuse, 1 m is the opposite side.
+1n2q57m	Which share of the area of the circle belongs to <1>°?
+1bg4kte	<1> of 360 degrees.
+1bzu8yq	A circle has an area of 360 cm². How large is a sector of <1>°?
+03pz33o	<1> of 360 degrees are <2> of 360 cm².
+1wn8yib	A semicircle has a radius of <1> cm. How long is its **arc**?
+0tyj073	Half of <1>.
+1da6q3m	The blue part belongs to a circle with radius <1> cm. How large is it? ![Circle made of <2> equal parts, <3> of them blue]<4>
+1x5h9dv	<1> of <2> equal parts of the circle's area
+0qj0nol	Of <1> people, <2> wear glasses. <3> of these are children. You meet someone **with glasses**. How likely is it a child?
+0r6nwqz	Only count the <1> with glasses now.
+1rjb42v	Almost all professional basketball players are tall. Does that mean almost every tall person is a professional?
+0m3kjjp	No, that is the condition the other way round.
+05os4xl	Yes, that is the same thing.
+1rrwkez	Yes, at least over 50 %.
+0bgceu4	There are far more tall people than professionals.
+19e8rgx	A test is positive for 99 % of the people who are ill. Is someone with a positive test 99 % likely to be ill?
+165yeox	Not necessarily, it depends on the healthy people.
+1fw37o7	Yes, even more certain.
+0hl3ae9	If the illness is rare, many positive tests come from healthy people.
+12iopa4	Most bicycle accidents happen close to home. Is it more dangerous there?
+1do90dt	Not necessarily, people also ride most there.
+1eh91p3	Yes, that follows directly.
+0tq72tq	Yes, far away nothing happens.
+043bnhj	You have to compare how much people ride in each place.
+1embqt3	What does <1> % in the tree mean? ![Tree diagram: member <2> %, not a member <3> %. Then for members: music <4> %, for the others <5> %]<6>
+0bnof9e	This many **of the members** make music.
+11p5qdf	This many of all people asked are members and make music.
+0d4w6ym	This many of the music makers are members.
+1epwaya	The second branch only counts for the part it starts from.
+0u91vrr	A test almost always detects a rare illness, but also gives a false alarm for <1> % of the **healthy**. Someone tests positive. What follows?
+1unkvm8	The person may well be healthy all the same.
+1veyup2	The person is <1> % likely to be ill.
+18e7k4t	The person is certainly ill.
+0tnx50k	With a rare illness there are far more healthy people, so there are many false alarms too.
+1suhvns	How many girls do **not** play an instrument? ![Two-way table: girls <1> with and <2> without an instrument, boys <3> with and <4> without]<5>
+18aq4pr	Row “girls”, column “none”: <1>. Result: <2>
+028omp5	You meet someone who comes **by bus**. How likely is the person from the upper school? ![Two-way table: lower school <1> bus and <2> not, upper school <3> bus and <4> not]<5>
+13bdnea	Only the column “bus” counts: <1> people, <2> of them from the upper school.
+00u1pr4	A program looks for fake messages. It raises the alarm. How likely is the message **really fake**? ![Two-way table: fake messages <1> with and <2> without alarm, real messages <3> with and <4> without alarm]<5>
+0xjuzyd	There are <1> alarms, <2> of these messages are really fake.
+1oveqme	<1> and <2>. When are <3> and <4> independent?
+0k70v6m	if <1>
+1997hng	Independent means: <1>.
+1exm9ad	Rolling a dice: <1> “1 or 2”, <2> “5 or 6”. Are <3> and <4> independent?
+05xkk4l	No, if A happens, B is impossible.
+0hscqvw	Yes, they have nothing in common.
+1uxbak1	Yes, both are equally likely.
+0pqlldu	Mutually exclusive is not the same as independent.
+1b3bl4y	Rolling a dice: <1> “even”, <2> “odd”. Are <3> and <4> independent?
+0oxxlob	Yes, both have 50 %.
+1o4qhk4	Rolling a dice: <1> “even”, <2> “1 or 2”. Are <3> and <4> independent?
+1rtmlc1	Yes, B does not change the probability of A.
+037ogus	No, they have the 2 in common.
+1ahhdj4	No, their probabilities are different.
+0zi81og	Are “girl” and “club” independent here? ![Tree diagram: girl and boy, for both: club <1> %, no club <2> %]<3>
+0m3h6a1	Yes, the share is the same in both groups.
+1g2d2md	No, because girls can be in the club.
+1vfhz8e	No, there are not equally many girls and boys.
+14gjym1	It makes no difference which group you look at: <1> %.
+1r2ysqs	Are “wears glasses” and “likes maths” connected here? ![Two-way table: with glasses <1> like maths and <2> do not, without glasses <3> and <4>]<5>
+0bt4eys	No, the share is the same in both rows.
+0ny1phd	Yes, without glasses twice as many like it.
+12sxcx9	Yes, because all four numbers are different.
+0zrxbhy	In both rows <1> of <2> like maths. The share counts, not the number.
+0fgj9en	The stake is 1 €. With probability <1> you are paid <2> €, otherwise nothing. Is the game fair?
+1j67pyz	No, you lose in the long run.
+1pzhke8	Yes, it is fair.
+0jx8kp4	No, you win in the long run.
+01ww7np	Expected payout <1> €, that is less than the stake.
+13y29bz	You win <1> € with <2> % and 0 € with <3> %. How much do you win on average?
+1mbp5fm	Blue pays <1> €, white nothing. How many euros do you win **on average** per spin? ![Spinner with <2> equal sections, <3> of them blue]<4>
+00yl465	<1> €. Result: <2> €
+1gs41qm	A ticket costs 2 €. On average you win back <1> €. What does that mean?
+0vhze4d	In the long run you lose <1> € per ticket.
+0so1k7i	Every single ticket loses <1> €.
+1dqt8v6	In the long run you win <1> € per ticket.
+0wshga7	A single ticket can win a lot or nothing. The mean applies to very many tickets.
+07v37sn	Write 0,000<1> with a power of ten.
+05qq2ks	The decimal point moves four places.
+1qk5y6t	How many metres are <1> nm?
+0hm226f	Nano means a billionth.

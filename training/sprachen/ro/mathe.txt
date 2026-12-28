@@ -1659,3 +1659,113 @@
 16ij9v5	Este exact 1.
 0poztl3	Este 0,25.
 0b1aucb	Sinusul nu crește proporțional cu unghiul: <1>.
+0jwqvdc	Este mai mare decât 0,5.
+1nmude6	Este tot 0,5.
+1dfygd7	Unghi mai mic, cosinus mai mare: <1>.
+0tl2uc7	Este mult mai mare decât 2.
+14yo50k	Este puțin mai mic decât 2.
+0dvdybh	<1>. Tangenta crește din ce în ce mai repede.
+05dtf8q	Ce raport este <1>? ![Triunghi dreptunghic, α în stânga jos, unghiul drept în dreapta jos. Jos <2> cm, dreapta <3> cm, oblică <4> cm]<5>
+1lzashy	cateta opusă (<1> cm) supra ipotenuză (<2> cm)
+1f4pnms	De ce este <1> la fel în **orice** triunghi dreptunghic?
+0xbcxcm	Toate aceste triunghiuri sunt asemenea.
+1b4wilo	Toate aceste triunghiuri sunt congruente.
+03079ht	Calculatorul rotunjește mereu la fel.
+1izcm13	La mărire, rapoartele laturilor rămân aceleași.
+0yt84s2	Un drum are panta de **100 %**. Cât este unghiul de înclinare?
+0xe2k8f	100 m în sus la 100 m pe orizontală: <1>.
+01k43po	Un drum are panta de **12 %**. Ce înseamnă asta?
+1foh5as	12 m în sus la 100 m pe orizontală
+1hjv0pp	unghi de înclinare de 12°
+1ukwmmt	12 % din 90°
+10pe8wa	Unghiul este doar de aproximativ 6,8°.
+0c2vv1g	Poate un drum să aibă panta mai mare de 100 %?
+18ir40v	Da, atunci este mai abrupt decât 45°.
+1cq8pik	Nu, 100 % înseamnă vertical.
+1a1q0cy	Nu, mai mult decât totul nu se poate.
+1hr2l4s	La 200 % urcă 200 m la 100 m pe orizontală.
+0rh6nbf	Stai la <1> m de un turn și vezi vârful sub 45°. Cu cât se ridică deasupra ochilor tăi?
+1iacugp	<1>, deci la fel de lungi.
+0gxxm5c	O rampă urcă 1 m pe o lungime de <1> m (măsurată oblic). Cum calculezi unghiul de înclinare?
+1pwhye6	Rampa este ipotenuza, 1 m este cateta opusă.
+1n2q57m	Ce parte din aria cercului corespunde la <1>°?
+1bg4kte	<1> din 360 de grade.
+1bzu8yq	Un cerc are aria de 360 cm². Cât este aria unui sector de <1>°?
+03pz33o	<1> din 360 de grade înseamnă <2> din 360 cm².
+1wn8yib	Un semicerc are raza de <1> cm. Cât de lung este **arcul** lui?
+0tyj073	Jumătate din <1>.
+1da6q3m	Partea albastră aparține unui cerc cu raza de <1> cm. Cât de mare este? ![Cerc din <2> părți egale, <3> dintre ele albastre]<4>
+1x5h9dv	<1> din <2> părți egale ale ariei cercului
+0qj0nol	Din <1> persoane, <2> poartă ochelari. <3> dintre ele sunt copii. Întâlnești pe cineva **cu ochelari**. Cât de probabil este un copil?
+0r6nwqz	Acum contează doar cei <1> cu ochelari.
+1rjb42v	Aproape toți baschetbaliștii profesioniști sunt înalți. Este deci aproape orice om înalt un profesionist?
+0m3kjjp	Nu, aceasta este condiția inversă.
+05os4xl	Da, este același lucru.
+1rrwkez	Da, cel puțin peste 50 %.
+0bgceu4	Există mult mai mulți oameni înalți decât profesioniști.
+19e8rgx	Un test este pozitiv la 99 % dintre bolnavi. Cineva cu test pozitiv este bolnav cu probabilitatea de 99 %?
+165yeox	Nu neapărat, depinde de cei sănătoși.
+1fw37o7	Da, chiar și mai sigur.
+0hl3ae9	Dacă boala este rară, multe teste pozitive provin de la oameni sănătoși.
+12iopa4	Cele mai multe accidente cu bicicleta au loc aproape de casă. Este mai periculos acolo?
+1do90dt	Nu neapărat, acolo se și merge cel mai mult.
+1eh91p3	Da, asta rezultă direct.
+0tq72tq	Da, departe nu se întâmplă nimic.
+043bnhj	Trebuie comparat cât se merge în fiecare loc.
+1embqt3	Ce înseamnă <1> % în arbore? ![Diagramă arbore: membru <2> %, nemembru <3> %. Apoi la membri: muzică <4> %, la ceilalți <5> %]<6>
+0bnof9e	Atâția **dintre membri** fac muzică.
+11p5qdf	Atâția dintre toți cei întrebați sunt membri și fac muzică.
+0d4w6ym	Atâția dintre cei care fac muzică sunt membri.
+1epwaya	A doua ramură este valabilă doar pentru partea din care pornește.
+0u91vrr	Un test recunoaște aproape mereu o boală rară, dar dă alarmă falsă și la <1> % dintre cei **sănătoși**. Cineva are test pozitiv. Ce rezultă?
+1unkvm8	Persoana poate fi totuși sănătoasă.
+1veyup2	Persoana este bolnavă în proporție de <1> %.
+18e7k4t	Persoana este sigur bolnavă.
+0tnx50k	La o boală rară sunt mult mai mulți oameni sănătoși, deci și multe alarme false.
+1suhvns	Câte fete **nu** cântă la un instrument? ![Tabel cu patru câmpuri: fete <1> cu și <2> fără instrument, băieți <3> cu și <4> fără]<5>
+18aq4pr	Rândul „fete”, coloana „niciunul”: <1>. Rezultat: <2>
+028omp5	Întâlnești pe cineva care vine **cu autobuzul**. Cât de probabil este din clasele mari? ![Tabel cu patru câmpuri: clasele mici <1> autobuz și <2> nu, clasele mari <3> autobuz și <4> nu]<5>
+13bdnea	Contează doar coloana „autobuz”: <1> persoane, <2> dintre ele din clasele mari.
+00u1pr4	Un program caută știri false. Dă alarma. Cât de probabil este știrea **într-adevăr falsă**? ![Tabel cu patru câmpuri: știri false <1> cu și <2> fără alarmă, știri adevărate <3> cu și <4> fără alarmă]<5>
+0xjuzyd	Sunt <1> alarme, <2> dintre știri sunt într-adevăr false.
+1oveqme	<1> și <2>. Când sunt <3> și <4> independente?
+0k70v6m	dacă <1>
+1997hng	Independent înseamnă: <1>.
+1exm9ad	La aruncarea zarului: <1> „1 sau 2”, <2> „5 sau 6”. Sunt <3> și <4> independente?
+05xkk4l	Nu, dacă are loc A, atunci B este imposibil.
+0hscqvw	Da, nu au nimic în comun.
+1uxbak1	Da, ambele sunt la fel de probabile.
+0pqlldu	Incompatibil nu înseamnă independent.
+1b3bl4y	La aruncarea zarului: <1> „par”, <2> „impar”. Sunt <3> și <4> independente?
+0oxxlob	Da, ambele au 50 %.
+1o4qhk4	La aruncarea zarului: <1> „par”, <2> „1 sau 2”. Sunt <3> și <4> independente?
+1rtmlc1	Da, B nu schimbă probabilitatea lui A.
+037ogus	Nu, au în comun numărul 2.
+1ahhdj4	Nu, au probabilități diferite.
+0zi81og	Sunt „fată” și „club” independente aici? ![Diagramă arbore: fată și băiat, la ambele: club <1> %, fără club <2> %]<3>
+0m3h6a1	Da, proporția este aceeași în ambele grupuri.
+1g2d2md	Nu, pentru că fetele pot fi în club.
+1vfhz8e	Nu, nu sunt la fel de multe fete și băieți.
+14gjym1	Nu contează la ce grup te uiți: <1> %.
+1r2ysqs	Au „poartă ochelari” și „îi place matematica” vreo legătură aici? ![Tabel cu patru câmpuri: cu ochelari, la <1> le place matematica și la <2> nu, fără ochelari <3> și <4>]<5>
+0bt4eys	Nu, proporția este aceeași în ambele rânduri.
+0ny1phd	Da, fără ochelari sunt de două ori mai mulți.
+12sxcx9	Da, pentru că toate cele patru numere sunt diferite.
+0zrxbhy	În ambele rânduri la <1> din <2> le place matematica. Contează proporția, nu numărul.
+0fgj9en	Miza este 1 €. Cu probabilitatea <1> primești <2> €, altfel nimic. Este jocul corect?
+1j67pyz	Nu, pe termen lung pierzi.
+1pzhke8	Da, este corect.
+0jx8kp4	Nu, pe termen lung câștigi.
+01ww7np	Plata așteptată este <1> €, mai puțin decât miza.
+13y29bz	Câștigi <1> € cu <2> % și 0 € cu <3> %. Cât câștigi în medie?
+1mbp5fm	Albastru aduce <1> €, alb nimic. Câți euro câștigi **în medie** la o rotire? ![Roata norocului cu <2> câmpuri egale, <3> dintre ele albastre]<4>
+00yl465	<1> €. Rezultat: <2> €
+1gs41qm	Un bilet costă 2 €. În medie se câștigă înapoi <1> €. Cum interpretezi asta?
+0vhze4d	Pe termen lung se pierd <1> € pe bilet.
+0so1k7i	Fiecare bilet în parte pierde <1> €.
+1dqt8v6	Pe termen lung se câștigă <1> € pe bilet.
+0wshga7	Un singur bilet poate câștiga mult sau nimic. Media este valabilă pentru foarte multe bilete.
+07v37sn	Scrie 0,000<1> cu o putere a lui zece.
+05qq2ks	Virgula se mută cu patru locuri.
+1qk5y6t	Câți metri sunt <1> nm?
+0hm226f	Nano înseamnă a miliarda parte.

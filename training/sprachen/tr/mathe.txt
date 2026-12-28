@@ -1659,3 +1659,113 @@
 16ij9v5	Tam 1'dir.
 0poztl3	0,25'tir.
 0b1aucb	Sinüs açıyla orantılı büyümez: <1>.
+0jwqvdc	0,5'ten büyüktür.
+1nmude6	O da 0,5'tir.
+1dfygd7	Açı küçüldükçe kosinüs büyür: <1>.
+0tl2uc7	2'den çok daha büyüktür.
+14yo50k	2'den biraz küçüktür.
+0dvdybh	<1>. Tanjant gittikçe daha hızlı büyür.
+05dtf8q	<1> hangi orandır? ![Dik üçgen, α sol altta, dik açı sağ altta. Alt <2> cm, sağ <3> cm, eğik <4> cm]<5>
+1lzashy	karşı dik kenar (<1> cm) bölü hipotenüs (<2> cm)
+1f4pnms	<1> neden **her** dik üçgende aynıdır?
+0xbcxcm	Bu üçgenlerin hepsi birbirine benzerdir.
+1b4wilo	Bu üçgenlerin hepsi eştir.
+03079ht	Hesap makinesi her zaman aynı yuvarlar.
+1izcm13	Büyütürken kenar oranları aynı kalır.
+0yt84s2	Bir yolun eğimi **% 100**. Eğim açısı kaç derecedir?
+0xe2k8f	Yatayda 100 m'ye 100 m yükselme: <1>.
+01k43po	Bir yolun eğimi **% 12**. Bu ne demektir?
+1foh5as	yatayda 100 m'ye 12 m yükselme
+1hjv0pp	12° eğim açısı
+1ukwmmt	90°'nin % 12'si
+10pe8wa	Açı yalnızca yaklaşık 6,8°'dir.
+0c2vv1g	Bir yolun eğimi % 100'den fazla olabilir mi?
+18ir40v	Evet, o zaman 45°'den diktir.
+1cq8pik	Hayır, % 100 dimdik demektir.
+1a1q0cy	Hayır, tamamından fazlası olmaz.
+1hr2l4s	% 200 eğimde yatayda 100 m'ye 200 m yükselir.
+0rh6nbf	Bir kulenin <1> m önünde duruyor ve tepesini 45° açıyla görüyorsun. Tepe gözlerinden ne kadar yukarıdadır?
+1iacugp	<1>, yani eşit uzunlukta.
+0gxxm5c	Bir rampa <1> m uzunlukta (eğik ölçülmüş) 1 m yükseliyor. Eğim açısı nasıl hesaplanır?
+1pwhye6	Rampa hipotenüstür, 1 m karşı dik kenardır.
+1n2q57m	<1>°, daire alanının hangi kesridir?
+1bg4kte	360 derecenin <1> derecesi.
+1bzu8yq	Bir dairenin alanı 360 cm². <1>° açılı dilimin alanı ne kadardır?
+03pz33o	360 derecenin <1> derecesi, 360 cm²'nin <2> cm²'sidir.
+1wn8yib	Bir yarım dairenin yarıçapı <1> cm. **Yayı** ne kadar uzundur?
+0tyj073	<1> değerinin yarısı.
+1da6q3m	Mavi parça yarıçapı <1> cm olan bir daireye aittir. Alanı ne kadardır? ![<2> eşit parçadan oluşan daire, <3> tanesi mavi]<4>
+1x5h9dv	daire alanının <2> eşit parçasından <1> tanesi
+0qj0nol	<1> kişiden <2> tanesi gözlüklü. Bunların <3> tanesi çocuk. **Gözlüklü** biriyle karşılaşıyorsun. Çocuk olma olasılığı nedir?
+0r6nwqz	Artık yalnızca gözlüklü <1> kişi sayılır.
+1rjb42v	Profesyonel basketbolcuların neredeyse hepsi uzundur. Öyleyse neredeyse her uzun kişi profesyonel midir?
+0m3kjjp	Hayır, bu koşulun tersidir.
+05os4xl	Evet, ikisi aynı şeydir.
+1rrwkez	Evet, en azından % 50'den fazla.
+0bgceu4	Uzun insan sayısı profesyonellerden çok daha fazladır.
+19e8rgx	Bir test hastaların % 99'unda pozitif çıkıyor. Testi pozitif olan biri % 99 olasılıkla hasta mıdır?
+165yeox	Her zaman değil, sağlıklı kişilere bağlıdır.
+1fw37o7	Evet, hatta daha da kesin.
+0hl3ae9	Hastalık nadirse pozitif testlerin çoğu sağlıklı kişilerden gelir.
+12iopa4	Bisiklet kazalarının çoğu evin yakınında olur. Orası daha mı tehlikelidir?
+1do90dt	Her zaman değil, en çok orada bisiklete binilir.
+1eh91p3	Evet, bu doğrudan çıkar.
+0tq72tq	Evet, uzakta bir şey olmaz.
+043bnhj	Nerede ne kadar bisiklete binildiğini karşılaştırmak gerekir.
+1embqt3	Ağaçtaki % <1> ne anlama gelir? ![Ağaç diyagramı: üye % <2>, üye değil % <3>. Sonra üyelerde: müzik % <4>, diğerlerinde % <5>]<6>
+0bnof9e	**Üyelerin** bu kadarı müzik yapar.
+11p5qdf	Sorulan herkesin bu kadarı hem üyedir hem müzik yapar.
+0d4w6ym	Müzik yapanların bu kadarı üyedir.
+1epwaya	İkinci dal yalnızca ayrıldığı bölüm için geçerlidir.
+0u91vrr	Bir test nadir bir hastalığı neredeyse her zaman bulur, ama **sağlıklıların** % <1> kadarında da yanlış alarm verir. Birinin testi pozitif çıkıyor. Bundan ne çıkar?
+1unkvm8	Kişi yine de sağlıklı olabilir.
+1veyup2	Kişi % <1> olasılıkla hastadır.
+18e7k4t	Kişi kesinlikle hastadır.
+0tnx50k	Nadir bir hastalıkta çok daha fazla sağlıklı kişi vardır, bu yüzden çok yanlış alarm da olur.
+1suhvns	Kaç kız enstrüman **çalmıyor**? ![İkiye iki tablo: kızlar <1> enstrümanlı ve <2> enstrümansız, erkekler <3> enstrümanlı ve <4> enstrümansız]<5>
+18aq4pr	“Kızlar” satırı, “hiçbiri” sütunu: <1>. Sonuç: <2>
+028omp5	**Otobüsle** gelen biriyle karşılaşıyorsun. Üst sınıflardan olma olasılığı nedir? ![İkiye iki tablo: alt sınıflar <1> otobüs ve <2> değil, üst sınıflar <3> otobüs ve <4> değil]<5>
+13bdnea	Yalnızca “otobüs” sütunu sayılır: <1> kişi, <2> tanesi üst sınıflardan.
+00u1pr4	Bir program sahte haberleri arıyor. Alarm veriyor. Haberin **gerçekten sahte** olma olasılığı nedir? ![İkiye iki tablo: sahte haberler <1> alarmlı ve <2> alarmsız, gerçek haberler <3> alarmlı ve <4> alarmsız]<5>
+0xjuzyd	<1> alarm vardır, bunların <2> tanesinde haber gerçekten sahtedir.
+1oveqme	<1> ve <2>. <3> ile <4> ne zaman bağımsızdır?
+0k70v6m	<1> ise
+1997hng	Bağımsız demek: <1>.
+1exm9ad	Zar atarken: <1> “1 veya 2”, <2> “5 veya 6”. <3> ile <4> bağımsız mıdır?
+05xkk4l	Hayır, A gerçekleşirse B olanaksızdır.
+0hscqvw	Evet, ortak bir şeyleri yok.
+1uxbak1	Evet, ikisi de eşit olasılıklıdır.
+0pqlldu	Ayrık olmak bağımsız olmak değildir.
+1b3bl4y	Zar atarken: <1> “çift”, <2> “tek”. <3> ile <4> bağımsız mıdır?
+0oxxlob	Evet, ikisi de % 50.
+1o4qhk4	Zar atarken: <1> “çift”, <2> “1 veya 2”. <3> ile <4> bağımsız mıdır?
+1rtmlc1	Evet, B, A'nın olasılığını değiştirmez.
+037ogus	Hayır, 2 ortaktır.
+1ahhdj4	Hayır, olasılıkları farklıdır.
+0zi81og	“Kız” ile “kulüp” burada bağımsız mıdır? ![Ağaç diyagramı: kız ve erkek, ikisinde de: kulüp % <1>, kulüp yok % <2>]<3>
+0m3h6a1	Evet, oran iki grupta da aynıdır.
+1g2d2md	Hayır, çünkü kızlar kulüpte olabilir.
+1vfhz8e	Hayır, kız ve erkek sayısı eşit değildir.
+14gjym1	Hangi gruba bakıldığı fark etmez: % <1>.
+1r2ysqs	“Gözlük takıyor” ile “matematiği seviyor” burada bağlantılı mıdır? ![İkiye iki tablo: gözlüklü <1> seviyor ve <2> sevmiyor, gözlüksüz <3> ve <4>]<5>
+0bt4eys	Hayır, oran iki satırda da aynıdır.
+0ny1phd	Evet, gözlüksüzlerde iki katı kişi seviyor.
+12sxcx9	Evet, çünkü dört sayının hepsi farklıdır.
+0zrxbhy	İki satırda da <2> kişiden <1> tanesi matematiği seviyor. Önemli olan sayı değil orandır.
+0fgj9en	Oyuna 1 € yatırılır. <1> olasılıkla <2> € alırsın, yoksa hiçbir şey. Oyun adil midir?
+1j67pyz	Hayır, uzun vadede kaybedersin.
+1pzhke8	Evet, adildir.
+0jx8kp4	Hayır, uzun vadede kazanırsın.
+01ww7np	Beklenen ödeme <1> €, bu yatırılandan azdır.
+13y29bz	% <2> olasılıkla <1> €, % <3> olasılıkla 0 € kazanırsın. Ortalama ne kadar kazanırsın?
+1mbp5fm	Mavi <1> € kazandırır, beyaz hiçbir şey. Bir çevirmede **ortalama** kaç avro kazanırsın? ![<2> eşit bölmeli çarkıfelek, <3> tanesi mavi]<4>
+00yl465	<1> €. Sonuç: <2> €
+1gs41qm	Bir bilet 2 €. Ortalama <1> € geri kazanılıyor. Bunu nasıl yorumlarsın?
+0vhze4d	Uzun vadede bilet başına <1> € kaybedilir.
+0so1k7i	Her bir bilet <1> € kaybettirir.
+1dqt8v6	Uzun vadede bilet başına <1> € kazanılır.
+0wshga7	Tek bir bilet çok kazandırabilir ya da hiç. Ortalama çok sayıda bilet için geçerlidir.
+07v37sn	0,000<1> sayısını 10'un kuvvetiyle yaz.
+05qq2ks	Virgül dört basamak kayar.
+1qk5y6t	<1> nm kaç metredir?
+0hm226f	Nano milyarda bir demektir.
