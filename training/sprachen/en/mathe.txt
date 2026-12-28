@@ -2104,3 +2104,116 @@
 1r7emnr	Same direction and a point in common: the same line.
 14wzg6u	When you equate two lines, two rows give <1> and <2>. What do you need the **third row** for?
 19ucjcq	It shows whether the lines really meet.
+1bvzpfl	It is not needed, the point of intersection is certain.
+0dsfbtf	It gives a second point of intersection.
+1n4rsci	If the third row is not true, the lines are skew.
+05nustb	<1>. Does <2> certainly have a maximum or minimum there?
+1t1c4rq	No, it can also be a saddle point.
+1b7nxot	Yes, that is enough.
+0g4j6v1	Yes, a maximum.
+1gde7uw	Example: <1> at 0. <2> has to change its sign.
+1grb3vd	There is a maximum at <1>. How do you find its **y-value**?
+1uiox3m	work out <1>
+0llhtr7	<1> is 0 there, that is the gradient.
+06jmwww	This is the graph of **<1>**. Where does <2> have a **maximum**? ![Graph of the derivative: parabola opening upwards with zeros <3> and <4>]<5>
+05nhvr6	at the lowest point of the graph
+1h1ohxf	There <1> changes from plus to minus.
+1co1ey5	<1> gives the water level of a river (<2> in h). At <3>, <4> changes from plus to minus. What does that mean?
+0kcbwkz	After <1> hours the water level is highest.
+05n37j8	After <1> hours the water level is rising fastest.
+0zpb6p9	After <1> hours the river is empty.
+0ms19r0	First the level rises, then it falls: a maximum.
+0mzmfmp	<1> and <2>. What is there at <3>?
+138o03r	a minimum
+0yqs3k1	a maximum
+0rihjaa	a point of inflection
+1wk0zx6	Positive second derivative: the curve bends to the left, so it is at the bottom.
+0c29cug	What happens at a point of inflection?
+0uadsz2	The curvature changes.
+0ukwefg	The graph changes from rising to falling.
+088oeu6	The graph crosses the x-axis.
+0rt3ohl	Left bend and right bend change over. The gradient has a maximum or minimum there.
+107lw5o	The graph makes a **left bend**. What is true for <1>?
+13rz8pr	In a left bend the gradient increases.
+129jrol	The graph makes a **right bend**. What does the gradient do?
+06eua1i	It decreases.
+1ic15lo	It increases.
+0bud0us	It is always negative.
+1swwyk8	It can be positive and still get smaller.
+0kmbpd0	<1> counts the people who are ill. What does the **point of inflection** at <2> mean if <3> rises the whole time?
+0b62vux	From day <1> on, fewer new ones are added each day.
+0dkra53	From day <1> on, there are fewer people who are ill.
+0xvvrb1	On day <1> most people are ill.
+017gysn	At the point of inflection the increase is greatest, after that it gets smaller.
+0n83gmi	On <2>, <1> has a maximum at <3>. Is that certainly the **largest** value?
+1a4z1pb	No, you have to check the ends.
+0tui577	Yes, maximum means largest value.
+07niklj	Yes, if <1>.
+02u58ft	A maximum is only highest in its own neighbourhood.
+1fw58t8	A rectangle has the perimeter <1>. What is its area if one side is <2>?
+1ouv1es	The other side is half of <1> minus <2>.
+11ng520	The graph belongs to a function on the range from −3 to 3. ![Curve from (−3|−3,5) over the maximum (−1|1,5) and the minimum (1|0,5) to (3|5,5)]<1>
+1ilhfp3	There is a local maximum at <1>.
+0mysy0e	To the left of it the graph rises, to the right it falls.
+18oo2gu	Between −1 and 1, <1> is negative.
+1cwb3as	The graph falls there.
+0jgphgp	The point of inflection is between the maximum and the minimum.
+1f6m223	The curvature changes there.
+1yxoj77	The largest value is at <1>.
+0ak1gwd	At the right end the value is larger.
+0ktz2zy	At <1>, <2>.
+0wl01ql	There <1>.
+0bc6tlm	There the graph is falling.
+15bh79v	For <1>, <2> is negative.
+1pq19g1	The graph rises there.
+1ugyh60	What is a **Bernoulli process**?
+10ny2k8	rolling a dice <1> times, each time: six or not?
+0u1gav6	drawing <1> tickets from <2> without putting them back
+0w4fksg	rolling a dice once and writing down the number
+1g9uxyd	Two outcomes, and the probability always stays the same.
+0ip669n	What is **not** a Bernoulli process?
+0tpxr6s	drawing <1> cards without putting them back: red or black
+0w9q3pf	tossing a coin <1> times: heads or tails
+1x6ru7z	spinning a wheel <1> times: win or not
+02bt993	Without putting back, the probability changes after every draw.
+0gm3bm9	What must **always** be true for a Bernoulli process?
+03ykwp7	The probability stays the same in every trial.
+14is05h	Success and failure are equally likely.
+0kxplfd	There are at least <1> trials.
+0665z6w	Success may also have 1 %, it just must not change.
+1rkuvm1	<1> throws, probability of a hit 0,3. How likely are exactly 2 hits?
+1ixjx4k	Number of paths times hits times misses.
+10mxs6l	<1> friends are asked whether they are coming to the party. May you treat this as a Bernoulli process?
+1hum1jq	Probably not, they do not decide independently.
+0tx8g6j	Yes, there is only “yes” or “no”.
+12q9fhl	No, <1> is too few for that.
+150mi2b	Two outcomes are not enough. The probability must be the same for everyone and independent.
+14nvuyj	A Bernoulli process has length 5. Which probability of success fits the picture? ![Bars for 0 to 5 successes: 33, 41, 20, 5, 1 and 0 percent]<1>
+0e4o91r	1 success is most frequent: <1>.
+1k8hhek	A Bernoulli process has length 5. Which probability of success fits the picture? ![Bars for 0 to 5 successes: 3, 16, 31, 31, 16 and 3 percent]<1>
+0jjid22	The picture is symmetrical, that only happens for <1>.
+1cy9q6z	A Bernoulli process has length 5. Which probability of success fits the picture? ![Bars for 0 to 5 successes: 0, 1, 5, 20, 41 and 33 percent]<1>
+14dz0ok	4 successes are most frequent: <1>.
+1kf3xwn	Which calculation fits **at least** <1> successes?
+0me8tno	The opposite of “at least <1>” is “at most <2>”.
+13kqpa9	Probability of success 0,1. How likely is **at least one** success in <1> trials?
+0rj2wrm	Complementary event: no success at all.
+0hkhka1	Which bars belong to **at most <1>** successes? ![Bar chart of a binomial distribution for 0 to 6 successes, highest at 3]<2>
+0uj256b	the bars from 0 to <1>
+0me6o51	the bars from <1> to 6
+07czxnd	only the bar at <1>
+14z15d6	At most <1> means: <2> or fewer.
+1b1g129	<1> trials with probability of success <2>. How many successes do you expect?
+1n8l50x	<1>. Result: <2>
+1rg8dd3	The number of trials becomes **<1> times** as large. What does the standard deviation do?
+1vfdx4a	It becomes <1> times as large.
+0dilj3e	It stays the same.
+0nzy5mt	<1>, and <2>.
+10c7kju	<1> trials. When is the distribution **widest**?
+0fr3s7x	always the same, because <1> is the same
+0abv2fz	<1> is largest at <2>.
+021wafq	Two polls ask the same population, A with <1> and B with <2> people. What is true for the **variation** of the share in B? ![Two ranges around 40 percent: A goes from 34 to 46, B from 37 to 43]<3>
+1c4jed2	It is about half as large as for A.
+0fdvnic	It is four times as large as for A.
+1wqbvtk	It is just as large as for A.
+1kci0e9	Asking four times as many people halves the variation of the share.

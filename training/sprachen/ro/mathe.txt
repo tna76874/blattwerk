@@ -2104,3 +2104,116 @@
 1r7emnr	Aceeași direcție și un punct comun: aceeași dreaptă.
 14wzg6u	Când egalezi două drepte, două rânduri dau <1> și <2>. La ce îți trebuie **al treilea rând**?
 19ucjcq	Arată dacă dreptele se întâlnesc într-adevăr.
+1bvzpfl	Este de prisos, punctul de intersecție este stabilit.
+0dsfbtf	Dă un al doilea punct de intersecție.
+1n4rsci	Dacă al treilea rând nu se verifică, dreptele sunt necoplanare.
+05nustb	<1>. Are <2> sigur un punct de extrem acolo?
+1t1c4rq	Nu, poate fi și un punct șa.
+1b7nxot	Da, este suficient.
+0g4j6v1	Da, un maxim.
+1gde7uw	Exemplu: <1> la 0. Este nevoie de o schimbare de semn a lui <2>.
+1grb3vd	La <1> este un maxim. Cum îi găsești **valoarea y**?
+1uiox3m	calculezi <1>
+0llhtr7	<1> este 0 acolo, aceasta este panta.
+06jmwww	Acesta este graficul lui **<1>**. Unde are <2> un **maxim**? ![Graficul derivatei: parabolă deschisă în sus cu zerourile <3> și <4>]<5>
+05nhvr6	în punctul cel mai de jos al graficului
+1h1ohxf	Acolo <1> trece de la plus la minus.
+1co1ey5	<1> indică nivelul unui râu (<2> în h). La <3>, <4> trece de la plus la minus. Ce înseamnă asta?
+0kcbwkz	După <1> ore nivelul este cel mai ridicat.
+05n37j8	După <1> ore nivelul crește cel mai repede.
+0zpb6p9	După <1> ore râul este gol.
+0ms19r0	Întâi nivelul crește, apoi scade: un maxim.
+0mzmfmp	<1> și <2>. Ce se află la <3>?
+138o03r	un minim
+0yqs3k1	un maxim
+0rihjaa	un punct de inflexiune
+1wk0zx6	Derivata a doua pozitivă: curba virează la stânga, deci este jos.
+0c29cug	Ce se întâmplă într-un punct de inflexiune?
+0uadsz2	Curbura se schimbă.
+0ukwefg	Graficul trece de la creștere la scădere.
+088oeu6	Graficul intersectează axa x.
+0rt3ohl	Virajul la stânga și cel la dreapta se schimbă. Panta este acolo maximă sau minimă.
+107lw5o	Graficul virează **la stânga**. Ce este valabil pentru <1>?
+13rz8pr	La un viraj la stânga panta crește.
+129jrol	Graficul virează **la dreapta**. Ce face panta?
+06eua1i	Scade.
+1ic15lo	Crește.
+0bud0us	Este mereu negativă.
+1swwyk8	Poate fi pozitivă și totuși să scadă.
+0kmbpd0	<1> numără bolnavii. Ce înseamnă **punctul de inflexiune** la <2>, dacă <3> crește tot timpul?
+0b62vux	Din ziua <1> se adaugă zilnic mai puțini.
+0dkra53	Din ziua <1> sunt mai puțini bolnavi.
+0xvvrb1	În ziua <1> sunt cei mai mulți bolnavi.
+017gysn	În punctul de inflexiune creșterea este maximă, apoi se micșorează.
+0n83gmi	<1> are pe <2> un maxim la <3>. Este sigur cea mai **mare** valoare?
+1a4z1pb	Nu, trebuie verificate capetele.
+0tui577	Da, maxim înseamnă cea mai mare valoare.
+07niklj	Da, dacă <1>.
+02u58ft	Un maxim este cel mai înalt doar în vecinătatea lui.
+1fw58t8	Un dreptunghi are perimetrul <1>. Care este aria lui dacă o latură este <2>?
+1ouv1es	Cealaltă latură este jumătate din <1> minus <2>.
+11ng520	Graficul aparține unei funcții pe intervalul de la −3 la 3. ![Curbă de la (−3|−3,5) prin maximul (−1|1,5) și minimul (1|0,5) până la (3|5,5)]<1>
+1ilhfp3	La <1> se află un maxim local.
+0mysy0e	La stânga graficul urcă, la dreapta coboară.
+18oo2gu	Între −1 și 1, <1> este negativ.
+1cwb3as	Acolo graficul coboară.
+0jgphgp	Punctul de inflexiune este între maxim și minim.
+1f6m223	Acolo se schimbă curbura.
+1yxoj77	Cea mai mare valoare este la <1>.
+0ak1gwd	La capătul din dreapta valoarea este mai mare.
+0ktz2zy	La <1> avem <2>.
+0wl01ql	Acolo <1>.
+0bc6tlm	Acolo graficul tocmai coboară.
+15bh79v	Pentru <1>, <2> este negativ.
+1pq19g1	Graficul urcă acolo.
+1ugyh60	Ce este o **schemă Bernoulli**?
+10ny2k8	arunci zarul de <1> ori, de fiecare dată: șase sau nu?
+0u1gav6	extragi <1> bilete din <2> fără a le pune înapoi
+0w4fksg	arunci zarul o dată și notezi numărul
+1g9uxyd	Două rezultate, iar probabilitatea rămâne mereu aceeași.
+0ip669n	Ce **nu** este o schemă Bernoulli?
+0tpxr6s	extragi <1> cărți fără a le pune înapoi: roșu sau negru
+0w9q3pf	arunci o monedă de <1> ori: cap sau pajură
+1x6ru7z	învârți roata norocului de <1> ori: câștig sau nu
+02bt993	Fără a pune înapoi, probabilitatea se schimbă după fiecare extragere.
+0gm3bm9	Ce trebuie să fie valabil **mereu** la o schemă Bernoulli?
+03ykwp7	Probabilitatea rămâne aceeași la fiecare încercare.
+14is05h	Succesul și eșecul sunt la fel de probabile.
+0kxplfd	Există cel puțin <1> încercări.
+0665z6w	Succesul poate avea și 1 %, doar să nu se schimbe.
+1rkuvm1	<1> aruncări, probabilitatea de reușită 0,3. Cât de probabile sunt exact 2 reușite?
+1ixjx4k	Numărul de drumuri ori reușite ori ratări.
+10mxs6l	<1> prieteni sunt întrebați dacă vin la petrecere. Se poate calcula ca schemă Bernoulli?
+1hum1jq	Mai degrabă nu, ei nu decid independent.
+0tx8g6j	Da, există doar „da” sau „nu”.
+12q9fhl	Nu, <1> este prea puțin pentru asta.
+150mi2b	Două rezultate nu ajung. Probabilitatea trebuie să fie aceeași la fiecare și independentă.
+14nvuyj	O schemă Bernoulli are lungimea 5. Ce probabilitate de succes se potrivește imaginii? ![Coloane pentru 0 până la 5 succese: 33, 41, 20, 5, 1 și 0 la sută]<1>
+0e4o91r	Cel mai des apare 1 succes: <1>.
+1k8hhek	O schemă Bernoulli are lungimea 5. Ce probabilitate de succes se potrivește imaginii? ![Coloane pentru 0 până la 5 succese: 3, 16, 31, 31, 16 și 3 la sută]<1>
+0jjid22	Imaginea este simetrică, asta se întâmplă doar la <1>.
+1cy9q6z	O schemă Bernoulli are lungimea 5. Ce probabilitate de succes se potrivește imaginii? ![Coloane pentru 0 până la 5 succese: 0, 1, 5, 20, 41 și 33 la sută]<1>
+14dz0ok	Cel mai des apar 4 succese: <1>.
+1kf3xwn	Ce calcul se potrivește pentru **cel puțin** <1> succese?
+0me8tno	Contrariul lui „cel puțin <1>” este „cel mult <2>”.
+13kqpa9	Probabilitatea de succes 0,1. Cât de probabil este **cel puțin un** succes la <1> încercări?
+0rj2wrm	Evenimentul contrar: niciun succes.
+0hkhka1	Ce coloane aparțin la **cel mult <1>** succese? ![Diagramă cu coloane a unei distribuții binomiale pentru 0 până la 6 succese, cea mai înaltă la 3]<2>
+0uj256b	coloanele de la 0 la <1>
+0me6o51	coloanele de la <1> la 6
+07czxnd	doar coloana de la <1>
+14z15d6	Cel mult <1> înseamnă: <2> sau mai puține.
+1b1g129	<1> încercări cu probabilitatea de succes <2>. Câte succese se așteaptă?
+1n8l50x	<1>. Rezultat: <2>
+1rg8dd3	Numărul de încercări devine de **<1> ori** mai mare. Ce face abaterea standard?
+1vfdx4a	Devine de <1> ori mai mare.
+0dilj3e	Rămâne la fel.
+0nzy5mt	<1>, iar <2>.
+10c7kju	<1> încercări. Când este distribuția **cea mai largă**?
+0fr3s7x	mereu la fel, pentru că <1> este același
+0abv2fz	<1> este maxim la <2>.
+021wafq	Două sondaje întreabă aceeași populație, A cu <1> și B cu <2> persoane. Ce este valabil pentru **variația** proporției la B? ![Două intervale în jurul lui 40 la sută: A de la 34 la 46, B de la 37 la 43]<3>
+1c4jed2	Este aproximativ jumătate din cea de la A.
+0fdvnic	Este de patru ori mai mare decât la A.
+1wqbvtk	Este la fel de mare ca la A.
+1kci0e9	De patru ori mai mulți întrebați înjumătățesc variația proporției.

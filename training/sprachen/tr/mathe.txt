@@ -2104,3 +2104,116 @@
 1r7emnr	Aynı yön ve ortak bir nokta: aynı doğru.
 14wzg6u	İki doğru eşitlenince iki satır <1> ve <2> verir. **Üçüncü satır** ne işe yarar?
 19ucjcq	Doğruların gerçekten kesişip kesişmediğini gösterir.
+1bvzpfl	Gereksizdir, kesişim noktası bellidir.
+0dsfbtf	İkinci bir kesişim noktası verir.
+1n4rsci	Üçüncü satır doğru değilse doğrular aykırıdır.
+05nustb	<1>. <2> orada kesinlikle bir uç noktaya sahip midir?
+1t1c4rq	Hayır, eyer noktası da olabilir.
+1b7nxot	Evet, bu yeterlidir.
+0g4j6v1	Evet, bir maksimum.
+1gde7uw	Örnek: 0'da <1>. <2> işaret değiştirmelidir.
+1grb3vd	<1> noktasında bir maksimum var. **y değerini** nasıl bulursun?
+1uiox3m	<1> hesaplamak
+0llhtr7	<1> orada 0'dır, bu eğimdir.
+06jmwww	Bu **<1>** grafiğidir. <2> nerede **maksimuma** sahiptir? ![Türevin grafiği: sıfır yerleri <3> ve <4> olan, yukarı açılan parabol]<5>
+05nhvr6	grafiğin en alçak noktasında
+1h1ohxf	Orada <1> artıdan eksiye geçer.
+1co1ey5	<1> bir nehrin su seviyesini verir (<2> h olarak). <3> noktasında <4> artıdan eksiye geçiyor. Bu ne demektir?
+0kcbwkz	<1> saat sonra seviye en yüksektir.
+05n37j8	<1> saat sonra seviye en hızlı yükselir.
+0zpb6p9	<1> saat sonra nehir boştur.
+0ms19r0	Seviye önce yükselir, sonra düşer: maksimum.
+0mzmfmp	<1> ve <2>. <3> noktasında ne vardır?
+138o03r	bir minimum
+0yqs3k1	bir maksimum
+0rihjaa	bir büküm noktası
+1wk0zx6	İkinci türev pozitif: eğri sola bükülür, yani altta.
+0c29cug	Büküm noktasında ne olur?
+0uadsz2	Eğrilik değişir.
+0ukwefg	Grafik artandan azalana geçer.
+088oeu6	Grafik x eksenini keser.
+0rt3ohl	Sola ve sağa bükülme yer değiştirir. Eğim orada en büyük ya da en küçüktür.
+107lw5o	Grafik **sola bükülüyor**. <1> için ne geçerlidir?
+13rz8pr	Sola bükülmede eğim artar.
+129jrol	Grafik **sağa bükülüyor**. Eğim ne yapar?
+06eua1i	Azalır.
+1ic15lo	Artar.
+0bud0us	Her zaman negatiftir.
+1swwyk8	Pozitif olabilir ve yine de küçülebilir.
+0kmbpd0	<1> hastaları sayıyor. <3> sürekli artıyorsa <2> noktasındaki **büküm noktası** ne anlama gelir?
+0b62vux	<1>. günden sonra her gün daha azı eklenir.
+0dkra53	<1>. günden sonra daha az hasta vardır.
+0xvvrb1	Hasta sayısı en çok <1>. gündedir.
+017gysn	Büküm noktasında artış en büyüktür, sonra küçülür.
+0n83gmi	<1>, <2> üzerinde <3> noktasında bir maksimuma sahip. Bu kesinlikle **en büyük** değer midir?
+1a4z1pb	Hayır, uçlara da bakmak gerekir.
+0tui577	Evet, maksimum en büyük değer demektir.
+07niklj	Evet, <1> ise.
+02u58ft	Bir maksimum yalnızca kendi çevresinde en yüksektir.
+1fw58t8	Bir dikdörtgenin çevresi <1>. Bir kenarı <2> ise alanı nedir?
+1ouv1es	Diğer kenar <1> sayısının yarısı eksi <2>'dir.
+11ng520	Grafik −3 ile 3 arasında tanımlı bir fonksiyona aittir. ![(−3|−3,5) noktasından (−1|1,5) maksimumu ve (1|0,5) minimumu üzerinden (3|5,5) noktasına giden eğri]<1>
+1ilhfp3	<1> noktasında bir yerel maksimum vardır.
+0mysy0e	Solunda grafik yükselir, sağında alçalır.
+18oo2gu	−1 ile 1 arasında <1> negatiftir.
+1cwb3as	Grafik orada alçalır.
+0jgphgp	Büküm noktası maksimum ile minimum arasındadır.
+1f6m223	Eğrilik orada değişir.
+1yxoj77	En büyük değer <1> noktasındadır.
+0ak1gwd	Sağ uçta değer daha büyüktür.
+0ktz2zy	<1> noktasında <2>.
+0wl01ql	Orada <1>.
+0bc6tlm	Orada grafik alçalmaktadır.
+15bh79v	<1> için <2> negatiftir.
+1pq19g1	Grafik orada yükselir.
+1ugyh60	**Bernoulli zinciri** nedir?
+10ny2k8	<1> kez zar atmak, her seferinde: altı mı, değil mi?
+0u1gav6	<2> biletten geri koymadan <1> bilet çekmek
+0w4fksg	bir kez zar atıp gelen sayıyı yazmak
+1g9uxyd	İki sonuç vardır ve olasılık hep aynı kalır.
+0ip669n	Hangisi Bernoulli zinciri **değildir**?
+0tpxr6s	geri koymadan <1> kart çekmek: kırmızı mı siyah mı
+0w9q3pf	<1> kez para atmak: yazı mı tura mı
+1x6ru7z	<1> kez çarkıfelek çevirmek: kazanç mı değil mi
+02bt993	Geri koymayınca olasılık her çekilişten sonra değişir.
+0gm3bm9	Bernoulli zincirinde **her zaman** ne geçerli olmalıdır?
+03ykwp7	Olasılık her denemede aynı kalır.
+14is05h	Başarı ve başarısızlık eşit olasılıklıdır.
+0kxplfd	En az <1> deneme vardır.
+0665z6w	Başarı olasılığı % 1 de olabilir, yalnızca değişmemelidir.
+1rkuvm1	<1> atış, isabet olasılığı 0,3. Tam 2 isabet olasılığı nedir?
+1ixjx4k	Yol sayısı çarpı isabetler çarpı ıskalar.
+10mxs6l	<1> arkadaşa partiye gelip gelmeyecekleri soruluyor. Bu Bernoulli zinciri olarak hesaplanabilir mi?
+1hum1jq	Pek değil, bağımsız karar vermezler.
+0tx8g6j	Evet, yalnızca “evet” ya da “hayır” vardır.
+12q9fhl	Hayır, <1> bunun için çok azdır.
+150mi2b	İki sonuç yetmez. Olasılık herkes için aynı ve bağımsız olmalıdır.
+14nvuyj	Bir Bernoulli zincirinin uzunluğu 5. Resme hangi başarı olasılığı uyar? ![0'dan 5'e kadar başarı için sütunlar: yüzde 33, 41, 20, 5, 1 ve 0]<1>
+0e4o91r	En sık 1 başarı görülür: <1>.
+1k8hhek	Bir Bernoulli zincirinin uzunluğu 5. Resme hangi başarı olasılığı uyar? ![0'dan 5'e kadar başarı için sütunlar: yüzde 3, 16, 31, 31, 16 ve 3]<1>
+0jjid22	Resim simetriktir, bu yalnızca <1> için olur.
+1cy9q6z	Bir Bernoulli zincirinin uzunluğu 5. Resme hangi başarı olasılığı uyar? ![0'dan 5'e kadar başarı için sütunlar: yüzde 0, 1, 5, 20, 41 ve 33]<1>
+14dz0ok	En sık 4 başarı görülür: <1>.
+1kf3xwn	**En az** <1> başarı için hangi hesap uygundur?
+0me8tno	“En az <1>” ifadesinin karşıtı “en fazla <2>”dir.
+13kqpa9	Başarı olasılığı 0,1. <1> denemede **en az bir** başarı olasılığı nedir?
+0rj2wrm	Tümleyen olay: hiç başarı yok.
+0hkhka1	**En fazla <1>** başarıya hangi sütunlar aittir? ![0'dan 6'ya kadar başarı için binom dağılımının sütun grafiği, en yüksek 3'te]<2>
+0uj256b	0'dan <1> değerine kadar sütunlar
+0me6o51	<1> değerinden 6'ya kadar sütunlar
+07czxnd	yalnızca <1> değerindeki sütun
+14z15d6	En fazla <1> demek: <2> ya da daha az.
+1b1g129	Başarı olasılığı <2> olan <1> deneme. Kaç başarı beklenir?
+1n8l50x	<1>. Sonuç: <2>
+1rg8dd3	Deneme sayısı **<1> katına** çıkıyor. Standart sapma ne yapar?
+1vfdx4a	<1> katına çıkar.
+0dilj3e	Aynı kalır.
+0nzy5mt	<1> ve <2>.
+10c7kju	<1> deneme. Dağılım ne zaman en **geniştir**?
+0fr3s7x	hep aynı, çünkü <1> aynıdır
+0abv2fz	<1>, <2> için en büyüktür.
+021wafq	İki anket aynı halka soruyor, A <1> ve B <2> kişiyle. B'de oranın **dalgalanması** için ne geçerlidir? ![Yüzde 40 çevresinde iki aralık: A 34'ten 46'ya, B 37'den 43'e uzanır]<3>
+1c4jed2	A'dakinin yaklaşık yarısı kadardır.
+0fdvnic	A'dakinin dört katıdır.
+1wqbvtk	A'daki kadardır.
+1kci0e9	Dört kat fazla kişiye sormak oranın dalgalanmasını yarıya indirir.
