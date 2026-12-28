@@ -1329,3 +1329,113 @@
 0h02tde	toate la fel
 0m5f261	Cap–pajură și pajură–cap sunt două variante.
 117m6u7	<1> tricouri, <2> perechi de pantaloni, <3> perechi de pantofi. Câte ținute există?
+0k8dvx7	La fiecare tricou fiecare pereche de pantaloni și fiecare pereche de pantofi. Rezultat: <1>
+18ixmtb	Un zar corect este aruncat o dată. Cât de probabil este un număr **sub <1>**?
+0y9dac7	Se potrivesc <1> din 6 numere. Numărul <2> nu este inclus.
+03egt2r	Când ai voie să calculezi „rezultate favorabile împărțite la rezultate posibile”?
+0u2zfsj	la extragerea unuia din <1> bilete identice
+0q6vhxk	la aruncarea unei pioneze
+0ownnx2	pentru vremea de mâine
+0noporb	Asta merge doar dacă toate rezultatele sunt la fel de probabile.
+0c3i1ar	Extragi **o** bilă fără să te uiți. Cât de probabil este albastru? ![Vas cu <1> bile albastre și <2> bile portocalii]<3>
+077pjl5	<1> din <2> bile sunt albastre.
+0rhdst7	O roată a norocului câștigă cu probabilitatea <1>. Cât de probabile sunt **două câștiguri** la rând?
+1xkuy7r	De-a lungul drumului se înmulțește.
+1m4u0d4	<1> bile roșii și <2> bile albastre. Extragi două **fără** a le pune la loc. Cât de probabil este roșu de două ori?
+0p1dxny	După prima extragere lipsește o bilă roșie.
+0hu32dy	O monedă corectă este aruncată de <1> ori. Cât de probabil este pajură **exact o dată**?
+0vfuzqw	Există <1> drumuri cu exact o pajură, fiecare are probabilitatea <2>.
+1qc9u3q	Cât de probabil este **întâi roșu, apoi albastru**? ![Diagramă arbore: roșu <1> din <2>, apoi albastru <3> din <4>]<5>
+1me7sxg	Înmulțește de-a lungul drumului.
+0nl23cr	Cum calculezi „**exact o dată roșu**”? ![Diagramă arbore, la fiecare pas roșu <1> din 10 și albastru <2> din 10]<3>
+1dwwh9j	Roșu–albastru și albastru–roșu sunt două drumuri cu același produs.
+1qyk05r	O roată a norocului câștigă cu <1>. O învârți de trei ori. Cum calculezi cel mai repede „**cel puțin un câștig**”?
+1ux3voe	Contrarul este „de trei ori fără câștig”.
+0t9csis	<1> · <2> = <3>. Rezultat: <4>
+06sx7jh	Ce soluții are <1>?
+1d9faw7	Și <1>.
+0t7zbaj	Între ce numere se află <1>?
+171c708	între <1> și <2>
+0llf60y	<1>² = <2> și <3>² = <4>
+1iy97zy	Un pătrat are aria de <1> cm². Cât este **perimetrul** lui? ![Pătrat cu aria de <2> centimetri pătrați]<3>
+0kws8vb	Latura: <1>. Perimetrul: 4 · <2>. Rezultat: <3> cm
+165zid5	„<1> este mereu mai mic decât <2>.” Ce număr infirmă asta?
+0hvt6mu	niciunul, afirmația este corectă
+13k4jbh	Între 0 și 1 rădăcina este mai mare: <1>.
+0mbhreq	Ce număr este **irațional**?
+1q3frq8	Fracțiile și numerele periodice sunt raționale. <1> nu este pătrat perfect.
+0jeqv90	<1> · <2> · <3> = <4>. Rezultat: <5>
+1bspll0	Ce literă se află la <1>? ![Axa numerelor de la 0 la 8, A la <2>, B la <3>, C la <4>]<5>
+1hxhouw	<1>² = <2> și <3>² = <4>. Între ele se află <5>.
+1tm9txu	<1> este irațional. Ce este valabil pentru <2>?
+147b2hi	Tot irațional, altfel <1> ar fi o fracție.
+14enm2f	Rațional, pentru că <1> este rațional.
+1mxnr95	Rațional, pentru că este aproximativ <1>.
+1he06xe	Dacă suma ar fi o fracție, s-ar putea scădea <1>, iar <2> ar fi tot o fracție.
+0c6w96m	Întâi adună, apoi extrage rădăcina: <1>. Rezultat: <2>
+1dwvis2	<1> = <2> · <3> și <4>.
+0szn77j	Ca la <1>.
+051g4yy	Tom scrie <1>. Cu ce infirmi asta?
+0wv5v2o	deloc, regula este corectă
+051i0qz	<1>, dar <2>. Cu <3> este corect doar din întâmplare.
+0joln4m	Un pătrat are aria de <1> cm². Ce valoare pentru latură este **exactă**?
+1bjgr96	Orice număr zecimal finit este aici doar o aproximare.
+05zw1sk	Un segment de <1> cm este transformat cu factorul <2>. Ce lungime are imaginea?
+0wom5vz	O figură este transformată cu <1>. Cum se schimbă aria ei?
+14aejia	ori <1>
+1gfarss	Aria se schimbă cu <1>.
+04brw31	O fotografie (15 cm pe 10 cm) este scalată cu <1>. Ce se întâmplă?
+16ikowr	Se micșorează, forma rămâne aceeași.
+01o0v44	Se mărește, forma rămâne aceeași.
+1cjwg8p	Ambele laturi devin mai scurte cu <1> cm.
+0kb3aq6	Cu <1> se micșorează: <2> cm pe <3> cm.
+0cqkzd4	Un afiș trebuie să aibă **aria de <1> ori mai mare** decât modelul. Cu ce factor se măresc laturile?
+18z3ol5	Aria se schimbă cu <1>, iar <2>.
+05fv4mb	Pornind din Z, pe aceeași semidreaptă, A este la <1> cm și B la <2> cm. Paralelele prin A și B corespund. Paralela din A are <3> cm. Cum se calculează cea din B?
+0lu5aso	Folosește mereu segmentele întregi începând din Z.
+1ysqgpe	Un băț de 1 m face o umbră de <1> m. Un copac face o umbră de <2> m. Cât de înalt este copacul?
+1xrykz0	Umbra este de <1> ori cât obiectul însuși. Rezultat: <2> m
+1ob6rxd	Segmentele albastre sunt paralele. Cât de lung este <1>? ![Figură pentru teorema lui Thales: de la Z la A <2> cm, de la A la B <3> cm, paralela din A <4> cm, cea din B x]<5>
+1v7yppc	Pornind din Z: <1> : <2> = <3>. Deci <4> este de <5> ori cât <6> cm. Rezultat: <7> cm
+0rb3tr9	Ce ecuație se potrivește figurii? ![Figură pentru teorema lui Thales: de la Z la A <1> cm, de la A la B <2> cm, paralela din A <3> cm, cea din B x]<4>
+0o6uktz	Mereu segmentele întregi din Z: ZB = <1> cm și ZA = <2> cm.
+0sab88o	Cum poți afla lățimea unui râu **fără** să îl traversezi?
+1r8gcy1	cu o figură pentru teorema lui Thales pe malul tău
+1l1lj8f	deloc, trebuie măsurată
+073vnh3	cu perimetrul unui dreptunghi de pe mal
+06lmu4l	Măsoară trei segmente pe malul tău și calculează-l pe al patrulea.
+1i0u11l	Cum poți afla înălțimea unui turn într-o zi însorită **fără** să urci?
+18j94sh	comparând umbra turnului cu cea a unui băț
+19unw30	deloc, trebuie măsurată direct
+0p6wtwn	măsurând umbra, este la fel de lungă ca turnul
+0u9cz17	În același moment, turnul și bățul au același raport între înălțime și umbră.
+069afsa	Degetul tău mare acoperă exact o mașină. De ce ai nevoie ca să estimezi **distanța**?
+18uttyj	lungimea brațului, lățimea degetului și lungimea mașinii
+0w0zkcx	lungimea mașinii și greutatea ei
+067ocgm	doar lățimea degetului tău
+0robs0i	Distanța : lungimea brațului = lungimea mașinii : lățimea degetului.
+16z434h	Două drepte se intersectează în <1>. Care este soluția sistemului de ecuații?
+0i18jnn	două soluții: <1> și <2>
+0k8wntx	Punctul de intersecție verifică ambele ecuații.
+0fl2or3	Cele două drepte ale unui sistem de ecuații sunt paralele și diferite. Câte soluții există?
+12uugwe	una
+0zv7j4f	Niciun punct comun, nicio soluție.
+13gcaar	Ambele ecuații ale unui sistem descriu **aceeași** dreaptă. Câte soluții există?
+043wvf0	Fiecare punct al dreptei verifică ambele ecuații.
+1ybundu	Dreptele unui sistem de ecuații au **pante diferite**. Câte soluții există?
+0aiwjzw	Se intersectează exact o dată.
+0c89dy3	Dreptele aparțin unui sistem de ecuații. Care este soluția? ![Două drepte care se întâlnesc la x egal <1> și y egal <2>]<3>
+1k8fihb	Punctul de intersecție se potrivește ambelor ecuații.
+16kqvt0	Câte soluții are sistemul de ecuații din această imagine? ![Două drepte paralele]<1>
+1nyd096	Dreptele paralele nu au niciun punct comun.
+0rpvz06	Câte soluții are sistemul de ecuații din această imagine? ![Două drepte care se intersectează o dată]<1>
+03a0ntm	două, și anume <1> și <2>
+16grn6x	Un punct de intersecție este o soluție. Ea constă din două numere.
+1h96mvd	A: <1>, B: <2> (<3> în GB, <4> în €). Punctul de intersecție este <5>. Ce înseamnă?
+1mk6eva	La <1> GB ambele costă la fel.
+1oqqxqb	De la <1> GB, A este mereu mai ieftin.
+1m4zvad	Ambele contracte costă <1> €.
+0w7y63c	În stânga lui este mai ieftin A, în dreapta B.
+0cod8ws	<1> și <2>. Cât este <3>?
+1xlk0sp	Adună: <1>. Rezultat: <2>
+12k6kvm	Înlocuiește <1> în <2>. Ce este corect?

@@ -1329,3 +1329,113 @@
 0h02tde	hepsi eşit
 0m5f261	Tura–yazı ve yazı–tura iki ayrı yoldur.
 117m6u7	<1> tişört, <2> pantolon, <3> çift ayakkabı. Kaç kıyafet oluşturulabilir?
+0k8dvx7	Her tişörtle her pantolon ve her çift ayakkabı. Sonuç: <1>
+18ixmtb	Hilesiz bir zar bir kez atılıyor. **<1> altında** bir sayı gelme olasılığı nedir?
+0y9dac7	6 sayıdan <1> tanesi uyar. <2> sayısının kendisi dahil değildir.
+03egt2r	“Uygun sonuçlar bölü olası sonuçlar” hesabını hangisinde yapabilirsin?
+0u2zfsj	<1> eş çekiliş kâğıdından birini çekerken
+0q6vhxk	bir raptiye atarken
+0ownnx2	yarınki hava için
+0noporb	Bu yalnızca tüm sonuçlar eşit olasılıklıysa yapılabilir.
+0c3i1ar	Bakmadan **bir** top çekiyorsun. Mavi gelme olasılığı nedir? ![<1> mavi ve <2> turuncu top bulunan kap]<3>
+077pjl5	<2> toptan <1> tanesi mavidir.
+0rhdst7	Bir çarkıfelek <1> olasılıkla kazandırıyor. Art arda **iki kazanç** olasılığı nedir?
+1xkuy7r	Yol boyunca çarpılır.
+1m4u0d4	<1> kırmızı ve <2> mavi top. **Geri koymadan** iki top çekiyorsun. İki kez kırmızı gelme olasılığı nedir?
+0p1dxny	İlk çekilişten sonra bir kırmızı top eksiktir.
+0hu32dy	Hilesiz bir para <1> kez atılıyor. **Tam bir kez** yazı gelme olasılığı nedir?
+0vfuzqw	Tam bir yazı içeren <1> yol vardır, her birinin olasılığı <2>.
+1qc9u3q	**Önce kırmızı, sonra mavi** gelme olasılığı nedir? ![Ağaç diyagramı: kırmızı <1> bölü <2>, sonra mavi <3> bölü <4>]<5>
+1me7sxg	Yol boyunca çarp.
+0nl23cr	“**Tam bir kez kırmızı**” nasıl hesaplanır? ![Her basamakta kırmızı <1> bölü 10 ve mavi <2> bölü 10 olan ağaç diyagramı]<3>
+1dwwh9j	Kırmızı–mavi ve mavi–kırmızı, çarpımı aynı olan iki yoldur.
+1qyk05r	Bir çarkıfelek <1> olasılıkla kazandırıyor. Üç kez çeviriyorsun. “**En az bir kazanç**” en hızlı nasıl hesaplanır?
+1ux3voe	Tersi “üç kez kazanç yok” olur.
+0t9csis	<1> · <2> = <3>. Sonuç: <4>
+06sx7jh	<1> denkleminin çözümleri nelerdir?
+1d9faw7	Ayrıca <1>.
+0t7zbaj	<1> hangi sayılar arasındadır?
+171c708	<1> ile <2> arasında
+0llf60y	<1>² = <2> ve <3>² = <4>
+1iy97zy	Bir karenin alanı <1> cm². **Çevresi** ne kadardır? ![Alanı <2> santimetrekare olan kare]<3>
+0kws8vb	Kenar: <1>. Çevre: 4 · <2>. Sonuç: <3> cm
+165zid5	“<1> her zaman <2> ifadesinden küçüktür.” Hangi sayı bunu çürütür?
+0hvt6mu	hiçbiri, önerme doğrudur
+13k4jbh	0 ile 1 arasında kök daha büyüktür: <1>.
+0mbhreq	Hangi sayı **irrasyoneldir**?
+1q3frq8	Kesirler ve devirli sayılar rasyoneldir. <1> bir tam kare değildir.
+0jeqv90	<1> · <2> · <3> = <4>. Sonuç: <5>
+1bspll0	<1> noktasında hangi harf var? ![0'dan 8'e sayı doğrusu, A <2> üzerinde, B <3> üzerinde, C <4> üzerinde]<5>
+1hxhouw	<1>² = <2> ve <3>² = <4>. <5> bunların arasındadır.
+1tm9txu	<1> irrasyoneldir. <2> için ne geçerlidir?
+147b2hi	O da irrasyoneldir, yoksa <1> bir kesir olurdu.
+14enm2f	Rasyoneldir, çünkü <1> rasyoneldir.
+1mxnr95	Rasyoneldir, çünkü yaklaşık <1> eder.
+1he06xe	Toplam bir kesir olsaydı <1> çıkarılabilirdi ve <2> de kesir olurdu.
+0c6w96m	Önce topla, sonra kök al: <1>. Sonuç: <2>
+1dwvis2	<1> = <2> · <3> ve <4>.
+0szn77j	<1> gibi.
+051g4yy	Tom <1> yazıyor. Bunu neyle çürütürsün?
+0wv5v2o	çürütülemez, kural doğrudur
+051i0qz	<1>, ama <2>. <3> ile yalnızca rastlantıyla doğru çıkar.
+0joln4m	Bir karenin alanı <1> cm². Kenar için hangi değer **tamdır**?
+1bjgr96	Sonlu basamaklı her ondalık sayı burada yalnızca bir yaklaşık değerdir.
+05zw1sk	<1> cm uzunluğundaki bir doğru parçası <2> katsayısıyla ölçekleniyor. Görüntüsü ne kadar uzundur?
+0wom5vz	Bir şekil <1> ile ölçekleniyor. Alanı nasıl değişir?
+14aejia	çarpı <1>
+1gfarss	Alan <1> ile değişir.
+04brw31	Bir fotoğraf (15 cm çarpı 10 cm) <1> ile ölçekleniyor. Ne olur?
+16ikowr	Küçülür, biçimi aynı kalır.
+01o0v44	Büyür, biçimi aynı kalır.
+1cjwg8p	İki kenar da <1> cm kısalır.
+0kb3aq6	<1> ile küçültülür: <2> cm çarpı <3> cm.
+0cqkzd4	Bir afişin alanı örneğinin **<1> katı** olsun. Kenarlar hangi katsayıyla ölçeklenir?
+18z3ol5	Alan <1> ile değişir ve <2>.
+05fv4mb	Z'den başlayarak aynı ışın üzerinde A <1> cm, B <2> cm uzaklıktadır. A ve B'den geçen paraleller birbirine aittir. A'daki paralel <3> cm uzunluğundadır. B'deki nasıl hesaplanır?
+0lu5aso	Her zaman Z'den başlayan uzunlukların tamamını kullan.
+1ysqgpe	1 m'lik bir çubuğun gölgesi <1> m. Bir ağacın gölgesi <2> m. Ağaç ne kadar yüksektir?
+1xrykz0	Gölge, cismin kendisinin <1> katı uzunluğundadır. Sonuç: <2> m
+1ob6rxd	Mavi doğru parçaları paraleldir. <1> ne kadar uzundur? ![Tales teoremi şekli: Z'den A'ya <2> cm, A'dan B'ye <3> cm, A'daki paralel <4> cm, B'deki x]<5>
+1v7yppc	Z'den başlayarak: <1> : <2> = <3>. Yani <4>, <6> cm uzunluğunun <5> katıdır. Sonuç: <7> cm
+0rb3tr9	Hangi denklem şekle uyar? ![Tales teoremi şekli: Z'den A'ya <1> cm, A'dan B'ye <2> cm, A'daki paralel <3> cm, B'deki x]<4>
+0o6uktz	Her zaman Z'den başlayan uzunlukların tamamı: ZB = <1> cm ve ZA = <2> cm.
+0sab88o	Bir nehrin genişliğini karşıya **geçmeden** nasıl bulabilirsin?
+1r8gcy1	kendi kıyında Tales teoremine uygun bir şekille
+1l1lj8f	bulunamaz, ölçmek gerekir
+073vnh3	kıyıdaki bir dikdörtgenin çevresiyle
+06lmu4l	Kendi kıyında üç uzunluğu ölç, dördüncüyü hesapla.
+1i0u11l	Güneşli bir günde bir kulenin yüksekliğini **tırmanmadan** nasıl bulabilirsin?
+18j94sh	kulenin ve bir çubuğun gölgelerini karşılaştırarak
+19unw30	bulunamaz, doğrudan ölçmek gerekir
+0p6wtwn	gölgeyi ölçerek, kule kadar uzundur
+0u9cz17	Aynı anda kule ve çubuk için yüksekliğin gölgeye oranı aynıdır.
+069afsa	Başparmağın bir arabayı tam örtüyor. **Uzaklığı** tahmin etmek için neye ihtiyacın var?
+18uttyj	kol uzunluğu, başparmak genişliği ve arabanın uzunluğu
+0w0zkcx	arabanın uzunluğu ve ağırlığı
+067ocgm	yalnızca başparmağının genişliği
+0robs0i	Uzaklık : kol uzunluğu = araba uzunluğu : başparmak genişliği.
+16z434h	İki doğru <1> noktasında kesişiyor. Denklem sisteminin çözümü nedir?
+0i18jnn	iki çözüm: <1> ve <2>
+0k8wntx	Kesişim noktası iki denklemi de sağlar.
+0fl2or3	Bir denklem sisteminin iki doğrusu paralel ve farklıdır. Kaç çözüm vardır?
+12uugwe	bir
+0zv7j4f	Ortak nokta yok, çözüm yok.
+13gcaar	Bir denklem sisteminin iki denklemi **aynı** doğruyu gösterir. Kaç çözüm vardır?
+043wvf0	Doğrunun her noktası iki denklemi de sağlar.
+1ybundu	Bir denklem sisteminin doğrularının **eğimleri farklıdır**. Kaç çözüm vardır?
+0aiwjzw	Tam bir kez kesişirler.
+0c89dy3	Doğrular bir denklem sistemine aittir. Çözüm nedir? ![x eşittir <1> ve y eşittir <2> noktasında buluşan iki doğru]<3>
+1k8fihb	Kesişim noktası iki denkleme de uyar.
+16kqvt0	Bu resimdeki denklem sisteminin kaç çözümü vardır? ![İki paralel doğru]<1>
+1nyd096	Paralel doğruların ortak noktası yoktur.
+0rpvz06	Bu resimdeki denklem sisteminin kaç çözümü vardır? ![Bir kez kesişen iki doğru]<1>
+03a0ntm	iki, yani <1> ve <2>
+16grn6x	Bir kesişim noktası bir çözümdür. İki sayıdan oluşur.
+1h96mvd	A: <1>, B: <2> (<3> GB olarak, <4> € olarak). Kesişim noktası <5>. Bu ne anlama gelir?
+1mk6eva	<1> GB'de ikisi de aynı fiyattadır.
+1oqqxqb	<1> GB'den sonra A her zaman daha ucuzdur.
+1m4zvad	İki sözleşme de <1> € tutar.
+0w7y63c	Onun solunda A, sağında B daha ucuzdur.
+0cod8ws	<1> ve <2>. <3> kaçtır?
+1xlk0sp	Topla: <1>. Sonuç: <2>
+12k6kvm	<1> ifadesini <2> içine yerleştir. Hangisi doğrudur?

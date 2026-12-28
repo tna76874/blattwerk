@@ -1329,3 +1329,113 @@
 0h02tde	all the same
 0m5f261	Heads–tails and tails–heads are two ways.
 117m6u7	<1> T-shirts, <2> pairs of trousers, <3> pairs of shoes. How many outfits are there?
+0k8dvx7	Every T-shirt with every pair of trousers and every pair of shoes. Result: <1>
+18ixmtb	A fair dice is rolled once. How likely is a number **below <1>**?
+0y9dac7	<1> of 6 numbers fit. The <2> itself is not included.
+03egt2r	When may you calculate “favourable divided by possible outcomes”?
+0u2zfsj	when drawing one of <1> identical tickets
+0q6vhxk	when throwing a drawing pin
+0ownnx2	for tomorrow's weather
+0noporb	This only works if all outcomes are equally likely.
+0c3i1ar	You draw **one** ball without looking. How likely is blue? ![Container with <1> blue and <2> orange balls]<3>
+077pjl5	<1> of <2> balls are blue.
+0rhdst7	A spinner wins with probability <1>. How likely are **two wins** in a row?
+1xkuy7r	Multiply along the path.
+1m4u0d4	<1> red and <2> blue balls. You draw two **without** putting them back. How likely is red twice?
+0p1dxny	After the first draw one red ball is missing.
+0hu32dy	A fair coin is tossed <1> times. How likely is tails **exactly once**?
+0vfuzqw	There are <1> paths with exactly one tail, each has the probability <2>.
+1qc9u3q	How likely is **first red, then blue**? ![Tree diagram: red <1> of <2>, then blue <3> of <4>]<5>
+1me7sxg	Multiply along the path.
+0nl23cr	How do you work out “**red exactly once**”? ![Tree diagram with red <1> of 10 and blue <2> of 10 at each stage]<3>
+1dwwh9j	Red–blue and blue–red are two paths with the same product.
+1qyk05r	A spinner wins with <1>. You spin three times. What is the quickest way to work out “**at least one win**”?
+1ux3voe	The opposite is “no win three times”.
+0t9csis	<1> · <2> = <3>. Result: <4>
+06sx7jh	What are the solutions of <1>?
+1d9faw7	Also <1>.
+0t7zbaj	Between which numbers does <1> lie?
+171c708	between <1> and <2>
+0llf60y	<1>² = <2> and <3>² = <4>
+1iy97zy	A square has an area of <1> cm². How long is its **perimeter**? ![Square with an area of <2> square centimetres]<3>
+0kws8vb	Side: <1>. Perimeter: 4 · <2>. Result: <3> cm
+165zid5	“<1> is always smaller than <2>.” Which number disproves this?
+0hvt6mu	none, the statement is right
+13k4jbh	Between 0 and 1 the root is larger: <1>.
+0mbhreq	Which number is **irrational**?
+1q3frq8	Fractions and recurring decimals are rational. <1> is not a square number.
+0jeqv90	<1> · <2> · <3> = <4>. Result: <5>
+1bspll0	Which letter is at <1>? ![Number line from 0 to 8, A at <2>, B at <3>, C at <4>]<5>
+1hxhouw	<1>² = <2> and <3>² = <4>. <5> lies in between.
+1tm9txu	<1> is irrational. What is true for <2>?
+147b2hi	Also irrational, otherwise <1> would be a fraction.
+14enm2f	Rational, because <1> is rational.
+1mxnr95	Rational, because it is about <1>.
+1he06xe	If the sum were a fraction, you could subtract <1>, and <2> would also be a fraction.
+0c6w96m	First add, then take the root: <1>. Result: <2>
+1dwvis2	<1> = <2> · <3> and <4>.
+0szn77j	As with <1>.
+051g4yy	Tom writes <1>. How do you disprove this?
+0wv5v2o	not at all, the rule is right
+051i0qz	<1>, but <2>. With <3> it only works by chance.
+0joln4m	A square has an area of <1> cm². Which value for the side is **exact**?
+1bjgr96	Every decimal with finitely many digits is only an approximation here.
+05zw1sk	A line segment of <1> cm is enlarged by the factor <2>. How long is its image?
+0wom5vz	A figure is enlarged by <1>. How does its area change?
+14aejia	times <1>
+1gfarss	The area changes by <1>.
+04brw31	A photo (15 cm by 10 cm) is scaled by <1>. What happens?
+16ikowr	It gets smaller, the shape stays the same.
+01o0v44	It gets larger, the shape stays the same.
+1cjwg8p	Both sides get shorter by <1> cm.
+0kb3aq6	With <1> it is reduced: <2> cm by <3> cm.
+0cqkzd4	A poster should have **<1> times the area** of the original. By which factor are the sides scaled?
+18z3ol5	The area changes by <1>, and <2>.
+05fv4mb	From Z, A is at <1> cm and B at <2> cm on the same ray. The parallels through A and B belong together. The parallel at A is <3> cm long. How do you work out the one at B?
+0lu5aso	Always use whole segments starting at Z.
+1ysqgpe	A pole of 1 m casts a shadow of <1> m. A tree casts a shadow of <2> m. How tall is the tree?
+1xrykz0	The shadow is <1> times as long as the thing itself. Result: <2> m
+1ob6rxd	The blue segments are parallel. How long is <1>? ![Intercept theorem figure: from Z to A <2> cm, from A to B <3> cm, parallel at A <4> cm, at B x]<5>
+1v7yppc	Starting at Z: <1> : <2> = <3>. So <4> is <5> times as long as <6> cm. Result: <7> cm
+0rb3tr9	Which equation fits the figure? ![Intercept theorem figure: from Z to A <1> cm, from A to B <2> cm, parallel at A <3> cm, at B x]<4>
+0o6uktz	Always whole segments from Z: ZB = <1> cm and ZA = <2> cm.
+0sab88o	How can you find the width of a river **without** crossing it?
+1r8gcy1	with an intercept theorem figure on your own bank
+1l1lj8f	not at all, you have to measure it
+073vnh3	with the perimeter of a rectangle on the bank
+06lmu4l	Measure three segments on your own bank, calculate the fourth.
+1i0u11l	How can you find the height of a tower on a sunny day **without** climbing it?
+18j94sh	compare the shadows of the tower and a pole
+19unw30	not at all, you have to measure it directly
+0p6wtwn	measure the shadow, it is as long as the tower
+0u9cz17	At the same time, tower and pole have the same ratio of height to shadow.
+069afsa	Your thumb covers a car exactly. What do you need to estimate the **distance**?
+18uttyj	arm length, thumb width and the length of the car
+0w0zkcx	the length of the car and its weight
+067ocgm	only the width of your thumb
+0robs0i	Distance : arm length = car length : thumb width.
+16z434h	Two straight lines meet at <1>. What is the solution of the system of equations?
+0i18jnn	two solutions: <1> and <2>
+0k8wntx	The point of intersection satisfies both equations.
+0fl2or3	The two lines of a system of equations are parallel and different. How many solutions are there?
+12uugwe	one
+0zv7j4f	No common point, no solution.
+13gcaar	Both equations of a system describe **the same** line. How many solutions are there?
+043wvf0	Every point of the line satisfies both equations.
+1ybundu	The lines of a system of equations have **different slopes**. How many solutions are there?
+0aiwjzw	They meet exactly once.
+0c89dy3	The lines belong to a system of equations. What is the solution? ![Two straight lines that meet at x equals <1> and y equals <2>]<3>
+1k8fihb	The point of intersection fits both equations.
+16kqvt0	How many solutions does the system of equations in this picture have? ![Two parallel lines]<1>
+1nyd096	Parallel lines have no point in common.
+0rpvz06	How many solutions does the system of equations in this picture have? ![Two straight lines that meet once]<1>
+03a0ntm	two, namely <1> and <2>
+16grn6x	One point of intersection is one solution. It consists of two numbers.
+1h96mvd	A: <1>, B: <2> (<3> in GB, <4> in €). The lines meet at <5>. What does this mean?
+1mk6eva	At <1> GB both cost the same.
+1oqqxqb	From <1> GB on, A is always cheaper.
+1m4zvad	Both contracts cost <1> €.
+0w7y63c	To the left of it A is cheaper, to the right B.
+0cod8ws	<1> and <2>. What is <3>?
+1xlk0sp	Add: <1>. Result: <2>
+12k6kvm	Substitute <1> into <2>. What is right?
