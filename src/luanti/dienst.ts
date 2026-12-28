@@ -113,7 +113,7 @@ export class Dienst {
 
   // ---- Mitspielen
   /** f: das eben geöffnete Fenster. */
-  spiele(f: Fenster) { this.schliesse(''); this.trotzdem = false; this.fernwar = this.fernziel; this.fenster = f; this.stumm = -1; const lauf = ++this.lauf; this.war = false; this.bereit = false; this.sag('Das Spiel lädt …'); f.hoere(m => { if (this.lauf === lauf) void this.vomSpiel(m); }); this.geregt(); }
+  spiele(f: Fenster) { this.schliesse(''); this.trotzdem = false; this.fernwar = this.fernziel; this.fern.frisch(); this.fenster = f; this.stumm = -1; const lauf = ++this.lauf; this.war = false; this.bereit = false; this.sag('Das Spiel lädt …'); f.hoere(m => { if (this.lauf === lauf) void this.vomSpiel(m); }); this.geregt(); }
   /** Schließt das Spiel sofort. Wer führt, sichert dabei noch. */
   schliesse(grund: string) { const f = this.fenster; if (!f) return; if (this.welt?.fuehre) { void this.beende(grund); return; } this.lauf++; this.fern.beende(); this.fenster = null; this.rolle = ''; this.host = null; this.gaeste.clear(); f.an({ a: 'ende', grund }); f.zu(); this.meldung = grund; this.schlimm = false; this.geregt(); }
   /** Führung abgeben: ein letzter Schnappschuss, sichern, dann ist jemand anderes dran. */

@@ -64,6 +64,7 @@ So hängt es zusammen. Beide Richtungen setzt das Beispiel aus denselben zwei Na
 |---|---|---|
 | `BLATTWERK_TREFFPUNKT` = `TREFF_HOST` | Blattwerk | Die Website kennt ihren Treffpunkt. Beim Beitreten steht er schon ausgewählt da |
 | `TREFF_WEBSEITEN` = `https://BLATT_HOST` | Treffpunkt | Nur diese Website darf ihn benutzen |
+| `TREFF_LUANTI` | Treffpunkt | Gewöhnliche Luanti-Server, auf denen Gruppen spielen dürfen. Fehlt er, geht nur die eigene Welt |
 | `TREFF_OIDC_…` | Treffpunkt | Anmeldung. Die Website selbst spricht nicht mit dem Anmeldedienst |
 
 **Arbeitsblätter mit Lösungen** sehen Lehrkräfte erst, wenn `material.json` neben der `compose.yaml` liegt und dort die drei Zeilen dazu eingeschaltet sind. Woher die Datei kommt und wer sie lesen darf, steht in [SERVER.md](https://github.com/tna76874/blattwerk-treffpunkt/blob/main/docs/SERVER.md#arbeitsblätter-für-lehrkräfte). Im Image selbst sind keine Blätter. Was auf der Website erscheint, zeigt [TREFFPUNKT.md](TREFFPUNKT.md#arbeitsblätter-für-lehrkräfte).

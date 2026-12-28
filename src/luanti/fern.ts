@@ -36,17 +36,18 @@ export function liesKonten(text: string): { konten: Listenkonto[]; fehler: strin
 const glatt = (t: string) => t.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss').normalize('NFD').replace(/[^a-z0-9]/g, ''), worte = (t: string) => t.split(/[\s,.]+/).map(glatt).filter(x => x.length > 1);
 /** Wie gut passt ein Konto zu einer Person? 0: gar nicht. */
 function passt(k: Listenkonto, namen: string[]): number {
-  let best = 0; const kn = glatt(k.name), ziffernlos = kn.replace(/\d+$/, ''), ww = k.wer ? worte(k.wer) : []; for (const n of namen) { const g = glatt(n), w = worte(n); if (!g) continue; if (kn === g || k.wer && glatt(k.wer) === g || ww.length > 1 && ww.length === w.length && [...ww].sort().join() === [...w].sort().join()) return 4; if (ziffernlos === g || w.length > 1 && [w[0] + w.at(-1)!, w.at(-1)! + w[0], w[0][0] + w.at(-1)!, w[0] + w.at(-1)![0]].includes(ziffernlos)) best = Math.max(best, 3); if (w.some(x => x.length > 2 && (x === ziffernlos || ww.includes(x)))) best = Math.max(best, 2); } return best;
+  let best = 0; const kn = glatt(k.name), ziffernlos = kn.replace(/\d+$/, ''), ww = k.wer ? worte(k.wer) : [], anders = ww.length > 0 && !namen.some(n => worte(n).some(x => ww.includes(x))); for (const n of namen) { const g = glatt(n), w = worte(n); if (!g) continue; if (kn === g || k.wer && glatt(k.wer) === g || ww.length > 1 && ww.length === w.length && [...ww].sort().join() === [...w].sort().join()) return 4; if (anders) continue; /* In der Liste steht jemand anderes dabei. */ if (ziffernlos === g || w.length > 1 && [w[0] + w.at(-1)!, w.at(-1)! + w[0], w[0][0] + w.at(-1)!, w[0] + w.at(-1)![0]].includes(ziffernlos)) best = Math.max(best, 3); if (w.some(x => x.length > 2 && (x === ziffernlos || ww.includes(x)))) best = Math.max(best, 2); } return best;
 }
 /** Nur eindeutige Vorschläge: Passt ein Konto zu zwei Personen gleich gut, bleibt es frei. */
 export function schlageVor(konten: Listenkonto[], leute: { n: string; namen: string[] }[]): Map<string, Listenkonto> {
   const e = new Map<string, Listenkonto>(), weg = new Set<Listenkonto>(); for (const stufe of [4, 3, 2]) { const paare = leute.filter(p => !e.has(p.n)).flatMap(p => konten.filter(k => !weg.has(k) && passt(k, p.namen) === stufe).map(k => [p.n, k] as const)); for (const [n, k] of paare) if (paare.filter(x => x[0] === n).length === 1 && paare.filter(x => x[1] === k).length === 1) { e.set(n, k); weg.add(k); } } return e;
 }
 
-const FALSCH = [0, 100], WARTEN = 5000, IP = '10.77.0.1', PORT = 30000;
+/** Gründe, die Luanti nennt: falsches Passwort (dazu 100 vom Treffpunkt: kein Konto), voll, schon da, Server hört auf. */
+const FALSCH = [0, 100], VOLL = 6, SCHON = 8, AUS = [9, 11, 12], WARTEN = 5000, IP = '10.77.0.1', PORT = 30000;
 export interface Haus { fenster(): Fenster | null; sag(t: string, schlimm?: boolean): void; schlaf(ms: number): Promise<void>; weck(): void; /** Warum gerade niemand hineindarf, '' : alles gut. */ zu(): string; gesperrt(): string[]; an(): boolean; geregt(): void; vonVorn(): void; schliesse(grund: string): void; chat(): string[] }
 export class Fern {
-  /** Wer gerade dort spielt, soweit der Treffpunkt es der Leitung gesagt hat. */ spielende: string[] = []; stoerung = ''; private sitzung: { nr: number; server: string; konto: Konto; port: number; fenster: Fenster } | null = null; private nein = ''; private ab: () => void; private gesendet = new Map<string, string>(); private laeuft = false; private nochmal = false; private zu_ = false; private verlangt = 0; private pause = 0;
+  /** Wer gerade dort spielt, soweit der Treffpunkt es der Leitung gesagt hat. */ spielende: string[] = []; stoerung = ''; private sitzung: { nr: number; server: string; konto: Konto; port: number; fenster: Fenster; seit: number } | null = null; private nein = ''; private ab: () => void; private gesendet = new Map<string, string>(); private laeuft = false; private nochmal = false; private zu_ = false; private verlangt = 0; private pause = 0;
   constructor(private g: Gruppe, private h: Haus) { this.ab = g.hoereLuanti((s, m) => this.hoere(s, m)); }
   zu() { this.zu_ = true; this.beende(); this.ab(); }
   private db() { return this.g.db<unknown>('luanti'); }
@@ -60,7 +61,7 @@ export class Fern {
   /** Bei der Leitung: das Konto einer Person. Sonst nur das eigene. */
   konto(n: string): Zugeteilt | null { const x = this.zugeteilt(n)?.k; return x ? { name: x.name, pw: x.pw, neu: x.neu === true } : null; }
   /** Womit ich mich anmelde: Es gilt das Neuere von dem, was die Lehrkraft zugeteilt und was ich selbst eingetippt habe. */
-  private meins(): Konto | null { const z = this.gewaehlt; if (!z) return null; const a = this.zugeteilt(this.g.name), e = this.db().lies(`${this.g.name}/konto-${this.fach(z)}`, this.g.name); return e && kontoOk(e.w) && (!a || e.zeit > a.zeit) ? e.w : a?.k ?? null; }
+  meins(): Konto | null { const z = this.gewaehlt; if (!z) return null; const a = this.zugeteilt(this.g.name), e = this.db().lies(`${this.g.name}/konto-${this.fach(z)}`, this.g.name); return e && kontoOk(e.w) && (!a || e.zeit > a.zeit) ? e.w : a?.k ?? null; }
 
   // ---- Leitung: Server wählen, Konten zuteilen
   /** Welche Luanti-Server jetzt antworten, über alle Treffpunkte der Gruppe. */
@@ -101,6 +102,8 @@ export class Fern {
 
   // ---- Mitspielen
   get spielt() { return !!this.sitzung; }
+  /** Jemand öffnet das Spiel neu: Alte Fehler zählen nicht mehr. */
+  frisch() { this.nein = ''; this.pause = 0; }
   /** Name und Passwort, die jemand selbst eingetippt hat. */
   async tippe(x: unknown) { const z = this.ziel; if (!z) return; if (x && kontoOk(x)) { this.nein = ''; await this.db().setze(`${this.g.name}/konto-${this.fach(z)}`, { name: x.name, pw: x.pw }, 'ich').catch(e => { this.nein = (e as Error).message + '.'; }); } else if (x) this.nein = 'Der Benutzername hat höchstens 20 Zeichen: a bis z, Ziffern, - und _. Auch das Passwort darf nicht fehlen.'; else this.nein = ''; this.verlangt++; this.h.weck(); }
   async beginne(gilt: () => boolean, f: Fenster) {
@@ -110,7 +113,7 @@ export class Fern {
       const k = this.meins(), form = !k || this.nein; if (form) { const t = this.nein || (z.offen ? 'Dein Konto wird gerade angelegt. Das geht, sobald deine Lehrkraft in Blattwerk ist.' : 'Du hast noch kein Konto für diesen Luanti-Server. Sag deiner Lehrkraft Bescheid. Hast du schon eines, gib es hier ein.'), jetzt = `${t} ${k?.name} ${this.verlangt}`; if (jetzt !== gezeigt) { gezeigt = jetzt; this.h.sag(t); f.an({ a: 'anmelden', t, name: k?.name ?? '', warte: !k && !this.nein && z.offen }); } const war = JSON.stringify(k), v = this.verlangt; await this.h.schlaf(2000); if (this.verlangt === v && JSON.stringify(this.meins()) !== war) this.nein = ''; continue; }
       this.h.sag('Verbinde mit dem Luanti-Server …'); let a; try { a = await this.g.luanti(z.server).frag({ was: 'auf' }, this.g.leitung); } catch (e) { a = { ok: false, nr: 0, f: (e as Error).message }; } if (!gilt()) { if (a.ok) this.g.luanti(z.server).spiel(a.nr, null); return; }
       if (!a.ok) { this.h.sag(`${a.f}. Es geht von selbst weiter.`); await this.h.schlaf(/Minute/.test(a.f) ? 20_000 : WARTEN); continue; }
-      this.sitzung = { nr: a.nr, server: serverName(z.server), konto: k, port: 0, fenster: f }; this.h.sag(`Du spielst auf dem Luanti-Server „${z.name}“.`); f.an({ a: 'start', rolle: 'fern', name: this.g.name, konto: { name: k.name, pw: k.pw }, befehle: this.g.leitung, ablage: this.fach(z), titel: z.name, ip: IP, port: PORT, chat: this.h.chat() }); this.h.geregt(); return;
+      this.sitzung = { nr: a.nr, server: serverName(z.server), konto: k, port: 0, fenster: f, seit: Date.now() }; this.h.sag(`Du spielst auf dem Luanti-Server „${z.name}“.`); f.an({ a: 'start', rolle: 'fern', name: this.g.name, konto: { name: k.name, pw: k.pw }, befehle: this.g.leitung, ablage: this.fach(z), titel: z.name, ip: IP, port: PORT, chat: this.h.chat() }); this.h.geregt(); return;
     }
   }
   beende() { const s = this.sitzung; if (!s) return; this.sitzung = null; this.g.luanti(s.server).spiel(s.nr, null); }
@@ -122,10 +125,10 @@ export class Fern {
     if (m.was === 'zu') { this.sitzung = null; void this.vorbei(m.f ?? '', m.d as { code?: number; text?: string } | undefined, s); }
   }
   /** Der Treffpunkt hat die Sitzung beendet. Je nach Grund geht es von selbst weiter, oder jemand muss etwas tun. */
-  private async vorbei(grund: string, d: { code?: number; text?: string } | undefined, s: { konto: Konto; fenster: Fenster }) {
+  private async vorbei(grund: string, d: { code?: number; text?: string } | undefined, s: { konto: Konto; fenster: Fenster; seit: number }) {
     const text = typeof d?.text === 'string' ? d.text.replace(/\p{Cc}/gu, ' ').slice(0, 300) : '', code = d?.code ?? -1, vonVorn = (t: string) => { this.h.sag(t); this.h.vonVorn(); };
     if (grund === 'getrennt') { this.h.sag('Einen Moment …'); await this.h.schlaf(1500); /* Der Grund kommt über die Gruppe und kann etwas später da sein. */ if (this.sitzung || this.zu_ || this.h.fenster() !== s.fenster) return; const zu = this.h.zu(), k = this.meins(); if (zu) this.h.schliesse(zu); else if (!this.ziel) this.h.schliesse('Die Lehrkraft hat gewechselt, wo ihr spielt. Geh noch einmal hinein.'); else if (JSON.stringify(k) !== JSON.stringify(s.konto)) vonVorn('Du hast ein anderes Konto bekommen. Gleich geht es weiter.'); else this.h.schliesse('Die Verbindung wurde getrennt: von deiner Lehrkraft, oder weil du an einem anderen Gerät spielst.'); return; }
-    if (grund === 'abgelehnt' || grund === 'fremd') { if (grund === 'fremd') this.nein = `Der Benutzername „${s.konto.name}“ gehört hier jemand anderem.`; else if (FALSCH.includes(code)) this.nein = `Name oder Passwort stimmen nicht${code ? ', oder es gibt das Konto noch nicht' : ''}. Sag deiner Lehrkraft Bescheid oder gib beides selbst ein.`; else if (code === 6 || code === 8) { this.pause = code === 6 ? 10_000 : 4000; vonVorn(code === 6 ? 'Der Luanti-Server ist gerade voll. Es geht von selbst weiter, sobald Platz ist.' : 'Du bist dort noch angemeldet. Gleich geht es weiter.'); return; } else this.nein = `Der Luanti-Server lässt dich gerade nicht hinein.${text ? ` Er schreibt: „${text}“` : ''} Stimmt der Benutzername?`; vonVorn(this.nein); return; }
+    if (grund === 'abgelehnt' && !AUS.includes(code) || grund === 'fremd') { if (grund === 'fremd') this.nein = `Der Benutzername „${s.konto.name}“ gehört hier jemand anderem.`; else if (FALSCH.includes(code)) this.nein = `Name oder Passwort stimmen nicht${code ? ', oder es gibt das Konto noch nicht' : ''}. Sag deiner Lehrkraft Bescheid oder gib beides selbst ein.`; else if (code === VOLL || code === SCHON) { this.pause = code === VOLL ? 10_000 : 4000; vonVorn(code === VOLL ? 'Der Luanti-Server ist gerade voll. Es geht von selbst weiter, sobald Platz ist.' : 'Du bist dort noch angemeldet. Gleich geht es weiter.'); return; } else if (Date.now() - s.seit > 30_000) { this.h.schliesse(`Der Luanti-Server hat dich hinausgeschickt.${text ? ` Er schreibt: „${text}“` : ''}`); return; } else this.nein = `Der Luanti-Server lässt dich gerade nicht hinein.${text ? ` Er schreibt: „${text}“` : ''} Stimmt der Benutzername?`; vonVorn(this.nein); return; }
     vonVorn(grund === 'zeit' ? 'Du spielst schon sehr lange am Stück. Gleich geht es weiter.' : 'Der Luanti-Server antwortet gerade nicht. Es geht von selbst weiter, sobald er wieder da ist.');
   }
 }
