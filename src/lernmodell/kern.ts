@@ -7,7 +7,7 @@ let rohP: Promise<ArrayBuffer | null> | undefined;
 function roh(): Promise<ArrayBuffer | null> { return (rohP ??= (async () => { try { if (!QUELLE) return null; const a = await fetch(await QUELLE()); return a.ok ? await a.arrayBuffer() : null; } catch (e) { console.warn('Lernmodell nicht geladen', e); return null; } })()); }
 /** Fächer, die die eine Wasm hier öffnen kann. Erst nach bereiteModelle() gefüllt. */
 export const MODELLE: string[] = [];
-const KANDIDATEN = ['mathe', 'deutsch', 'englisch', 'informatik', 'physik', 'biologie', 'chemie', 'geografie', 'gemeinschaftskunde'];
+const KANDIDATEN = ['mathe', 'deutsch', 'englisch', 'informatik', 'physik', 'biologie', 'chemie', 'geografie', 'gemeinschaftskunde', 'musik'];
 const BEGINN: Record<string, number> = { informatik: 6, physik: 7, chemie: 8, gemeinschaftskunde: 8 };
 /** Klassenstufen, die man vor dem Selbsttest antippen kann, siehe los/stufe.ts. letzte: höchste Stufe des Lernmodells im Fach. Endet es mit Klasse 11, steht 12 für J1 und J2, und es beginnt dann mit Klasse 11. */
 export const stufenVon = (fach: string, letzte = 11): number[] => [5, 6, 7, 8, 9, 10, 11, 12, 13].filter(k => k >= (BEGINN[fach] ?? 5) && k <= Math.max(letzte, 12));
