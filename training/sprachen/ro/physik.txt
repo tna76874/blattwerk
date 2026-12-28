@@ -89,3 +89,83 @@
 0ivqgm7	340 · 3 = 1020 m. Sunetul face drumul o singură dată, căci nu există ecou.
 18at3vg	Un tăietor de lemne stă la **680 m**. Vezi lovitura și o auzi abia mai târziu. Sunetul parcurge 340 m pe secundă. Cu cât mai târziu?
 1pvof0m	după 2 secunde
+1lnc82g	după 4 secunde
+021u2rf	după o jumătate de secundă
+1grpfck	Ciupești o coardă de chitară **mai tare**. Ce se schimbă?
+06l2pz8	Sunetul devine mai puternic.
+1oes3jj	Sunetul devine mai înalt.
+18by5iv	Coarda vibrează mai des.
+0op6pe2	Coarda se abate mai mult, dar vibrează la fel de des pe secundă.
+0ia4avk	O tobă este bătută **mai încet**. Ce este diferit?
+1r49klj	Membrana se abate mai puțin.
+0vjq1xd	Membrana vibrează mai rar.
+0cs9tga	Sunetul devine mai jos.
+0436zoo	Încet înseamnă abatere mică, deci amplitudine mică.
+02tq04t	O cântăreață cântă un sunet mai înalt, dar **la fel de tare**. Ce se schimbă?
+0vbfyej	frecvența
+0unga8k	amplitudinea
+00nan35	amândouă
+0b9wf4t	Mai înalt înseamnă: mai multe vibrații pe secundă.
+0yox95a	Ce termen de specialitate se potrivește?
+0tanv43	Așa se numește numărul de vibrații pe secundă.
+1oae22l	Frecvență
+1394ain	Frecvența se măsoară în hertzi.
+1u9blld	Așa se numește abaterea cea mai mare a unei vibrații.
+0gdgpqa	Amplitudine
+1qf2sef	O amplitudine mare înseamnă un sunet puternic.
+1xj0pro	Așa se numește unitatea frecvenței.
+1v177vt	Hertz/Hz
+1cvv44z	1 hertz înseamnă: o vibrație pe secundă.
+1jx7xtj	Un diapazon face exact <2> vibrații în <1> s. Care este frecvența lui?
+0r86bud	<1> : <2> = <3>. De atâtea ori vibrează într-o **singură** secundă. Rezultat: <4> Hz
+0e3ejr7	Un microfon înregistrează două sunete. Curba A are vârfuri înalte și **puține**. Curba B are vârfuri joase și **multe** în același timp. Ce auzi la B?
+0blhcvt	un sunet slab și înalt
+1kqxp6m	un sunet slab și jos
+0duhtz2	un sunet puternic și înalt
+0rpgmfr	Vârfuri joase înseamnă încet, multe vârfuri înseamnă înalt.
+120cabk	Un microfon înregistrează două sunete. Curba A are vârfuri înalte și puține. Curba B are vârfuri joase și multe în același timp. Ce auzi la **A**?
+10225dn	un sunet puternic și jos
+0onrnh6	Vârfuri înalte înseamnă tare, puține vârfuri înseamnă jos.
+1fgz2p3	Un microfon înregistrează două sunete. Ambele curbe au **același număr** de vârfuri în același timp, dar la B sunt de două ori mai înalte. Cum sună B în comparație cu A?
+18h79gs	mai tare, la aceeași înălțime
+0hf8fev	mai înalt, la fel de tare
+1s0raqn	mai tare și mai înalt
+055jen6	Numărul vârfurilor determină înălțimea sunetului, iar mărimea lor determină intensitatea.
+1bwjt7o	Care sunet este **mai înalt**? ![Două curbe: cea albastră are două vârfuri înalte, cea portocalie patru vârfuri joase în același timp]<1>
+1shjibg	cel portocaliu, vibrează mai des
+03shevk	cel albastru, vârfurile lui sunt mai înalte
+0fag9a3	amândouă la fel, timpul este același
+0jd2sqf	Mai multe vibrații în același timp: sunet mai înalt. Vârfuri mai înalte: mai tare.
+0mazrbt	Care sunet este **mai puternic**? ![Două curbe: cea albastră are două vârfuri înalte, cea portocalie patru vârfuri joase în același timp]<1>
+1rzk8nh	Amplitudine mare: sunet puternic.
+19ahsh7	Ce este o **observație** și ce este o **explicație**?
+1bzfrlg	Poți observa cu simțurile și cu aparate de măsură. O explicație numește o cauză.
+1fs63az	Observație
+1s9k6n7	Flacăra pâlpâie.
+1jsi3u2	Termometrul arată 38 °C.
+0dnfnhb	Sunetul devine mai slab.
+078745k	După 5 min gheața a dispărut.
+085k9bs	Explicație
+02s3gat	Particulele vibrează mai puternic.
+1aqfawh	Luna produce umbra.
+1netjkf	Magnetul a orientat fierul.
+0omvjze	Gheții i s-a transmis energie.
+1uskp2k	Paul pune pe masă un pahar cu apă cu gheață. După scurt timp, paharul este ud pe dinafară. Care propoziție este doar o **observație**?
+1tnza11	Pe exteriorul paharului sunt picături.
+0jcx6v8	Apa a trecut prin sticlă.
+0qs70fi	Umiditatea din aer s-a condensat.
+1a0s001	Celelalte două propoziții numesc o cauză. Pe aceasta nu o vezi.
+0xodtt3	Un balon stă la soare și se mărește. Care propoziție este doar o **observație**?
+0skdy4b	Circumferința a crescut de la 60 cm la 64 cm.
+1ojo1j3	Particulele de aer au nevoie de mai mult loc.
+14vrkbk	Soarele a încălzit aerul.
+1a7i0i5	S-a măsurat doar circumferința. Tot restul este o explicație.
+0152ms4	O lampă nu se aprinde la pornire. Care propoziție este doar o **observație**?
+0ixa39b	Lampa rămâne stinsă.
+1nwb0gb	Lampa este defectă.
+1ucg7hh	Nu circulă curent.
+071e9ah	Că este stinsă se vede. De ce este stinsă trebuie mai întâi verificat.
+0adpha6	Mia vrea să știe dacă un elastic **mai gros** sună mai jos. Ce trebuie să facă?
+1fsqv3c	să schimbe doar grosimea
+0hjyrrt	să schimbe grosimea și lungimea
+0w17m0h	să schimbe grosimea, lungimea și întinderea

@@ -89,3 +89,83 @@
 0ivqgm7	340 · 3 = 1020 m. Ses yalnızca bir kez gelir, çünkü yankı yoktur.
 18at3vg	Bir oduncu **680 m** uzakta duruyor. Vuruşu görüyor, sesini daha sonra duyuyorsun. Ses saniyede 340 m yol alır. Ne kadar sonra?
 1pvof0m	2 saniye sonra
+1lnc82g	4 saniye sonra
+021u2rf	yarım saniye sonra
+1grpfck	Bir gitar telini **daha güçlü** çekiyorsun. Ne değişir?
+06l2pz8	Ses daha gür olur.
+1oes3jj	Ses daha tiz olur.
+18by5iv	Tel daha sık titreşir.
+0op6pe2	Tel daha geniş titreşir, ama saniyedeki titreşim sayısı aynı kalır.
+0ia4avk	Bir davul **daha hafif** çalınıyor. Ne farklıdır?
+1r49klj	Davul derisi daha az genişlikte titreşir.
+0vjq1xd	Davul derisi daha seyrek titreşir.
+0cs9tga	Ses daha pes olur.
+0436zoo	Hafif ses, küçük sapma yani küçük genlik demektir.
+02tq04t	Bir şarkıcı daha tiz, ama **aynı gürlükte** bir ses söylüyor. Ne değişir?
+0vbfyej	frekans
+0unga8k	genlik
+00nan35	ikisi de
+0b9wf4t	Daha tiz demek: saniyede daha çok titreşim.
+0yox95a	Hangi terim uygundur?
+0tanv43	Saniyedeki titreşim sayısına bu ad verilir.
+1oae22l	Frekans
+1394ain	Frekans hertz ile ölçülür.
+1u9blld	Bir titreşimin en büyük sapmasına bu ad verilir.
+0gdgpqa	Genlik
+1qf2sef	Büyük genlik gür ses demektir.
+1xj0pro	Frekansın biriminin adı budur.
+1v177vt	Hertz/Hz
+1cvv44z	1 hertz demek: saniyede bir titreşim.
+1jx7xtj	Bir diyapazon <1> s içinde tam <2> titreşim yapıyor. Frekansı kaçtır?
+0r86bud	<1> : <2> = <3>. **Bir** saniyede bu kadar titreşir. Sonuç: <4> Hz
+0e3ejr7	Bir mikrofon iki ses kaydediyor. A eğrisinin yüksek, **az sayıda** tepesi var. B eğrisinin aynı sürede alçak, **çok sayıda** tepesi var. B'de ne duyarsın?
+0blhcvt	hafif, tiz bir ses
+1kqxp6m	hafif, pes bir ses
+0duhtz2	gür, tiz bir ses
+0rpgmfr	Alçak tepeler hafif, çok tepe tiz demektir.
+120cabk	Bir mikrofon iki ses kaydediyor. A eğrisinin yüksek, az sayıda tepesi var. B eğrisinin aynı sürede alçak, çok sayıda tepesi var. **A**'da ne duyarsın?
+10225dn	gür, pes bir ses
+0onrnh6	Yüksek tepeler gür, az tepe pes demektir.
+1fgz2p3	Bir mikrofon iki ses kaydediyor. İki eğrinin aynı sürede tepe sayısı **eşit**, ama B'de tepeler iki kat yüksek. B, A'ya göre nasıl duyulur?
+18h79gs	daha gür, aynı tizlikte
+0hf8fev	daha tiz, aynı gürlükte
+1s0raqn	daha gür ve daha tiz
+055jen6	Tepe sayısı sesin tizliğini, tepelerin yüksekliği gürlüğünü belirler.
+1bwjt7o	Hangi ses **daha tizdir**? ![İki eğri: Mavi eğrinin iki yüksek tepesi, turuncu eğrinin aynı sürede dört alçak tepesi var]<1>
+1shjibg	turuncu olan, daha sık titreşiyor
+03shevk	mavi olan, tepeleri daha yüksek
+0fag9a3	ikisi aynı, süre aynı
+0jd2sqf	Aynı sürede daha çok titreşim: daha tiz ses. Daha yüksek tepeler: daha gür.
+0mazrbt	Hangi ses **daha gürdür**? ![İki eğri: Mavi eğrinin iki yüksek tepesi, turuncu eğrinin aynı sürede dört alçak tepesi var]<1>
+1rzk8nh	Büyük genlik: gür ses.
+19ahsh7	Hangisi **gözlem**, hangisi **açıklama**?
+1bzfrlg	Gözlem duyularla ve ölçü aletleriyle yapılır. Açıklama bir neden söyler.
+1fs63az	Gözlem
+1s9k6n7	Alev titriyor.
+1jsi3u2	Termometre 38 °C gösteriyor.
+0dnfnhb	Ses hafifliyor.
+078745k	5 min sonra buz yok olmuş.
+085k9bs	Açıklama
+02s3gat	Tanecikler daha güçlü titreşiyor.
+1aqfawh	Gölgeyi Ay oluşturuyor.
+1netjkf	Mıknatıs demiri hizaladı.
+0omvjze	Buza enerji verildi.
+1uskp2k	Paul masaya buzlu su dolu bir bardak koyuyor. Kısa süre sonra bardağın dışı ıslanıyor. Hangi cümle yalnızca bir **gözlemdir**?
+1tnza11	Bardağın dışında damlalar var.
+0jcx6v8	Su camın içinden geçmiş.
+0qs70fi	Havadaki nem yoğuşmuş.
+1a0s001	Diğer iki cümle bir neden söylüyor. Neden görülmez.
+0xodtt3	Bir balon güneşte duruyor ve büyüyor. Hangi cümle yalnızca bir **gözlemdir**?
+0skdy4b	Çevresi 60 cm'den 64 cm'ye çıktı.
+1ojo1j3	Hava tanecikleri daha çok yere ihtiyaç duyuyor.
+14vrkbk	Güneş havayı ısıttı.
+1a7i0i5	Yalnızca çevre ölçüldü. Geri kalan her şey bunun açıklamasıdır.
+0152ms4	Bir lamba açıldığında yanmıyor. Hangi cümle yalnızca bir **gözlemdir**?
+0ixa39b	Lamba karanlık kalıyor.
+1nwb0gb	Lamba bozuk.
+1ucg7hh	Akım geçmiyor.
+071e9ah	Karanlık olduğu görülür. Neden karanlık olduğu önce araştırılmalıdır.
+0adpha6	Mia **daha kalın** bir lastiğin daha pes ses çıkarıp çıkarmadığını bilmek istiyor. Ne yapmalı?
+1fsqv3c	yalnızca kalınlığı değiştirmeli
+0hjyrrt	kalınlığı ve uzunluğu değiştirmeli
+0w17m0h	kalınlığı, uzunluğu ve gerginliği değiştirmeli

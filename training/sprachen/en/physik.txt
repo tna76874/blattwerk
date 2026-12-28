@@ -89,3 +89,83 @@
 0ivqgm7	340 · 3 = 1020 m. The sound travels only once, because there is no echo.
 18at3vg	A woodcutter stands **680 m** away. You see the blow and only hear it later. Sound covers 340 m every second. How much later?
 1pvof0m	after 2 seconds
+1lnc82g	after 4 seconds
+021u2rf	after half a second
+1grpfck	You pluck a guitar string **harder**. What changes?
+06l2pz8	The sound gets louder.
+1oes3jj	The pitch gets higher.
+18by5iv	The string vibrates more often.
+0op6pe2	The string swings out further, but just as many times per second.
+0ia4avk	A drum is played **more quietly**. What is different?
+1r49klj	The drumhead does not swing out as far.
+0vjq1xd	The drumhead vibrates less often.
+0cs9tga	The pitch gets lower.
+0436zoo	Quiet means a small displacement, so a small amplitude.
+02tq04t	A singer sings a higher note, but **just as loud**. What changes?
+0vbfyej	the frequency
+0unga8k	the amplitude
+00nan35	both
+0b9wf4t	Higher means: more vibrations per second.
+0yox95a	Which technical term fits?
+0tanv43	This is the name for the number of vibrations per second.
+1oae22l	Frequency
+1394ain	Frequency is measured in hertz.
+1u9blld	This is the name for the largest displacement of a vibration.
+0gdgpqa	Amplitude
+1qf2sef	A large amplitude means a loud sound.
+1xj0pro	This is the name of the unit of frequency.
+1v177vt	hertz/Hz
+1cvv44z	1 hertz means: one vibration per second.
+1jx7xtj	A tuning fork makes exactly <2> vibrations in <1> s. What is its frequency?
+0r86bud	<1> : <2> = <3>. That is how often it vibrates in **one** second. Result: <4> Hz
+0e3ejr7	A microphone records two sounds. Curve A has tall, **few** peaks. Curve B has flat, **many** peaks in the same time. What do you hear with B?
+0blhcvt	a quiet, high sound
+1kqxp6m	a quiet, low sound
+0duhtz2	a loud, high sound
+0rpgmfr	Flat means quiet, many peaks means high.
+120cabk	A microphone records two sounds. Curve A has tall, few peaks. Curve B has flat, many peaks in the same time. What do you hear with **A**?
+10225dn	a loud, low sound
+0onrnh6	Tall peaks mean loud, few peaks mean low.
+1fgz2p3	A microphone records two sounds. Both curves have **the same number** of peaks in the same time, but in B they are twice as tall. How does B sound compared to A?
+18h79gs	louder, same pitch
+0hf8fev	higher, equally loud
+1s0raqn	louder and higher
+055jen6	The number of peaks sets the pitch, their height sets the loudness.
+1bwjt7o	Which sound is **higher**? ![Two curves: The blue one has two tall peaks, the orange one four flat peaks in the same time]<1>
+1shjibg	the orange one, it vibrates more often
+03shevk	the blue one, its peaks are taller
+0fag9a3	both the same, the time is the same
+0jd2sqf	More vibrations in the same time: higher sound. Taller peaks: louder.
+0mazrbt	Which sound is **louder**? ![Two curves: The blue one has two tall peaks, the orange one four flat peaks in the same time]<1>
+1rzk8nh	Large amplitude: louder sound.
+19ahsh7	What is an **observation**, what is an **explanation**?
+1bzfrlg	You can observe with your senses and measuring instruments. An explanation gives a reason.
+1fs63az	Observation
+1s9k6n7	The flame flickers.
+1jsi3u2	The thermometer reads 38 °C.
+0dnfnhb	The sound gets quieter.
+078745k	After 5 min the ice is gone.
+085k9bs	Explanation
+02s3gat	The particles vibrate more strongly.
+1aqfawh	The Moon casts the shadow.
+1netjkf	The magnet has lined up the iron.
+0omvjze	Energy was supplied to the ice.
+1uskp2k	Paul puts a glass of iced water on the table. After a short time it is wet on the outside. Which sentence is a pure **observation**?
+1tnza11	There are drops on the outside of the glass.
+0jcx6v8	Water has passed through the glass.
+0qs70fi	Moisture from the air has condensed.
+1a0s001	The other two sentences give a reason. You cannot see that.
+0xodtt3	A balloon lies in the sun and gets bigger. Which sentence is a pure **observation**?
+0skdy4b	The circumference grew from 60 cm to 64 cm.
+1ojo1j3	The air particles need more space.
+14vrkbk	The sun has heated the air.
+1a7i0i5	Only the circumference was measured. Everything else is an explanation of it.
+0152ms4	A lamp does not light up when switched on. Which sentence is a pure **observation**?
+0ixa39b	The lamp stays dark.
+1nwb0gb	The lamp is broken.
+1ucg7hh	There is no current flowing.
+071e9ah	You can see that it is dark. Why it is dark has to be checked first.
+0adpha6	Mia wants to know whether a **thicker** rubber band sounds lower. What does she have to do?
+1fsqv3c	change only the thickness
+0hjyrrt	change the thickness and the length
+0w17m0h	change the thickness, the length and the tension
