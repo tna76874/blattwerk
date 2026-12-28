@@ -1439,3 +1439,113 @@
 0cod8ws	<1> ve <2>. <3> kaçtır?
 1xlk0sp	Topla: <1>. Sonuç: <2>
 12k6kvm	<1> ifadesini <2> içine yerleştir. Hangisi doğrudur?
+0vyvlar	<1> yerine bir parantez gelir.
+1gay4oo	(1) <1> ve (2) <2>. En kolay yol hangisidir?
+0b6jpyw	(1)'i (2)'nin içine yerleştirmek
+1f8f3pn	(1) ile (2)'yi toplamak, o zaman <1> yok olur
+0uxi0of	<1> ve <2> için aynı sayıyı koymak
+0hd7wdk	(1) zaten <1> için çözülmüştür. Toplanırsa <2> kalırdı.
+1aegs2t	Biri <1> ve <2> denklemlerini çözüyor ve <3>, <4> buluyor. Sağlama ne gösterir?
+1qp2rvv	İkinci denklem sağlanmıyor.
+00k9zxm	İkisi de doğru, çünkü toplam uyuyor.
+1j4btv5	Burada sağlama yapılamaz.
+0tyxpqy	<1>. Bir çözüm **iki** denklemi de sağlamalıdır.
+08dmlox	Tavukların (<1>) ve tavşanların (<2>) toplam <3> başı ve <4> ayağı var. Hangi denklem **ayakları** gösterir?
+14b07mz	Her tavuğun 2, her tavşanın 4 ayağı vardır.
+0v404x9	<1> yetişkin ve <2> çocuk <3> € ödüyor. Bir çocuk bir yetişkinden <4> € az ödüyor. Bir **çocuk** ne kadar öder?
+04lnmxt	Yetişkin <1> €, çocuk <2> €. Sonuç: <3> €
+0tzpgcf	Sinemada: <1> bilet, toplam <2> €. Çocuklar 6 €, yetişkinler 9 € öder. Hangi sistem uyar?
+0u0sk1u	Bir denklem biletleri, diğeri avroları sayar.
+1w1x6pn	Tavuklar ve tavşanlarla ilgili bir problemden <1> ve <2> çıkıyor. Buna ne dersin?
+1s231x7	Metinde bir hata olmalıdır.
+07w1r0c	Yuvarlanır ve <1> tavuk alınır.
+02x9abi	<1> tavuk vardır.
+1bhdhn7	Yarım tavuk olmaz. Yuvarlamak iki denklemi de bozardı.
+0ln1mwz	<1> parabolünün tepe noktası nerededir?
+12l40pu	Parantez <1> için sıfır olur.
+0nefgv5	Hangi parabol en **dardır**?
+13tjeu9	Katsayının mutlak değeri büyüdükçe parabol daralır.
+0qjf8uo	<1> kaç sıfır yerine sahiptir?
+1yiq2dd	En yüksek nokta <1> noktasındadır, yani x ekseninin altındadır.
+10k9khq	Tepe noktasını oku. ![Yukarı açılan parabol, en alçak noktası x eşittir <1> ve y eşittir <2>]<3>
+09epxre	Tepe noktası en alçak noktadır.
+01g8teq	Hangi denklem uyar? ![Tepe noktası (<1>|<2>) olan, aşağı açılan parabol]<3>
+0vnjt8i	Aşağı açılıyor: parantezin önünde eksi. Parantezin içinde <1> vardır.
+0k735ym	Hangi sayı <1> ifadesini <2> tam karesine tamamlar?
+0ujyi2t	<1> sayısının yarısı, sonra karesi. Sonuç: <2>
+0etgxy4	<1> **y eksenini** nerede keser?
+0715g3y	−<1> noktasında
+115v7ir	0 noktasında
+05ot8y5	<1> yerleştir.
+0mf85uz	<1> ve <2> aynı parabolü gösterir. Hangi biçimden ne okunur?
+1p7solz	tepe noktası ikinci biçimden
+17bx48q	sıfır yerleri birinci biçimden
+0e596y9	tepe noktası <1> birinci biçimden
+1kftwy9	Tepe noktası <1>. Birinci biçimden yalnızca y eksenini kestiği nokta okunur.
+13lcg7q	Bir top <1> eğrisine göre uçuyor. En fazla ne kadar yükselir (m olarak)?
+0s87vwz	Tepe noktası <1>. Yükseklik ikinci değerdir. Sonuç: <2> m
+1f1nns7	<1> m çitle olabildiğince büyük bir dikdörtgen çevrilecek. Ölçüleri ne olmalı?
+0neiqji	<1> m çarpı <2> m
+1otcryw	Aynı çevrede en büyük alan karenindir.
+1sjzpz1	Bir top atılıyor. ![Parabol yayı: başlangıç 0 m uzaklık ve 2 m yükseklikte, en yüksek nokta 4 m uzaklık ve 6 m yükseklikte, yere düşüş yaklaşık 9 m'de]<1>
+0vca5vf	Top 2 m yükseklikten atılır.
+03qghm0	Grafik 2 m'de başlar.
+0aeoo71	En yüksek nokta atış yerinden 4 m uzaktadır.
+1pea8bj	Tepe noktası <1> noktasındadır.
+1cpkyhr	8 m uzaklıkta top yeniden 2 m yüksekliktedir.
+0chz0c8	Parabol <1> doğrusuna göre simetriktir.
+1nw2qhg	Top en fazla 4 m yükselir.
+0k09l7j	4 m uzaklıktır, yükseklik 6 m'dir.
+1ve7aze	Top 8 m sonra yere düşer.
+09etgiu	Orada hâlâ 2 m yüksektedir.
+1yq90ak	Yatay eksen zamanı gösterir.
+0fszr95	Uzaklığı metre olarak gösterir.
+0fp77wq	Her yüksekliğe tam bir uzaklık karşılık gelir.
+1jyed8n	2 m yükseklik hem 0 m'de hem 8 m'de vardır.
+0t9dxiu	Bir tarhın alanı <1> m² ve bir kenarı diğerinden <2> m uzun olsun. Denklem <3> ve <4> verir. Hangisi doğrudur?
+0itvtth	Yalnızca <1> uyar, uzunluklar pozitiftir.
+0x2c7qs	İkisi de uyar, iki tarh vardır.
+07hxod4	Hiçbiri uymaz, çünkü çözümlerden biri negatiftir.
+0lao6no	Negatif sayı denklemi çözer, ama problemi çözmez.
+0ord0hf	<1>: Bir çarpan sıfır olmalıdır.
+195vwi1	Her parantezi ayrı ayrı sıfıra eşitle.
+1cd4ty4	<1> veya <2>
+0mnzjeg	<1> denkleminin çözümlerini resimde nereden görürsün? ![Temel parabol ve <2> yüksekliğinde yatay bir doğru]<3>
+1vqvb9x	iki kesişim noktasının x değerlerinden
+1cl8dwa	yatay doğrunun y değerinden
+0mj9dei	parabolün tepe noktasından
+1t4wgef	Jan <1> denklemini çözüyor, <2> ile bölüyor ve yalnızca <3> buluyor. Yanlış olan nedir?
+1ag0sa8	<1> çözümünü kaybediyor.
+03js9ri	Hiçbir şey, <1> tek çözümdür.
+1kxb7kf	Kök alması gerekirdi.
+0yikp6d	<1> ile yalnızca <2> ise bölünebilir. Daha iyisi: ortak çarpan parantezine almak.
+1efswtt	İkinci dereceden bir denklemin diskriminantı <1>. Bu ne demektir?
+06ej973	çözüm yok
+0i622e3	negatif bir çözüm
+185xd2d	iki çözüm
+11v69u1	Negatif bir sayının kökü alınamaz.
+0ryo3q8	<1>. Doğru devamı hangisidir?
+0ctusgs	<1> denklemini çöz. **Küçük** olan çözüm nedir?
+0io83z1	<1> + <2> = <3> ve <4> · <5> = <6>. Sonuç: <7>
+1ads5t3	Bu grafikte <1> denkleminin diskriminantı için ne geçerlidir? ![Yukarı açılan parabol, tümüyle x ekseninin üstünde]<2>
+1u442he	Negatiftir.
+143rjbl	Sıfırdır.
+1msv1oc	Pozitiftir, çünkü tüm y değerleri pozitiftir.
+02jsnzh	Sıfır yeri yoksa çözüm de yoktur.
+04mcsdo	Bu grafikte <1> denkleminin diskriminantı için ne geçerlidir? ![Yukarı açılan parabol, x eksenine bir noktada değiyor]<2>
+1g4e8gk	Pozitiftir, çünkü bir çözüm vardır.
+1laowpu	Çift katlı sıfır yeri: tam bir çözüm.
+1gc87b5	Hangi <1> için <2> **iki** çözüme sahiptir?
+1ormqxr	<1> için
+1h8lvhk	yalnızca <1> için
+11786f3	<1> pozitif olmalıdır.
+1u17v7g	Yukarı açılan bir temel parabolün sıfır yerleri <1> ve <2>. Hangi denklem uyar?
+0cehywl	Her parantez kendi sıfır yerinde sıfır olur.
+039miee	Bir parabolün sıfır yerleri <1> ve <2>. Tepe noktasının x değeri nedir?
+15b0q7w	Sıfır yerlerinin tam ortasında. Sonuç: <1>
+0uyc4ir	Hangi denklem grafiğe uyar? ![Sıfır yerleri <1> ve <2> olan, yukarı açılan parabol]<3>
+18fmpjt	<1> ve <2> için bir çarpan sıfır olur.
+0ihxeqb	Hangi sayı <1> içine **konulamaz**?
+0u40sgh	Payda sıfır olamaz.
+1dyv2pc	<1> de <2> sayısından büyüktür.
+1i42ql0	<1> ifadesinden <2> veya <3> çıkar. Hangisi doğrudur?

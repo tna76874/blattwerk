@@ -1439,3 +1439,113 @@
 0cod8ws	<1> and <2>. What is <3>?
 1xlk0sp	Add: <1>. Result: <2>
 12k6kvm	Substitute <1> into <2>. What is right?
+0vyvlar	There is a bracket in place of <1>.
+1gay4oo	(1) <1> and (2) <2>. What is the cleverest way?
+0b6jpyw	substitute (1) into (2)
+1f8f3pn	add (1) and (2), then <1> disappears
+0uxi0of	use the same number for <1> and <2>
+0hd7wdk	(1) is already solved for <1>. If you added, <2> would remain.
+1aegs2t	Someone solves <1> and <2> and gets <3>, <4>. What does the check show?
+1qp2rvv	The second equation is not satisfied.
+00k9zxm	Both are right, because the sum fits.
+1j4btv5	A check is not possible here.
+0tyxpqy	<1>. A solution must satisfy **both** equations.
+08dmlox	Chickens (<1>) and rabbits (<2>) together have <3> heads and <4> legs. Which equation describes the **legs**?
+14b07mz	Every chicken has 2 legs, every rabbit 4.
+0v404x9	<1> adults and <2> children pay <3> €. A child pays <4> € less than an adult. What does a **child** pay?
+04lnmxt	Adult <1> €, child <2> €. Result: <3> €
+0tzpgcf	At the cinema: <1> tickets, <2> € in total. Children pay 6 €, adults 9 €. Which system fits?
+0u0sk1u	One equation counts tickets, the other euros.
+1w1x6pn	A problem about chickens and rabbits gives <1> and <2>. What do you say to that?
+1s231x7	There must be a mistake in the text.
+07w1r0c	You round and take <1> chickens.
+02x9abi	There are <1> chickens.
+1bhdhn7	There are no half chickens. Rounding would break both equations.
+0ln1mwz	Where is the vertex of <1>?
+12l40pu	The bracket becomes zero at <1>.
+0nefgv5	Which parabola is the **narrowest**?
+13tjeu9	The larger the absolute value of the factor, the narrower.
+0qjf8uo	How many zeros does <1> have?
+1yiq2dd	The highest point is at <1>, so it is below the x-axis.
+10k9khq	Read off the vertex. ![Parabola opening upwards, its lowest point is at x equals <1> and y equals <2>]<3>
+09epxre	The vertex is the lowest point.
+01g8teq	Which equation fits? ![Parabola opening downwards with vertex (<1>|<2>)]<3>
+0vnjt8i	Opening downwards: minus in front of the bracket. Inside the bracket is <1>.
+0k735ym	Which number turns <1> into the perfect square <2>?
+0ujyi2t	Half of <1>, then square it. Result: <2>
+0etgxy4	Where does <1> cross the **y-axis**?
+0715g3y	at −<1>
+115v7ir	at 0
+05ot8y5	Substitute <1>.
+0mf85uz	<1> and <2> describe the same parabola. What can you read from which form?
+1p7solz	the vertex from the second form
+17bx48q	the zeros from the first form
+0e596y9	the vertex <1> from the first form
+1kftwy9	Vertex <1>. From the first form you can only read where it crosses the y-axis.
+13lcg7q	A ball flies along <1>. What is its greatest height (in m)?
+0s87vwz	The vertex is <1>. The height is the second value. Result: <2> m
+1f1nns7	With <1> m of fence a rectangle should be as large as possible. Which measurements?
+0neiqji	<1> m by <2> m
+1otcryw	For the same perimeter, the square has the largest area.
+1sjzpz1	A ball is thrown. ![Parabolic arc: start at distance 0 m and height 2 m, highest point at distance 4 m and height 6 m, landing at about 9 m]<1>
+0vca5vf	The ball is thrown from a height of 2 m.
+03qghm0	The graph starts at 2 m.
+0aeoo71	The highest point is 4 m away from the throw.
+1pea8bj	The vertex is at <1>.
+1cpkyhr	After a distance of 8 m the ball is 2 m high again.
+0chz0c8	The parabola is symmetrical about <1>.
+1nw2qhg	The ball flies at most 4 m high.
+0k09l7j	4 m is the distance, the height is 6 m.
+1ve7aze	The ball lands after 8 m.
+09etgiu	There it is still 2 m high.
+1yq90ak	The horizontal axis shows the time.
+0fszr95	It shows the distance in metres.
+0fp77wq	Every height belongs to exactly one distance.
+1jyed8n	The height 2 m occurs at 0 m and at 8 m.
+0t9dxiu	A flower bed should be <1> m² large, with one side <2> m longer than the other. The equation gives <3> and <4>. What is true?
+0itvtth	Only <1> fits, lengths are positive.
+0x2c7qs	Both fit, there are two flower beds.
+07hxod4	Neither fits, because one solution is negative.
+0lao6no	The negative number solves the equation, but not the problem.
+0ord0hf	<1>: one factor must be zero.
+195vwi1	Set each bracket equal to zero separately.
+1cd4ty4	<1> or <2>
+0mnzjeg	Where in the picture can you see the solutions of <1>? ![Standard parabola and a horizontal line at <2>]<3>
+1vqvb9x	at the x-values of the two points of intersection
+1cl8dwa	at the y-value of the horizontal line
+0mj9dei	at the vertex of the parabola
+1t4wgef	Jan solves <1>, divides by <2> and gets only <3>. What is wrong?
+1ag0sa8	He loses the solution <1>.
+03js9ri	Nothing, <1> is the only solution.
+1kxb7kf	He should have taken the square root.
+0yikp6d	You may only divide by <1> if <2>. Better: factor out.
+1efswtt	The discriminant of a quadratic equation is <1>. What does that mean?
+06ej973	no solution
+0i622e3	one negative solution
+185xd2d	two solutions
+11v69u1	You cannot take the square root of a negative number.
+0ryo3q8	<1>. How does it go on correctly?
+0ctusgs	Solve <1>. What is the **smaller** solution?
+0io83z1	<1> + <2> = <3> and <4> · <5> = <6>. Result: <7>
+1ads5t3	What is true for the discriminant of <1> with this graph? ![Parabola opening upwards, entirely above the x-axis]<2>
+1u442he	It is negative.
+143rjbl	It is zero.
+1msv1oc	It is positive, because all y-values are positive.
+02jsnzh	No zero means no solution.
+04mcsdo	What is true for the discriminant of <1> with this graph? ![Parabola opening upwards, touching the x-axis at one point]<2>
+1g4e8gk	It is positive, because there is a solution.
+1laowpu	A double zero: exactly one solution.
+1gc87b5	For which <1> does <2> have **two** solutions?
+1ormqxr	for <1>
+1h8lvhk	only for <1>
+11786f3	<1> must be positive.
+1u17v7g	A standard parabola opening upwards has the zeros <1> and <2>. Which equation fits?
+0cehywl	Each bracket becomes zero at its own zero.
+039miee	A parabola has the zeros <1> and <2>. What is the x-value of the vertex?
+15b0q7w	Exactly in the middle between the zeros. Result: <1>
+0uyc4ir	Which equation fits the graph? ![Parabola opening upwards with the zeros <1> and <2>]<3>
+18fmpjt	At <1> and <2> one factor becomes zero.
+0ihxeqb	Which number may you **not** use in <1>?
+0u40sgh	The denominator must not become zero.
+1dyv2pc	<1> is also larger than <2>.
+1i42ql0	From <1> follows <2> or <3>. What is true?

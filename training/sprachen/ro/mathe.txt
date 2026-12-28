@@ -1439,3 +1439,113 @@
 0cod8ws	<1> și <2>. Cât este <3>?
 1xlk0sp	Adună: <1>. Rezultat: <2>
 12k6kvm	Înlocuiește <1> în <2>. Ce este corect?
+0vyvlar	În locul lui <1> stă o paranteză.
+1gay4oo	(1) <1> și (2) <2>. Care este calea cea mai isteață?
+0b6jpyw	înlocuirea lui (1) în (2)
+1f8f3pn	adunarea lui (1) și (2), atunci <1> dispare
+0uxi0of	înlocuirea lui <1> și <2> cu același număr
+0hd7wdk	(1) este deja rezolvată după <1>. La adunare ar rămâne <2>.
+1aegs2t	Cineva rezolvă <1> și <2> și obține <3>, <4>. Ce arată proba?
+1qp2rvv	A doua ecuație nu este verificată.
+00k9zxm	Ambele sunt corecte, pentru că suma se potrivește.
+1j4btv5	Aici nu se poate face proba.
+0tyxpqy	<1>. O soluție trebuie să verifice **ambele** ecuații.
+08dmlox	Găinile (<1>) și iepurii (<2>) au împreună <3> capete și <4> picioare. Ce ecuație descrie **picioarele**?
+14b07mz	Fiecare găină are 2 picioare, fiecare iepure 4.
+0v404x9	<1> adulți și <2> copii plătesc <3> €. Un copil plătește cu <4> € mai puțin decât un adult. Cât plătește un **copil**?
+04lnmxt	Adult <1> €, copil <2> €. Rezultat: <3> €
+0tzpgcf	La cinema: <1> bilete, în total <2> €. Copiii plătesc 6 €, adulții 9 €. Ce sistem se potrivește?
+0u0sk1u	O ecuație numără biletele, cealaltă euro.
+1w1x6pn	Dintr-o problemă cu găini și iepuri rezultă <1> și <2>. Ce spui despre asta?
+1s231x7	În text trebuie să fie o greșeală.
+07w1r0c	Se rotunjește și se iau <1> găini.
+02x9abi	Sunt <1> găini.
+1bhdhn7	Nu există jumătăți de găină. Rotunjirea ar strica ambele ecuații.
+0ln1mwz	Unde se află vârful lui <1>?
+12l40pu	Paranteza devine zero la <1>.
+0nefgv5	Care parabolă este **cea mai îngustă**?
+13tjeu9	Cu cât valoarea absolută a factorului este mai mare, cu atât este mai îngustă.
+0qjf8uo	Câte zerouri are <1>?
+1yiq2dd	Cel mai înalt punct este la <1>, deci sub axa x.
+10k9khq	Citește vârful. ![Parabolă deschisă în sus, punctul cel mai de jos este la x egal <1> și y egal <2>]<3>
+09epxre	Vârful este punctul cel mai de jos.
+01g8teq	Ce ecuație se potrivește? ![Parabolă deschisă în jos cu vârful (<1>|<2>)]<3>
+0vnjt8i	Deschisă în jos: minus în fața parantezei. În paranteză stă <1>.
+0k735ym	Ce număr face din <1> pătratul perfect <2>?
+0ujyi2t	Jumătate din <1>, apoi la pătrat. Rezultat: <2>
+0etgxy4	Unde intersectează <1> **axa y**?
+0715g3y	la −<1>
+115v7ir	la 0
+05ot8y5	Înlocuiește <1>.
+0mf85uz	<1> și <2> descriu aceeași parabolă. Ce citești din care formă?
+1p7solz	vârful din a doua formă
+17bx48q	zerourile din prima formă
+0e596y9	vârful <1> din prima formă
+1kftwy9	Vârful <1>. Din prima formă citești doar intersecția cu axa y.
+13lcg7q	O minge zboară după <1>. Ce înălțime maximă atinge (în m)?
+0s87vwz	Vârful este <1>. Înălțimea este a doua valoare. Rezultat: <2> m
+1f1nns7	Cu <1> m de gard trebuie făcut un dreptunghi cât mai mare. Ce dimensiuni?
+0neiqji	<1> m pe <2> m
+1otcryw	La același perimetru, pătratul are aria cea mai mare.
+1sjzpz1	Se aruncă o minge. ![Arc de parabolă: start la distanța 0 m și înălțimea 2 m, punctul cel mai înalt la distanța 4 m și înălțimea 6 m, aterizare la aproximativ 9 m]<1>
+0vca5vf	Mingea este aruncată de la înălțimea de 2 m.
+03qghm0	Graficul începe la 2 m.
+0aeoo71	Cel mai înalt punct este la 4 m de locul aruncării.
+1pea8bj	Vârful este la <1>.
+1cpkyhr	După 8 m distanță, mingea este din nou la 2 m înălțime.
+0chz0c8	Parabola este simetrică față de <1>.
+1nw2qhg	Mingea zboară la cel mult 4 m înălțime.
+0k09l7j	4 m este distanța, înălțimea este 6 m.
+1ve7aze	Mingea aterizează după 8 m.
+09etgiu	Acolo este încă la 2 m înălțime.
+1yq90ak	Axa orizontală arată timpul.
+0fszr95	Ea arată distanța în metri.
+0fp77wq	Fiecărei înălțimi îi corespunde exact o distanță.
+1jyed8n	Înălțimea de 2 m apare la 0 m și la 8 m.
+0t9dxiu	Un strat de flori trebuie să aibă <1> m², iar o latură să fie cu <2> m mai lungă decât cealaltă. Ecuația dă <3> și <4>. Ce este adevărat?
+0itvtth	Se potrivește doar <1>, lungimile sunt pozitive.
+0x2c7qs	Ambele se potrivesc, există două straturi.
+07hxod4	Niciuna nu se potrivește, pentru că o soluție este negativă.
+0lao6no	Numărul negativ rezolvă ecuația, dar nu problema.
+0ord0hf	<1>: un factor trebuie să fie zero.
+195vwi1	Egalează fiecare paranteză separat cu zero.
+1cd4ty4	<1> sau <2>
+0mnzjeg	Unde vezi în imagine soluțiile lui <1>? ![Parabola standard și o dreaptă orizontală la <2>]<3>
+1vqvb9x	la valorile x ale celor două puncte de intersecție
+1cl8dwa	la valoarea y a dreptei orizontale
+0mj9dei	la vârful parabolei
+1t4wgef	Jan rezolvă <1>, împarte la <2> și obține doar <3>. Ce este greșit?
+1ag0sa8	Pierde soluția <1>.
+03js9ri	Nimic, <1> este singura soluție.
+1kxb7kf	Ar fi trebuit să extragă rădăcina.
+0yikp6d	Se poate împărți la <1> doar dacă <2>. Mai bine: dă factor comun.
+1efswtt	Discriminantul unei ecuații de gradul al doilea este <1>. Ce înseamnă asta?
+06ej973	nicio soluție
+0i622e3	o soluție negativă
+185xd2d	două soluții
+11v69u1	Dintr-un număr negativ nu se poate extrage rădăcina.
+0ryo3q8	<1>. Cum se continuă corect?
+0ctusgs	Rezolvă <1>. Care este soluția **mai mică**?
+0io83z1	<1> + <2> = <3> și <4> · <5> = <6>. Rezultat: <7>
+1ads5t3	Ce este valabil pentru discriminantul lui <1> la acest grafic? ![Parabolă deschisă în sus, aflată în întregime deasupra axei x]<2>
+1u442he	Este negativ.
+143rjbl	Este zero.
+1msv1oc	Este pozitiv, pentru că toate valorile y sunt pozitive.
+02jsnzh	Niciun zero înseamnă nicio soluție.
+04mcsdo	Ce este valabil pentru discriminantul lui <1> la acest grafic? ![Parabolă deschisă în sus, atinge axa x într-un punct]<2>
+1g4e8gk	Este pozitiv, pentru că există o soluție.
+1laowpu	Un zero dublu: exact o soluție.
+1gc87b5	Pentru ce <1> are <2> **două** soluții?
+1ormqxr	pentru <1>
+1h8lvhk	doar pentru <1>
+11786f3	<1> trebuie să fie pozitiv.
+1u17v7g	O parabolă standard deschisă în sus are zerourile <1> și <2>. Ce ecuație se potrivește?
+0cehywl	Fiecare paranteză devine zero la zeroul ei.
+039miee	O parabolă are zerourile <1> și <2>. Care este valoarea x a vârfului?
+15b0q7w	Exact la mijloc între zerouri. Rezultat: <1>
+0uyc4ir	Ce ecuație se potrivește graficului? ![Parabolă deschisă în sus cu zerourile <1> și <2>]<3>
+18fmpjt	La <1> și <2> un factor devine zero.
+0ihxeqb	Ce număr **nu** poate fi înlocuit în <1>?
+0u40sgh	Numitorul nu poate fi zero.
+1dyv2pc	Și <1> este mai mare decât <2>.
+1i42ql0	Din <1> rezultă <2> sau <3>. Ce este adevărat?
