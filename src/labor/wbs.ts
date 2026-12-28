@@ -19,7 +19,7 @@ const zahl = (x: number, y: number, t: string, anker = 'middle', g = 14, fett = 
 const achsen = (z: Szene, X: (v: number) => number, Y: (v: number) => number, xs: number[], ys: number[], xt: string, yt: string, xe: number, ye: number) => { const g = z.fest, x0 = X(0), y0 = Y(0); ys.forEach(v => g.append(linie(`M${x0} ${Y(v)}H${X(xe)}`, '#dfe7ee', 1), zahl(x0 - 8, Y(v) + 5, v.toLocaleString('de'), 'end'))); xs.forEach(v => g.append(linie(`M${X(v)} ${y0}v6`, '#17324d', 2), zahl(X(v), y0 + 22, v.toLocaleString('de')))); g.append(linie(`M${x0} ${Y(ye) - 6}V${y0}H${X(xe) + 6}`, '#17324d', 2.5), zahl(x0 - 6, Y(ye) - 14, yt, 'start', 14, true), zahl(X(xe) + 6, y0 + 42, xt, 'end', 14, true)); };
 export const WBS: Record<string, (o: Opt) => HTMLElement> = {
   marktpreis(o) {
-    const z = new Szene(660, 390, 'Diagramm mit Nachfrage, Angebot und einer Preislinie für Eis', '#fbfdff'), X = (q: number) => 60 + q * 4.2, Y = (p: number) => 330 - p * 24, tafel = h('div'), info = h('p', { role: 'status' }); let p = 9, n = 0, a = 0;
+    const z = new Szene(660, 390, 'Diagramm mit Nachfrage, Angebot und einer Preislinie für Eis', '#fbfdff'), X = (q: number) => 60 + q * 4.05, Y = (p: number) => 330 - p * 24, tafel = h('div'), info = h('p', { role: 'status' }); let p = 9, n = 0, a = 0;
     achsen(z, X, Y, [0, 20, 40, 60, 80, 100, 120, 140], [2, 4, 6, 8, 10, 12], 'Portionen am Tag', 'Preis in €', 140, 12);
     const D = () => nachfrage(p, n), S = () => angebot(p, a), kurve = (f: (p: number) => number) => 'M' + Array.from({ length: 121 }, (_, i) => i / 10).filter(q => f(q) <= 140 && f(q) >= 0).map(q => `${X(f(q)).toFixed(1)} ${Y(q).toFixed(1)}`).join('L');
     const male = () => {
@@ -44,7 +44,7 @@ export const WBS: Record<string, (o: Opt) => HTMLElement> = {
       const g = s('g', {}), n = N(), bis = (m: number, c: number) => Math.min(125, m > 0 ? (1300 - c) / m : 125), e = p.v(), q = Q(), oben = Math.min(n * e, 1300), unten = Math.min(f.v() + k.v() * n, 1300);
       g.append(linie(`M${X(0)} ${Y(0)}L${X(bis(e, 0))} ${Y(e * bis(e, 0))}`, '#1f7a46', 4.5), linie(`M${X(0)} ${Y(f.v())}L${X(bis(k.v(), f.v()))} ${Y(f.v() + k.v() * bis(k.v(), f.v()))}`, '#b5404a', 4.5, '12 7'), linie(`M${X(n)} ${Y(0)}V${Y(1300)}`, '#17324d', 2, '3 5'), linie(`M${X(n)} ${Y(oben)}V${Y(unten)}`, G() >= 0 ? '#1f7a46' : '#b5404a', 9));
       if (q <= 125 && q * e <= 1300) g.append(s('circle', { cx: X(f.v() / (e - k.v())), cy: Y(f.v() / (e - k.v()) * e), r: 8, fill: '#ffc83d', stroke: '#17324d', 'stroke-width': 2.5 }));
-      g.append(z.schild(X(fest(n, 14, 106)), Y(1300) + 14, `verkauft: ${n}`), z.schild(X(bis(e, 0) * .82) - 38, Y(e * bis(e, 0) * .82) - 16, 'Umsatz'), z.schild(X(18), Y(f.v()) - 20, 'Kosten')); z.male(g);
+      g.append(z.schild(X(fest(n, 14, 106)), Y(0) - 20, `verkauft: ${n}`), z.schild(X(bis(e, 0) * .82) - 38, Y(e * bis(e, 0) * .82) - 16, 'Umsatz'), z.schild(X(18), Y(f.v()) - 20, 'Kosten')); z.male(g);
       tafel.replaceChildren(werte(['Umsatz', `${n} · ${e} € = ${geld(n * e)}`], ['Kosten', `${f.v()} € + ${n} · ${k.v()} € = ${geld(f.v() + n * k.v())}`], [G() >= 0 ? 'Gewinn' : 'Verlust', geld(Math.abs(G()))])); info.textContent = q === Infinity ? 'Jede Tasche kostet mindestens so viel, wie sie einbringt. So gibt es nie Gewinn.' : `Gewinnschwelle: Ab ${q} verkauften Taschen sind die Kosten gedeckt.`;
     }; male();
     const normal = () => f.v() === 200 && k.v() === 8, beste = () => Math.max(...Array.from({ length: 21 }, (_, i) => gewinn(5 + i, f.v(), k.v())));
