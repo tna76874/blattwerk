@@ -1549,3 +1549,113 @@
 0u40sgh	Numitorul nu poate fi zero.
 1dyv2pc	Și <1> este mai mare decât <2>.
 1i42ql0	Din <1> rezultă <2> sau <3>. Ce este adevărat?
+09qdsz4	Doar <1> este soluție.
+0vhocg3	Ambele sunt soluții.
+1iqqbly	Pentru <1> numitorul ar fi zero.
+0qtx13f	În <1> triunghiuri desenate măsori de fiecare dată suma unghiurilor 180°. Este teorema demonstrată astfel?
+0k15v3z	Nu, măsurarea nu este suficientă.
+146b0e7	Da, <1> triunghiuri sunt destule.
+0d27fj4	Da, dacă s-a măsurat exact.
+1qqtvn4	O demonstrație trebuie să fie valabilă pentru toate triunghiurile.
+140st6u	În <1> desene, cele trei mediatoare se întâlnesc într-un punct. Ce rezultă?
+1i5xvxp	O presupunere, încă nu o demonstrație.
+1fvgtqi	Teorema este demonstrată.
+0lbg0dt	Teorema este valabilă pentru aproape toate triunghiurile.
+0snizk7	Desenele nu sunt niciodată perfect exacte și arată doar cazuri izolate.
+1xg9umw	Un calculator verifică o teoremă pe <1> milioane de triunghiuri. Toate se potrivesc. Ce mai lipsește?
+1n7m4p7	o demonstrație pentru toate triunghiurile
+1fp71z6	nimic
+08js11i	încă o dată atâtea triunghiuri
+09l716w	Există o infinitate de triunghiuri.
+1l0evjl	Două triunghiuri au egale două laturi și unghiul **dintre** ele. Sunt congruente?
+03pi51t	da, după cazul LUL
+1qzgfer	doar dacă au aceeași arie
+0ahxgr7	nu, lipsește al treilea unghi
+0qmplax	Cazul LUL determină triunghiul în mod unic.
+1bckh0y	Două triunghiuri au egale două laturi și unghiul opus laturii **mai scurte**. Sunt congruente?
+077rvv8	Nu neapărat, pot exista două forme.
+17e1k2x	da, după cazul LLU
+1yar8uv	Cazul LLU are nevoie de unghiul opus laturii **mai lungi**.
+0s7k93v	Două triunghiuri au toate cele trei **laturi** egale. Sunt congruente?
+01i053p	da, după cazul LLL
+1mw6krf	nu, lipsesc unghiurile
+15wj68f	Trei laturi determină triunghiul.
+0djrqdq	„Dacă un patrulater este dreptunghi, atunci diagonalele lui sunt egale.” Care este **ipoteza**?
+028og6b	Patrulaterul este dreptunghi.
+0zhm93t	Diagonalele sunt egale.
+06kmt9t	După „dacă” stă ipoteza, după „atunci” concluzia.
+0taud68	„Dacă două unghiuri sunt opuse la vârf, atunci sunt egale.” Care este **concluzia**?
+0qus065	Unghiurile sunt egale.
+1ftdw6y	Unghiurile sunt opuse la vârf.
+0nt02qc	Unghiurile au împreună 180°.
+1x8t8dp	După „atunci” stă concluzia.
+1t5of4v	„În orice triunghi isoscel unghiurile de la bază sunt egale.” Care este **ipoteza**?
+1pji0y0	Triunghiul este isoscel.
+1j5kuot	Unghiurile de la bază sunt egale.
+0x22ixv	Toate cele trei unghiuri au 60°.
+087jazo	Altfel spus: dacă un triunghi este isoscel, atunci …
+1fnl30t	C se află pe mediatoarea lui AB, M este mijlocul lui AB. De ce sunt triunghiurile AMC și MBC congruente?
+1j0627k	după LUL: două laturi și unghiul drept dintre ele
+1o8ndwp	pentru că arată la fel în desen
+0rpwka2	pentru că ambele au aceeași arie
+1ld6r88	AM = MB, MC aparține ambelor, iar în M ambele unghiuri au 90°.
+1k8wv1h	Într-un paralelogram ABCD desenezi diagonala AC. De ce sunt cele două triunghiuri congruente?
+1c289a4	după LLL: AC comună, laturile opuse egale
+0kwyy6e	pentru că toate unghiurile sunt egale în ambele
+0sd3fph	Laturile opuse ale unui paralelogram sunt egale.
+1gj1xqv	Două triunghiuri au unghiurile 50°, 60° și 70°. De ce **nu** rezultă că sunt congruente?
+0pxfe4a	Unul poate fi o mărire a celuilalt.
+02s6lo3	Suma unghiurilor nu se potrivește.
+0ev71lm	Ar trebui măsurate unghiurile mai exact.
+14a1uas	Unghiuri egale înseamnă doar: asemenea.
+08uw0p7	Ce dreptunghiuri sunt **asemenea**?
+0ujwul6	<1> × <2> și <3> × <4>
+0blk687	toate dreptunghiurile, pentru că toate unghiurile au 90°
+1gnfqb5	Rapoartele laturilor trebuie să fie egale.
+1o3s9y1	La triunghiuri asemenea, laturile celui mare sunt de <1> ori mai lungi. De câte ori este mai mare aria lui?
+0dt9dep	Cele două triunghiuri sunt asemenea. Cât de lung este <1>? ![Figură pentru teorema lui Thales: triunghiul mic cu laturile <2> cm și <3> cm, cel mare are jos în total <4> cm, se caută latura x]<5>
+0rasvct	Latura mare de jos are <1> cm, deci este de <2> ori mai lungă. Rezultat: <3> cm
+1okdsnb	Catetele au <1> cm și <2> cm. Cât de lungă este ipotenuza?
+0af7q3p	Un triunghi are unghiul drept între laturile <1> și <2>. Ce este adevărat?
+1c6u75q	Ipotenuza este opusă unghiului drept, aici este <1>.
+1k4xloi	Opusă unghiului drept este <1>.
+0kvln64	Un triunghi are laturile <1>, <2> și <3>. Unghiul drept este **opus** laturii <4>. Ce este adevărat?
+0ddf4gu	Ipotenuza este <1>.
+0d17blg	Un triunghi are laturile <1>, <2> și <3>. Unghiul drept este între <4> și <5>. Ce este adevărat?
+1is6xh4	Ipotenuza <1> cm, o catetă <2> cm. Cât de lungă este cealaltă catetă?
+1ofgud2	Ce ecuație este valabilă? ![Triunghi dreptunghic cu unghiul drept în stânga jos. Laturile se numesc r (jos), s (oblică) și t (stânga)]<1>
+1ryvkak	Ipotenuza <1> este opusă unghiului drept.
+0ungn2z	Ce ecuație este valabilă? ![Triunghi dreptunghic cu unghiul drept în dreapta jos. Laturile se numesc u (jos), v (dreapta) și w (oblică)]<1>
+0tqnsx5	Ce ecuație este valabilă? ![Triunghi dreptunghic cu unghiul drept sus. Laturile se numesc k (jos), m (dreapta) și n (stânga)]<1>
+1mga6ig	Un triunghi are laturile <1>, <2> și <3> cm. Este dreptunghic?
+0hdjlhq	Da, pentru că <1>.
+1hz69rr	Nu, pentru că <1>.
+0gynto6	Asta se poate spune doar cu echerul.
+09r7zpu	Și reciproca teoremei lui Pitagora este valabilă.
+0785vro	Cât de lungă este diagonala unui pătrat cu latura de <1> cm?
+1dmwwmf	O scară de <1> m stă la <2> m de perete. Până la ce înălțime ajunge?
+04jj02b	mai mult de <1> m
+1m61k85	Scara este ipotenuza: <1>.
+0zv251b	Cauți înălțimea unui triunghi isoscel (baza <1> cm, laturile egale <2> cm). Ce ajută?
+19jippn	să desenezi înălțimea, ea împarte baza în două
+0fdz2ow	să calculezi direct cu Pitagora cu <1> și <2>
+0po1n6k	să iei jumătate din latura egală
+0erpd8z	Rezultă un triunghi dreptunghic cu <1> cm și <2> cm. Înălțimea este <3> cm.
+14jrs3p	Cunoști un unghi, **cateta opusă** și **ipotenuza**. Ce le leagă?
+0l0lwwx	sinus
+1a2ogd7	cosinus
+1q3nfsz	tangenta
+07ixw5u	Sinus = cateta opusă supra ipotenuză.
+0eupqa4	Cunoști un unghi, **cateta alăturată** și **ipotenuza**. Ce le leagă?
+0i56rp3	Cosinus = cateta alăturată supra ipotenuză.
+0a0rkk8	Cunoști un unghi și **ambele catete**. Ce le leagă?
+0oe7i5z	Tangenta = cateta opusă supra cateta alăturată.
+1lrygh2	<1>. Cum calculezi ipotenuza <2>?
+0kdhhaz	Ipotenuza trebuie să fie mai lungă decât <1>, iar <2>.
+148v0ou	<1>. Cum calculezi <2>?
+1ire7jf	Întâi ori <1>, apoi împărțit la <2>.
+09mo9y3	<1>. Ce este valabil pentru <2>?
+1p4w1p1	Este mai mic decât 1.
+16ij9v5	Este exact 1.
+0poztl3	Este 0,25.
+0b1aucb	Sinusul nu crește proporțional cu unghiul: <1>.

@@ -1549,3 +1549,113 @@
 0u40sgh	The denominator must not become zero.
 1dyv2pc	<1> is also larger than <2>.
 1i42ql0	From <1> follows <2> or <3>. What is true?
+09qdsz4	Only <1> is a solution.
+0vhocg3	Both are solutions.
+1iqqbly	For <1> the denominator would be zero.
+0qtx13f	You draw <1> triangles and measure an angle sum of 180° each time. Is the theorem proved?
+0k15v3z	No, measuring is not enough.
+146b0e7	Yes, <1> triangles are enough.
+0d27fj4	Yes, if you measured exactly.
+1qqtvn4	A proof must hold for all triangles.
+140st6u	In <1> drawings the three perpendicular bisectors meet at one point. What follows?
+1i5xvxp	A conjecture, not yet a proof.
+1fvgtqi	The theorem is proved.
+0lbg0dt	The theorem holds for almost all triangles.
+0snizk7	Drawings are never quite exact and show only single cases.
+1xg9umw	A computer checks a theorem on <1> million triangles. All fit. What is still missing?
+1n7m4p7	a proof for all triangles
+1fp71z6	nothing more
+08js11i	the same number of triangles again
+09l716w	There are infinitely many triangles.
+1l0evjl	Two triangles agree in two sides and the angle **between** them. Are they congruent?
+03pi51t	yes, by SAS
+1qzgfer	only if the area is the same
+0ahxgr7	no, the third angle is missing
+0qmplax	SAS fixes the triangle uniquely.
+1bckh0y	Two triangles agree in two sides and the angle opposite the **shorter** side. Are they congruent?
+077rvv8	Not necessarily, there can be two shapes.
+17e1k2x	yes, by SSA
+1yar8uv	SSA needs the angle opposite the **longer** side.
+0s7k93v	Two triangles agree in all three **sides**. Are they congruent?
+01i053p	yes, by SSS
+1mw6krf	no, the angles are missing
+15wj68f	Three sides fix the triangle.
+0djrqdq	“If a quadrilateral is a rectangle, then its diagonals are equally long.” What is the **condition**?
+028og6b	The quadrilateral is a rectangle.
+0zhm93t	The diagonals are equally long.
+06kmt9t	The condition follows “if”, the claim follows “then”.
+0taud68	“If two angles are vertically opposite, then they are equal.” What is the **claim**?
+0qus065	The angles are equal.
+1ftdw6y	The angles are vertically opposite.
+0nt02qc	The angles add up to 180°.
+1x8t8dp	The claim follows “then”.
+1t5of4v	“In every isosceles triangle the base angles are equal.” What is the **condition**?
+1pji0y0	The triangle is isosceles.
+1j5kuot	The base angles are equal.
+0x22ixv	All three angles are 60°.
+087jazo	Put differently: if a triangle is isosceles, then …
+1fnl30t	C lies on the perpendicular bisector of AB, M is the midpoint of AB. Why are the triangles AMC and MBC congruent?
+1j0627k	by SAS: two sides and the right angle between them
+1o8ndwp	because they look the same in the drawing
+0rpwka2	because both have the same area
+1ld6r88	AM = MB, MC belongs to both, and at M both angles are 90°.
+1k8wv1h	In a parallelogram ABCD you draw the diagonal AC. Why are the two triangles congruent?
+1c289a4	by SSS: AC is shared, opposite sides are equally long
+0kwyy6e	because all angles in both are equal
+0sd3fph	Opposite sides of a parallelogram are equally long.
+1gj1xqv	Two triangles have the angles 50°, 60° and 70°. Why does it **not** follow that they are congruent?
+0pxfe4a	One can be an enlargement of the other.
+02s6lo3	The angle sum does not fit.
+0ev71lm	You would have to measure the angles more exactly.
+14a1uas	Equal angles only means: similar.
+08uw0p7	Which rectangles are **similar** to each other?
+0ujwul6	<1> × <2> and <3> × <4>
+0blk687	all rectangles, because all angles are 90°
+1gnfqb5	The ratios of the sides must be equal.
+1o3s9y1	In similar triangles the sides of the large one are <1> times as long. How many times as large is its area?
+0dt9dep	The two triangles are similar. How long is <1>? ![Intercept theorem figure: small triangle with sides <2> cm and <3> cm, the large one has <4> cm in total at the bottom, side x is wanted]<5>
+0rasvct	The large side at the bottom is <1> cm, so <2> times as long. Result: <3> cm
+1okdsnb	The legs of a right triangle are <1> cm and <2> cm long. How long is the hypotenuse?
+0af7q3p	A triangle has its right angle between the sides <1> and <2>. What is true?
+1c6u75q	The hypotenuse is opposite the right angle, here it is <1>.
+1k4xloi	Opposite the right angle is <1>.
+0kvln64	A triangle has the sides <1>, <2> and <3>. The right angle is **opposite** <4>. What is true?
+0ddf4gu	The hypotenuse is <1>.
+0d17blg	A triangle has the sides <1>, <2> and <3>. The right angle is between <4> and <5>. What is true?
+1is6xh4	Hypotenuse <1> cm, one leg <2> cm. How long is the other leg?
+1ofgud2	Which equation is true? ![Right triangle with the right angle at the bottom left. The sides are called r (bottom), s (slanted) and t (left)]<1>
+1ryvkak	The hypotenuse <1> is opposite the right angle.
+0ungn2z	Which equation is true? ![Right triangle with the right angle at the bottom right. The sides are called u (bottom), v (right) and w (slanted)]<1>
+0tqnsx5	Which equation is true? ![Right triangle with the right angle at the top. The sides are called k (bottom), m (right) and n (left)]<1>
+1mga6ig	A triangle has the sides <1>, <2> and <3> cm. Does it have a right angle?
+0hdjlhq	Yes, because <1>.
+1hz69rr	No, because <1>.
+0gynto6	You can only tell with a set square.
+09r7zpu	The converse of Pythagoras' theorem is also true.
+0785vro	How long is the diagonal of a square with side <1> cm?
+1dmwwmf	A ladder <1> m long stands <2> m from the wall. How high does it reach?
+04jj02b	more than <1> m
+1m61k85	The ladder is the hypotenuse: <1>.
+0zv251b	You want the height of an isosceles triangle (base <1> cm, equal sides <2> cm). What helps?
+19jippn	draw the height, it cuts the base in half
+0fdz2ow	use Pythagoras straight away with <1> and <2>
+0po1n6k	take half of one of the equal sides
+0erpd8z	This gives a right triangle with <1> cm and <2> cm. The height is <3> cm.
+14jrs3p	You know an angle, its **opposite side** and the **hypotenuse**. What connects them?
+0l0lwwx	sine
+1a2ogd7	cosine
+1q3nfsz	tangent
+07ixw5u	Sine = opposite divided by hypotenuse.
+0eupqa4	You know an angle, its **adjacent side** and the **hypotenuse**. What connects them?
+0i56rp3	Cosine = adjacent divided by hypotenuse.
+0a0rkk8	You know an angle and **both legs**. What connects them?
+0oe7i5z	Tangent = opposite divided by adjacent.
+1lrygh2	<1>. How do you work out the hypotenuse <2>?
+0kdhhaz	The hypotenuse must be longer than <1>, and <2>.
+148v0ou	<1>. How do you work out <2>?
+1ire7jf	First times <1>, then divided by <2>.
+09mo9y3	<1>. What is true for <2>?
+1p4w1p1	It is less than 1.
+16ij9v5	It is exactly 1.
+0poztl3	It is 0,25.
+0b1aucb	Sine does not grow in proportion to the angle: <1>.

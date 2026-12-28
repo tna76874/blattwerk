@@ -1549,3 +1549,113 @@
 0u40sgh	Payda sıfır olamaz.
 1dyv2pc	<1> de <2> sayısından büyüktür.
 1i42ql0	<1> ifadesinden <2> veya <3> çıkar. Hangisi doğrudur?
+09qdsz4	Yalnızca <1> çözümdür.
+0vhocg3	İkisi de çözümdür.
+1iqqbly	<1> için payda sıfır olurdu.
+0qtx13f	<1> üçgen çiziyor ve her defasında açılar toplamını 180° ölçüyorsun. Teorem böylece kanıtlandı mı?
+0k15v3z	Hayır, ölçmek yetmez.
+146b0e7	Evet, <1> üçgen yeterlidir.
+0d27fj4	Evet, doğru ölçüldüyse.
+1qqtvn4	Bir kanıt tüm üçgenler için geçerli olmalıdır.
+140st6u	<1> çizimde üç kenar orta dikmesi bir noktada kesişiyor. Bundan ne çıkar?
+1i5xvxp	Bir tahmin, henüz kanıt değil.
+1fvgtqi	Teorem kanıtlanmıştır.
+0lbg0dt	Teorem neredeyse tüm üçgenler için geçerlidir.
+0snizk7	Çizimler hiçbir zaman tam kesin değildir ve yalnızca tek tek durumları gösterir.
+1xg9umw	Bir bilgisayar bir teoremi <1> milyon üçgende deniyor. Hepsi uyuyor. Eksik olan nedir?
+1n7m4p7	tüm üçgenler için bir kanıt
+1fp71z6	artık hiçbir şey
+08js11i	bir o kadar üçgen daha
+09l716w	Sonsuz sayıda üçgen vardır.
+1l0evjl	İki üçgenin iki kenarı ve bunların **arasındaki** açı eşit. Eş midirler?
+03pi51t	evet, KAK'a göre
+1qzgfer	yalnızca alanları eşitse
+0ahxgr7	hayır, üçüncü açı eksik
+0qmplax	KAK üçgeni tek olarak belirler.
+1bckh0y	İki üçgenin iki kenarı ve **kısa** kenarın karşısındaki açı eşit. Eş midirler?
+077rvv8	Her zaman değil, iki farklı biçim olabilir.
+17e1k2x	evet, KKA'ya göre
+1yar8uv	KKA için **uzun** kenarın karşısındaki açı gerekir.
+0s7k93v	İki üçgenin üç **kenarı** da eşit. Eş midirler?
+01i053p	evet, KKK'ya göre
+1mw6krf	hayır, açılar eksik
+15wj68f	Üç kenar üçgeni belirler.
+0djrqdq	“Bir dörtgen dikdörtgen ise köşegenleri eşit uzunluktadır.” **Varsayım** nedir?
+028og6b	Dörtgen bir dikdörtgendir.
+0zhm93t	Köşegenler eşit uzunluktadır.
+06kmt9t	“İse”den önce varsayım, sonra iddia gelir.
+0taud68	“İki açı ters açı ise eşittir.” **İddia** nedir?
+0qus065	Açılar eşittir.
+1ftdw6y	Açılar ters açıdır.
+0nt02qc	Açıların toplamı 180°'dir.
+1x8t8dp	İddia “ise”den sonra gelir.
+1t5of4v	“Her ikizkenar üçgende taban açıları eşittir.” **Varsayım** nedir?
+1pji0y0	Üçgen ikizkenardır.
+1j5kuot	Taban açıları eşittir.
+0x22ixv	Üç açı da 60°'dir.
+087jazo	Başka türlü söylersek: Bir üçgen ikizkenar ise …
+1fnl30t	C, AB'nin orta dikmesi üzerindedir, M ise AB'nin orta noktasıdır. AMC ve MBC üçgenleri neden eştir?
+1j0627k	KAK'a göre: iki kenar ve aralarındaki dik açı
+1o8ndwp	çizimde aynı göründükleri için
+0rpwka2	ikisinin alanı aynı olduğu için
+1ld6r88	AM = MB, MC ikisinde de ortaktır ve M'deki iki açı da 90°'dir.
+1k8wv1h	Bir ABCD paralelkenarında AC köşegenini çiziyorsun. İki üçgen neden eştir?
+1c289a4	KKK'ya göre: AC ortak, karşılıklı kenarlar eşit
+0kwyy6e	ikisinde de tüm açılar eşit olduğu için
+0sd3fph	Paralelkenarda karşılıklı kenarlar eşittir.
+1gj1xqv	İki üçgenin açıları 50°, 60° ve 70°. Bundan neden eş oldukları **çıkmaz**?
+0pxfe4a	Biri diğerinin büyütülmüşü olabilir.
+02s6lo3	Açıların toplamı uymuyor.
+0ev71lm	Açıları daha kesin ölçmek gerekir.
+14a1uas	Eşit açılar yalnızca benzer demektir.
+08uw0p7	Hangi dikdörtgenler birbirine **benzerdir**?
+0ujwul6	<1> × <2> ve <3> × <4>
+0blk687	tüm dikdörtgenler, çünkü tüm açılar 90°'dir
+1gnfqb5	Kenar oranları eşit olmalıdır.
+1o3s9y1	Benzer üçgenlerde büyüğün kenarları <1> kat uzundur. Alanı kaç kat büyüktür?
+0dt9dep	İki üçgen benzerdir. <1> ne kadar uzundur? ![Tales teoremi şekli: kenarları <2> cm ve <3> cm olan küçük üçgen, büyüğün alt kenarı toplam <4> cm, aranan x kenarı]<5>
+0rasvct	Alttaki büyük kenar <1> cm, yani <2> kat uzun. Sonuç: <3> cm
+1okdsnb	Dik kenarlar <1> cm ve <2> cm. Hipotenüs ne kadar uzundur?
+0af7q3p	Bir üçgende dik açı <1> ile <2> kenarları arasındadır. Hangisi geçerlidir?
+1c6u75q	Hipotenüs dik açının karşısındadır, burada <1>.
+1k4xloi	Dik açının karşısında <1> vardır.
+0kvln64	Bir üçgenin kenarları <1>, <2> ve <3>. Dik açı <4> kenarının **karşısındadır**. Hangisi geçerlidir?
+0ddf4gu	Hipotenüs <1>.
+0d17blg	Bir üçgenin kenarları <1>, <2> ve <3>. Dik açı <4> ile <5> arasındadır. Hangisi geçerlidir?
+1is6xh4	Hipotenüs <1> cm, bir dik kenar <2> cm. Diğer dik kenar ne kadar uzundur?
+1ofgud2	Hangi denklem geçerlidir? ![Dik üçgen, dik açı sol altta. Kenarların adları r (altta), s (eğik) ve t (solda)]<1>
+1ryvkak	Hipotenüs <1> dik açının karşısındadır.
+0ungn2z	Hangi denklem geçerlidir? ![Dik üçgen, dik açı sağ altta. Kenarların adları u (altta), v (sağda) ve w (eğik)]<1>
+0tqnsx5	Hangi denklem geçerlidir? ![Dik üçgen, dik açı üstte. Kenarların adları k (altta), m (sağda) ve n (solda)]<1>
+1mga6ig	Bir üçgenin kenarları <1>, <2> ve <3> cm. Dik üçgen midir?
+0hdjlhq	Evet, çünkü <1>.
+1hz69rr	Hayır, çünkü <1>.
+0gynto6	Bu yalnızca gönyeyle söylenebilir.
+09r7zpu	Pisagor teoreminin tersi de geçerlidir.
+0785vro	Kenarı <1> cm olan bir karenin köşegeni ne kadar uzundur?
+1dmwwmf	<1> m uzunluğundaki bir merdiven duvardan <2> m uzakta duruyor. Ne kadar yükseğe ulaşır?
+04jj02b	<1> m'den fazla
+1m61k85	Merdiven hipotenüstür: <1>.
+0zv251b	Bir ikizkenar üçgenin yüksekliğini arıyorsun (taban <1> cm, eşit kenarlar <2> cm). Ne işe yarar?
+19jippn	yüksekliği çizmek, tabanı ikiye böler
+0fdz2ow	hemen <1> ve <2> ile Pisagor hesabı yapmak
+0po1n6k	eşit kenarın yarısını almak
+0erpd8z	<1> cm ve <2> cm'lik bir dik üçgen oluşur. Yükseklik <3> cm'dir.
+14jrs3p	Bir açıyı, **karşı dik kenarını** ve **hipotenüsü** biliyorsun. Bunları ne bağlar?
+0l0lwwx	sinüs
+1a2ogd7	kosinüs
+1q3nfsz	tanjant
+07ixw5u	Sinüs = karşı dik kenar bölü hipotenüs.
+0eupqa4	Bir açıyı, **komşu dik kenarını** ve **hipotenüsü** biliyorsun. Bunları ne bağlar?
+0i56rp3	Kosinüs = komşu dik kenar bölü hipotenüs.
+0a0rkk8	Bir açıyı ve **iki dik kenarı** biliyorsun. Bunları ne bağlar?
+0oe7i5z	Tanjant = karşı dik kenar bölü komşu dik kenar.
+1lrygh2	<1>. Hipotenüs <2> nasıl hesaplanır?
+0kdhhaz	Hipotenüs <1> uzunluğundan büyük olmalıdır ve <2>.
+148v0ou	<1>. <2> nasıl hesaplanır?
+1ire7jf	Önce çarpı <1>, sonra bölü <2>.
+09mo9y3	<1>. <2> için ne geçerlidir?
+1p4w1p1	1'den küçüktür.
+16ij9v5	Tam 1'dir.
+0poztl3	0,25'tir.
+0b1aucb	Sinüs açıyla orantılı büyümez: <1>.
