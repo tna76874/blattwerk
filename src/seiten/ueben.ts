@@ -1,4 +1,4 @@
-import { h, speicher } from '../dom'; import { mdEl } from '../md'; import { zeigeLektion } from '../uebungen/anzeige'; import { FAECHER, fach, liesNummer, nummer } from '../faecher'; import { liesHeft, mische, type Heft, type Vorlage } from '../ueben/ziehen'; import { zieheSicher } from '../ueben/pruefer'; import { robo, symbol, zeichen } from '../bilder'; import type { Eintrag } from '../main';
+import { type Quelle, standzeile } from '../ueben/geuebt'; import { wuerfel } from '../uebungen/siegel'; import { h, speicher } from '../dom'; import { mdEl } from '../md'; import { zeigeLektion } from '../uebungen/anzeige'; import { FAECHER, fach, liesNummer, nummer } from '../faecher'; import { liesHeft, mische, type Heft, type Vorlage } from '../ueben/ziehen'; import { zieheSicher } from '../ueben/pruefer'; import { robo, symbol, zeichen } from '../bilder'; import type { Eintrag } from '../main';
 const HEFTE = import.meta.glob<string>('../../training/*/*.yaml', { query: '?raw', import: 'default' });
 const STUFEN = [[1, 'Einstieg'], [2, 'Training'], [3, 'Knobelei']] as const;
 const pfad = (f: string, k: string) => `../../training/${f}/${k}.yaml`;
@@ -6,8 +6,10 @@ export const heft = async (f: string, k: string): Promise<Heft> => { const l = H
 export const klassenMitHeft = () => Object.keys(HEFTE).filter(p => !/\/diagnose\b/.test(p)).map(p => p.match(/training\/([^/]+)\/([^/]+)\.yaml$/)!.slice(1) as [string, string]);
 const sterne = (s: number) => h('span', { class: 'sterne', 'aria-hidden': 'true' }, '★'.repeat(s), h('i', {}, '★'.repeat(3 - s)));
 
+/** Welche Vorlage aus welchem Thema stammt. */
+const herkunft = (f: string, klasse: string, H: Heft) => new Map(Object.entries(H).flatMap(([nr, l]) => l.map((v, i) => [v, { q: 'u' as const, n: nummer({ fach: f, klasse, nr }), v: i }] as const)));
 /** Übungsrunde: immer eine Aufgabe, immer neue Zahlen, Lösung jederzeit. */
-export function runde(vorlagen: Vorlage[], schl: string): HTMLElement {
+export function runde(vorlagen: Vorlage[], schl: string, woher?: Map<Vorlage, Quelle>): HTMLElement {
   const stand = speicher.lies<Record<string, number>>('ueb:' + schl, {}), da = STUFEN.filter(([s]) => vorlagen.some(v => v.s === s)); let s = speicher.lies<number>('uebstufe:' + schl, 1), serie = 0, daneben = 0, stapel: Vorlage[] = [], letzte: Vorlage | null = null;
   if (!da.some(x => x[0] === s)) s = da[0][0];
   const wo = h('div', { class: 'uebkarte' }), hinweis = h('div', { role: 'status' }), reihe = h('p', { class: 'serie' });
@@ -17,21 +19,21 @@ export function runde(vorlagen: Vorlage[], schl: string): HTMLElement {
   const biete = (n: number, satz: string) => { const x = da.find(y => y[0] === n); if (x) hinweis.replaceChildren(h('div', { class: 'meldung gut angebot' }, h('span', {}, satz), h('button', { type: 'button', onclick: () => stufe(n) }, sterne(n), ' ' + x[1]))); };
   function neu() {
     if (!stapel.length) { stapel = mische(vorlagen.filter(v => v.s === s), Math.random); if (stapel.length > 1 && stapel[stapel.length - 1] === letzte) stapel.reverse(); }
-    const g = zieheSicher(letzte = stapel.pop()!); let gewertet = false; hinweis.replaceChildren(); male();
+    const saat = [...crypto.getRandomValues(new Uint32Array(2))].map(x => x.toString(36)).join(''), g = zieheSicher(letzte = stapel.pop()!, wuerfel(saat)), her = woher?.get(letzte); let gewertet = false; hinweis.replaceChildren(); male();
     const werte = (ok: boolean) => { if (gewertet) return; gewertet = true; if (ok) { stand[s] = (stand[s] ?? 0) + 1; speicher.setze('ueb:' + schl, stand); serie++; daneben = 0; if (serie >= 3) biete(s + 1, serie === 3 ? 'Drei in Folge! Trau dich an die nächste Stufe.' : 'Das sitzt. Die nächste Stufe wartet.'); } else { serie = 0; if (++daneben >= 2) biete(s - 1, 'Ganz schön knifflig? Übe erst noch eine Stufe leichter.'); } male(); };
-    const z = zeigeLektion({ kopf: { titel: '' }, teile: [{ art: 'uebung', nr: 0, u: g.u }] }, { schluessel: 'ueb', vorschau: true, sofort: true, nur: [0], weg: g.weg ? () => mdEl(g.weg!) : undefined, geloest: () => werte(false), stand: (_n, _a, e) => { if (!e) return; if (e.ok) { werte(true); weiter.classList.add('haupt'); } else werte(false); } });
+    const z = zeigeLektion({ kopf: { titel: '' }, teile: [{ art: 'uebung', nr: 0, u: g.u }] }, { ...(her ? { quelle: () => ({ ...her, s: saat }) } : {}), schluessel: 'ueb', vorschau: true, sofort: true, nur: [0], weg: g.weg ? () => mdEl(g.weg!) : undefined, geloest: () => werte(false), stand: (_n, _a, e) => { if (!e) return; if (e.ok) { werte(true); weiter.classList.add('haupt'); } else werte(false); } });
     const weiter = h('button', { type: 'button', class: 'weiter', onclick: () => { neu(); wo.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 'Nächste Aufgabe →'); wo.replaceChildren(z.el, h('div', { class: 'leiste' }, weiter));
   }
-  neu(); return h('div', { class: 'ueben' }, h('div', { class: 'reiterleiste', role: 'group', 'aria-label': 'Schwierigkeit' }, ...kn), reihe, wo, hinweis);
+  neu(); return h('div', { class: 'ueben' }, h('div', { class: 'reiterleiste', role: 'group', 'aria-label': 'Schwierigkeit' }, ...kn), standzeile(), reihe, wo, hinweis);
 }
 /** #/ueben (Fächer), #/ueben/mathe (Klassen und Themen), #/ueben/M7-3.2, #/ueben/mathe-7 (bunt gemischt) */
 export async function uebenSeite(b: string, liste: Eintrag[]): Promise<HTMLElement> {
   const o = liesNummer(b.replace(/([ab])$/i, '')), l = o && liste.find(x => x.fach === o.fach && x.klasse === o.klasse && x.nr === o.nr), g = b.match(/^([a-z]+)-(\w+)$/), nr = o && nummer({ ...o, teil: undefined });
-  if (l && nr) { const v = (await heft(l.fach, l.klasse))[l.nr]; if (!v) throw new Error(`Zu ${nr} gibt es noch keine Zusatzaufgaben.`); return h('div', { class: 'f-' + l.fach }, h('div', { class: 'lektionskopf' }, h('a', { class: 'zurueck', href: '#/' + nr }, '← ' + nr), h('h1', {}, 'Mehr üben: ' + l.kopf.titel)), runde(v, nr), h('p', {}, h('a', { href: `#/ueben/${l.fach}-${l.klasse}` }, 'Lieber bunt gemischt aus allen Themen'))); }
+  if (l && nr) { const H = await heft(l.fach, l.klasse), v = H[l.nr]; if (!v) throw new Error(`Zu ${nr} gibt es noch keine Zusatzaufgaben.`); return h('div', { class: 'f-' + l.fach }, h('div', { class: 'lektionskopf' }, h('a', { class: 'zurueck', href: '#/' + nr }, '← ' + nr), h('h1', {}, 'Mehr üben: ' + l.kopf.titel)), runde(v, nr, herkunft(l.fach, l.klasse, H)), h('p', {}, h('a', { href: `#/ueben/${l.fach}-${l.klasse}` }, 'Lieber bunt gemischt aus allen Themen'))); }
   if (b === 'zusammenleben') return h('div', {}, h('div', { class: 'lektionskopf' }, h('a', { class: 'zurueck', href: '#/ueben' }, '← Alle Fächer'), h('h1', {}, 'Mehr üben: Zusammenleben')), h('p', {}, 'Regeln, Streit, Grundrechte und Wahlen: Was braucht es, damit alle gern dabei sind?'), runde(Object.values(liesHeft((await import('../../training/zusammenleben.yaml?raw')).default)).flat(), b));
   if (klassenMitHeft().some(x => x[0] === b)) return fachUeben(b, liste);
   if (g && HEFTE[pfad(g[1], g[2])]) speicher.setze('klasse:' + g[1], g[2]);
-  if (g && HEFTE[pfad(g[1], g[2])]) return h('div', { class: 'f-' + g[1] }, h('div', { class: 'lektionskopf' }, h('a', { class: 'zurueck', href: '#/ueben/' + g[1] }, `← ${fach(g[1])!.name}: Themen`), h('h1', {}, `Bunt gemischt: ${fach(g[1])!.name} ${/^\d/.test(g[2]) ? 'Klasse ' : ''}${g[2]}`)), runde(Object.values(await heft(g[1], g[2])).flat(), b));
+  if (g && HEFTE[pfad(g[1], g[2])]) { const H = await heft(g[1], g[2]); return h('div', { class: 'f-' + g[1] }, h('div', { class: 'lektionskopf' }, h('a', { class: 'zurueck', href: '#/ueben/' + g[1] }, `← ${fach(g[1])!.name}: Themen`), h('h1', {}, `Bunt gemischt: ${fach(g[1])!.name} ${/^\d/.test(g[2]) ? 'Klasse ' : ''}${g[2]}`)), runde(Object.values(H).flat(), b, herkunft(g[1], g[2], H))); }
   const i = h('input', { placeholder: 'z. B. M7-2.3', 'aria-label': 'Nummer vom Arbeitsblatt', autocomplete: 'off', enterkeyhint: 'go' }), info = h('p', { class: 'suchinfo', role: 'status' }, b ? `Zu „${b}“ gibt es keine Zusatzaufgaben.` : '');
   const da = klassenMitHeft();
   return h('div', {}, h('section', { class: 'held klein' }, h('div', {}, h('h1', {}, 'Blatt fertig? Mehr üben!'), h('p', {}, 'Hier gibt es immer neue Aufgaben. Du bestimmst, wie schwer sie sind.'), h('form', { class: 'suche', onsubmit: (e: Event) => { e.preventDefault(); const n = liesNummer(i.value.trim().replace(/([ab])$/i, '')); if (n) location.hash = '#/ueben/' + nummer({ ...n, teil: undefined }); else info.textContent = 'Tippe die Nummer von deinem Blatt ein, zum Beispiel 7-2.3.'; } }, h('label', {}, 'Welche Nummer steht auf deinem Blatt?'), h('div', {}, i, h('button', { class: 'haupt' }, 'Los')), info)), robo('froh')),

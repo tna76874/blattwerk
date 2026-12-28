@@ -49,7 +49,7 @@ export class Dienst {
   }
   /** Die Lehrkraft hat zwischen eigener Welt und Luanti-Server gewechselt: Wer spielt, hört am alten Ort auf. */
   private get fernziel() { const z = this.fern.ziel; return z ? `${z.server} ${z.id}` : ''; }
-  private richteFern() { const k = this.fernziel; if (k !== this.fernwar) { this.fernwar = k; if (this.fenster && !this.endet) { const t = 'Die Lehrkraft hat gewechselt, wo ihr spielt. Geh noch einmal hinein.'; if (this.welt?.fuehre) void this.beende(t); else this.schliesse(t); } } void this.fern.gleicheAb(); }
+  private richteFern() { const k = this.fernziel; if (k !== this.fernwar) { this.fernwar = k; if (this.fenster && !this.endet) { const t = 'Die Lehrkraft hat gewechselt, wo ihr spielt. Geh noch einmal hinein.'; if (this.welt?.fuehre) void this.beende(t); else this.schliesse(t); } } void this.fern.gleicheAb(); void this.fern.frageZeit(false); }
   sicherungen(): Sicherung[] { return (this.lies<Sicherung[]>('sicherungen') ?? []).filter(x => typeof x?.stand === 'string' && typeof x.name === 'string'); }
 
   // ---- Verwalten. Dauerhaftes steht unterschrieben in der Gruppe, Einmaliges geht als Auftrag an den Browser, in dem die Welt läuft.

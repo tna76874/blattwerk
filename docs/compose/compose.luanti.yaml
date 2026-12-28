@@ -1,0 +1,47 @@
+# Zusatz: ein eigener Luanti-Server, den nur der Treffpunkt erreicht. Anleitung: docs/DOCKER.md, Abschnitt „Mit eigenem Luanti-Server“.
+#
+#   sh luanti/holen.sh                                                                # Spiel und Werkzeuge holen, nur einmal
+#   docker compose -f compose.yaml -f compose.luanti.yaml up -d
+#   docker compose -f compose.traefik.yaml -f compose.luanti.yaml up -d               # hinter Traefik
+#
+# Abschottung: Der Luanti-Server hat keine ports und hängt nur im Netz „spiel“. Dieses Netz ist internal, führt also weder nach draußen noch
+# von draußen herein, und außer ihm ist nur der Treffpunkt darin. Bitte weder ports noch weitere Netze ergänzen: Wer den Server am Treffpunkt
+# vorbei erreicht, umgeht den Filter und die Regeln der Lehrkraft.
+
+services:
+  treffpunkt:
+    networks: [default, spiel]
+    environment:
+      # kennung | Name | rechner:port | Zusätze. „intern“ erlaubt die Adresse im eigenen Netz.
+      TREFF_LUANTI: "schule | Luanti der Schule | luanti:30000 | intern"
+
+  luanti:
+    image: ghcr.io/luanti-org/luanti:5.18
+    restart: unless-stopped
+    networks: [spiel]
+    environment:
+      LUANTI_GAME_PATH: /spiele
+    # Alles aus luanti/mods und die Mod „blattwerk“ kommen in den Ordner der Welt. Dort sind sie von selbst eingeschaltet.
+    entrypoint: ["/bin/sh", "-c"]
+    command:
+      - >-
+        cd /var/lib/minetest && mkdir -p welt/worldmods && find welt/worldmods -type l -delete &&
+        for m in /blattwerk /mods/*/; do ln -sfn "$${m%/}" welt/worldmods/; done &&
+        exec luantiserver --config /etc/minetest/minetest.conf --world /var/lib/minetest/welt --gameid spiel
+    volumes:
+      - luanti:/var/lib/minetest
+      - ./luanti/luanti.conf:/etc/minetest/minetest.conf:ro
+      - ./luanti/blattwerk:/blattwerk:ro
+      - ./luanti/mods:/mods:ro
+      - ./luanti/spiel:/spiele/spiel:ro
+    read_only: true
+    tmpfs: [/tmp]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+volumes:
+  luanti:
+
+networks:
+  spiel:
+    internal: true

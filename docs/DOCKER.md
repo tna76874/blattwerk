@@ -42,6 +42,7 @@ Im Ordner [`compose/`](compose/) liegt ein fertiges Beispiel. Es startet Blattwe
 | [`.env.beispiel`](compose/.env.beispiel) | alle Einstellungen, nach `.env` kopieren und ausfüllen |
 | [`compose.yaml`](compose/compose.yaml) mit [`Caddyfile`](compose/Caddyfile) | Server ohne eigenen Proxy. Caddy holt die Zertifikate selbst |
 | [`compose.traefik.yaml`](compose/compose.traefik.yaml) | Server, auf dem schon Traefik läuft. Braucht `compose.yaml` im selben Ordner |
+| [`compose.luanti.yaml`](compose/compose.luanti.yaml) mit [`luanti/`](compose/luanti/) | dazu ein eigener Luanti-Server, siehe [unten](#mit-eigenem-luanti-server) |
 
 **1. Zwei Namen anlegen**, zum Beispiel `blattwerk.example.org` und `treff.example.org`. Beide zeigen auf den Server, Port 80 und 443 sind offen.
 
@@ -77,6 +78,62 @@ So hängt es zusammen. Beide Richtungen setzt das Beispiel aus denselben zwei Na
 | Der Anmeldedienst lehnt die Rückkehradresse ab | Dort fehlt `https://TREFF_HOST/rueckkehr` |
 | „Mit diesem Konto kannst du hier keine Gruppen öffnen“ | Adresse fehlt in `TREFF_LEITUNG`, oder der Dienst meldet sie als ungeprüft |
 | Kein Knopf „Anmelden“ | `TREFF_HOST` leer oder die Seite noch im Zwischenspeicher, neu laden |
+
+## Mit eigenem Luanti-Server
+
+Zusätzlich zu Blattwerk und Treffpunkt läuft ein gewöhnlicher Luanti-Server mit. Aus dem Internet ist er nicht erreichbar, nur über eine Gruppe im Treffpunkt.
+
+```sh
+cd docs/compose                                    # .env wie oben ausgefüllt
+sh luanti/holen.sh                                  # Spiel und Werkzeuge, einmal
+docker compose -f compose.yaml -f compose.luanti.yaml up -d
+docker compose -f compose.traefik.yaml -f compose.luanti.yaml up -d       # oder hinter Traefik
+```
+
+Mehr ist nicht nötig. Die Lehrkraft öffnet ihre Gruppe, tippt im Reiter **Luanti** auf **Luanti-Server** und bei „Luanti der Schule“ auf **Hier spielen**. Wer in der Gruppe ist, klickt auf **Mitspielen** und ist drin. **Niemand tippt einen Benutzernamen oder ein Passwort ein.**
+
+| | |
+|---|---|
+| Konten | Jedes Mitglied bekommt von selbst ein Konto, zum Beispiel „Otter-k3m9xpa“. Dahinter liegt ein langes Zufallspasswort, das nur die Lehrkraft und das Kind verschlüsselt in der Gruppe haben. Leere Passwörter gibt es nicht. Kommt jemand neu dazu, muss die Lehrkraft einmal verbunden sein. |
+| Lehrkraft | Jede Lehrkraft, die eine Gruppe leitet, hat auf dem Server von selbst alle Rechte zum Verwalten. Ihr Konto beginnt mit „Leitung-“, solche Namen lässt der Treffpunkt nur für die Leitung zu. Den Server beenden und Passwörter ändern kann auch sie nicht. |
+| Spielzeiten | Zeitfenster, Minuten am Tag und Lernpausen stellt die Lehrkraft im Reiter ein: [SERVER.md](luanti/SERVER.md#spielzeiten) |
+| Gruppen | Alle Gruppen dieses Treffpunkts spielen in derselben Welt, und jede Lehrkraft kann dort alle anhalten oder trennen, auch Kinder anderer Gruppen. Für getrennte Welten den Dienst `luanti` unter anderem Namen und mit eigenem Volume wiederholen und in `TREFF_LUANTI` eine Zeile ergänzen. |
+| Anderes Spiel, Mods | Anderes Spiel nach `luanti/spiel` legen, weitere Mods nach `luanti/mods`, dann `docker compose … restart luanti`. Der Server hat kein Internet und lädt nichts selbst nach. Einstellungen stehen in `luanti/luanti.conf`. |
+| Sichern | Die Welt liegt im Volume `luanti`. |
+
+**Werkzeuge für den Unterricht**
+
+Das **Klassenbuch** liegt bei der Lehrkraft von Anfang an in der Leiste. Linksklick damit oder `/klasse` öffnet es. Links wählt man alle oder ein Kind, rechts, was geschehen soll:
+
+- anhalten und weiter, Bauen sperren und erlauben
+- herholen, hingehen, zum Startpunkt schicken
+- den Gegenstand in der Hand an alle austeilen
+- eine Nachricht groß auf den Bildschirm schreiben
+- einen Namen über die Figur setzen, sonst steht dort nur „Otter-…“
+- zurücknehmen, was ein Kind in den letzten 5, 15, 45 oder 90 Minuten gebaut und zerstört hat
+- Tageszeit einstellen und die Uhr anhalten, Startpunkt festlegen
+
+Dazu holt `holen.sh` drei bewährte freie Mods in erprobten Fassungen:
+
+| | wofür | Einstieg für die Lehrkraft |
+|---|---|---|
+| [WorldEdit](https://github.com/Uberi/Minetest-WorldEdit) | große Flächen und Körper bauen, kopieren, speichern | `/worldedit` |
+| [Areas](https://github.com/minetest-mods/areas) | Bauplätze schützen und Kindern zuteilen | `/area_pos set`, dann `/set_owner Kontoname Bauplatz` |
+| [Mesecons](https://github.com/minetest-mods/mesecons) | Schaltungen bauen: Schalter, Lampen, UND, ODER, Zähler. Für Informatik und Physik | Blöcke im Inventar unter „mesecons“ |
+
+**So ist er abgeschottet**
+
+- Der Dienst `luanti` hat keine `ports`. Weder im Internet noch im Schulnetz antwortet er.
+- Er hängt nur im Netz `spiel`. Das ist `internal`: Kein Weg führt hinaus oder herein. Außer ihm ist nur der Treffpunkt darin, nicht die Website und nicht der Proxy.
+- Durch den Treffpunkt kommt nur, wer in einer Gruppe ist, deren Leitung diesen Server eingeschaltet hat. Schaltet sie ihn aus oder sperrt jemanden, ist die Verbindung sofort weg.
+- Wer Zugang zum Docker-Rechner selbst hat, kommt dort an alles. Das lässt sich nicht verhindern.
+
+Prüfen, ob es so ist:
+
+```sh
+docker compose -f compose.yaml -f compose.luanti.yaml port --protocol udp luanti 30000      # keine Adresse
+docker network inspect blattwerk_spiel --format '{{.Internal}} {{range .Containers}}{{.Name}} {{end}}'   # true, nur luanti und treffpunkt
+```
 
 ## Selbst bauen
 

@@ -5,8 +5,8 @@ export interface Ohr { da(ich: number, wer: { nr: number; id: string }[], zeit: 
 /** Ein kleiner versiegelter Zettel mit Nummer, den der Server für die Gruppe aufhebt. Ersetzen kann ihn nur, wer die jetzige Nummer nennt. nr 0: gibt es nicht. */
 export interface Zettel { name: string; nr: number; marke: string }
 /** Zu einem gewöhnlichen Luanti-Server (src/luanti/fern.ts). Diese Pakete liest der Treffpunkt, weil er sie filtern muss. */
-export interface LuantiPost { was: 'p' | 'zu' | 'da' | 'weg'; nr: number; p?: string[]; f?: string; d?: unknown }
-export interface LuantiFrage { was: 'liste' | 'spielt' | 'setze' | 'raus' | 'auf'; inhalt?: string; ids?: string[] }
+export interface LuantiPost { was: 'p' | 'zu' | 'da' | 'weg' | /** Hinweis zur Spielzeit */ 'zeit'; nr: number; p?: string[]; f?: string; d?: unknown }
+export interface LuantiFrage { was: 'liste' | 'spielt' | 'setze' | 'raus' | 'auf' | /** Wie steht es bei mir? nr: heute gelöste Aufgaben */ 'zeit' | /** Wie steht es bei allen? */ 'zeiten'; nr?: number; inhalt?: string; ids?: string[] }
 export interface LuantiAntwort { ok: boolean; nr: number; f: string; d: unknown }
 type Zeichne = (zweck: string, ...t: string[]) => string;
 export interface Funk { an(nr: number, d: string): void; stau(): number; leitung(was: 'sperre' | 'loesche', zeichne: Zeichne, ids?: string[]): void; tuer(zeichne: Zeichne, nr: string): void; /** Liest (nr -1), hält oder ersetzt einen Zettel. Wirft, wenn keine Antwort kommt. */ marke(x: { name: string; nr: number; marke?: string; halt?: boolean; frei?: boolean }, zeichne?: Zeichne): Promise<Zettel & { ok: boolean; grund: string }>; luanti(x: LuantiFrage, zeichne?: Zeichne): Promise<LuantiAntwort>; /** Pakete ins Spiel, null: aufhören. */ spiel(nr: number, p: string[] | null): void; zu(): void }
@@ -21,7 +21,7 @@ export const funke: Funker = async (e, server, ohr) => {
     if (x.t === 'frage' && !nonce) { nonce = x.nonce; sag({ t: 'hallo', gruppe: g, id: e.id, pub: b64(tuerPub(e.tuer)), pass: b64(e.pass), zeichen: serverZeichen(e.tuer, 'beweis', name, nonce, g, e.id) }); }
     else if (x.t === 'da') ohr.da(x.nr, x.wer ?? [], x.zeit); else if (x.t === 'kommt') ohr.kommt(x.nr, x.id); else if (x.t === 'geht') ohr.geht(x.nr); else if (x.t === 'von') { if (typeof x.d === 'string') ohr.von(x.nr, x.d); }
     else if (x.t === 'marke') { const w = x.frage && wartet.get(x.frage); if (w) { wartet.delete(x.frage!); w.ja(x); } else if (!x.frage && typeof x.name === 'string') ohr.marke?.({ name: x.name, nr: x.nr || 0, marke: x.marke ?? '' }); }
-    else if (x.t === 'luanti') { const w = x.frage && wartet.get(x.frage); if (w) { wartet.delete(x.frage!); w.ja(x); } else if (x.was === 'p' && Array.isArray(x.p) || x.was === 'zu') ohr.luanti?.({ was: x.was, nr: x.nr || 0, p: x.p, f: x.f ?? '', d: x.d }); }
+    else if (x.t === 'luanti') { const w = x.frage && wartet.get(x.frage); if (w) { wartet.delete(x.frage!); w.ja(x); } else if (x.was === 'p' && Array.isArray(x.p) || x.was === 'zu' || x.was === 'zeit') ohr.luanti?.({ was: x.was, nr: x.nr || 0, p: x.p, f: x.f ?? '', d: x.d }); }
     else if (x.t === 'tuer') ohr.tuer(x.id); else if (x.t === 'klopf') { if (typeof x.d === 'string') ohr.klopf(x.nr, x.d); }
     else if (x.t === 'nein') { aus = true; k.zu(); ohr.nein(x.f); } else if (x.t === 'geloescht') { aus = true; k.zu(); ohr.geloescht(); } else if (x.t === 'fehler') console.warn('Server:', x.f);
   };

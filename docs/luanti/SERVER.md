@@ -24,6 +24,37 @@ Jedes Kind bekommt nur sein eigenes Konto. Fehlt es oder stimmt das Passwort nic
 
 ![Im Reiter Luanti steht, auf welchem Luanti-Server ihr spielt, darunter hinter jedem Namen das Konto](../bilder/luanti-server-konten.webp)
 
+**Betreibt ihr einen eigenen Luanti-Server** neben dem Treffpunkt, ist beides schon fertig verdrahtet: [DOCKER.md](../DOCKER.md#mit-eigenem-luanti-server). Dort bekommst du von selbst ein Konto mit Verwaltungsrechten.
+
+## Spielzeiten
+
+Unter **Spielzeiten** legst du fest, wann und wie lange auf dem Luanti-Server gespielt wird. Alles lässt sich mischen, es gilt immer das Strengste:
+
+| | |
+|---|---|
+| Zeitfenster | Tage und Uhrzeiten, zum Beispiel Montag bis Freitag von 14 bis 18 Uhr |
+| Minuten am Tag | für alle gleich, dazu Ausnahmen für einzelne Kinder. Welche Ausnahme jemand hat, sehen die anderen nicht. |
+| Lernpausen | zum Beispiel: nach je 30 Minuten Spielen 10 Aufgaben. Auf Wunsch wird schon vor dem ersten Spielen geübt. |
+
+Fünf Minuten und eine Minute vor Schluss kommt ein Hinweis ins Spiel, danach wird getrennt. Im Reiter „Luanti“ steht, wie viel Zeit bleibt, welche Aufgaben fehlen, und es gibt Knöpfe direkt zu den Übungen.
+
+**Welche Aufgaben zählen:** Übungen auf Blattwerk aus den Lektionen und aus „Üben“, dazu Duelle und Runden, jeweils aus der Klassenstufe und den Fächern, die du wählst. Am Papier Gelöstes und Texte zum freien Schreiben zählen nicht, denn die kann niemand automatisch prüfen.
+
+**Durchklicken bringt nichts:**
+
+- Es gilt nur der erste Versuch. Wer sich die Lösung zeigen lässt, hat ihn verbraucht.
+- Wer schneller antwortet, als man die Aufgabe lesen kann, bekommt nichts. Nach drei Blitzantworten hintereinander zählt eine Minute lang gar nichts.
+- Von den letzten fünf Aufgaben müssen drei richtig sein. Wer rät, sammelt deshalb fast nichts, wer übt und Fehler macht, schon.
+- Dieselbe Aufgabe mit neuen Zahlen zählt höchstens dreimal am Tag.
+
+**Was du siehst:** unter „Heute“ je Kind die gespielten Minuten, wie viele Versuche zählen und wie viele zu schnell waren. Dein Browser rechnet die gewürfelten Aufgaben selbst nach. Passt etwas nicht zusammen, steht es dabei.
+
+Gut zu wissen:
+
+- Der Treffpunkt zählt und trennt, auch wenn du nicht da bist und auch an einem anderen Gerät des Kindes. Er merkt sich dafür bis Mitternacht je Platz in der Gruppe Minuten und Aufgabenzahl, ohne Namen.
+- Ob eine Aufgabe wirklich gelöst wurde, kann er nicht prüfen, er bekommt nur die Zahl. Wer Programme verändern kann, könnte dort schummeln. Du siehst es dann an den fehlenden Belegen.
+- Die Spielzeiten gelten für den Luanti-Server, nicht für die eigene Welt der Gruppe und nicht für dich.
+
 ## Was anders ist als in eurer Welt
 
 | | |
@@ -33,7 +64,7 @@ Jedes Kind bekommt nur sein eigenes Konto. Fehlt es oder stimmt das Passwort nic
 | Trennen | Unter „Wer mitspielt“ oder im Spiel mit **Verwalten** siehst du, wer da ist. Du kannst einzelne oder alle hinauswerfen, sperren, stumm schalten oder eine Auszeit mit Übungen geben. Das setzt der Treffpunkt durch. |
 | Ausschalten | „Luanti“ unter **Regeln** und „Pause“ trennen alle. |
 | Links | Knöpfe des Luanti-Servers, die Webseiten öffnen würden, tun nichts. |
-| Nicht dabei | Themenwelten, Bauroboter, Taler, Tageszeit, Anhalten, Holen, Zurücknehmen. Das bräuchte eine Mod auf dem fremden Server. Dort gelten seine eigenen Regeln. |
+| Nicht dabei | Themenwelten, Bauroboter, Taler, Tageszeit, Anhalten, Holen, Zurücknehmen. Das bräuchte eine Mod auf dem fremden Server. Dort gelten seine eigenen Regeln. Auf dem [eigenen Server im selben Stack](../DOCKER.md#mit-eigenem-luanti-server) gibt es dafür das Klassenbuch. |
 
 ## Gut zu wissen
 

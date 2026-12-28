@@ -14,7 +14,7 @@
 
 Schaltest du aus, während du selbst nicht verbunden bist, erfahren es die anderen erst, wenn dein Browser wieder verbunden ist. Bist du offline, gilt, was du zuletzt eingestellt hast.
 
-Statt der eigenen Welt kann die Gruppe auch [auf einem richtigen Luanti-Server](SERVER.md) spielen, wenn der Treffpunkt einen freigibt.
+Statt der eigenen Welt kann die Gruppe auch [auf einem richtigen Luanti-Server](SERVER.md) spielen, wenn der Treffpunkt einen freigibt. Dort lassen sich [Spielzeiten und Lernpausen](SERVER.md#spielzeiten) einstellen. Einen fertigen Schulserver mit Werkzeugen für den Unterricht gibt es [zum Mitstarten](../DOCKER.md#mit-eigenem-luanti-server).
 
 ## Ein Chat für beides
 

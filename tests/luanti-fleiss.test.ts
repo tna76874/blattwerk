@@ -1,0 +1,34 @@
+/** Spielzeiten auf dem Luanti-Server: Welche Übungen zählen, was die Lehrkraft nachrechnet, und dass Durchklicken nichts bringt. */
+import { readFileSync } from 'node:fs'; import { afterEach, describe, expect, it } from 'vitest'; import { liesHeft } from '../src/ueben/ziehen'; import { musterantwort, zieheSicher } from '../src/ueben/pruefer'; import { geuebt, type Versuch } from '../src/ueben/geuebt'; import { wuerfel } from '../src/uebungen/siegel';
+import { auskunftAus, type Beleg, belegeAus, fuerTreffpunkt, inWorten, nochZeit, pauseBis, rechneNach, type Regel, regelAus, warum, werte, zahl } from '../src/luanti/fleiss'; import { Dienst } from '../src/luanti/dienst'; import { Kurzweltlager } from '../src/luanti/lager'; import { bis, klasse, rein } from './gruppe-hilfe';
+const R = (x: Partial<Regel> = {}) => regelAus({ an: true, aufgaben: 3, je: 20, klasse: '7', ...x }), b = (i: number, x: Partial<Beleg> = {}): Beleg => ({ q: 'u', n: 'M7-1.1', v: i, s: 's' + i, ok: true, a: '1', d: 20, m: 5, z: i * 30_000, ...x });
+describe('Welche Übungen zählen', () => {
+  it('der erste Versuch, in der eigenen Klasse und den gewählten Fächern', () => { expect(werte([b(1), b(2, { ok: false }), b(3), b(4, { n: 'M6-1.1' }), b(5, { n: 'D7-1.1' })], R({ faecher: ['mathe'] }))).toEqual(['zaehlt', 'falsch', 'zaehlt', 'thema', 'thema']); expect(zahl([b(1, { q: 'l' }), b(2, { q: 'r' }), b(1, { q: 'l' })], R())).toBe(2); expect(zahl([b(1, { n: 'D10-1.1' })], R({ klasse: '' }))).toBe(1); });
+  it('nicht dieselbe Vorlage immer wieder', () => { expect(zahl(Array.from({ length: 9 }, (_, i) => b(i, { v: 1 })), R())).toBe(3); });
+  it('keine Blitzantworten, und nach dreien ist eine Minute Pause', () => { const l = [1, 2, 3].map(i => b(i, { d: 1, z: i * 1000 })); expect(werte([...l, b(4, { z: 20_000 }), b(5, { z: 64_000 })], R())).toEqual(['schnell', 'schnell', 'schnell', 'pause', 'geraten']); expect(pauseBis(l, R())).toBe(63_000); expect(pauseBis(l.slice(1), R())).toBe(0); expect(pauseBis([], R())).toBe(0); });
+  it('Raten lohnt sich nicht, Üben schon', () => {
+    const lauf = (p: number, saat: string) => { const w = wuerfel(saat); return Array.from({ length: 100 }, (_, i) => b(i, { ok: w() < p })); }, mittel = (p: number) => { let s = 0; for (let i = 0; i < 60; i++) s += zahl(lauf(p, 's' + i), R()); return s / 60; };
+    expect(mittel(0.25)).toBeLessThan(10); expect(mittel(0.33)).toBeLessThan(18); expect(mittel(0.75)).toBeGreaterThan(62); expect(mittel(1)).toBe(100);
+  });
+  it('die Lehrkraft rechnet gewürfelte Aufgaben selbst nach', () => {
+    const H = liesHeft(readFileSync('training/mathe/7.yaml', 'utf8')), nr = Object.keys(H)[0]; for (let v = 0; v < H[nr].length; v++) { const u = zieheSicher(H[nr][v], wuerfel('abc')).u, x = b(v, { s: 'abc', a: musterantwort(u) }); expect(rechneNach(x, H[nr]), H[nr][v].t).toBe(true); expect(rechneNach({ ...x, a: null }, H[nr])).toBe(false); } expect(rechneNach(b(999), H[nr])).toBeNull(); expect(rechneNach(b(1, { q: 'l' }), H[nr])).toBeNull();
+  });
+  it('macht aus Unsinn etwas Gültiges', () => { expect(regelAus(null)).toMatchObject({ an: false, fenster: [], aufgaben: 0 }); expect(regelAus({ an: 'ja', fenster: [{ tag: 1, von: 9, bis: 3 }, null, { tag: 9, von: 1, bis: 5000 }], aufgaben: 1e9, je: -3, klasse: '<b>', faecher: ['mathe', 1, '../x'] })).toEqual({ an: false, fenster: [{ tag: 6, von: 1, bis: 1440 }], minuten: 0, aufgaben: 100, je: 1, zuerst: false, klasse: '', faecher: ['mathe'] }); expect(belegeAus([null, 1, { q: 'x' }, b(1)])).toHaveLength(1); expect(auskunftAus({})).toBeNull(); });
+  it('sagt verständlich, was gilt', () => {
+    expect(inWorten(R({ fenster: [1, 3, 5].map(tag => ({ tag, von: 840, bis: 990 })), minuten: 45, faecher: ['mathe', 'deutsch'] }), x => x)).toEqual(['Spielen könnt ihr Montag, Mittwoch und Freitag von 14 bis 16:30 Uhr.', 'Am Tag sind es höchstens 45 Minuten.', 'Nach je 20 Minuten Spielen sind 3 Aufgaben dran, aus Klasse 7 in mathe oder deutsch. Auch Duelle zählen.']); const a = auskunftAus({ rest: 0, grund: 'aufgaben', fehlen: 1 })!;
+    expect(warum(a)).toBe('Zeit für eine Lernpause: Löse noch 1 Aufgabe, dann geht es weiter.'); expect(nochZeit({ ...a, rest: 61, fehlen: 3 })).toBe('Noch 2 Minuten Spielzeit, danach sind 3 Aufgaben dran.'); expect(nochZeit({ ...a, rest: -1 })).toBe(''); expect(fuerTreffpunkt(R({ aufgaben: 0 }), {})).toEqual({ zone: expect.any(String) });
+  });
+});
+describe('In der Gruppe', () => {
+  const zu: (() => void)[] = []; afterEach(() => { zu.splice(0).forEach(f => f()); });
+  it('meldet das Kind seine Aufgaben, die Belege sieht nur die Lehrkraft, und die Regeln kommen beim Treffpunkt an', async () => {
+    const { r, chef, link } = await klasse('ada', 'ben'), leute = [await rein(r, link.ada), await rein(r, link.ben)], alle = [chef, ...leute]; r.fern.server = [{ id: 'frei', name: 'Schule', offen: true, voll: false }]; await chef.g.setzeBlatt({ regeln: { dienste: { luanti: true } } }); await bis(() => alle.every(x => x.g.blatt.regeln.dienste.luanti));
+    const D = alle.map(x => new Dienst(x.g, { uhr: () => ({ jetzt: () => performance.now(), nach: (ms, f) => { const u = setTimeout(f, ms / 20); return () => clearTimeout(u); }, zu: () => undefined }), lager: async () => new Kurzweltlager() })), [lehr, ada, ben] = D; zu.push(() => { D.forEach(d => d.zu()); alle.forEach(x => x.g.zu()); });
+    await lehr.fern.waehle((await lehr.fern.suche()).da[0]); r.fern.zeit = (_id, n) => ({ rest: n >= 3 ? 1200 : 0, grund: 'aufgaben', gespielt: 1200, aufgaben: n, fehlen: 3 - n }); await lehr.fern.setzeRegel(R()); await lehr.fern.setzePerson('ben', 15); await bis(() => ada.fern.auskunft && ben.fern.auskunft);
+    const da = () => r.fern.gilt as unknown as { zeiten?: { person?: object } } | null; await bis(() => da()?.zeiten?.person, 'beim Treffpunkt'); expect(lehr.fern.stoerung).toBe('');
+    const g = r.fern.gilt as unknown as { zeiten: { aufgaben: number; person: Record<string, number> } }; expect(g.zeiten).toMatchObject({ aufgaben: 3, je: 20, zuerst: false }); expect(Object.values(g.zeiten.person)).toEqual([15]); expect(ada.fern.personen).toEqual({}); expect(ben.fern.personen).toEqual({});
+    const v = (i: number, x: Partial<Versuch> = {}): Versuch => ({ q: 'u', n: 'M7-1.1', v: i, s: 'x' + i, ok: true, a: [i], d: 30, m: 5, ...x }); ben.zu(); for (let i = 0; i < 3; i++) geuebt(v(i)); geuebt(v(9, { n: 'M5-1.1' })); await bis(() => ada.fern.auskunft?.rest === 1200, 'freigespielt'); expect(ada.fern.auskunft?.aufgaben).toBe(3); expect(Math.max(...r.fern.gemeldet)).toBe(3);
+    await bis(() => lehr.fern.belege('ada').length === 3, 'Belege bei der Lehrkraft'); expect(lehr.fern.belege('ada')[0].a).toEqual([0]); expect(leute[1].g.db('luanti').alle().some(e => e.k.includes('fleiss'))).toBe(false);
+    r.fern.alt = true; await lehr.fern.setzeRegel(R({ minuten: 30 })); await bis(() => lehr.fern.stoerung.includes('zu alt'), 'ein alter Treffpunkt fällt auf');
+  }, 30_000);
+});

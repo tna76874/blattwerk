@@ -23,7 +23,7 @@ describe('Kontenlisten', () => {
     const l = (...n: string[]) => n.map(name => ({ name, pw: 'x' })), p = [{ n: 'ada', namen: ['ada', 'Ada Müller'] }, { n: 'ben', namen: ['ben', 'Ben Groß'] }, { n: 'ben-2', namen: ['ben-2', 'Ben Klein'] }], v = (k: { name: string; pw: string; wer?: string }[]) => Object.fromEntries([...schlageVor(k, p)].map(([n, x]) => [n, x.name]));
     expect(v(l('amueller', 'bgross', 'fremd'))).toEqual({ ada: 'amueller', ben: 'bgross' }); expect(v([{ name: 'k17', pw: 'x', wer: 'Klein, Ben' }, { name: 'k18', pw: 'x', wer: 'Müller Ada' }])).toEqual({ 'ben-2': 'k17', ada: 'k18' }); expect(v(l('ada1', 'ada2'))).toEqual({}); expect(v([{ name: 'ben1', pw: 'x', wer: 'Zoe' }])).toEqual({}); expect(v([])).toEqual({});
   });
-  it('erfindet Konten, die Luanti annimmt und die niemand errät', () => { const l = Array.from({ length: 200 }, neuesKonto); expect(l.every(k => kontoname(k.name) && k.name.length <= 20 && /^[A-Za-z0-9]{28}$/.test(k.pw))).toBe(true); expect(new Set(l.map(k => k.name)).size).toBe(200); });
+  it('erfindet Konten, die Luanti annimmt und die niemand errät', () => { const l = Array.from({ length: 200 }, () => neuesKonto()); expect(l.every(k => kontoname(k.name) && k.name.length <= 20 && /^[A-Za-z0-9]{28}$/.test(k.pw))).toBe(true); expect(new Set(l.map(k => k.name)).size).toBe(200); });
 });
 describe('Luanti-Server für die Gruppe', () => {
   it('mit Liste: jede Person bekommt nur ihr Konto, Pakete gehen über den Treffpunkt', async () => {

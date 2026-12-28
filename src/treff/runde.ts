@@ -1,8 +1,9 @@
 /** Zusammen üben: Battle (über Tage), Live-Runde und Duell. Aus der Saat zieht jeder Browser dieselben Aufgaben, der Treffpunkt zählt nur Punkte. */
-import { h } from '../dom'; import { mdEl } from '../md'; import { zeigeLektion } from '../uebungen/anzeige'; import { mischeFest, wuerfel } from '../uebungen/siegel'; import { type Gezogen, type Vorlage } from '../ueben/ziehen'; import { zieheSicher } from '../ueben/pruefer'; import { heft, klassenMitHeft } from '../seiten/ueben'; import { FAECHER, fach, liesNummer, nummer } from '../faecher'; import type { Eintrag } from '../main'; import { type Runde, treff } from './treff';
+import { standzeile } from '../ueben/geuebt'; import { h } from '../dom'; import { mdEl } from '../md'; import { zeigeLektion } from '../uebungen/anzeige'; import { mischeFest, wuerfel } from '../uebungen/siegel'; import { type Gezogen, type Vorlage } from '../ueben/ziehen'; import { zieheSicher } from '../ueben/pruefer'; import { heft, klassenMitHeft } from '../seiten/ueben'; import { FAECHER, fach, liesNummer, nummer } from '../faecher'; import type { Eintrag } from '../main'; import { type Runde, treff } from './treff';
 import { melder } from '../netz/seite';
 /** Stufe einer Aufgabe, gleich gerechnet wie in blattwerk-treffpunkt/kern/runde.go */
 export const stufeVon = (r: Pick<Runde, 'stufe' | 'anzahl'>, nr: number) => r.stufe || Math.floor(nr * 3 / r.anzahl) + 1;
+const themaVon = (r: Pick<Runde, 'saat' | 'themen'>, nr: number, hefte: Record<string, Vorlage[]>) => { const t = mischeFest(r.themen.filter(x => hefte[x]?.length), r.saat); return t[nr % t.length]; };
 export function zieheFuer(r: Pick<Runde, 'stufe' | 'anzahl' | 'saat' | 'themen'>, nr: number, hefte: Record<string, Vorlage[]>): Gezogen {
   const t = mischeFest(r.themen.filter(x => hefte[x]?.length), r.saat); if (!t.length) throw new Error('Zu diesen Themen gibt es hier keine Aufgaben. Lade die Seite neu.'); const v = hefte[t[nr % t.length]], s = stufeVon(r, nr), w = wuerfel(`${r.saat}|v${nr}`), nah = Math.min(...v.map(x => Math.abs(x.s - s))), l = v.filter(x => Math.abs(x.s - s) === nah); return zieheSicher(l[Math.floor(w() * l.length)], wuerfel(`${r.saat}|z${nr}`));
 }
@@ -17,7 +18,7 @@ export function rangliste(r: Runde, ich = '', namen: (n: string) => string = n =
 }
 /** Eine Runde spielen: immer die nächste offene Aufgabe. */
 export function spielfeld(id: string, zurueck: () => void): HTMLElement {
-  const kopf = h('div', { class: 'leiste' }), wo = h('div', { class: 'uebkarte' }), stand = h('div'), m = melder(), el = h('div', { class: 'ueben spielfeld' }, kopf, m.el, wo, stand); let hefte: Record<string, Vorlage[]> | null = null, gezeigt = -1, war = false;
+  const kopf = h('div', { class: 'leiste' }), wo = h('div', { class: 'uebkarte' }), stand = h('div'), m = melder(), el = h('div', { class: 'ueben spielfeld' }, kopf, standzeile(), m.el, wo, stand); let hefte: Record<string, Vorlage[]> | null = null, gezeigt = -1, war = false;
   const r = () => treff.runden.find(x => x.id === id), uhr = h('b', { class: 'rundenuhr', role: 'timer' });
   const male = () => { const x = r(); if (!x) { zurueck(); return; } kopf.replaceChildren(h('button', { type: 'button', onclick: zurueck }, '← Alle Runden'), h('h2', {}, `${ART[x.art]}: ${x.titel}`), h('span', { class: 'luft' }), uhr); stand.replaceChildren(rangliste(x, treff.name, n => treff.nenne(n))); };
   async function aufgabe() {
@@ -25,7 +26,7 @@ export function spielfeld(id: string, zurueck: () => void): HTMLElement {
     if (nr === gezeigt) return; gezeigt = nr; hefte ??= await ladeHefte(x.themen); let g: Gezogen; try { g = zieheFuer(x, nr, hefte); } catch (e) { m.sag((e as Error).message, true); return; } let fertig = false;
     const weiter = h('button', { type: 'button', class: 'haupt weiter', hidden: true, onclick: () => { gezeigt = -1; void aufgabe(); wo.scrollIntoView({ behavior: 'smooth', block: 'nearest' }); } }, 'Weiter →'), werte = (ok: boolean) => { if (fertig) return; fertig = true; void m.tu(async () => { await treff.frage('runde.antwort', { id, nr, ok }); weiter.hidden = false; passe.hidden = true; z.karten[0]?.frei(passt); }).then(ok => { if (!ok) fertig = passt = false; }); };
     let passt = false; const passe = h('button', { type: 'button', onclick: () => { if (fertig) return; passt = true; werte(false); } }, 'Weiß ich nicht');
-    const z = zeigeLektion({ kopf: { titel: '' }, teile: [{ art: 'uebung', nr: 0, u: g.u }] }, { schluessel: 'runde' + nr, vorschau: true, runde: true, nur: [0], weg: g.weg ? () => mdEl(g.weg!) : undefined, stand: (_n, _a, e) => { if (e) werte(!!e.ok); } });
+    const z = zeigeLektion({ kopf: { titel: '' }, teile: [{ art: 'uebung', nr: 0, u: g.u }] }, { quelle: () => ({ q: 'r', n: themaVon(x, nr, hefte!), v: nr, s: id }), schluessel: 'runde' + nr, vorschau: true, runde: true, nur: [0], weg: g.weg ? () => mdEl(g.weg!) : undefined, stand: (_n, _a, e) => { if (e) werte(!!e.ok); } });
     wo.replaceChildren(h('p', { class: 'leise' }, `Aufgabe ${nr + 1} von ${x.anzahl}, ${stufeVon(x, nr)} ${stufeVon(x, nr) === 1 ? 'Punkt' : 'Punkte'}. Es zählt der erste Versuch.`), z.el, h('div', { class: 'leiste' }, passe, weiter));
   }
   const ab = treff.hoere(a => { if (a === 'runde' || a === 'zustand') { male(); if (gezeigt === -1) void aufgabe(); } }), takt = setInterval(() => { if (el.isConnected) war = true; else if (war) { clearInterval(takt); ab(); return; } const x = r(); if (!x) return; const ms = x.ende - treff.jetzt(); uhr.textContent = rest(ms); if (ms <= 0 && gezeigt !== -2) void aufgabe(); }, 500);
