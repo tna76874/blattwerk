@@ -1,0 +1,91 @@
+# ro, physik. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+0w3047y	O undă sonoră trece printr-o cameră. Ce face **o singură particulă de aer**?
+1i6c9jq	Vibrează înainte și înapoi pe locul ei.
+1qaw1jz	Zboară prin cameră odată cu sunetul.
+1t81mgh	Rămâne complet nemișcată, sunetul trece pe lângă ea.
+11ekg93	Ca valul de pe stadion: fiecare doar se ridică și se așază la loc.
+0dgbypd	Zece copii stau unul lângă altul într-un rând. Primul îl împinge **ușor** pe al doilea, iar împingerea ajunge până la ultimul. Ce arată asta despre sunet?
+0jssl4j	Mișcarea se transmite, particulele rămân.
+0lxi445	Particulele merg de la vorbitor până la ureche.
+1srkx2l	Sunetul este o substanță care se strecoară între ele.
+147b6tm	Niciun copil nu a mers la celălalt capăt.
+1wm3tat	Vorbești cu cineva printr-un **geam închis** și ești auzit slab. Ce ajunge de partea cealaltă?
+0tw8vnu	vibrații transmise de geam
+0oe4z3l	aer care pătrunde prin sticlă
+07jlpdr	particule de sunet care încap prin sticlă
+1fhtc44	Geamul vibrează și el puțin.
+02uyhte	Într-un film, o navă spațială explodează **în spațiul gol**. Ce s-ar auzi de fapt într-o altă navă din apropiere?
+18w15y0	absolut nimic
+15h6ael	o bubuitură puternică
+1shjxyw	bubuitura, doar puțin mai târziu
+0adcb4s	În spațiul gol nu există particule care să poată vibra.
+0gaywh5	Sub un clopot de sticlă sună un ceas deșteptător. Aerul este **scos cu pompa**. Ce auzi?
+19zdmyh	Se aude din ce în ce mai încet.
+0pz8php	Rămâne la fel de tare.
+1v1wn2y	Se aude din ce în ce mai tare.
+0ijj79l	Cu cât este mai puțin aer, cu atât mai puțin se transmite vibrația.
+0wnhno9	Pe Lună nu există aer. O astronaută lovește acolo două pietre una de alta. Ce aude în cască colegul care stă lângă ea?
+03huhai	nimic
+1odzv14	același lucru ca pe Pământ
+0yzht4i	un clic mai tare decât pe Pământ
+0k8ghao	Între pietre și cască lipsește o substanță care să transmită sunetul.
+1fngrhg	Ce vibrează aici și produce sunetul?
+0tx7eed	chitară
+0j1ajea	o coardă
+0ibqzow	vioară
+17uwrob	tobă
+0yrlfis	o membrană
+0emv9at	timpan
+0qnihi1	flaut
+0hja203	aerul din tub
+02a8ycx	tub de orgă
+1qicbsv	vocea ta
+1r2gwif	corzile vocale
+1t3je1f	trianglu
+0zeflbs	o bară de metal
+1phy758	Bați din palme la un capăt al camerei. Ce ajunge la celălalt capăt?
+0sktjv3	o vibrație a aerului
+0f7iliy	aerul din mâinile tale
+1qme37v	particule minuscule de sunet
+0x90m44	Fiecare particulă de aer vibrează doar scurt și o împinge pe următoarea.
+0iieva5	În fața unui difuzor este o lumânare. La sunete joase și puternice flacăra **tremură**. Ce arată asta?
+1fnmndm	Aerul vibrează înainte și înapoi.
+00ugmae	Din difuzor iese vânt.
+09tiqsa	Din difuzor iese căldură.
+0rwi7wz	Vântul ar împinge flacăra într-o singură direcție.
+03x7wv3	Un copil bate la un capăt al unei balustrade lungi. La celălalt capăt auzi cu urechea pe metal. Ce a trecut prin balustradă?
+1e0l6ap	o vibrație
+0sgnho4	o bucată de metal
+1dd66cy	aer din țeavă
+03gwvnb	Particulele din metal transmit vibrația și rămân pe locul lor.
+1shu9o2	Sunetul: ce este adevărat?
+089yjfe	Sub apă se pot auzi sunete.
+0ynfaq0	Și apa transmite sunetul, chiar mai repede decât aerul.
+0ll1pgm	Sunetul poate trece printr-un perete.
+0f0tyra	Peretele vibrează și el puțin.
+1jfzq6e	Orice sunet vine de la ceva care vibrează.
+11t9uls	Fără vibrație nu există sunet.
+0einn7e	Sunetul trece cel mai repede prin spațiul gol.
+09q9ln2	În spațiul gol nu înaintează deloc.
+0yecctw	În spațiu e nevoie de radio doar din cauza căștilor groase.
+16ez0be	Nici fără cască nu ar ajunge sunetul, căci lipsește aerul.
+0n4wwgc	Sunetul și lumina sunt la fel de rapide.
+07800ra	Lumina este de aproape un milion de ori mai rapidă.
+1yw6583	Între fulger și tunet trec <1> s. Sunetul parcurge 340 m pe secundă. La ce distanță este furtuna?
+1b15wga	Sunetul face drumul o singură dată, de la fulger la tine: 340 · <1>. Rezultat: <2> m
+0qx9321	Strigi spre un perete de stâncă și auzi ecoul după <1> s. Sunetul parcurge 340 m pe secundă. La ce distanță este peretele?
+0nwwu9j	În <1> s sunetul parcurge 340 · <2> = <3> m, adică dus **și** întors. Rezultat: <4> m
+1ctqr3k	Un vapor trimite un sunet spre fundul mării. Ecoul revine după <1> s. În apă sunetul parcurge 1500 m pe secundă. Cât de adâncă este marea?
+0kmdd5u	Dus și întors sunt <1> m, adâncimea este jumătate. Rezultat: <2> m
+1o8wjs6	La o cursă, spectatorii stau la 170 m de pistolul de start. Lina pornește cronometrul **când aude împușcătura**. Fratele ei îl pornește **când vede fumul**. Sunetul parcurge 340 m pe secundă. Ce se întâmplă?
+0919p25	Lina apasă cu o jumătate de secundă prea târziu.
+1uwpbw8	Amândoi apasă în același timp.
+1pn19de	Fratele ei apasă cu două secunde prea târziu.
+10uosus	170 m : 340 m pe secundă = 0,5 s. Lumina ajunge practic imediat.
+17r1azf	La un foc de artificii vezi cum explodează o rachetă, iar după **3 secunde** auzi bubuitura. Sunetul parcurge 340 m pe secundă. Ce rezultă?
+1hr3u5v	Racheta este la circa 1 km.
+0emjteq	Racheta este la circa 500 m.
+0lok87y	Racheta este la circa 100 m.
+0ivqgm7	340 · 3 = 1020 m. Sunetul face drumul o singură dată, căci nu există ecou.
+18at3vg	Un tăietor de lemne stă la **680 m**. Vezi lovitura și o auzi abia mai târziu. Sunetul parcurge 340 m pe secundă. Cu cât mai târziu?
+1pvof0m	după 2 secunde

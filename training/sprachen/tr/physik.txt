@@ -1,0 +1,91 @@
+# tr, physik. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+0w3047y	Bir ses dalgası odadan geçiyor. **Tek bir hava taneciği** ne yapar?
+1i6c9jq	Yerinde ileri geri titreşir.
+1qaw1jz	Sesle birlikte odada uçar.
+1t81mgh	Hiç kıpırdamaz, ses yanından geçer.
+11ekg93	Stadyumdaki dalga gibi: herkes yalnızca kalkar ve yeniden oturur.
+0dgbypd	On çocuk yan yana bir sırada duruyor. Birincisi ikincisini **hafifçe** itiyor, itme sonuncuya kadar gidiyor. Bu, seste neyi gösterir?
+0jssl4j	Hareket iletilir, tanecikler yerinde kalır.
+0lxi445	Tanecikler konuşandan kulağa kadar gider.
+1srkx2l	Ses, araya giren bir maddedir.
+147b6tm	Çocukların hiçbiri öbür uca gitmedi.
+1wm3tat	**Kapalı bir camın** arkasından biriyle konuşuyorsun ve hafifçe duyuluyorsun. Öbür tarafa ne ulaşır?
+0tw8vnu	camın ilettiği titreşimler
+0oe4z3l	camdan geçen hava
+07jlpdr	camdan geçebilen ses tanecikleri
+1fhtc44	Cam da çok az titreşir.
+02uyhte	Bir filmde bir uzay gemisi **boş uzayda** patlıyor. Yakındaki başka bir gemide gerçekte ne duyulurdu?
+18w15y0	hiçbir şey
+15h6ael	yüksek bir patlama sesi
+1shjxyw	patlama sesi, yalnızca biraz geç
+0adcb4s	Boşlukta titreşebilecek tanecik yoktur.
+0gaywh5	Cam fanusun altında bir çalar saat çalıyor. Hava **dışarı pompalanıyor**. Ne duyarsın?
+19zdmyh	Ses gittikçe azalır.
+0pz8php	Aynı yükseklikte kalır.
+1v1wn2y	Ses gittikçe yükselir.
+0ijj79l	Hava ne kadar azsa titreşimi iletecek şey de o kadar az olur.
+0wnhno9	Ay'da hava yoktur. Bir astronot orada iki taşı birbirine vuruyor. Yanında duran arkadaşı kaskında ne duyar?
+03huhai	hiçbir şey
+1odzv14	Dünya'dakiyle aynısını
+0yzht4i	Dünya'dakinden daha yüksek bir tıkırtı
+0k8ghao	Taşlarla kask arasında sesi iletecek bir madde yoktur.
+1fngrhg	Burada ne titreşir ve sesi çıkarır?
+0tx7eed	gitar
+0j1ajea	bir tel
+0ibqzow	keman
+17uwrob	davul
+0yrlfis	bir deri
+0emv9at	timpani
+0qnihi1	flüt
+0hja203	borudaki hava
+02a8ycx	org borusu
+1qicbsv	senin sesin
+1r2gwif	ses telleri
+1t3je1f	üçgen zil
+0zeflbs	bir metal çubuk
+1phy758	Odanın bir ucunda el çırpıyorsun. Öbür uca ne ulaşır?
+0sktjv3	havanın bir titreşimi
+0f7iliy	ellerindeki hava
+1qme37v	minicik ses tanecikleri
+0x90m44	Her hava taneciği yalnızca kısaca ileri geri titreşir ve yanındakini iter.
+0iieva5	Bir hoparlörün önünde mum var. Kalın ve yüksek seslerde alev **titriyor**. Bu neyi gösterir?
+1fnmndm	Hava ileri geri titreşir.
+00ugmae	Hoparlörden rüzgâr çıkar.
+09tiqsa	Hoparlörden ısı çıkar.
+0rwi7wz	Rüzgâr alevi yalnızca bir yöne iterdi.
+03x7wv3	Bir çocuk uzun bir korkuluğun bir ucuna vuruyor. Öbür uçta kulağını metale dayayınca duyuyorsun. Korkuluktan ne geçti?
+1e0l6ap	bir titreşim
+0sgnho4	bir parça metal
+1dd66cy	borudan gelen hava
+03gwvnb	Metaldeki tanecikler titreşimi iletir ve yerlerinde kalır.
+1shu9o2	Ses: Hangisi doğrudur?
+089yjfe	Su altında sesler duyulabilir.
+0ynfaq0	Su da sesi iletir, hem de havadan hızlı.
+0ll1pgm	Ses bir duvardan geçebilir.
+0f0tyra	Duvar da biraz titreşir.
+1jfzq6e	Her ses titreşen bir şeyden gelir.
+11t9uls	Titreşim yoksa ses de yoktur.
+0einn7e	Ses en hızlı boşlukta ilerler.
+09q9ln2	Boşlukta hiç ilerlemez.
+0yecctw	Uzayda telsiz yalnızca kalın kasklar yüzünden gerekir.
+16ez0be	Kasksız da ses ulaşmazdı, çünkü hava yoktur.
+0n4wwgc	Ses ve ışık aynı hızdadır.
+07800ra	Işık neredeyse bir milyon kat hızlıdır.
+1yw6583	Şimşek ile gök gürültüsü arasında <1> s geçiyor. Ses saniyede 340 m yol alır. Fırtına ne kadar uzakta?
+1b15wga	Ses yalnızca bir kez, şimşekten sana gelir: 340 · <1>. Sonuç: <2> m
+0qx9321	Bir kaya duvarına bağırıyor ve yankıyı <1> s sonra duyuyorsun. Ses saniyede 340 m yol alır. Duvar ne kadar uzakta?
+0nwwu9j	Ses <1> s içinde 340 · <2> = <3> m gider, bu gidiş **ve** dönüştür. Sonuç: <4> m
+1ctqr3k	Bir gemi deniz tabanına ses gönderiyor. Yankı <1> s sonra dönüyor. Ses suda saniyede 1500 m yol alır. Deniz ne kadar derin?
+0kmdd5u	Gidiş dönüş <1> m, derinlik bunun yarısıdır. Sonuç: <2> m
+1o8wjs6	Bir koşuda seyirciler başlama atışından 170 m uzakta duruyor. Lina süreyi **sesi duyunca** başlatıyor. Kardeşi **dumanı görünce** başlatıyor. Ses saniyede 340 m yol alır. Ne olur?
+0919p25	Lina yarım saniye geç basar.
+1uwpbw8	İkisi aynı anda basar.
+1pn19de	Kardeşi iki saniye geç basar.
+10uosus	170 m : saniyede 340 m = 0,5 s. Işık neredeyse anında ulaşır.
+17r1azf	Havai fişekte bir roketin patladığını görüyor, **3 saniye** sonra sesini duyuyorsun. Ses saniyede 340 m yol alır. Bundan ne çıkar?
+1hr3u5v	Roket yaklaşık 1 km uzaktadır.
+0emjteq	Roket yaklaşık 500 m uzaktadır.
+0lok87y	Roket yaklaşık 100 m uzaktadır.
+0ivqgm7	340 · 3 = 1020 m. Ses yalnızca bir kez gelir, çünkü yankı yoktur.
+18at3vg	Bir oduncu **680 m** uzakta duruyor. Vuruşu görüyor, sesini daha sonra duyuyorsun. Ses saniyede 340 m yol alır. Ne kadar sonra?
+1pvof0m	2 saniye sonra

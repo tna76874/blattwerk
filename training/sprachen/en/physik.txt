@@ -1,0 +1,91 @@
+# en, physik. Maschinell übersetzt, nicht von Muttersprachlern geprüft. Schreibweise: docs/SPRACHEN.md
+0w3047y	A sound wave travels through a room. What does a **single air particle** do?
+1i6c9jq	It vibrates back and forth in its place.
+1qaw1jz	It flies through the room with the sound.
+1t81mgh	It stays completely still, the sound flies past.
+11ekg93	Like a Mexican wave in a stadium: everyone just stands up and sits down again.
+0dgbypd	Ten children stand close together in a row. The first one **gently** pushes the second, and the push runs to the last. What does this stand for with sound?
+0jssl4j	The movement is passed on, the particles stay.
+0lxi445	The particles run from the speaker to the ear.
+1srkx2l	Sound is a substance that pushes its way in between.
+147b6tm	None of the children ran to the other end.
+1wm3tat	You talk to someone through a **closed window** and they hear you faintly. What arrives on the other side?
+0tw8vnu	vibrations passed on by the glass
+0oe4z3l	air that gets through the glass
+07jlpdr	sound particles that fit through the glass
+1fhtc44	The glass vibrates a tiny bit too.
+02uyhte	In a film a spaceship explodes **in empty space**. What would you really hear in another spaceship nearby?
+18w15y0	nothing at all
+15h6ael	a loud bang
+1shjxyw	the bang, only a little later
+0adcb4s	In empty space there are no particles that could vibrate.
+0gaywh5	An alarm clock rings under a glass bell jar. The air is **pumped out**. What do you hear?
+19zdmyh	It gets quieter and quieter.
+0pz8php	It stays equally loud.
+1v1wn2y	It gets louder and louder.
+0ijj79l	The less air there is, the less can pass the vibration on.
+0wnhno9	There is no air on the Moon. An astronaut knocks two stones together there. What does her colleague standing next to her hear in his helmet?
+03huhai	nothing
+1odzv14	the same as on Earth
+0yzht4i	a louder click than on Earth
+0k8ghao	Between the stones and the helmet there is no substance to pass the sound on.
+1fngrhg	What vibrates here and makes the sound?
+0tx7eed	guitar
+0j1ajea	a string
+0ibqzow	violin
+17uwrob	drum
+0yrlfis	a drumskin
+0emv9at	kettledrum
+0qnihi1	flute
+0hja203	air in the tube
+02a8ycx	organ pipe
+1qicbsv	your voice
+1r2gwif	vocal cords
+1t3je1f	triangle
+0zeflbs	a metal rod
+1phy758	You clap at one end of a room. What arrives at the other end?
+0sktjv3	a vibration of the air
+0f7iliy	the air from your hands
+1qme37v	tiny sound particles
+0x90m44	Every air particle only vibrates briefly back and forth and pushes the next one.
+0iieva5	A candle stands in front of a loudspeaker. With deep, loud notes the flame **trembles**. What does this show?
+1fnmndm	The air vibrates back and forth.
+00ugmae	Wind comes out of the loudspeaker.
+09tiqsa	Heat comes out of the loudspeaker.
+0rwi7wz	Wind would push the flame in one direction only.
+03x7wv3	A child knocks on one end of a long railing. At the other end you hear it with your ear on the metal. What has travelled through the railing?
+1e0l6ap	a vibration
+0sgnho4	a piece of metal
+1dd66cy	air from the tube
+03gwvnb	The particles in the metal pass the vibration on and stay in their place.
+1shu9o2	Sound: what is true?
+089yjfe	You can hear sounds under water.
+0ynfaq0	Water also carries sound, even faster than air.
+0ll1pgm	Sound can go through a wall.
+0f0tyra	The wall vibrates a little too.
+1jfzq6e	Every sound comes from something that vibrates.
+11t9uls	No vibration, no sound.
+0einn7e	Sound travels fastest through empty space.
+09q9ln2	In empty space it does not travel at all.
+0yecctw	In space you only need radios because of the thick helmets.
+16ez0be	Even without a helmet no sound would arrive, because there is no air.
+0n4wwgc	Sound and light are equally fast.
+07800ra	Light is almost a million times faster.
+1yw6583	Between lightning and thunder <1> s pass. Sound covers 340 m every second. How far away is the storm?
+1b15wga	The sound travels only once, from the lightning to you: 340 · <1>. Result: <2> m
+0qx9321	You shout at a rock face and hear the echo after <1> s. Sound covers 340 m every second. How far away is the rock face?
+0nwwu9j	In <1> s the sound travels 340 · <2> = <3> m, that is there **and** back. Result: <4> m
+1ctqr3k	A ship sends a sound to the sea floor. The echo comes back after <1> s. In water sound covers 1500 m every second. How deep is the sea?
+0kmdd5u	There and back it is <1> m, the depth is half of that. Result: <2> m
+1o8wjs6	At a race, spectators stand 170 m from the starting gun. Lina starts her stopwatch **when she hears the bang**. Her brother starts his **when he sees the smoke**. Sound covers 340 m every second. What happens?
+0919p25	Lina presses half a second too late.
+1uwpbw8	Both press at the same time.
+1pn19de	Her brother presses two seconds too late.
+10uosus	170 m : 340 m every second = 0,5 s. The light is there practically at once.
+17r1azf	At a firework display you see a rocket burst, and **3 seconds** later you hear the bang. Sound covers 340 m every second. What follows from this?
+1hr3u5v	The rocket is about 1 km away.
+0emjteq	The rocket is about 500 m away.
+0lok87y	The rocket is about 100 m away.
+0ivqgm7	340 · 3 = 1020 m. The sound travels only once, because there is no echo.
+18at3vg	A woodcutter stands **680 m** away. You see the blow and only hear it later. Sound covers 340 m every second. How much later?
+1pvof0m	after 2 seconds
