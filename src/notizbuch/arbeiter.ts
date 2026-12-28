@@ -1,10 +1,10 @@
 /// <reference lib="webworker" />
-import turtlePy from './turtle_modul.py?raw'; import netzPy from './klassennetz_modul.py?raw'; import { type Aenderung, type Inhalt, type Stand, unterschied, wende, WURZEL } from './ablage';
-type Py = { runPythonAsync(c: string, o?: object): Promise<unknown>; loadPackagesFromImports(c: string): Promise<unknown>; FS: { writeFile(p: string, t: string | Uint8Array): void; readFile(p: string): Uint8Array; mkdirTree(p: string): void; readdir(p: string): string[]; stat(p: string): { mode: number }; isDir(m: number): boolean; unlink(p: string): void; rmdir(p: string): void }; globals: { get(n: string): any; set(n: string, w: unknown): void }; setStdout(o: object): void; setStderr(o: object): void; version: string; toPy(w: unknown): unknown };
-let py: Promise<Py> | null = null;
+import turtlePy from './turtle_modul.py?raw'; import netzPy from './klassennetz_modul.py?raw'; import { pakete } from './pakete'; import { type Aenderung, type Inhalt, type Stand, unterschied, wende, WURZEL } from './ablage';
+type Py = { runPythonAsync(c: string, o?: object): Promise<unknown>; loadPackagesFromImports(c: string, o?: object): Promise<unknown>; loadPackage(n: string[], o?: object): Promise<unknown>; loadedPackages: Record<string, string>; FS: { writeFile(p: string, t: string | Uint8Array): void; readFile(p: string): Uint8Array; mkdirTree(p: string): void; readdir(p: string): string[]; stat(p: string): { mode: number }; isDir(m: number): boolean; unlink(p: string): void; rmdir(p: string): void }; globals: { get(n: string): any; set(n: string, w: unknown): void }; setStdout(o: object): void; setStderr(o: object): void; version: string; toPy(w: unknown): unknown };
+let py: Promise<Py> | null = null, dateinamen: Record<string, { file_name: string }> = {};
 const sende = (m: object) => self.postMessage(m);
 async function start(basis: string): Promise<Py> {
-  const { loadPyodide } = await import(/* @vite-ignore */ basis + 'pyodide.mjs'), v = (await (await fetch(basis + 'pyodide-lock.json')).json()).info.version;
+  const { loadPyodide } = await import(/* @vite-ignore */ basis + 'pyodide.mjs'), sperre = await (await fetch(basis + 'pyodide-lock.json')).json(), v = sperre.info.version; dateinamen = sperre.packages;
   const p: Py = await loadPyodide({ indexURL: basis, packageBaseUrl: `https://cdn.jsdelivr.net/pyodide/v${v}/full/` });
   p.FS.mkdirTree('/home/pyodide/infomodules'); p.FS.writeFile('/home/pyodide/turtle.py', turtlePy); p.FS.writeFile('/home/pyodide/klassennetz.py', netzPy); p.FS.writeFile('/home/pyodide/infomodules/__init__.py', ''); p.FS.writeFile('/home/pyodide/infomodules/turtleinit.py', 'from turtle import *\nfrom turtle import newturtle\n');
   p.FS.mkdirTree(WURZEL);
@@ -96,6 +96,8 @@ async def _lauf(code, vorrat, args=None, ordner=''):
 `); return p;
 }
 let warte: ((t: string) => void) | null = null, netzWartet: ((t: string) => void) | null = null; const stand: Stand = new Map();
+/** Die ORMs liegen bei Blattwerk selbst: Sie laufen auch ohne Zugriff auf fremde Server. */
+async function eigene(p: Py, code: string, basis: string) { const L = pakete(code).filter(n => !(n in p.loadedPackages)); if (L.length) await p.loadPackage(L.map(n => new URL('../python/' + dateinamen[n].file_name, basis).href), { messageCallback: () => {}, checkIntegrity: false }); }
 /** Bringt Änderungen aus der Ablage in das Dateisystem von Python. */
 function hin(p: Py, a: Aenderung) {
   const still = (f: () => void) => { try { f(); } catch { /* schon weg */ } };
@@ -112,7 +114,7 @@ self.onmessage = async ({ data: d }) => {
   if (d.t === 'netz') { netzWartet?.(d.text); netzWartet = null; return; }
   try {
     py ??= start(d.basis); const p = await py; sende({ t: 'bereit', id: d.id }); if (d.t !== 'lauf') return;
-    if (d.dateien) hin(p, d.dateien); const out = { batched: (s: string) => sende({ t: 'aus', id: d.id, text: s + '\n' }) }; p.setStdout(out); p.setStderr(out); if (d.sprache !== 'sql') await p.loadPackagesFromImports(d.code).catch(() => sende({ t: 'aus', id: d.id, text: 'Zusatzpakete konnten nicht geladen werden (Internet nötig).\n' }));
+    if (d.dateien) hin(p, d.dateien); const out = { batched: (s: string) => sende({ t: 'aus', id: d.id, text: s + '\n' }) }; p.setStdout(out); p.setStderr(out); if (d.sprache !== 'sql') await eigene(p, d.code, d.basis).then(() => p.loadPackagesFromImports(d.code, { messageCallback: (t: string) => { if (!/already loaded|No new packages/.test(t)) out.batched(t); } })).catch(() => sende({ t: 'aus', id: d.id, text: 'Zusatzpakete konnten nicht geladen werden (Internet nötig).\n' }));
     const r = (d.sprache === 'sql' ? p.globals.get('_sql')(d.code) : await p.globals.get('_lauf')(d.code, d.vorrat, ...(d.args ? [p.toPy(d.args), d.ordner] : []))).toJs() as (string | undefined)[], tabellen = r[4] ? JSON.parse(r[4]) : undefined; const dateien = zurueck(p); sende(r[0] === 'ok' ? { t: 'fertig', id: d.id, dateien, wert: r[1], svg: r[2], bild: r[3], tabellen } : { t: 'fertig', id: d.id, dateien, fehler: r[1], tabellen });
   } catch (e) { sende({ t: 'fertig', id: d.id, fehler: String(e) }); }
 };

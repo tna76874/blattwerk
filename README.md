@@ -102,7 +102,7 @@ Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt sein
 - **Aufgaben und Inhalte** (`katalog/`, `training/`, `loesungen/`): [CC BY-NC-SA 4.0](LICENSE-INHALTE), Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk“.
 - **Lernmodell** (`src/lernmodell/*.wasm`): [alle Rechte vorbehalten](src/lernmodell/LIZENZ.md). Diese Dateien dürfen nicht weitergegeben, anderswo eingesetzt oder entschlüsselt werden.
 
-Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly und pdf.js (Apache 2.0), Pyodide (MPL 2.0), CodeMirror und KaTeX (MIT), der Java-Übersetzer aus TeaVM (Apache 2.0) und OpenJDK (GPL 2 mit Classpath Exception, siehe [public/java](public/java/LIESMICH.md)) und die Schrift Atkinson Hyperlegible (OFL).
+Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly und pdf.js (Apache 2.0), Pyodide (MPL 2.0), Peewee und SQLAlchemy (MIT), CodeMirror und KaTeX (MIT), der Java-Übersetzer aus TeaVM (Apache 2.0) und OpenJDK (GPL 2 mit Classpath Exception, siehe [public/java](public/java/LIESMICH.md)) und die Schrift Atkinson Hyperlegible (OFL).
 
 - `git clone` von beliebigen Git-Servern und die Netzwerk-Befehle laufen über das Treffpunkt-Programm auf dem eigenen Rechner oder auf dem der Lehrkraft, siehe [docs/TREFFPUNKT.md](docs/TREFFPUNKT.md).
 - Notizbuch und Terminal teilen sich eine Dateiablage (`src/notizbuch/ablage.ts`), sie liegt nur im Browser. Das Terminal nutzt [just-bash](https://github.com/vercel-labs/just-bash) (Apache-2.0), ohne Netzzugriff außer über den Treffpunkt. Weitere Befehle (`bc`, `cal`, `shuf`, `factor`, `xxd`, `man` …) stehen in `src/notizbuch/befehle.ts`, der Editor `nano` in `src/notizbuch/nano.ts`.

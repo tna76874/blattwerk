@@ -55,6 +55,7 @@ Ausgesuchte Filme, Artikel, Töne und Lernspiele aus öffentlich-rechtlichen Ang
 - **Notizbuch:** echtes Python im Browser, speichert `.ipynb`. Jede Zelle lässt sich auf Java oder SQL umstellen.
   - **Java:** der Übersetzer aus dem OpenJDK, ohne Server. Erlaubt sind ganze Programme, Klassen, Methoden oder einzelne Anweisungen. Klassen aus früheren Zellen bleiben bekannt, Variablen nicht. Die erste Java-Zelle lädt etwa 8 MB.
   - **SQL:** SQLite. Die Datenbank liegt als `datenbank.db` bei den Dateien, Python kann sie mit `sqlite3` öffnen.
+  - **ORM:** In Python gehen auch Peewee und SQLAlchemy. Tabellen sind dann Klassen, Datensätze Objekte. Beide liegen bei Blattwerk selbst und brauchen kein Internet von außen. Fertige Beispiele stehen in den Hilfsbausteinen.
 - **Terminal:** Bash ausprobieren, mit denselben Dateien.
 - **Netzwerk:** Rechner, Switches und Router verbinden. Die Pakete laufen wirklich durch das gebaute Netz.
 
