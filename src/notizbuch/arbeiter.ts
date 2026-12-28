@@ -61,6 +61,26 @@ def _kurz(e):
     l = [x for x in traceback.extract_tb(e.__traceback__) if x.filename == '<exec>']
     z = l[-1].lineno if l else getattr(e, 'lineno', None)
     return (f'Zeile {z}: ' if z else '') + f'{type(e).__name__}: {e}'
+def _sql(code):
+    """Führt SQL-Anweisungen nacheinander in der Datei datenbank.db aus und liefert die Ergebnistabellen."""
+    import sqlite3, json
+    con = sqlite3.connect('${WURZEL}/datenbank.db', isolation_level=None); con.execute('pragma foreign_keys = on')
+    aus = []; anfang = 0; zeile = 1
+    try:
+        for i, z in enumerate(code + ';'):
+            if z != ';': continue
+            teil = (code + ';')[anfang:i + 1]
+            if not sqlite3.complete_statement(teil) and i < len(code): continue
+            zeile = 1 + code[:anfang + len(teil) - len(teil.lstrip())].count('\\n'); anfang = i + 1
+            vorher = con.total_changes; c = con.execute(teil)
+            if c.description:
+                zeilen = c.fetchmany(201); aus.append({'kopf': [d[0] for d in c.description], 'zeilen': [[None if w is None else w.hex() if isinstance(w, bytes) else w for w in r] for r in zeilen[:200]], 'mehr': len(zeilen) > 200})
+            elif con.total_changes > vorher: aus.append({'text': '1 Zeile geändert.' if con.total_changes - vorher == 1 else f'{con.total_changes - vorher} Zeilen geändert.'})
+        return ['ok', None, '', '', json.dumps(aus or [{'text': 'Erledigt.'}])]
+    except sqlite3.Error as e:
+        return ['fehler', f'Zeile {zeile}: {e}', '', '', json.dumps(aus)]
+    finally:
+        con.close()
 async def _lauf(code, vorrat, args=None, ordner=''):
     alt = os.getcwd()
     try:
@@ -92,7 +112,7 @@ self.onmessage = async ({ data: d }) => {
   if (d.t === 'netz') { netzWartet?.(d.text); netzWartet = null; return; }
   try {
     py ??= start(d.basis); const p = await py; sende({ t: 'bereit', id: d.id }); if (d.t !== 'lauf') return;
-    if (d.dateien) hin(p, d.dateien); const out = { batched: (s: string) => sende({ t: 'aus', id: d.id, text: s + '\n' }) }; p.setStdout(out); p.setStderr(out); await p.loadPackagesFromImports(d.code).catch(() => sende({ t: 'aus', id: d.id, text: 'Zusatzpakete konnten nicht geladen werden (Internet nötig).\n' }));
-    const r = (await p.globals.get('_lauf')(d.code, d.vorrat, ...(d.args ? [p.toPy(d.args), d.ordner] : []))).toJs() as (string | undefined)[]; const dateien = zurueck(p); sende(r[0] === 'ok' ? { t: 'fertig', id: d.id, dateien, wert: r[1], svg: r[2], bild: r[3] } : { t: 'fertig', id: d.id, dateien, fehler: r[1] });
+    if (d.dateien) hin(p, d.dateien); const out = { batched: (s: string) => sende({ t: 'aus', id: d.id, text: s + '\n' }) }; p.setStdout(out); p.setStderr(out); if (d.sprache !== 'sql') await p.loadPackagesFromImports(d.code).catch(() => sende({ t: 'aus', id: d.id, text: 'Zusatzpakete konnten nicht geladen werden (Internet nötig).\n' }));
+    const r = (d.sprache === 'sql' ? p.globals.get('_sql')(d.code) : await p.globals.get('_lauf')(d.code, d.vorrat, ...(d.args ? [p.toPy(d.args), d.ordner] : []))).toJs() as (string | undefined)[], tabellen = r[4] ? JSON.parse(r[4]) : undefined; const dateien = zurueck(p); sende(r[0] === 'ok' ? { t: 'fertig', id: d.id, dateien, wert: r[1], svg: r[2], bild: r[3], tabellen } : { t: 'fertig', id: d.id, dateien, fehler: r[1], tabellen });
   } catch (e) { sende({ t: 'fertig', id: d.id, fehler: String(e) }); }
 };

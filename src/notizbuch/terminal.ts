@@ -30,7 +30,7 @@ export const HILFE = `Die wichtigsten Befehle:
 Außerdem: find, tree, diff, tr, seq, tar, bc (rechnen), cal (Kalender),
   shuf (Zufall), factor (Primfaktoren), xxd -b (Bits)
 Pfeil hoch holt alte Befehle zurück, Tab ergänzt Namen.
-Die Dateien sind dieselben wie im Python-Notizbuch.
+Die Dateien sind dieselben wie im Notizbuch.
 `;
 const FARBE = /\x1b\[[0-9;?]*[A-Za-z]/g;
 export function neueShell(B: typeof import('just-bash/browser'), ab: Ablage, an: Anschluss, zeigBild: (e: PyErgebnis) => void, editor: Editor = async () => undefined) {

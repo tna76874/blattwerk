@@ -1,7 +1,7 @@
 import { EditorState, StateEffect, StateField } from '@codemirror/state';
 import { Decoration, EditorView, keymap, lineNumbers, type DecorationSet } from '@codemirror/view';
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
-import { python } from '@codemirror/lang-python';
+import { python } from '@codemirror/lang-python'; import type { Extension } from '@codemirror/state';
 import { indentUnit, syntaxHighlighting, defaultHighlightStyle } from '@codemirror/language';
 import { BlockAnsicht } from './bloecke'; import { Struktogramm } from './struktogramm';
 import { lies } from '../python/lesen'; import { schreibe } from '../python/schreiben'; import { PyFehler, type Anweisung } from '../python/baum';
@@ -10,8 +10,8 @@ import { neueWelt, zielbild } from '../uebungen/pruefen'; import type { Welt } f
 
 const setzeZeile = StateEffect.define<{ z: number; art: string } | null>();
 const markierung = StateField.define<DecorationSet>({ create: () => Decoration.none, update(d, tr) { d = d.map(tr.changes); for (const e of tr.effects) if (e.is(setzeZeile)) d = e.value && e.value.z >= 1 && e.value.z <= tr.state.doc.lines ? Decoration.set([Decoration.line({ class: e.value.art }).range(tr.state.doc.line(e.value.z).from)]) : Decoration.none; return d; }, provide: f => EditorView.decorations.from(f) });
-export function editor(el: HTMLElement, text: string, aenderung?: (t: string) => void, los?: () => void): EditorView {
-  return new EditorView({ parent: el, state: EditorState.create({ doc: text, extensions: [lineNumbers(), history(), keymap.of([...(los ? [{ key: 'Shift-Enter', run: () => { los(); return true; } }, { key: 'Ctrl-Enter', run: () => { los(); return true; } }] : []), ...defaultKeymap, ...historyKeymap, indentWithTab]), python(), syntaxHighlighting(defaultHighlightStyle), indentUnit.of('    '), markierung, EditorView.lineWrapping, EditorView.contentAttributes.of({ 'aria-label': 'Python-Editor' }), ...(aenderung ? [EditorView.updateListener.of(u => { if (u.docChanged) aenderung(u.state.doc.toString()); })] : [EditorState.readOnly.of(true)])] }) });
+export function editor(el: HTMLElement, text: string, aenderung?: (t: string) => void, los?: () => void, sprache: [string, Extension] = ['Python', python()]): EditorView {
+  return new EditorView({ parent: el, state: EditorState.create({ doc: text, extensions: [lineNumbers(), history(), keymap.of([...(los ? [{ key: 'Shift-Enter', run: () => { los(); return true; } }, { key: 'Ctrl-Enter', run: () => { los(); return true; } }] : []), ...defaultKeymap, ...historyKeymap, indentWithTab]), sprache[1], syntaxHighlighting(defaultHighlightStyle), indentUnit.of('    '), markierung, EditorView.lineWrapping, EditorView.contentAttributes.of({ 'aria-label': sprache[0] + '-Editor' }), ...(aenderung ? [EditorView.updateListener.of(u => { if (u.docChanged) aenderung(u.state.doc.toString()); })] : [EditorState.readOnly.of(true)])] }) });
 }
 const NAMEN: Record<Ansicht, string> = { bloecke: 'Blöcke', text: 'Python', struktogramm: 'Struktogramm' };
 const TEMPO = [900, 450, 180, 45, 0];

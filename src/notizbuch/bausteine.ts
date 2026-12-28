@@ -1,9 +1,10 @@
 /** Hilfsbausteine fürs Notizbuch: fertige Codestücke zum Anklicken. ‹…› ist die Stelle, die danach markiert ist, damit man gleich weitertippt.
  *  Stufen und Inhalte nach dem Bildungsplan Informatik und Medienbildung, Anhörungsfassung vom 21.09.2026: Nichts taucht früher auf, als der Plan es vorsieht. */
-export interface Baustein { name: string; code: string; modul?: string }
+export interface Baustein { name: string; code: string; modul?: string; sprache?: Sprache }
+export type Sprache = 'java' | 'sql';
 export interface Gruppe { name: string; satz: string; plan: string; worte: string; teile: Baustein[] }
 export interface Stufe { id: string; name: string; gruppen: Gruppe[] }
-const g = (name: string, satz: string, plan: string, worte: string, teile: [string, string][]): Gruppe => ({ name, satz, plan, worte, teile: teile.map(([n, code]) => ({ name: n, code, modul: code.match(/\b(random|turtle|math|csv|json)\./)?.[1] })) });
+const g = (name: string, satz: string, plan: string, worte: string, teile: [string, string][], sprache?: Sprache): Gruppe => ({ name, satz, plan, worte, teile: teile.map(([n, code]) => ({ name: n, code, ...(sprache ? { sprache } : { modul: code.match(/\b(random|turtle|math|csv|json)\./)?.[1] }) })) });
 export const STUFEN: Stufe[] = [
   { id: '6', name: 'Klasse 5/6', gruppen: [
     g('Zeichnen', 'Die Turtle bewegen', '3.1.3.1 (4)', 'anweisung turtle figur gehen', [
@@ -68,6 +69,23 @@ export const STUFEN: Stufe[] = [
       ['Lauflängencodierung', "def packe(text):\n    ergebnis = ''\n    i = 0\n    while i < len(text):\n        n = 1\n        while i + n < len(text) and text[i + n] == text[i]:\n            n = n + 1\n        ergebnis = ergebnis + str(n) + text[i]\n        i = i + n\n    return ergebnis\n\nprint(packe('‹WWWWSSW›'))"], ['Unterschiede zweier Bitfolgen', "def abstand(a, b):\n    anzahl = 0\n    for i in range(len(a)):\n        if a[i] != b[i]:\n            anzahl = anzahl + 1\n    return anzahl\n\nprint(abstand('‹10110›', '10011'))"],
       ['Nächster Nachbar (überwacht)', "tiere = [(30, 5, 'Katze'), (60, 30, 'Hund'), (28, 4, 'Katze'), (55, 25, 'Hund')]\n\ndef bestimme(groesse, gewicht):\n    bester = min(tiere, key=lambda t: (t[0] - groesse) ** 2 + (t[1] - gewicht) ** 2)\n    return bester[2]\n\nprint(bestimme(‹35›, 6))"], ['Zwei Gruppen finden (unüberwacht)', "werte = [1, 2, 3, 20, 22, ‹25›]\na, b = werte[0], werte[-1]\nfor runde in range(5):\n    nah_a = [w for w in werte if abs(w - a) <= abs(w - b)]\n    nah_b = [w for w in werte if abs(w - a) > abs(w - b)]\n    a, b = sum(nah_a) / len(nah_a), sum(nah_b) / len(nah_b)\nprint(nah_a, nah_b)"],
       ['Primzahlen mit Funktion', 'def ist_prim(n):\n    if n < 2:\n        return False\n    for t in range(2, int(n ** 0.5) + 1):\n        if n % t == 0:\n            return False\n    return True\n\nfor zahl in range(‹30›):\n    if ist_prim(zahl):\n        print(zahl)'] ]) ] },
+  { id: '13', name: 'J1/J2', gruppen: [
+    g('Klassen', 'Objekte in Python', '3.1.2 (20), (24) bis (26)', 'objekt klasse attribut methode konstruktor vererbung kapselung init self', [
+      ['Klasse mit Konstruktor', "class Konto:\n    def __init__(self, inhaber, stand=0):\n        self.inhaber = inhaber\n        self.stand = stand\n\n    def einzahlen(self, betrag):\n        self.stand = self.stand + betrag\n\nk = Konto('‹Ada›')\nk.einzahlen(50)\nprint(k.inhaber, k.stand)"],
+      ['Kapselung', "class Tresor:\n    def __init__(self):\n        self.__inhalt = 0\n\n    def lege_hinein(self, betrag):\n        if betrag > 0:\n            self.__inhalt = self.__inhalt + betrag\n\n    def get_inhalt(self):\n        return self.__inhalt\n\nt = Tresor()\nt.lege_hinein(‹20›)\nprint(t.get_inhalt())"],
+      ['Vererbung', "class Tier:\n    def __init__(self, name):\n        self.name = name\n\n    def laut(self):\n        return '...'\n\nclass Hund(Tier):\n    def laut(self):\n        return 'Wuff'\n\nh = Hund('‹Rex›')\nprint(h.name, h.laut())"] ]),
+    g('Java', 'Typen und Zugriffsrechte genau sehen', '3.1.2 (4), (21) bis (23)', 'int double private public protected signatur überladen referenz primitiv', [
+      ['Feste Datentypen', 'int ganz = ‹7›;\ndouble komma = 2.5;\nboolean wahr = ganz > 3;\nchar zeichen = \'A\';\nSystem.out.println(ganz / 2);\nSystem.out.println(ganz / komma);\nSystem.out.println(wahr + " " + zeichen);'],
+      ['public, protected, private', 'class Konto {\n    private double stand;\n    protected String inhaber;\n\n    public Konto(String inhaber) {\n        this.inhaber = inhaber;\n    }\n\n    public void einzahlen(double betrag) {\n        if (betrag > 0) {\n            stand = stand + betrag;\n        }\n    }\n\n    public double getStand() {\n        return stand;\n    }\n}\n\nKonto k = new Konto("Ada");\nk.einzahlen(‹50›);\nSystem.out.println(k.getStand());'],
+      ['Überladen (Signatur)', 'static int plus(int a, int b) {\n    return a + b;\n}\n\nstatic String plus(String a, String b) {\n    return a + "-" + b;\n}\n\nSystem.out.println(plus(‹3›, 4));\nSystem.out.println(plus("3", "4"));'],
+      ['Wert und Verweis', 'int a = 1;\nint b = a;\nb = 9;\nSystem.out.println(a);\n\nint[] x = {1, 2, 3};\nint[] y = x;\ny[0] = ‹9›;\nSystem.out.println(x[0]);'],
+      ['Eingabe', 'Scanner s = new Scanner(System.in);\nSystem.out.print("‹Name›? ");\nString name = s.nextLine();\nSystem.out.println("Hallo " + name);'] ], 'java'),
+    g('SQL', 'Eine Datenbank anlegen und befragen', '3.1.1 (9), (13), (14)', 'datenbank tabelle abfrage select join insert update delete schlüssel', [
+      ['Tabellen anlegen', "drop table if exists bestellung;\ndrop table if exists kunde;\ncreate table kunde (id integer primary key, name text not null, stadt text);\ncreate table bestellung (id integer primary key, kunde_id integer references kunde(id), betrag real);\ninsert into kunde values (1, '‹Mia›', 'Ulm'), (2, 'Ben', 'Aalen'), (3, 'Can', 'Ulm');\ninsert into bestellung values (1, 1, 20.5), (2, 1, 9.9), (3, 3, 45);\nselect * from kunde;"],
+      ['Zeilen auswählen', "select name, stadt from kunde where stadt = '‹Ulm›' order by name;"], ['Gruppieren', 'select stadt, count(*) as anzahl from kunde group by stadt having count(*) >= ‹1›;'],
+      ['Tabellen verbinden', 'select kunde.name, bestellung.betrag\nfrom kunde join bestellung on bestellung.kunde_id = kunde.id\nwhere bestellung.betrag > ‹10›;'], ['Zeile ändern', "update kunde set stadt = '‹Heidenheim›' where id = 2;"], ['Zeile löschen', 'delete from bestellung where id = ‹2›;'], ['Tabellen anzeigen', "select name, sql from sqlite_master where type = '‹table›';"] ], 'sql'),
+    g('SQL aus Python', 'Beide Sprachen, dieselbe Datenbank', '3.1.1 (14)', 'sqlite datenbank connect cursor', [
+      ['Abfrage in Python', "import sqlite3\n\ndb = sqlite3.connect('datenbank.db')\nfor name, stadt in db.execute('select name, stadt from kunde where stadt = ?', ['‹Ulm›']):\n    print(name, 'wohnt in', stadt)\ndb.close()"] ]) ] },
 ];
 const klar = (s: string) => s.toLowerCase().replace(/ä/g, 'ae').replace(/ö/g, 'oe').replace(/ü/g, 'ue').replace(/ß/g, 'ss');
 /** Sucht bis zur gewählten Stufe, die eigene Stufe zuerst. Alle Wörter müssen vorkommen; Treffer im Namen stehen vorn. */

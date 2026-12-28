@@ -52,7 +52,7 @@ export function* fuehreAus(prog: Anweisung[], u: Umwelt): Lauf<Map<string, Wert>
     const x = zahl(a), y = zahl(b), d = a instanceof Dez || b instanceof Dez;
     if (y === 0 && ['/', '//', '%'].includes(op)) return fehler('ZeroDivisionError', 'Durch 0 kann man nicht teilen.');
     const r = op === '+' ? x + y : op === '-' ? x - y : op === '*' ? x * y : op === '/' ? x / y : op === '//' ? Math.floor(x / y) : op === '%' ? x - y * Math.floor(x / y) : x ** y;
-    if (!d && op !== '/' && !(op === '**' && y < 0) && !Number.isSafeInteger(r)) return fehler('Zu groß', 'Diese Zahl ist für die Werkstatt zu groß. Im Python-Notizbuch rechnet Python auch damit.');
+    if (!d && op !== '/' && !(op === '**' && y < 0) && !Number.isSafeInteger(r)) return fehler('Zu groß', 'Diese Zahl ist für die Werkstatt zu groß. Im Notizbuch rechnet Python auch damit.');
     return d || op === '/' || (op === '**' && y < 0) ? new Dez(r) : r;
   }
   function vergleiche(op: string, a: Wert, b: Wert): boolean {

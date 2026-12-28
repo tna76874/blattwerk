@@ -1,4 +1,4 @@
-/** Gemeinsame Dateiablage von Python-Notizbuch und Terminal. Liegt im Browser (IndexedDB), nichts wird hochgeladen.
+/** Gemeinsame Dateiablage von Notizbuch und Terminal. Liegt im Browser (IndexedDB), nichts wird hochgeladen.
  *  Pfade sind relativ zum Arbeitsordner; Ordner enden mit „/“ und haben keinen Inhalt. */
 import { eigen } from '../dom';
 export type Inhalt = Uint8Array<ArrayBuffer>; export type Stand = Map<string, Inhalt>;

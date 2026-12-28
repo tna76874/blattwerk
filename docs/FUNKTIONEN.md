@@ -52,7 +52,9 @@ Ausgesuchte Filme, Artikel, Töne und Lernspiele aus öffentlich-rechtlichen Ang
 ## Programmieren und Netzwerke
 
 - **Turtle:** Blöcke, Python und Struktogramm nebeneinander.
-- **Python-Notizbuch:** echtes Python im Browser, speichert `.ipynb`.
+- **Notizbuch:** echtes Python im Browser, speichert `.ipynb`. Jede Zelle lässt sich auf Java oder SQL umstellen.
+  - **Java:** der Übersetzer aus dem OpenJDK, ohne Server. Erlaubt sind ganze Programme, Klassen, Methoden oder einzelne Anweisungen. Klassen aus früheren Zellen bleiben bekannt, Variablen nicht. Die erste Java-Zelle lädt etwa 8 MB.
+  - **SQL:** SQLite. Die Datenbank liegt als `datenbank.db` bei den Dateien, Python kann sie mit `sqlite3` öffnen.
 - **Terminal:** Bash ausprobieren, mit denselben Dateien.
 - **Netzwerk:** Rechner, Switches und Router verbinden. Die Pakete laufen wirklich durch das gebaute Netz.
 
@@ -61,6 +63,8 @@ Ausgesuchte Filme, Artikel, Töne und Lernspiele aus öffentlich-rechtlichen Ang
 | ![Turtle mit Blöcken und Python](bilder/turtle.webp) | ![Notizbuch mit Codezellen](bilder/notizbuch.webp) |
 | **Terminal** | **Netzwerk** |
 | ![Terminal im Browser](bilder/terminal.webp) | ![Netzwerk aus verbundenen Geräten](bilder/netzwerk.webp) |
+
+![Drei Zellen im Notizbuch: Java meldet einen Zugriff auf ein privates Attribut, SQL zählt Kunden je Stadt, Python liest dieselbe Datenbank](bilder/notizbuch-sprachen.webp)
 
 ## Treffpunkt
 
