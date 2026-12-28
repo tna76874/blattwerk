@@ -1769,3 +1769,113 @@
 05qq2ks	The decimal point moves four places.
 1qk5y6t	How many metres are <1> nm?
 0hm226f	Nano means a billionth.
+1uyl10i	Cell: <1> m, virus: <2> m. Which is larger?
+0niu84q	the cell, about <1> times
+0gp7fj1	the virus, because 7 is more than 5
+1kwixp8	the virus, because <1> is more than <2>
+0mowxgt	<1> is 100 times as large as <2>.
+0f9ykly	<1> factors and <2> factors make <3> in total.
+1ff795a	<1> times <2> factors each.
+1uztvwb	The same thing twice.
+0gf1dyi	What is <1>?
+1844lt5	A negative exponent means: reciprocal.
+10g0cfx	Why do we define <1>?
+00ossl5	So that <1> works.
+1wrnmaf	Because <1>.
+08ex1j3	Because every number with exponent 0 gives zero.
+1qiylnx	A number divided by itself is 1, and the exponents give 0.
+1sqbwt1	To the power of <1> is the square root.
+0qg04ph	Cube root <1>, then square. Result: <2>
+1v216bg	“<1> is true for all numbers.” Which number disproves this?
+1lgnf8k	<1>, not <2>.
+0hknamj	<1>, because <2>.
+1j3e04z	Does <1> have a solution?
+11wet74	No, roots are never negative.
+1682rtb	Yes, <1>.
+1jdjmnq	Check: <1>, not <2>.
+16eg7eh	How many solutions does <1> have? ![Graph of x to the power of 3 and a horizontal line at <2>]<3>
+03mddfk	The line meets the graph exactly once.
+18lk203	A cylinder is <1> cm high, its **diameter** is <2> cm. What is the volume?
+1i4lhyw	<1> with <2>.
+1tkr08g	What does the unrolled curved surface of a cylinder look like?
+1k7mi1o	rectangle made of circumference and height
+19xmnbt	rectangle made of diameter and height
+1f0j9ut	sector of a circle
+10x4u7u	One side goes exactly once around the circle.
+0oyq70j	What does the unrolled curved surface of a **cone** look like?
+0nw2kvm	triangle
+1w6xiwm	rectangle
+0eqvvdd	All points on the edge are the same distance from the tip.
+0ftlkbb	A tin without base and lid is cut open and pressed flat. Radius <1>, height <2>. How large is the metal sheet?
+101dvil	Circumference times height.
+15isfeh	Tin A is twice as **high** as B, tin B has twice the **radius** of A. Which one holds more?
+0jgdxwb	in B, the radius counts squared
+12j1epg	in A, it is higher
+1eyfb93	the same in both
+101ezhf	Twice the height: 2 times. Twice the radius: 4 times.
+1k1c8l1	One glass is filled to **half its height**, a second one of the same height with **half the radius** is full. Which holds more? (both are cylinders)
+0wr77bo	in the first, it is twice as much
+0es1yvw	in the second, it is completely full
+0dmjy8z	the same in both
+0dem574	Half the height: one half. Half the radius: one quarter.
+09vyna1	A roll is replaced by one with **twice the diameter** and **half the height**. How does the volume change?
+0ch63mz	it doubles
+1a8n0ql	it stays the same
+1bimdnj	it becomes four times as large
+0mgxapz	4 times because of the radius, half because of the height: 2 times in total.
+1395ytr	A cylinder holds <1> litres. A cone with the same base and the same height holds …
+0egncnl	One third of the cylinder: <1>.
+1p0quxb	A cone has radius <1> cm and height <2> cm. How long is the slant height?
+0j9q0qg	Pythagoras with radius and height. Result: <1> cm
+02slkbk	A cone stands on its **tip** and is filled with water at a steady rate. Which graph shows the **height** of the water?
+1f89h13	![Curve rises steeply at first and then becomes flatter]<1>
+0mrlkb0	![Straight line through the origin]<1>
+016hb6b	![Curve rises gently at first and then becomes steeper]<1>
+1vjo5n4	At the bottom the cone is narrow and the water rises quickly. Further up it gets slower.
+08gmw05	A cone stands on its **base** and is filled with water through the tip at a steady rate. Which graph shows the **height** of the water?
+1olw0vt	At the bottom the cone is wide and the water rises slowly. Further up it gets faster.
+0no7s92	A **cylinder** is filled with water at a steady rate. Which graph shows the **height** of the water?
+19si3zr	![Horizontal straight line]<1>
+05o4tw7	The cross-section is the same everywhere, so the water rises steadily.
+0wlk8qa	The radius of a sphere becomes <1> times as large. Its volume becomes …
+0ui9wqv	<1> times as large
+1ykij8w	The volume contains <1>.
+03lyq2m	Which formula gives the **surface area** of a sphere?
+1d1a74r	Areas always have <1>, volumes <2>.
+0z6ty4v	Which formula gives the **volume** of a sphere?
+0xn747g	Volumes always have <1>.
+0jsmgca	How much leather do you need for a ball with radius <1>?
+18mss80	The surface area is wanted.
+1q2la1u	A sphere fits exactly into a cube with edge <1> cm. What share of the cube is filled?
+185j8tc	about half
+1oslylj	about three quarters
+12oltwl	almost all, about 90 %
+0c7fl2u	<1> of <2>: about 52 %. Three quarters is for a circle in a square.
+0obuj50	What symmetry does the graph of <1> have?
+12e6xd3	about the origin
+1umwyw8	about the y-axis
+01y57g2	Odd exponent: <1>.
+1crpgpv	Even exponent: <1>.
+1x2f6j7	What happens to <1> when <2> gets close to 0?
+1rx037g	The values become as large as you like.
+13d2xq9	The values approach 0.
+18qr935	The values become negative.
+0njs59w	<1> becomes huge when <2> is small.
+1d7xrqr	What happens to <1> for very **large** <2>?
+1j2c1bc	<1> becomes tiny.
+19ohhy4	For which <1> is <2> **not** defined?
+0x3jkrq	for all negative <1>
+1s1p0lm	<1> does not exist.
+0f0vjdb	![Two branches at the top right and bottom left, they get closer to the axes]<1>
+1gdc2up	![Two branches, both above the x-axis]<1>
+1f01zqu	For negative <1>, <2> is negative too.
+172hzra	A quantity grows by <1> % every year. Which factor do you use?
+0laaw42	A value **falls** by <1> % every year. Which factor is right?
+1vkfjxe	<1> % remain.
+07xgd3s	<1> bacteria double every hour. How many are there after <2> hours?
+13guoud	<1> · <2>. Result: <3>
+0pkbkp1	The graph shows <1>. What is <2>? ![Rising curve through (0|<3>), (1|<4>) and (2|<5>)]<6>
+0z6edef	From <1> to <2> it is <3> times as much, and then <4> times again. Result: <5>
+19x6y8f	Which process grows **exponentially**?
+06brijf	Savings with <1> % interest that stays in the account
+0ncz8hd	A piggy bank, <1> € more every week

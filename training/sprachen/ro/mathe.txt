@@ -1769,3 +1769,113 @@
 05qq2ks	Virgula se mută cu patru locuri.
 1qk5y6t	Câți metri sunt <1> nm?
 0hm226f	Nano înseamnă a miliarda parte.
+1uyl10i	Celula: <1> m, virusul: <2> m. Ce este mai mare?
+0niu84q	celula, de circa <1> ori
+0gp7fj1	virusul, pentru că 7 este mai mult decât 5
+1kwixp8	virusul, pentru că <1> este mai mult decât <2>
+0mowxgt	<1> este de 100 de ori mai mare decât <2>.
+0f9ykly	<1> factori și <2> factori fac împreună <3>.
+1ff795a	De <1> ori câte <2> factori.
+1uztvwb	De două ori același lucru.
+0gf1dyi	Cât este <1>?
+1844lt5	Exponent negativ înseamnă: inversul.
+10g0cfx	De ce se stabilește <1>?
+00ossl5	Pentru ca <1> să fie valabil.
+1wrnmaf	Pentru că <1>.
+08ex1j3	Pentru că orice număr cu exponentul 0 dă zero.
+1qiylnx	Un număr împărțit la el însuși este 1, iar exponenții dau 0.
+1sqbwt1	La puterea <1> este rădăcina pătrată.
+0qg04ph	Rădăcina cubică <1>, apoi la pătrat. Rezultat: <2>
+1v216bg	„<1> este valabil pentru toate numerele.” Ce număr infirmă asta?
+1lgnf8k	<1>, nu <2>.
+0hknamj	<1>, pentru că <2>.
+1j3e04z	Are <1> o soluție?
+11wet74	Nu, rădăcinile nu sunt niciodată negative.
+1682rtb	Da, <1>.
+1jdjmnq	Proba: <1>, nu <2>.
+16eg7eh	Câte soluții are <1>? ![Graficul lui x la puterea 3 și o dreaptă orizontală la <2>]<3>
+03mddfk	Dreapta întâlnește graficul exact o dată.
+18lk203	Un cilindru are înălțimea de <1> cm și **diametrul** de <2> cm. Care este volumul?
+1i4lhyw	<1> cu <2>.
+1tkr08g	Cum arată suprafața laterală desfășurată a unui cilindru?
+1k7mi1o	dreptunghi din circumferință și înălțime
+19xmnbt	dreptunghi din diametru și înălțime
+1f0j9ut	sector de cerc
+10x4u7u	O latură este exact o dată în jurul cercului.
+0oyq70j	Cum arată suprafața laterală desfășurată a unui **con**?
+0nw2kvm	triunghi
+1w6xiwm	dreptunghi
+0eqvvdd	Toate punctele de pe margine sunt la aceeași distanță de vârf.
+0ftlkbb	O cutie fără fund și capac este tăiată și întinsă. Raza <1>, înălțimea <2>. Cât de mare este tabla?
+101dvil	Circumferința ori înălțimea.
+15isfeh	Cutia A este de două ori mai **înaltă** decât B, cutia B are **raza** dublă față de A. În care încape mai mult?
+0jgdxwb	în B, raza contează la pătrat
+12j1epg	în A, este mai înaltă
+1eyfb93	în ambele la fel
+101ezhf	Înălțime dublă: de 2 ori. Rază dublă: de 4 ori.
+1k1c8l1	Un pahar este plin până la **jumătatea înălțimii**, al doilea, la fel de înalt, cu **raza pe jumătate**, este plin. În care este mai mult? (ambele sunt cilindri)
+0wr77bo	în primul, este de două ori mai mult
+0es1yvw	în al doilea, este plin de tot
+0dmjy8z	în ambele la fel
+0dem574	Jumătate din înălțime: jumătate. Jumătate din rază: un sfert.
+09vyna1	O rolă este înlocuită cu una cu **diametrul dublu** și **înălțimea pe jumătate**. Cum se schimbă volumul?
+0ch63mz	se dublează
+1a8n0ql	rămâne la fel
+1bimdnj	se mărește de patru ori
+0mgxapz	De 4 ori din cauza razei, jumătate din cauza înălțimii: împreună de 2 ori.
+1395ytr	Un cilindru cuprinde <1> litri. Un con cu aceeași bază și aceeași înălțime cuprinde …
+0egncnl	O treime din cilindru: <1>.
+1p0quxb	Un con are raza de <1> cm și înălțimea de <2> cm. Cât de lungă este generatoarea?
+0j9q0qg	Pitagora cu raza și înălțimea. Rezultat: <1> cm
+02slkbk	Un con stă pe **vârf** și este umplut uniform cu apă. Ce grafic arată **înălțimea** apei?
+1f89h13	![Curba urcă întâi abrupt, apoi devine mai lină]<1>
+0mrlkb0	![Dreaptă prin origine]<1>
+016hb6b	![Curba urcă întâi lin, apoi devine mai abruptă]<1>
+1vjo5n4	Jos conul este îngust, apa urcă repede. Sus devine mai lent.
+08gmw05	Un con stă pe **bază** și este umplut uniform cu apă prin vârf. Ce grafic arată **înălțimea** apei?
+1olw0vt	Jos conul este larg, apa urcă încet. Sus devine mai rapid.
+0no7s92	Un **cilindru** este umplut uniform cu apă. Ce grafic arată **înălțimea** apei?
+19si3zr	![Dreaptă orizontală]<1>
+05o4tw7	Secțiunea este peste tot la fel, deci apa urcă uniform.
+0wlk8qa	Raza unei sfere devine de <1> ori mai mare. Volumul ei devine …
+0ui9wqv	de <1> ori mai mare
+1ykij8w	În volum apare <1>.
+03lyq2m	Ce formulă dă **aria suprafeței** unei sfere?
+1d1a74r	Ariile au mereu <1>, volumele <2>.
+0z6ty4v	Ce formulă dă **volumul** unei sfere?
+0xn747g	Volumele au mereu <1>.
+0jsmgca	Câtă piele este nevoie pentru o minge cu raza <1>?
+18mss80	Se cere aria suprafeței.
+1q2la1u	O sferă încape exact într-un cub cu muchia de <1> cm. Ce parte din cub este umplută?
+185j8tc	aproximativ jumătate
+1oslylj	aproximativ trei sferturi
+12oltwl	aproape tot, circa 90 %
+0c7fl2u	<1> din <2>: circa 52 %. Trei sferturi este pentru cercul din pătrat.
+0obuj50	Ce simetrie are graficul lui <1>?
+12e6xd3	față de origine
+1umwyw8	față de axa y
+01y57g2	Exponent impar: <1>.
+1crpgpv	Exponent par: <1>.
+1x2f6j7	Ce se întâmplă cu <1> când <2> se apropie de 0?
+1rx037g	Valorile devin oricât de mari.
+13d2xq9	Valorile tind spre 0.
+18qr935	Valorile devin negative.
+0njs59w	<1> devine uriaș când <2> este mic.
+1d7xrqr	Ce se întâmplă cu <1> pentru <2> foarte **mare**?
+1j2c1bc	<1> devine minuscul.
+19ohhy4	Pentru ce <1> nu este <2> **definit**?
+0x3jkrq	pentru toți <1> negativi
+1s1p0lm	<1> nu există.
+0f0vjdb	![Două ramuri în dreapta sus și în stânga jos, se apropie de axe]<1>
+1gdc2up	![Două ramuri, ambele deasupra axei x]<1>
+1f01zqu	Pentru <1> negativ și <2> este negativ.
+172hzra	O cantitate crește în fiecare an cu <1> %. Cu ce factor calculezi?
+0laaw42	O valoare **scade** în fiecare an cu <1> %. Ce factor este corect?
+1vkfjxe	Rămân <1> %.
+07xgd3s	<1> bacterii se dublează în fiecare oră. Câte sunt după <2> ore?
+13guoud	<1> · <2>. Rezultat: <3>
+0pkbkp1	Graficul arată <1>. Cât este <2>? ![Curbă crescătoare prin (0|<3>), (1|<4>) și (2|<5>)]<6>
+0z6edef	De la <1> la <2> este de <3> ori mai mult, și iar de <4> ori. Rezultat: <5>
+19x6y8f	Ce proces crește **exponențial**?
+06brijf	Un depozit cu dobândă de <1> % care rămâne în cont
+0ncz8hd	O pușculiță, cu <1> € mai mult în fiecare săptămână

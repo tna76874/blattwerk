@@ -1769,3 +1769,113 @@
 05qq2ks	Virgül dört basamak kayar.
 1qk5y6t	<1> nm kaç metredir?
 0hm226f	Nano milyarda bir demektir.
+1uyl10i	Hücre: <1> m, virüs: <2> m. Hangisi daha büyüktür?
+0niu84q	hücre, yaklaşık <1> kat
+0gp7fj1	virüs, çünkü 7, 5'ten büyüktür
+1kwixp8	virüs, çünkü <1>, <2> sayısından büyüktür
+0mowxgt	<1>, <2> sayısının 100 katıdır.
+0f9ykly	<1> çarpan ile <2> çarpan birlikte <3> eder.
+1ff795a	<1> kez <2> çarpan.
+1uztvwb	Aynı şey iki kez.
+0gf1dyi	<1> nedir?
+1844lt5	Negatif üs demek: çarpmaya göre ters.
+10g0cfx	Neden <1> olarak tanımlanır?
+00ossl5	<1> doğru olsun diye.
+1wrnmaf	Çünkü <1>.
+08ex1j3	Çünkü üssü 0 olan her sayı sıfır verir.
+1qiylnx	Bir sayının kendisine bölümü 1'dir ve üsler 0 verir.
+1sqbwt1	<1> üssü kareköktür.
+0qg04ph	Küpkök <1>, sonra karesi. Sonuç: <2>
+1v216bg	“<1> tüm sayılar için geçerlidir.” Hangi sayı bunu çürütür?
+1lgnf8k	<1>, <2> değil.
+0hknamj	<1>, çünkü <2>.
+1j3e04z	<1> denkleminin çözümü var mı?
+11wet74	Hayır, kökler hiçbir zaman negatif olmaz.
+1682rtb	Evet, <1>.
+1jdjmnq	Sağlama: <1>, <2> değil.
+16eg7eh	<1> kaç çözüme sahiptir? ![x üssü 3 grafiği ve <2> yüksekliğinde yatay bir doğru]<3>
+03mddfk	Doğru grafikle tam bir kez kesişir.
+18lk203	Bir silindirin yüksekliği <1> cm, **çapı** <2> cm. Hacmi ne kadardır?
+1i4lhyw	<1>, <2> ile.
+1tkr08g	Bir silindirin açılmış yan yüzeyi nasıl görünür?
+1k7mi1o	çevre ve yükseklikten oluşan dikdörtgen
+19xmnbt	çap ve yükseklikten oluşan dikdörtgen
+1f0j9ut	daire dilimi
+10x4u7u	Bir kenar çemberin tam bir kez çevresi kadardır.
+0oyq70j	Bir **koninin** açılmış yan yüzeyi nasıl görünür?
+0nw2kvm	üçgen
+1w6xiwm	dikdörtgen
+0eqvvdd	Kenardaki tüm noktalar tepeye eşit uzaklıktadır.
+0ftlkbb	Tabanı ve kapağı olmayan bir teneke kutu kesilip düzleştiriliyor. Yarıçap <1>, yükseklik <2>. Sacın alanı ne kadardır?
+101dvil	Çevre çarpı yükseklik.
+15isfeh	A kutusu B'nin iki katı **yüksekliktedir**, B kutusunun **yarıçapı** A'nınkinin iki katıdır. Hangisi daha çok alır?
+0jgdxwb	B'ye, yarıçapın karesi alınır
+12j1epg	A'ya, daha yüksektir
+1eyfb93	ikisine de aynı kadar
+101ezhf	İki kat yükseklik: 2 kat. İki kat yarıçap: 4 kat.
+1k1c8l1	Bir bardak **yarı yüksekliğine** kadar dolu, aynı yükseklikte ama **yarı yarıçaplı** ikincisi tam dolu. Hangisinde daha çok var? (ikisi de silindir)
+0wr77bo	birincisinde, iki katı kadardır
+0es1yvw	ikincisinde, tam doludur
+0dmjy8z	ikisinde de aynı kadar
+0dem574	Yarı yükseklik: yarısı. Yarı yarıçap: dörtte biri.
+09vyna1	Bir rulo, **çapı iki kat** ve **yüksekliği yarısı** olan biriyle değiştiriliyor. Hacim nasıl değişir?
+0ch63mz	iki katına çıkar
+1a8n0ql	aynı kalır
+1bimdnj	dört katına çıkar
+0mgxapz	Yarıçaptan 4 kat, yükseklikten yarısı: birlikte 2 kat.
+1395ytr	Bir silindir <1> litre alır. Aynı taban ve aynı yükseklikteki bir koni … alır.
+0egncnl	Silindirin üçte biri: <1>.
+1p0quxb	Bir koninin yarıçapı <1> cm ve yüksekliği <2> cm. Ana doğrusu ne kadar uzundur?
+0j9q0qg	Yarıçap ve yükseklikle Pisagor. Sonuç: <1> cm
+02slkbk	Bir koni **tepesi** üzerinde duruyor ve düzenli olarak suyla dolduruluyor. Hangi grafik suyun **yüksekliğini** gösterir?
+1f89h13	![Eğri önce dik yükselir, sonra yataylaşır]<1>
+0mrlkb0	![Orijinden geçen doğru]<1>
+016hb6b	![Eğri önce yavaş yükselir, sonra dikleşir]<1>
+1vjo5n4	Koni aşağıda dardır, su hızlı yükselir. Yukarıda yavaşlar.
+08gmw05	Bir koni **tabanı** üzerinde duruyor ve tepesinden düzenli olarak suyla dolduruluyor. Hangi grafik suyun **yüksekliğini** gösterir?
+1olw0vt	Koni aşağıda geniştir, su yavaş yükselir. Yukarıda hızlanır.
+0no7s92	Bir **silindir** düzenli olarak suyla dolduruluyor. Hangi grafik suyun **yüksekliğini** gösterir?
+19si3zr	![Yatay doğru]<1>
+05o4tw7	Kesit her yerde aynıdır, bu yüzden su düzenli yükselir.
+0wlk8qa	Bir kürenin yarıçapı <1> katına çıkıyor. Hacmi … olur.
+0ui9wqv	<1> kat
+1ykij8w	Hacimde <1> vardır.
+03lyq2m	Hangi formül bir kürenin **yüzey alanını** verir?
+1d1a74r	Alanlarda her zaman <1>, hacimlerde <2> vardır.
+0z6ty4v	Hangi formül bir kürenin **hacmini** verir?
+0xn747g	Hacimlerde her zaman <1> vardır.
+0jsmgca	Yarıçapı <1> olan bir top için ne kadar deri gerekir?
+18mss80	Sorulan yüzey alanıdır.
+1q2la1u	Bir küre, kenarı <1> cm olan bir küpe tam sığıyor. Küpün ne kadarı doludur?
+185j8tc	yaklaşık yarısı
+1oslylj	yaklaşık dörtte üçü
+12oltwl	neredeyse tamamı, yaklaşık % 90
+0c7fl2u	<2> içinde <1>: yaklaşık % 52. Dörtte üç, karenin içindeki daire için geçerlidir.
+0obuj50	<1> grafiği nasıl simetriktir?
+12e6xd3	orijine göre
+1umwyw8	y eksenine göre
+01y57g2	Tek üs: <1>.
+1crpgpv	Çift üs: <1>.
+1x2f6j7	<2> 0'a yaklaşınca <1> ne olur?
+1rx037g	Değerler istenildiği kadar büyür.
+13d2xq9	Değerler 0'a yaklaşır.
+18qr935	Değerler negatif olur.
+0njs59w	<2> küçükse <1> çok büyür.
+1d7xrqr	Çok **büyük** <2> için <1> ne olur?
+1j2c1bc	<1> çok küçülür.
+19ohhy4	Hangi <1> için <2> tanımlı **değildir**?
+0x3jkrq	tüm negatif <1> için
+1s1p0lm	<1> yoktur.
+0f0vjdb	![Sağ üstte ve sol altta iki kol, eksenlere yaklaşıyor]<1>
+1gdc2up	![İki kol, ikisi de x ekseninin üstünde]<1>
+1f01zqu	Negatif <1> için <2> de negatiftir.
+172hzra	Bir miktar her yıl % <1> büyüyor. Hangi çarpanla hesaplarsın?
+0laaw42	Bir değer her yıl % <1> **azalıyor**. Hangi çarpan geçerlidir?
+1vkfjxe	% <1> kalır.
+07xgd3s	<1> bakteri her saat iki katına çıkıyor. <2> saat sonra kaç tane olur?
+13guoud	<1> · <2>. Sonuç: <3>
+0pkbkp1	Grafik <1> fonksiyonunu gösteriyor. <2> kaçtır? ![(0|<3>), (1|<4>) ve (2|<5>) noktalarından geçen yükselen eğri]<6>
+0z6edef	<1> değerinden <2> değerine <3> katı, sonra yine <4> katı. Sonuç: <5>
+19x6y8f	Hangi olay **üstel** büyür?
+06brijf	% <1> faizli, faizi hesapta kalan bir birikim
+0ncz8hd	Bir kumbara, her hafta <1> € fazla
