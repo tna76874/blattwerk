@@ -1879,3 +1879,113 @@
 19x6y8f	Hangi olay **üstel** büyür?
 06brijf	% <1> faizli, faizi hesapta kalan bir birikim
 0ncz8hd	Bir kumbara, her hafta <1> € fazla
+1pns21v	Kenarı büyüyen bir karenin çevresi
+16oe0du	Üstel demek: eşit sürelerde hep aynı **çarpan**.
+05plqa1	Yosunlar alanlarını her gün iki katına çıkarıyor. Bugün <1> m², göl ise <2> m². Hangisi doğrudur?
+15ifwf4	Yaklaşık 10 gün sonra model biter, göl dolmuştur.
+0r0qd5c	1000 gün sonra göl dolar.
+0tfl1qp	Yosunlar hep böyle büyümeye devam eder.
+1l2sxg5	<1>. Ondan sonra yer kalmaz.
+1cmrcjh	Aranan üstür: <1>. Sonuç: <2>
+10pkfnx	İki tarafın logaritmasını al: <1>.
+0gpat6p	Grafiğin <1> yüksekliğine nerede ulaştığını okurken hangi denklemi çözersin? ![<2> üssü x grafiği ve <3> yüksekliğinde yatay bir doğru]<4>
+1mkf2zn	<1>, yani <2>
+0oabg92	Aranan üstür: <1>.
+1ckcqgu	<1>, <2> fonksiyonundan nasıl elde edilir?
+0mlviun	<1> birim sola
+0sljjsl	<1> birim sağa
+10i7nh0	<1> birim yukarı
+1v39tvi	Önceden 0'da olan şimdi <1> noktasındadır.
+05fzbbh	<1>, <2> **maksimum noktasına** ne yapar?
+0hbpcvq	Yalnızca <1> değerleri <2> ile çarpılır.
+1ha5emg	Turuncu eğri mavi eğriden elde edildi. Nasıl? ![Mavi temel parabol, turuncu olan <1> birim daha sağda ve <2> birim daha yukarıda]<3>
+08j0qi7	Sağa: parantezde <1>. Yukarı: arkasında <2>.
+0o4r88z	Çok **büyük** <2> için <1> nasıl gider?
+0x3pk8d	aşağıya
+1v70fck	yukarıya, <1> yüzünden
+18pdxoz	0'a yaklaşır.
+1yzvyrx	En yüksek üs belirler, burada <1>.
+11b7n4p	Hangi grafik **y eksenine** göre simetriktir?
+1os5bdj	Yalnızca çift üsler, 1 sayısı <1> ile gösterilir.
+028frhv	Grafik bir polinom fonksiyona aittir. ![Eğri sol alttan gelir, (−1|2) noktasına yükselir, orijinden geçerek (1|−2) noktasına iner ve sonra yeniden yükselir]<1>
+1fo9wep	Üç sıfır yeri vardır.
+1kn4ph0	Grafik x eksenini üç kez keser.
+0zjdssh	Derece tektir.
+0b4uz8t	Solda aşağıya, sağda yukarıya gider.
+09kvmxw	Grafik orijine göre nokta simetriktir.
+13wdlui	Maksimum (−1|2) ve minimum (1|−2) buna uyar.
+0igh79v	Grafik y eksenine göre simetriktir.
+1rh4zth	O zaman solda ayna görüntüsü olmalıydı.
+0xk7mwa	En büyük fonksiyon değeri 2'dir.
+1htz72p	Sağda grafik sürekli yükselir.
+1t1wsu9	En yüksek kuvvetin katsayısı negatiftir.
+0x37xy7	O zaman grafik sol üstten gelirdi.
+0z4mxl4	<1> için fonksiyon değeri −2'dir.
+0x2pcia	<1>, ama <2>.
+1s9xjgk	<1> hangi sıfır yerlerine sahiptir?
+0wtezu0	<1>, <2> ve <3>
+1u3scav	<1> grafiği <2> noktasında ne yapar?
+1fx13oh	x eksenine değer.
+0ld7lak	x eksenini keser.
+1fh9y2i	x eksenine ulaşmaz.
+01c9nfr	Çift katlı sıfır yerinde işaret değişmez.
+0ik2b6w	“<1>. dereceden bir fonksiyonun her zaman tam <2> sıfır yeri vardır.” Hangisi doğrudur?
+07xzj8o	Yanlış, <1> yalnızca en büyük sayıdır.
+1l7o6zx	Doğru, derece sayıyı verir.
+08jovme	Yanlış, <1> de olabilir.
+1w7j4w9	Örneğin <1> daha azına sahiptir.
+0ci557e	<1> kaç derecedir?
+0knhq58	<1>, 180°'ye karşılık gelir. Sonuç: <2>°
+12jt48x	<1>, 180°'ye kadar başka bir <2> açısıyla. Hangisi?
+18rslg3	Birim çemberde y eksenine göre yansıt.
+181hssa	Hangi aralıkta <1> pozitif ve <2> **negatiftir**?
+00hruvd	90° ile 180° arası
+1c4mpka	0° ile 90° arası
+0aebpwr	180° ile 270° arası
+0hq3snn	270° ile 360° arası
+0xxpq6c	Birim çemberde: solda (kosinüs negatif) ve yukarıda (sinüs pozitif).
+0tseszq	Hangi aralıkta <1> **negatif** ve <2> pozitiftir?
+1m3z1nw	Birim çemberde: sağda (kosinüs pozitif) ve aşağıda (sinüs negatif).
+1mmklnj	Hangi aralıkta <1> ve <2> **ikisi de negatiftir**?
+0l5cwgk	Birim çemberde: solda ve aşağıda.
+1ufytys	Bir sinüs eğrisi <1> ile <2> arasında salınıyor. Genliği ne kadardır?
+15olx7w	En düşük ve en yüksek değer arasındaki uzaklığın yarısı. Sonuç: <1>
+1xixjh6	<1> fonksiyonunun periyodu nedir?
+1v32ae2	Daha büyük <1> eğriyi sıkıştırır.
+0mlk97s	**Genlik** ne kadardır? ![<1> ile <2> arasında salınan sinüs eğrisi]<3>
+0zcv6vx	<1> ortalamasından en yüksek <2> değerine <3> vardır. Sonuç: <4>
+1ab93tw	Bir olay her <1> saatte bir yineleniyor. <3> içine hangi <2> çarpanı gelir?
+117729u	$b = \frac{2\pi}{\text{periyot}}$
+10sfnzj	Bir dönme dolap <1> m ile <2> m yükseklik arasında dönüyor. Bir kabin hangi **ortalama** yüksekliğin çevresinde salınır?
+0dc24vx	En alçak ve en yüksek noktanın tam ortasında.
+0zbc6s3	Diyagram bir yerdeki gün uzunluğunu bir yıl boyunca gösteriyor. ![Sinüs biçimli eğri: 3. ay 12 saat, 6. ay 16, 9. ay 12, 12. ay 8]<1>
+1cqbxzh	En uzun gün 16 saattir.
+1okss68	Bu en yüksek değerdir.
+10r6wfi	Ortalama 12 saattir.
+12breou	Eğri 12 çevresinde salınır.
+0g26goo	Periyot 12 aydır.
+01t52s8	Ondan sonra her şey baştan başlar.
+1xxp7lf	Genlik 8 saattir.
+1n9mfzm	Bu tüm salınımdır, genlik 4'tür.
+0obzyrv	Periyot 6 aydır.
+0z6zb4y	En uzun günden en kısa güne yalnızca yarım periyot vardır.
+1wbx76v	9. ayda günler en kısadır.
+0wys7od	Orada 12 saattir, en kısa 12. aydadır.
+0m1pyhi	6. ayda gün uzunluğu en hızlı artar.
+0j8augi	Orada en büyüktür ve pek değişmez.
+0vp4gfm	Bir bitki <3> günde <1> cm'den <2> cm'ye büyüyor. Ortalama değişim hızı ne kadardır?
+1pzc2wb	<2> günde <1> cm. Sonuç: <3> cm/gün
+1sv5pna	cm/gün
+0pmc4cx	Gidişte <1> km/h, aynı yolu dönüşte <2> km/h hızla gidiyorsun. Ortalama hızın nedir?
+0iqmxkj	<1> km'lik yolda: 2 + 1 saatte <2> km.
+1iu3tcx	0. dakikadan <1>. dakikaya kadar **ortalama** hız nedir (km/min olarak)? ![Çizgi: <2> dakika sonra <3> km, <4> dakika sonra <5> km]<6>
+03zylfj	Toplam yol <1> km bölü toplam süre <2> min. Sonuç: <3>
+0u4kec7	“Bir arabanın ortalama hızı <1> km/h ise hiçbir zaman <2> km/h'den hızlı gitmemiştir.” Hangisi doğrudur?
+12x7olu	Yanlış, arada daha hızlı gitmiş olabilir.
+0lxvebz	Doğru, yoksa ortalama daha yüksek olurdu.
+1bymfmr	Doğru, ortalama değişim hızı en büyük olandır.
+1cp79z8	Yavaş ve hızlı bölümler birbirini dengeler.
+1tuo82d	<1>, <2> saat sonra cm olarak su seviyesidir. <3> ne anlama gelir?
+0fkgdui	<1> h sonra su o anda saatte 2 cm alçalıyor.
+1bafg3p	<1> h sonra su seviyesi −2 cm'dir.
+046s9p0	<1> h içinde su 2 cm alçaldı.

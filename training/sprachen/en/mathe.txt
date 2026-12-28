@@ -1879,3 +1879,113 @@
 19x6y8f	Which process grows **exponentially**?
 06brijf	Savings with <1> % interest that stays in the account
 0ncz8hd	A piggy bank, <1> € more every week
+1pns21v	The perimeter of a square as its side grows
+16oe0du	Exponential means: always the same **factor** in equal times.
+05plqa1	Algae double their area every day. Today they cover <1> m², the lake has <2> m². What is true?
+15ifwf4	After about 10 days the model ends, the lake is full.
+0r0qd5c	After 1000 days the lake is full.
+0tfl1qp	The algae go on growing like this forever.
+1l2sxg5	<1>. After that there is no more room.
+1cmrcjh	The exponent is wanted: <1>. Result: <2>
+10pkfnx	Take the logarithm of both sides: <1>.
+0gpat6p	Which equation do you solve when you read off where the graph reaches the height <1>? ![Graph of <2> to the power of x and a horizontal line at <3>]<4>
+1mkf2zn	<1>, so <2>
+0oabg92	The exponent is wanted: <1>.
+1ckcqgu	How do you get <1> from <2>?
+0mlviun	<1> to the left
+0sljjsl	<1> to the right
+10i7nh0	<1> upwards
+1v39tvi	What used to be at 0 is now at <1>.
+05fzbbh	What does <1> do to a **maximum point** <2>?
+0hbpcvq	Only the <1>-values are multiplied by <2>.
+1ha5emg	The orange curve was made from the blue one. How? ![Blue standard parabola, the orange one is <1> further right and <2> higher]<3>
+08j0qi7	To the right: <1> in the bracket. Upwards: <2> after it.
+0o4r88z	How does <1> behave for very **large** <2>?
+0x3pk8d	downwards
+1v70fck	upwards, because of <1>
+18pdxoz	It gets closer to 0.
+1yzvyrx	The highest exponent decides, here <1>.
+11b7n4p	Which graph is symmetrical about the **y-axis**?
+1os5bdj	Only even exponents, the number 1 belongs to <1>.
+028frhv	The graph belongs to a polynomial function. ![Curve comes from the bottom left, rises to (−1|2), falls through the origin to (1|−2) and then rises again]<1>
+1fo9wep	There are three zeros.
+1kn4ph0	The graph crosses the x-axis three times.
+0zjdssh	The degree is odd.
+0b4uz8t	It goes down on the left and up on the right.
+09kvmxw	The graph has point symmetry about the origin.
+13wdlui	Maximum (−1|2) and minimum (1|−2) fit this.
+0igh79v	The graph is symmetrical about the y-axis.
+1rh4zth	Then there would have to be a mirror image on the left.
+0xk7mwa	The largest function value is 2.
+1htz72p	On the right the graph keeps rising.
+1t1wsu9	The coefficient of the highest power is negative.
+0x37xy7	Then the graph would come from the top left.
+0z4mxl4	At <1> the function value is −2.
+0x2pcia	<1>, but <2>.
+1s9xjgk	Which zeros does <1> have?
+0wtezu0	<1>, <2> and <3>
+1u3scav	What does the graph of <1> do at <2>?
+1fx13oh	It touches the x-axis.
+0ld7lak	It crosses the x-axis.
+1fh9y2i	It does not meet the x-axis.
+01c9nfr	At a double zero the sign does not change.
+0ik2b6w	“A function of degree <1> always has exactly <2> zeros.” What is true?
+07xzj8o	Wrong, <1> is only the maximum number.
+1l7o6zx	Right, the degree gives the number.
+08jovme	Wrong, there can also be <1>.
+1w7j4w9	<1>, for example, has fewer.
+0ci557e	How many degrees are <1>?
+0knhq58	<1> corresponds to 180°. Result: <2>°
+12jt48x	<1> with another angle <2> up to 180°. Which one?
+18rslg3	Reflect in the y-axis on the unit circle.
+181hssa	In which range is <1> positive and <2> **negative**?
+00hruvd	90° to 180°
+1c4mpka	0° to 90°
+0aebpwr	180° to 270°
+0hq3snn	270° to 360°
+0xxpq6c	On the unit circle: left (cosine negative) and top (sine positive).
+0tseszq	In which range is <1> **negative** and <2> positive?
+1m3z1nw	On the unit circle: right (cosine positive) and bottom (sine negative).
+1mmklnj	In which range are <1> and <2> **both negative**?
+0l5cwgk	On the unit circle: left and bottom.
+1ufytys	A sine curve swings between <1> and <2>. What is the amplitude?
+15olx7w	Half the distance between the lowest and highest value. Result: <1>
+1xixjh6	What is the period of <1>?
+1v32ae2	A larger <1> squeezes the curve.
+0mlk97s	What is the **amplitude**? ![Sine curve swinging between <1> and <2>]<3>
+0zcv6vx	From the mean <1> to the highest value <2> it is <3>. Result: <4>
+1ab93tw	A process repeats every <1> hours. Which factor <2> belongs in <3>?
+117729u	$b = \frac{2\pi}{\text{period}}$
+10sfnzj	A Ferris wheel goes from <1> m to <2> m in height. What is the **mean** height around which a cabin moves?
+0dc24vx	Exactly between the lowest and the highest point.
+0zbc6s3	The diagram shows the length of the day in one place over a year. ![Sine-shaped curve: month 3 at 12 hours, month 6 at 16, month 9 at 12, month 12 at 8]<1>
+1cqbxzh	The longest day has 16 hours.
+1okss68	That is the highest value.
+10r6wfi	The mean is 12 hours.
+12breou	The curve swings around 12.
+0g26goo	The period is 12 months.
+01t52s8	After that everything starts again.
+1xxp7lf	The amplitude is 8 hours.
+1n9mfzm	That is the whole swing, the amplitude is 4.
+0obzyrv	The period is 6 months.
+0z6zb4y	From the longest to the shortest day is only half a period.
+1wbx76v	In month 9 the days are shortest.
+0wys7od	There it is 12 hours, it is shortest in month 12.
+0m1pyhi	In month 6 the length of the day increases fastest.
+0j8augi	There it is greatest and hardly changes.
+0vp4gfm	A plant grows from <1> cm to <2> cm in <3> days. What is the average rate of change?
+1pzc2wb	<1> cm in <2> days. Result: <3> cm/day
+1sv5pna	cm/day
+0pmc4cx	You travel there at <1> km/h and back along the same route at <2> km/h. What is your average speed?
+0iqmxkj	For a route of <1> km: <2> km in 2 + 1 hours.
+1iu3tcx	What is the **average** speed from minute 0 to <1> (in km/min)? ![Line: after <2> minutes <3> km, after <4> minutes <5> km]<6>
+03zylfj	Total distance <1> km divided by total time <2> min. Result: <3>
+0u4kec7	“If a car averaged <1> km/h, then it never went faster than <2> km/h.” What is true?
+12x7olu	Wrong, it may have been faster in between.
+0lxvebz	Right, otherwise the average would be higher.
+1bymfmr	Right, the average rate of change is the greatest one.
+1cp79z8	Slow and fast parts balance each other out.
+1tuo82d	<1> is the water level in cm after <2> hours. What does <3> mean?
+0fkgdui	After <1> h the water is falling at that moment by 2 cm per hour.
+1bafg3p	After <1> h the water level is −2 cm.
+046s9p0	In <1> h the water has fallen by 2 cm.

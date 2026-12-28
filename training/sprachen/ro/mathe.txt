@@ -1879,3 +1879,113 @@
 19x6y8f	Ce proces crește **exponențial**?
 06brijf	Un depozit cu dobândă de <1> % care rămâne în cont
 0ncz8hd	O pușculiță, cu <1> € mai mult în fiecare săptămână
+1pns21v	Perimetrul unui pătrat când latura crește
+16oe0du	Exponențial înseamnă: în timpi egali mereu același **factor**.
+05plqa1	Algele își dublează zilnic suprafața. Azi au <1> m², lacul are <2> m². Ce este adevărat?
+15ifwf4	După aproximativ 10 zile modelul se oprește, lacul este plin.
+0r0qd5c	După 1000 de zile lacul este plin.
+0tfl1qp	Algele cresc mereu așa mai departe.
+1l2sxg5	<1>. După aceea nu mai este loc.
+1cmrcjh	Se caută exponentul: <1>. Rezultat: <2>
+10pkfnx	Logaritmează ambii membri: <1>.
+0gpat6p	Ce ecuație rezolvi când citești unde graficul atinge înălțimea <1>? ![Graficul lui <2> la puterea x și o dreaptă orizontală la <3>]<4>
+1mkf2zn	<1>, deci <2>
+0oabg92	Se caută exponentul: <1>.
+1ckcqgu	Cum se obține <1> din <2>?
+0mlviun	cu <1> spre stânga
+0sljjsl	cu <1> spre dreapta
+10i7nh0	cu <1> în sus
+1v39tvi	Ce era la 0 este acum la <1>.
+05fzbbh	Ce face <1> cu un **punct de maxim** <2>?
+0hbpcvq	Doar valorile <1> se înmulțesc cu <2>.
+1ha5emg	Curba portocalie provine din cea albastră. Cum? ![Parabola standard albastră, cea portocalie este cu <1> mai la dreapta și cu <2> mai sus]<3>
+08j0qi7	Spre dreapta: <1> în paranteză. În sus: <2> după ea.
+0o4r88z	Cum se comportă <1> pentru <2> foarte **mare**?
+0x3pk8d	în jos
+1v70fck	în sus, din cauza lui <1>
+18pdxoz	Se apropie de 0.
+1yzvyrx	Decide exponentul cel mai mare, aici <1>.
+11b7n4p	Ce grafic este simetric față de **axa y**?
+1os5bdj	Doar exponenți pari, numărul 1 corespunde lui <1>.
+028frhv	Graficul aparține unei funcții polinomiale. ![Curba vine din stânga jos, urcă până la (−1|2), coboară prin origine până la (1|−2) și apoi urcă din nou]<1>
+1fo9wep	Există trei zerouri.
+1kn4ph0	Graficul intersectează axa x de trei ori.
+0zjdssh	Gradul este impar.
+0b4uz8t	În stânga merge în jos, în dreapta în sus.
+09kvmxw	Graficul este simetric față de origine.
+13wdlui	Maximul (−1|2) și minimul (1|−2) se potrivesc.
+0igh79v	Graficul este simetric față de axa y.
+1rh4zth	Atunci în stânga ar trebui să fie imaginea în oglindă.
+0xk7mwa	Cea mai mare valoare a funcției este 2.
+1htz72p	În dreapta graficul urcă tot mai mult.
+1t1wsu9	Coeficientul celei mai mari puteri este negativ.
+0x37xy7	Atunci graficul ar veni din stânga sus.
+0z4mxl4	La <1> valoarea funcției este −2.
+0x2pcia	<1>, dar <2>.
+1s9xjgk	Ce zerouri are <1>?
+0wtezu0	<1>, <2> și <3>
+1u3scav	Ce face graficul lui <1> la <2>?
+1fx13oh	Atinge axa x.
+0ld7lak	Intersectează axa x.
+1fh9y2i	Nu întâlnește axa x.
+01c9nfr	La un zero dublu semnul nu se schimbă.
+0ik2b6w	„O funcție de gradul <1> are mereu exact <2> zerouri.” Ce este adevărat?
+07xzj8o	Fals, <1> este doar numărul maxim.
+1l7o6zx	Corect, gradul dă numărul.
+08jovme	Fals, pot fi și <1>.
+1w7j4w9	De exemplu <1> are mai puține.
+0ci557e	Câte grade sunt <1>?
+0knhq58	<1> corespunde la 180°. Rezultat: <2>°
+12jt48x	<1> cu un alt unghi <2> până la 180°. Care?
+18rslg3	Reflectă față de axa y pe cercul unitate.
+181hssa	În ce interval este <1> pozitiv și <2> **negativ**?
+00hruvd	de la 90° la 180°
+1c4mpka	de la 0° la 90°
+0aebpwr	de la 180° la 270°
+0hq3snn	de la 270° la 360°
+0xxpq6c	Pe cercul unitate: stânga (cosinus negativ) și sus (sinus pozitiv).
+0tseszq	În ce interval este <1> **negativ** și <2> pozitiv?
+1m3z1nw	Pe cercul unitate: dreapta (cosinus pozitiv) și jos (sinus negativ).
+1mmklnj	În ce interval sunt <1> și <2> **ambele negative**?
+0l5cwgk	Pe cercul unitate: stânga și jos.
+1ufytys	O sinusoidă oscilează între <1> și <2>. Cât este amplitudinea?
+15olx7w	Jumătate din distanța dintre valoarea minimă și cea maximă. Rezultat: <1>
+1xixjh6	Ce perioadă are <1>?
+1v32ae2	Un <1> mai mare comprimă curba.
+0mlk97s	Cât este **amplitudinea**? ![Sinusoidă care oscilează între <1> și <2>]<3>
+0zcv6vx	De la valoarea medie <1> până la cea maximă <2> sunt <3>. Rezultat: <4>
+1ab93tw	Un proces se repetă la fiecare <1> ore. Ce factor <2> intră în <3>?
+117729u	$b = \frac{2\pi}{\text{perioada}}$
+10sfnzj	O roată panoramică merge de la <1> m la <2> m înălțime. În jurul cărei înălțimi **medii** oscilează o cabină?
+0dc24vx	Exact între punctul cel mai de jos și cel mai de sus.
+0zbc6s3	Diagrama arată durata zilei într-un loc de-a lungul unui an. ![Curbă sinusoidală: luna 3 la 12 ore, luna 6 la 16, luna 9 la 12, luna 12 la 8]<1>
+1cqbxzh	Cea mai lungă zi are 16 ore.
+1okss68	Aceasta este valoarea cea mai mare.
+10r6wfi	În medie sunt 12 ore.
+12breou	Curba oscilează în jurul lui 12.
+0g26goo	Perioada este de 12 luni.
+01t52s8	După aceea totul începe din nou.
+1xxp7lf	Amplitudinea este de 8 ore.
+1n9mfzm	Aceasta este toată oscilația, amplitudinea este 4.
+0obzyrv	Perioada este de 6 luni.
+0z6zb4y	De la cea mai lungă la cea mai scurtă zi este doar o jumătate de perioadă.
+1wbx76v	În luna 9 zilele sunt cele mai scurte.
+0wys7od	Acolo sunt 12 ore, cele mai scurte sunt în luna 12.
+0m1pyhi	În luna 6 durata zilei crește cel mai repede.
+0j8augi	Acolo este cea mai mare și aproape nu se schimbă.
+0vp4gfm	O plantă crește de la <1> cm la <2> cm în <3> zile. Care este rata medie de variație?
+1pzc2wb	<1> cm în <2> zile. Rezultat: <3> cm/zi
+1sv5pna	cm/zi
+0pmc4cx	La dus mergi cu <1> km/h, pe același drum înapoi cu <2> km/h. Care este viteza ta medie?
+0iqmxkj	La un drum de <1> km: <2> km în 2 + 1 ore.
+1iu3tcx	Care este viteza **medie** de la minutul 0 la <1> (în km/min)? ![Linie: după <2> minute <3> km, după <4> minute <5> km]<6>
+03zylfj	Drumul total <1> km împărțit la timpul total <2> min. Rezultat: <3>
+0u4kec7	„Dacă o mașină a avut în medie <1> km/h, atunci nu a mers niciodată mai repede de <2> km/h.” Ce este adevărat?
+12x7olu	Fals, pe parcurs a putut merge mai repede.
+0lxvebz	Corect, altfel media ar fi mai mare.
+1bymfmr	Corect, rata medie de variație este cea mai mare.
+1cp79z8	Porțiunile lente și rapide se compensează.
+1tuo82d	<1> este nivelul apei în cm după <2> ore. Ce înseamnă <3>?
+0fkgdui	După <1> h apa scade în acel moment cu 2 cm pe oră.
+1bafg3p	După <1> h nivelul apei este −2 cm.
+046s9p0	În <1> h apa a scăzut cu 2 cm.
