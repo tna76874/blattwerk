@@ -126,7 +126,7 @@ index a67a52736..6e419cf09 100644
  	Context = SDL_GL_CreateContext(Window);
  	if (!Context) {
 diff --git a/src/client/client.cpp b/src/client/client.cpp
-index 1feaf3d85..b2e4c4b1d 100644
+index 1feaf3d85..0ad628e4f 100644
 --- a/src/client/client.cpp
 +++ b/src/client/client.cpp
 @@ -3,6 +3,7 @@
@@ -147,7 +147,16 @@ index 1feaf3d85..b2e4c4b1d 100644
  	/*
  		Packet counter
  	*/
-@@ -1814,6 +1818,12 @@ void Client::typeChatMessage(const std::wstring &message)
+@@ -1212,7 +1216,7 @@ AuthMechanism Client::choseAuthMech(const u32 mechs)
+ 	if (mechs & AUTH_MECHANISM_FIRST_SRP)
+ 		return AUTH_MECHANISM_FIRST_SRP;
+ 
+-	if (mechs & AUTH_MECHANISM_LEGACY_PASSWORD)
++	if (!bw_fremd() && (mechs & AUTH_MECHANISM_LEGACY_PASSWORD)) // Blattwerk: alte Hashes gehen nie hinaus
+ 		return AUTH_MECHANISM_LEGACY_PASSWORD;
+ 
+ 	return AUTH_MECHANISM_NONE;
+@@ -1814,6 +1818,19 @@ void Client::typeChatMessage(const std::wstring &message)
  	if (m_mods_loaded && m_script->on_sending_message(message_utf8))
  		return;
  
@@ -157,18 +166,33 @@ index 1feaf3d85..b2e4c4b1d 100644
 +		return;
 +	}
 +
++	if (bw_fremd() && (!bw_befehle() || lowercase(message_utf8).find("passw") != std::string::npos)) {
++		pushToChatQueue(new ChatMessage(CHATMESSAGE_TYPE_SYSTEM, bw_befehle() ?
++				L"Passwörter gehen hier nicht über Befehle." :
++				L"Befehle kann hier nur deine Lehrkraft geben."));
++		return;
++	}
++
  	// Send to others
  	sendChatMessage(message);
  }
 diff --git a/src/client/clientmedia.cpp b/src/client/clientmedia.cpp
-index a0e40f851..629baef23 100644
+index a0e40f851..380fa81e9 100644
 --- a/src/client/clientmedia.cpp
 +++ b/src/client/clientmedia.cpp
-@@ -95,6 +95,11 @@ void ClientMediaDownloader::addFile(const std::string &name, const std::string &
+@@ -3,6 +3,7 @@
+ // Copyright (C) 2013 celeron55, Perttu Ahola <celeron55@gmail.com>
+ 
+ #include "clientmedia.h"
++#include "mainloop.h"
+ #include "gettext.h"
+ #include "httpfetch.h"
+ #include "client.h"
+@@ -95,6 +96,11 @@ void ClientMediaDownloader::addFile(const std::string &name, const std::string &
  		return;
  	}
  
-+	if (!m_media_cache.exists(hex_encode(sha1))) {
++	if (!bw_fremd() && !m_media_cache.exists(hex_encode(sha1))) {
 +		warningstream << "Client: \"" << name << "\" gehört nicht zum Paket und wird nicht geladen" << std::endl;
 +		return;
 +	}
@@ -176,15 +200,53 @@ index a0e40f851..629baef23 100644
  	FileStatus *filestatus = new FileStatus();
  	filestatus->received = false;
  	filestatus->sha1 = sha1;
+@@ -573,6 +579,8 @@ bool IClientMediaDownloader::checkAndLoad(
+ 	// Update cache (unless we just loaded the file from the cache)
+ 	if (!is_from_cache && m_write_to_cache)
+ 		m_media_cache.update(sha1_hex, data);
++	if (!is_from_cache && bw_fremd())
++		bw_medium(sha1_hex, data);
+ 
+ 	return true;
+ }
+diff --git a/src/client/game_formspec.cpp b/src/client/game_formspec.cpp
+index b10e8dace..cd8cbf262 100644
+--- a/src/client/game_formspec.cpp
++++ b/src/client/game_formspec.cpp
+@@ -109,10 +109,6 @@ struct HardcodedPauseFormspecHandler : public TextDest
+ 			return;
+ 		}
+ 
+-		if (fields.find("btn_change_password") != fields.end()) {
+-			g_gamecallback->changePassword();
+-			return;
+-		}
+ 	}
+ };
+ 
+@@ -394,11 +390,7 @@ void GameFormSpec::showPauseMenu()
+ 		// TRANSLATORS: Pause menu button, try to keep the translation short
+ 		<< strgettext("Continue") << "]";
+ 
+-	if (!simple_singleplayer_mode) {
+-		os << "button[0," << (ypos += button_height + spacing) << ";3.5," << button_height << ";btn_change_password;"
+-			// TRANSLATORS: Pause menu button, try to keep the translation short
+-			<< strgettext("Change Password") << "]";
+-	}
++	// Blattwerk: kein Knopf zum Ändern des Passworts
+ 
+ 	os << "button[0," << (ypos += button_height + spacing) << ";3.5," << button_height << ";btn_settings;"
+ 		// TRANSLATORS: Try to keep the translation short
 diff --git a/src/mainloop.cpp b/src/mainloop.cpp
-index 7e6d59c7f..203234cf7 100644
+index 7e6d59c7f..478d8a041 100644
 --- a/src/mainloop.cpp
 +++ b/src/mainloop.cpp
-@@ -1349,8 +1349,91 @@ void emloop_zip_world(int id, const char *name) {
+@@ -1349,8 +1349,103 @@ void emloop_zip_world(int id, const char *name) {
  // Startup
  /////////////////////////////////////////////////////////////////////////////
  
 +#include "mainloop.h"
++#include "settings.h"
 +#include <memory>
 +
  int main2(int argc, char *argv[]);
@@ -247,6 +309,17 @@ index 7e6d59c7f..203234cf7 100644
 +    return it != bw_namen.end() && it->second == name;
 +}
 +
++static bool bw_schalter(const char *name) {
++    return g_settings->exists(name) && g_settings->getBool(name);
++}
++bool bw_fremd() { static const bool an = bw_schalter("bw_fremd"); return an; }
++bool bw_befehle() { static const bool an = bw_schalter("bw_befehle"); return an; }
++
++void bw_medium(const std::string &sha1_hex, const std::string &daten) {
++    MAIN_THREAD_EM_ASM({ bw_medium(UTF8ToString($0), HEAPU8.slice($1, $1 + $2)); },
++            sha1_hex.c_str(), daten.data(), daten.size());
++}
++
 +void bw_schnappschuss(const std::string &welt, bool ende) {
 +    // Nur diese Dateien machen den Spielstand aus. world.mt schreibt die Seite, sie wandert nie durch die Gruppe.
 +    static const char *dateien[] = {"map.sqlite", "players.sqlite", "mod_storage.sqlite",
@@ -273,10 +346,10 @@ index 7e6d59c7f..203234cf7 100644
  void emloop_invoke_main(int argc, char* argv[]) {
      emscripten_set_pointerlockchange_callback(EMSCRIPTEN_EVENT_TARGET_WINDOW, 0, 1, report_pointerlockchange);
 diff --git a/src/mainloop.h b/src/mainloop.h
-index 82e2dce64..348c48d2a 100644
+index 82e2dce64..650a355e3 100644
 --- a/src/mainloop.h
 +++ b/src/mainloop.h
-@@ -2,4 +2,20 @@
+@@ -2,4 +2,28 @@
  
  #include <functional>
  #include <pthread.h>
@@ -296,12 +369,47 @@ index 82e2dce64..348c48d2a 100644
 +std::vector<std::string> bw_hole_chat();
 +// Aufträge der Lehrkraft seit dem letzten Aufruf.
 +std::vector<std::string> bw_hole_auftraege();
++
++// ---- Blattwerk: gewöhnlicher Luanti-Server über den Treffpunkt
++// Kommt die Welt von einem fremden Server? Dann lädt der Client dessen Medien, zeigt aber dessen Chat nicht.
++bool bw_fremd();
++// Darf diese Person dort Befehle geben und die Antworten sehen? Nur die Lehrkraft.
++bool bw_befehle();
++// Ein geladenes Medium, damit die Seite es für das nächste Mal aufhebt.
++void bw_medium(const std::string &sha1_hex, const std::string &daten);
  
 diff --git a/src/network/clientpackethandler.cpp b/src/network/clientpackethandler.cpp
-index 2712dd37a..d434485b1 100644
+index 2712dd37a..f9ba91c1f 100644
 --- a/src/network/clientpackethandler.cpp
 +++ b/src/network/clientpackethandler.cpp
-@@ -677,7 +677,7 @@ void Client::handleCommand_AnnounceMedia(NetworkPacket* pkt)
+@@ -3,6 +3,7 @@
+ // Copyright (C) 2015 nerzhul, Loic Blot <loic.blot@unix-experience.fr>
+ 
+ #include "client/client.h"
++#include "mainloop.h"
+ 
+ #include "exceptions.h"
+ #include "irr_v2d.h"
+@@ -163,6 +164,8 @@ void Client::handleCommand_AuthAccept(NetworkPacket* pkt)
+ 
+ void Client::handleCommand_AcceptSudoMode(NetworkPacket* pkt)
+ {
++	return; // Blattwerk: Das Passwort lässt sich hier nicht ändern
++
+ 	deleteAuthData();
+ 
+ 	m_password = m_new_password;
+@@ -395,6 +398,9 @@ void Client::handleCommand_ChatMessage(NetworkPacket *pkt)
+ 		wstring message
+ 	 */
+ 
++	if (bw_fremd() && !bw_befehle())
++		return; // Blattwerk: Den Chat des fremden Servers sieht niemand
++
+ 	ChatMessage *chatMessage = new ChatMessage();
+ 	u8 version, message_type;
+ 	*pkt >> version >> message_type;
+@@ -677,7 +683,7 @@ void Client::handleCommand_AnnounceMedia(NetworkPacket* pkt)
  		Strfnd sf(str);
  		while (!sf.at_end()) {
  			std::string baseurl = trim(sf.next(","));
@@ -310,11 +418,12 @@ index 2712dd37a..d434485b1 100644
  				m_remote_media_servers.emplace_back(baseurl);
  				m_media_downloader->addRemoteServer(baseurl);
  			}
-@@ -1701,6 +1701,8 @@ void Client::handleCommand_PlayerSpeed(NetworkPacket *pkt)
+@@ -1701,6 +1707,9 @@ void Client::handleCommand_PlayerSpeed(NetworkPacket *pkt)
  
  void Client::handleCommand_MediaPush(NetworkPacket *pkt)
  {
-+	return; // Blattwerk: nichts nachladen, was nicht zum Paket gehört
++	if (!bw_fremd())
++		return; // Blattwerk: nichts nachladen, was nicht zum Paket gehört
 +
  	std::string raw_hash, filename, filedata;
  	u32 token;
