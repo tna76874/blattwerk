@@ -12,9 +12,11 @@ const zugang = (basis: string, server: string, wer: string, token = ''): Zugang 
 export async function oeffneAm(z: Zugang, w: Wurzel): Promise<void> { const { serverName } = await import('./adresse'); if (await z.ruf<string>('auf', { pub: b64(w.pub), zeichen: w.server('auf', serverName(z.server)) }) !== w.gruppe) throw new Error('Der Server hat unerwartet geantwortet.'); }
 
 // ---- auf diesem Computer
-export interface HostStand { name: string; version: string; protokoll: number; server: string; adressen: { name: string; adresse: string }[]; port: string }
+export interface HostStand { name: string; version: string; protokoll: number; server: string; adressen: { name: string; adresse: string }[]; port: string; /** Das Programm kann zu Luanti-Servern weiterleiten. */ luanti?: boolean }
 export const hostStand = async (): Promise<HostStand | null> => { try { const a = await fetch(netzweg.bruecke + '/'); return a.ok ? await a.json() as HostStand : null; } catch { return null; } };
 export async function hostTu(was: 'starte' | 'schliesse'): Promise<HostStand> { const a = await fetch(`${netzweg.bruecke}/${was}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); if (!a.ok) throw new Error(await a.text()); return await a.json() as HostStand; }
+/** Luanti-Server, die das Programm auf diesem Rechner erreichen darf. Adressen nennt es nie zurück. */
+export async function hostLuanti(was: 'liste' | 'frei' | 'weg', x: object = {}): Promise<{ id: string; name: string }[]> { const a = await fetch(`${netzweg.bruecke}/luanti/${was}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(x) }); if (!a.ok) throw new Error(await a.text()); return await a.json() as { id: string; name: string }[]; }
 export const hostZugang = (h: HostStand): Zugang | null => h.server && h.adressen.length ? zugang(netzweg.bruecke, schreibeServer(h.adressen.map(a => `${a.adresse}:${h.port}`), h.server), 'dieser Computer') : null;
 // ---- im Internet
 const LAUF = 'treffserver:lauf';

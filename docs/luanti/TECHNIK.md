@@ -97,6 +97,23 @@ Beide Kanäle haben eigene Grenzen. Das Spiel nimmt anderen Anwendungen also nic
 - `/ban`, `/grant`, `/revoke`, `/msg` und `/me` gibt es nicht: Adressen wechseln hier, Rechte stehen in der Ordnung, und am Chat der Gruppe soll nichts vorbeigehen.
 - Wer die Welt führt, sieht technisch alles in ihr. Geheimes gehört nicht hinein.
 
+## Gewöhnlicher Luanti-Server
+
+Bedienung: [SERVER.md](SERVER.md). Hier führt niemand aus der Gruppe. Die Pakete gehen aus dem Spielfenster über den Tab mit dem Treffpunkt an den Treffpunkt, der sie prüft und per UDP weiterreicht. **Pakettabelle, Grenzen und was offen bleibt** stehen beim Treffpunkt: [LUANTI.md](https://github.com/tna76874/blattwerk-treffpunkt/blob/main/docs/LUANTI.md).
+
+| Eintrag in `luanti` | wer ihn liest | Inhalt |
+|---|---|---|
+| `lehrkraft/fern` | alle | Treffpunkt, Kennung und Name des Luanti-Servers, eingeschaltet, offene Registrierung. Nie eine Adresse |
+| `lehrkraft/konten-…` | nur die Leitung | die eingefügte Liste |
+| `lehrkraft/konto-…/NAME` | Leitung und diese Person | ihr Benutzername und Passwort |
+| `NAME/konto-…` | nur diese Person | selbst Eingetipptes. Es gilt, was neuer ist |
+
+- `src/luanti/fern.ts` liest Listen, schlägt Zuordnungen vor, erfindet Konten (`crypto.getRandomValues`, 28 Zeichen, rund 160 Bit) und hält die Sitzung. `fernseite.ts` ist die Oberfläche der Leitung.
+- Der Browser der Leitung schickt dem Treffpunkt bei jeder Änderung den ganzen Stand mit Unterschrift der Gruppe: Server, wer draußen bleibt, welcher Benutzername zu welcher zufälligen Kennung gehört.
+- **Fremde Medien:** Mit `bw_fremd` nimmt das Programm Bilder, Klänge und Modelle an, deren Prüfsumme zur Ankündigung des Servers passt. Der Schalter kommt nur beim Start als Rolle `fern` und lässt sich danach nicht ändern. In der Welt der Gruppe gilt weiter nur das mitgelieferte Paket. Sie kommen über UDP, einen Medienserver kann das Programm nicht fragen, es ist ohne curl gebaut. Aufgehoben werden sie im Cache `blattwerk-luanti-fern`, getrennt je Luanti-Server, höchstens 200 MB.
+- **Aus in dieser Rolle:** Lua im Browser, Passwort ändern (Knopf und Weg), Adressen öffnen, Text aus dem Chat des Servers, außer Antworten auf Befehle bei der Leitung. Der Chat der Gruppe kommt wie sonst über `bw_zeige_chat`.
+- Das Passwort liegt im Spielfenster kurz in einer Datei im Arbeitsspeicher (`--password-file`), nie in der Adresse oder in Einstellungen.
+
 ## Bauroboter
 
 Der Editor (`luanti/editor.html`, `src/luanti/editor.ts`) ist die Umgebung der Programmierseite in einem Rahmen im Spielfenster. So landen seine Tasten nicht im Spiel. Das Programm läuft dort und nirgends sonst: In die Welt gehen nur einzelne Schritte, je ein Zeichen (`src/luanti/bauwelt.ts`).
@@ -119,7 +136,7 @@ Fertige Programme liegen nicht im Repo. `werkzeuge/luanti/bauen.sh ARBEITSORDNER
 | Datei | wozu |
 |---|---|
 | `bauen.sh` | Quellen holen, Bibliotheken und Luanti bauen |
-| `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket, Lage des Textfelds für die Bildschirmtastatur, Berührungen in richtiger Reihenfolge |
+| `luanti.patch` | Änderungen an Luanti: Spielstand auf Zuruf, Namen, Aufträge der Lehrkraft, Medien nur aus dem Paket (außer auf einem gewöhnlichen Luanti-Server), Lage des Textfelds für die Bildschirmtastatur, Berührungen in richtiger Reihenfolge |
 | `bruecke.js` | ersetzt den Netzteil: UDP über BroadcastChannel |
 | `mod/` | `init.lua`: Regeln und Verwaltung, `aussehen.lua`: Figuren, Fenster, Himmel, `welten.lua`: Themenwelten, `staat.lua`: Regeln des Spielstaats (geprüft mit `staat_test.py`), `rathaus.lua`: seine Fenster, `budget.lua`: die Kasse im „Dorf mit Zukunft“ (Budget, Flächenzähler und Wald geprüft mit `welten_test.py`), `roboter.lua`: der Bauroboter (geprüft mit `roboter_test.py`) |
 | `aussehen/` | Bilder und Schrift im Stil von Blattwerk. `gestalt.py` zeichnet sie neu, die Ergebnisse liegen im Repo. |

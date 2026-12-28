@@ -3,7 +3,7 @@
  *  Internet zugleich, denn alle halten denselben Stand. Darauf bauen Chat, Runden, Arbeitsstand und jede weitere Anwendung (datenbank.ts) auf. */
 import { kurz, liesServer, schreibeServer, serverName, vereine } from '../adresse'; import { b64, sha, bytes, RUFZEICHEN, text, verbinde, vonB64 } from '../krypto'; import type { Post, Punkte, Raum, Runde } from '../treff';
 import { aes, type B, type Einladung, echt, Fluechtig, Ich, kennung, type Karte, type Klartext, oeffne, pruefeKarte, pruefeZeichen, satz, schreibeEinladung, type Stueck, versiegle, Wurzel } from './schluessel';
-import { type Funk, type Funker, funke, type Zettel } from './funk'; import { type Lager, lager } from './lager'; import { type An, type Sammlung, Verzeichnis } from './datenbank'; import { neuePin, Pforte } from './einwahl'; import { menschenAus } from './liste'; import { wuerfle } from '../krypto';
+import { type Funk, type Funker, funke, type LuantiFrage, type LuantiPost, type Zettel } from './funk'; import { type Lager, lager } from './lager'; import { type An, type Sammlung, Verzeichnis } from './datenbank'; import { neuePin, Pforte } from './einwahl'; import { menschenAus } from './liste'; import { wuerfle } from '../krypto';
 import { geht } from './regeln'; import { kantenVon, LEITSTELLE, wegVon } from './netzplan';
 
 export interface Regeln { dienste: Record<string, boolean>; /** Wer nichts in den Chat schreiben darf, außer an die Leitung: Name → seit wann. */ stumm?: Record<string, number> }
@@ -163,6 +163,12 @@ export class Gruppe {
       hoere: (f: (m: Zettel) => void) => { const h = (s: string, m: Zettel) => { if (s === serverName(server) && m.name === name) f(m); }; this.zettelhoerer.add(h); return () => { this.zettelhoerer.delete(h); }; } };
   }
   private zettelhoerer = new Set<(server: string, m: Zettel) => void>();
+  /** Der Weg zu gewöhnlichen Luanti-Servern über diesen Treffpunkt. chef: mit der Unterschrift der Gruppe. */
+  luanti(server: string) { const funk = () => { const v = this.wege.get(serverName(server)); if (!v?.an || !v.funk) throw new Error('Der Treffpunkt ist gerade nicht erreichbar'); return v.funk; }; return { frag: async (x: LuantiFrage, chef = false) => { if (chef) this.chef(); return funk().luanti(x, chef ? this.zeichner() : undefined); }, spiel: (nr: number, p: string[] | null) => { try { const f = funk(); if (!p || f.stau() < 1_500_000) f.spiel(nr, p); } catch { /* dann eben nicht */ } } }; }
+  /** was 'da' und 'weg': Der Treffpunkt selbst ist wieder da oder nicht mehr da. */
+  hoereLuanti(f: (server: string, m: LuantiPost) => void) { this.luantihoerer.add(f); return () => { this.luantihoerer.delete(f); }; } private luantihoerer = new Set<(server: string, m: LuantiPost) => void>(); private sagLuanti(s: string, m: LuantiPost) { for (const f of [...this.luantihoerer]) f(serverName(s), m); }
+  /** Wer dazugehört, mit der Kennung, unter der ihn der Treffpunkt kennt. Nur bei der Leitung. */
+  kennungen(): { id: string; name: string; echt: string }[] { return [{ id: this.e.karte.i, name: this.name, echt: '' }, ...this.menschen.filter(m => !m.gesperrt).map(m => ({ id: m.id, name: m.name, echt: m.echt }))]; }
   /** Unterschreibt und verschließt etwas für die ganze Gruppe, ohne es abzulegen. */
   async siegle(zweck: string, nr: number, w: unknown): Promise<string> { const e = Math.max(...this.raeume.keys()); return b64(bytes(JSON.stringify(await versiegle(this.id, this.ich, { p: 'zettel:' + zweck, z: nr, e, an: [] }, this.raeume.get(e)!, { t: 'zettel', w })))); }
   async entsiegle(zweck: string, d: string): Promise<{ nr: number; w: unknown; von: string; chef: boolean } | null> {
@@ -224,14 +230,15 @@ export class Gruppe {
     if (v.laeuft || v.funk || !this.offen || !this.drin) return; clearTimeout(v.uhr); v.laeuft = true; v.sitzung = new Fluechtig(); let mein: Funk | null = null; const s = v.server, gilt = () => this.offen && v.funk === mein, k = (nr: number) => `${serverName(s)} ${nr}`;
     const spaeter = () => { v.funk = null; v.laeuft = false; this.trenneAlle(v); if (this.offen) { clearTimeout(v.uhr); v.uhr = setTimeout(() => void this.verbinde(v), Math.min(60, 3 * 1.5 ** v.fehl++) * 1000 * (1 + Math.random())); } };
     try { const f = await this.funker(this.e, s, {
-      da: (ich, wer, zeit) => { if (!gilt()) return; v.ich = ich; v.fehl = 0; if (zeit) this.versatz = zeit - Date.now(); v.an = true; for (const w of wer) this.gruesse(v, w.nr, w.id); if (this.wurzel) { this.sperrliste(v); if (this.pforte) v.funk!.tuer(this.zeichner(), v.tuer); } this.verteile(); },
+      da: (ich, wer, zeit) => { if (!gilt()) return; v.ich = ich; v.fehl = 0; if (zeit) this.versatz = zeit - Date.now(); v.an = true; for (const w of wer) this.gruesse(v, w.nr, w.id); if (this.wurzel) { this.sperrliste(v); if (this.pforte) v.funk!.tuer(this.zeichner(), v.tuer); } this.verteile(); this.sagLuanti(s, { was: 'da', nr: 0 }); },
       kommt: (nr, id) => { if (gilt()) this.gruesse(v, nr, id); }, geht: nr => { const g = this.da.get(k(nr)); if (gilt() && g) this.weg(g); },
       von: (nr, d) => { const g = this.da.get(k(nr)); if (gilt() && g) g.reihe = g.reihe.then(() => this.hoere(g, d)).catch(e => { console.warn('Paket verworfen', (e as Error).message); this.weg(g); }); },
       tuer: nr => { if (gilt()) { v.tuer = nr; this.geregt(); } }, klopf: (nr, d) => { if (gilt() && this.pforte) void this.pforte.klopf(serverName(s), v.tuer, nr, d).then(a => { if (a) v.funk?.an(nr, JSON.stringify(a)); }); },
+      luanti: m => { if (gilt()) this.sagLuanti(s, m); },
       marke: m => { if (gilt()) for (const f of [...this.zettelhoerer]) f(serverName(s), m); }, getrennt: () => { if (gilt()) spaeter(); }, nein: f => { if (!gilt()) return; if (/kennt der Server nicht|zu viele/.test(f)) return spaeter(); this.zu(); this.melde('ende', f as never); setTimeout(() => this.ende(), 0); }, geloescht: () => { if (gilt()) void this.vernichte(); },
     }); mein = v.funk = f; v.laeuft = false; if (!this.offen) f.zu(); } catch { spaeter(); }
   }
-  private trenneAlle(v: Weg) { let war = v.an; v.an = false; for (const [k, g] of this.da) if (g.v === v) { this.da.delete(k); g.holt.forEach(x => this.unterwegs.delete(x)); war = true; } if (war) this.verteile(); }
+  private trenneAlle(v: Weg) { let war = v.an; v.an = false; if (war) this.sagLuanti(v.server, { was: 'weg', nr: 0 }); for (const [k, g] of this.da) if (g.v === v) { this.da.delete(k); g.holt.forEach(x => this.unterwegs.delete(x)); war = true; } if (war) this.verteile(); }
   private weg(g: Gegenueber) { if (!this.da.delete(`${serverName(g.v.server)} ${g.nr}`)) return; g.holt.forEach(k => this.unterwegs.delete(k)); if (g.schl) this.verteile(); }
   private gruesse(v: Weg, nr: number, id: string) {
     const g: Gegenueber = { v, nr, id, reihe: Promise.resolve(), raus: 0, rein: 0, teile: [], summe: 0, holt: [], wo: '', eph: '' }; this.da.set(`${serverName(v.server)} ${nr}`, g); const eph = v.sitzung.pub;

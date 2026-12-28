@@ -14,6 +14,8 @@
 
 Schaltest du aus, während du selbst nicht verbunden bist, erfahren es die anderen erst, wenn dein Browser wieder verbunden ist. Bist du offline, gilt, was du zuletzt eingestellt hast.
 
+Statt der eigenen Welt kann die Gruppe auch [auf einem richtigen Luanti-Server](SERVER.md) spielen, wenn der Treffpunkt einen freigibt.
+
 ## Ein Chat für beides
 
 Im Spiel und im Treffpunkt läuft **derselbe Chat**. Wer im Spiel mit T schreibt, schreibt an die Gruppe. Wer gerade nicht spielt, liest es im Reiter **Chat** und kann antworten, die Antwort steht dann auch im Spiel.
@@ -133,5 +135,6 @@ Am besten geht es quer und im Vollbild.
 
 ## Mehr
 
+- [Auf einem richtigen Luanti-Server spielen](SERVER.md)
 - [Galerie: die 16 Themenwelten](WELTEN.md)
 - [Technik, Sicherheit, Lizenzen und Bauen](TECHNIK.md)
