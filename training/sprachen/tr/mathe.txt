@@ -1125,3 +1125,207 @@
 0xs1nf2	5. yılda, en yenisi o
 0heel75	1. yılda
 06daqog	Orada çizgi en alçaktadır.
+0wur0uz	Bir kutu grafiğinin **kutusunda** ne vardır?
+1tdyb6y	değerlerin yaklaşık ortadaki yarısı
+0sz62wq	tüm değerler
+0ay60i9	hata aralığıyla birlikte ortalama
+1y3clxn	Kutu alt çeyrekten üst çeyreğe kadar uzanır.
+0yrfhao	Bir kutu grafiğinde kutunun **içindeki** çizgi neyi gösterir?
+0yzeip6	ortancayı (medyanı)
+1jcvgax	ortalamayı
+0xphjxq	en sık görülen değeri
+1dbt5o8	Değerlerin yaklaşık yarısı onun altında, diğerleri üstündedir.
+0rjfoeq	Bir kutu grafiğinde bıyıkların uçları neyi gösterir?
+1a83y9w	en küçük ve en büyük değeri
+1km8bt6	çeyrekleri
+0zoccx1	ortalama artı ve eksi 1
+1m5417z	Böylece açıklık da görülür.
+1gatmgs	Bir kutu grafiğinde kutunun sağ yarısı sol yarısından çok daha uzun. Bu ne demektir?
+00ysk8y	Orada değerler birbirinden daha uzaktır.
+19ahr9r	Orada daha çok değer vardır.
+1nsh6bz	Ortanca yanlış çizilmiştir.
+1wg85hh	Her parçada değerlerin yaklaşık % 25'i vardır. Daha uzun olması yalnızca daha yaygın dağıldıkları anlamına gelir.
+0orwqmo	Bir kutu grafiğinde bıyıklardan biri diğerinden çok daha kısa. Bu ne demektir?
+14mzxoq	Orada değerler birbirine daha yakındır.
+0d2ik14	Orada daha az değer vardır.
+1h3j5pt	Orada değerler eksiktir.
+1mqw4sn	Her bıyıkta değerlerin yaklaşık % 25'i vardır.
+0xn8a52	A sınıfının kutusu daha uzun, ortancalar eşit. Bu ne demektir?
+0ddtbe2	A sınıfındaki dağılım daha yaygındır.
+09or4l7	A sınıfı daha iyidir.
+0xzn40x	A sınıfında daha çok çocuk vardır.
+0135gy1	Kutu, ortadaki yarının ne kadar yayıldığını gösterir.
+12a6hml	**Ortancayı** oku. ![Kutu grafiği: en küçük değer <1>, kutu <2> ile <3> arasında, çizgi <4> üzerinde, en büyük değer <5>]<6>
+0ixn4qv	Ortanca, kutunun içindeki çizgidir. Sonuç: <1>
+1n8o6my	İki sınıf aynı sınava girdi. ![İki kutu grafiği. 8a: 4, 9, 12, 14, 19. 8b: 2, 6, 12, 17, 20 puan]<1>
+1dzm9cv	Ortanca iki sınıfta da aynıdır.
+1c8wbnf	İki çizgi de 12 puandadır.
+0lko2kb	8b'de puanlar birbirinden daha uzaktır.
+0yaajb2	Kutu ve açıklık daha büyüktür.
+0668hin	8a'da yaklaşık yarısının puanı 9 ile 14 arasındadır.
+0ij1ya1	Kutu, değerlerin yaklaşık ortadaki yarısını içerir.
+10aix9s	En yüksek puan 8b'dedir.
+0r1cnn6	20 puan 19'dan fazladır.
+13i3z1b	8b'de daha çok çocuk vardır, çünkü kutu daha uzundur.
+1mbvjls	Uzunluk sayıyı değil, yayılımı gösterir.
+11q836z	8b'nin kutusunun sağ parçasında sol parçasından daha çok çocuk vardır.
+0wfdxou	Her parçada çocukların yaklaşık dörtte biri vardır.
+1ulnx00	Ortalama iki sınıfta da kesinlikle aynıdır.
+1c5aoyg	Kutu grafiği ortalamayı göstermez.
+0e1twl2	8a'da herkesin en az 9 puanı vardır.
+04kby91	En küçük değer 4'tür. Yaklaşık dörtte biri 9'un altındadır.
+0qftqlk	<1> değerde kutu <2> ile <3> arasındadır. **Kesin olarak** ne biliyorsun? ![Kutusu <4> ile <5> arasında olan kutu grafiği]<6>
+07yfw9h	Yaklaşık <1> değer <2> ile <3> arasındadır.
+1xm9vkm	<1> değerin hepsi kesinlikle <2> ile <3> arasındadır.
+03ioi2j	Ortalama <1> değerindedir.
+0jplx4m	Kutuda değerlerin yaklaşık ortadaki yarısı bulunur.
+0blnn2m	Sorulan kişilerin % <1> kadarı ekran başında **en fazla** kaç saat geçiriyor? ![Kutu grafiği: en küçük değer <2>, kutu <3> ile <4> arasında, çizgi <5> üzerinde, en büyük değer 9 saat]<6>
+1jpbof4	Soldan sağa dört parçanın her birinde değerlerin yaklaşık dörtte biri vardır. Sonuç: <1> saat
+18883o1	Yalnızca <1> olanlar birleştirilebilir.
+06tngb2	Her terimi her terimle çarp: dört çarpım.
+170c1ik	<1>, <2> kalır.
+0r2k1i9	<1>, 3 ve <2> kalır.
+0qcewp3	<1>, 5 ve <2> kalır.
+0y8kjxf	Hangi ifade alanın tamamını verir? ![Kenarları x artı <1> ve y artı <2> olan dikdörtgen]<3>
+0qgg7ds	Dört küçük dikdörtgen: <1>, <2>, <3> ve <4>.
+1y4ptbp	Lea şöyle diyor: “<1> ve <2> ifadeleri eşdeğerdir, çünkü <3> için sonuç aynıdır.” Hangisi doğrudur?
+0p8kd5v	Farklıdırlar, <1> için dene.
+0odcgq4	Eşdeğerdirler, örnek bunu gösteriyor.
+0xe7e07	Eşdeğerdirler, parantez gereksizdir.
+0s0lva2	Eşdeğer demek: **tüm** sayılar için eşit. Doğrusu <1> olurdu.
+079g2y5	<1> ifadesinin ortasında iki kez <2> vardır.
+0ju1k8q	<1> ve <2> birbirini götürür.
+1lcncd1	Kenarı <1> olan bir kare parçalara ayrılıyor. Bu parçalar hangileridir? ![Kare, iki kenarı da x artı <2>]<3>
+0je5y91	<1>, iki kez <2> ve <3>
+1sydcb6	<1>, bir kez <2> ve <3>
+0bq6w2c	<1> karesinin ve küçük karenin yanında iki dikdörtgen vardır.
+00erocj	<1> · <2> işlemini kolay yoldan nasıl hesaplarsın?
+0tya7yr	Bir karenin kenarları (<1> cm) **<2> cm** uzuyor. Alan kaç cm² artar?
+0dggvmo	<1> kadar
+0nv76v8	Çarpım olarak yaz: <1>
+0th4il7	İki kare farkı özdeşliği, tersten kullanılır.
+1od8inn	Her terim <1> ile bölünür.
+1buft5o	“İki tek sayının toplamı çifttir.” Tim <1> örnek deniyor. Hepsi doğru çıkıyor. Bu bir kanıt mıdır?
+155like	Hayır, sonsuz sayıda durum vardır.
+11nt64l	Evet, <1> örnek yeterlidir.
+1yoh9jg	Evet, hiçbiri yanlış değilse.
+0rm8a8v	Ancak bir cebirsel ifade hepsi için geçerlidir: <1>.
+0bq83zt	“Ardışık üç sayının toplamı her zaman 3'ün katıdır.” Mia <1> örnek deniyor. Hepsi doğru çıkıyor. Bu bir kanıt mıdır?
+0t8re8x	Hayır, ancak bir cebirsel ifade bunu hepsi için gösterir.
+0fz9gzu	“Her tek sayı asal sayıdır.” Bunu çürütmek için kaç karşı örnek gerekir?
+0yz016s	bir
+1j3lraa	en az <1>
+1542pmb	Tüm sayıları denemek gerekir.
+0s9p52j	9 yeterlidir: 9 = 3 · 3.
+1203l9r	Hangi ifade her tam sayı <1> için **tektir**?
+0qwz80e	<1> her zaman çifttir, bir fazlası tektir. <2>, <3> için çifttir.
+1jxtf56	Hangi ifade her tam sayı <1> için **çifttir**?
+1j8ffy4	<1> ve 2 çifttir. Diğerleri <2> için tektir.
+0l92pmc	Hangi ifade her tam sayı <1> için **3'e bölünür**?
+0ntr477	<1> ve 3'ün ikisi de 3'e bölünür.
+0a30ile	<1> ifadesinin yarısı <2>, ve <3>² = <4>.
+1rmflpa	<1> neden her doğal sayı <2> için çifttir?
+1s5jfx4	<1>: Sayılardan biri çifttir.
+0cmk92o	<1> ve <2> ikisi de her zaman çifttir.
+0zror77	1 ile <1> arası için doğru, öyleyse her zaman geçerlidir.
+0gdd91f	Kanıt çarpımın içindedir. Yalnızca örnekler yetmez.
+056czwr	Hangi ifade **ardışık üç çift sayıyı** gösterir?
+1gzaftu	<1> her zaman çifttir, sonraki çift sayı 2 fazladır.
+1s9uler	Hangi ifade **ardışık iki tek sayıyı** gösterir?
+0fw6gyu	<1> her zaman tektir, sonraki 2 fazladır.
+1e5jdi5	Hangi ifade **3'ün ardışık iki katını** gösterir?
+1qidptl	<1> her zaman 3'e bölünür, sonraki kat 3 fazladır.
+0qndl3b	<1>. Bununla ne kanıtlanmış olur?
+0fthhco	Ardışık üç sayının toplamı 3'e bölünür.
+1fwwu2h	Herhangi üç sayının toplamı her zaman 3'e bölünür.
+0wtgqtq	<1> için doğrudur, diğer sayılar için bilinmez.
+1pyse6o	<1> her sayının yerine geçer. 3 çarpanı bölünebilirliği gösterir.
+0dyh4mi	“<1> her zaman asal sayıdır.” <2> ile 9 arası için doğru. Bundan ne çıkar?
+1994o0w	Henüz hiçbir şey, yine de yanlış olabilir.
+0f8pdmq	Önerme kanıtlandı, dokuz örnek yeterlidir.
+068iy56	Önerme neredeyse kesin doğru, bu yeterlidir.
+0gphaw3	<1> için 121 = 11 · 11 çıkar.
+0nsqa74	“3 ile biten her sayı asal sayıdır.” 3, 13, 23 için doğru. Bundan ne çıkar?
+0lvp9s5	Henüz hiçbir şey, 33 asal sayı değildir.
+0xvh32f	Önerme kanıtlandı, çünkü üç kez doğru çıktı.
+0yud0m4	Üç kez tutunca önerme kullanılabilir.
+0pbb6hh	33 = 3 · 11. Bir karşı örnek önermeyi çürütür.
+14aw81x	“Bir sayının karesi her zaman sayıdan büyüktür.” 2, 3, 4 için doğru. Bundan ne çıkar?
+1up2cgi	Henüz hiçbir şey, 0,5 için yanlıştır.
+0jhesaw	Önerme doğrudur, çünkü çarpma büyütür.
+1gao6pn	0,5 · 0,5 = 0,25 sayısı 0,5'ten küçüktür.
+1o9ah75	Hilesiz bir zarda art arda <1> kez altı gelmedi. Şimdi altı gelme olasılığı nedir?
+07nmuuq	her zamanki kadar
+0mjsee5	her zamankinden büyük
+17h2g24	her zamankinden küçük
+1al1to1	Zar hiçbir şeyi hatırlamaz: her zaman <1>.
+04c76el	Hilesiz bir parada art arda <1> kez tura geldi. Sırada hangisi daha olasıdır?
+0dko337	İkisi de eşit olasılıktadır.
+0wa4bus	daha çok yazı
+10z1onn	daha çok yine tura
+0v2sio9	Para hiçbir şeyi hatırlamaz.
+0p39wvh	Lotoda 13 sayısı <1> çekiliştir çıkmadı. Şimdi 13 oynanmalı mı?
+0bvygf2	Fark etmez.
+1vwmfum	Evet, sırası çoktan geldi.
+1w3o3k1	Hayır, nadiren çıkar.
+0dywj1d	Her sayı her çekilişte eşit olasılıktadır.
+16793wq	Bir raptiye yan ya da başının üzerine düşer. “Baş” gelme olasılığı nedir?
+1azxr0b	Birçok kez denemek gerekir.
+1smqcrp	% 50, iki olanak vardır
+0rkir0m	% 100, çünkü ağırdır
+0di2rll	İki sonuç eşit olasılıklı olmak zorunda değildir.
+02cg6j4	Bir Lego parçası 6 yüzünün üzerine düşebilir. Çıkıntıların üstte olma olasılığı nedir?
+1uw8l03	<1>, çünkü 6 yüz vardır
+1m52whg	<1>, üstte ya da değil
+0hed8s6	Yüzlerin büyüklükleri farklıdır, bu yüzden eşit olasılıklı değildir.
+1whimk8	Yarın yağmur yağar ya da yağmaz. Yağmur olasılığı nedir?
+116oes9	Bu havaya bağlıdır.
+14051jn	her zaman bugünkü gibi
+0hevxph	İki olanak kendiliğinden eşit olasılıklı değildir.
+0sxzi97	Hilesiz bir para <1> kez atılıyor. Kaç kez yazı gelir?
+1qylyd1	yaklaşık <1> kez
+080idy7	tam <1> kez
+1rgn9b7	Her sayı eşit olasılıkla çıkabilir.
+02bugxg	Göreli sıklık çoğunlukla <1> değerine yakındır, ama nadiren tam ona eşittir.
+0xtkrvd	Bir zar <1> kez atıldı. Bundan ne sonuç çıkarırsın? ![1'den 6'ya kadar sayılar için sütunlar, hepsi <2> ile <3> arasında]<4>
+1v1pla0	Yine de hilesiz olabilir.
+0p1u6o4	Hilelidir, yoksa tüm sütunlar eşit olurdu.
+1nduf0o	Sırada daha çok 4 vardır, o hâlâ eksik.
+15kyqfk	Her sayı yaklaşık <1> kez beklenir, ama nadiren tam o kadar gelir.
+1e5meoa	Çark rastgele durur. **Mavi** gelme olasılığı nedir? ![<1> eşit bölmeli çarkıfelek, <2> tanesi mavi]<3>
+0ywwogg	<2> eşit bölmeden <1> tanesi mavidir.
+14y6jjw	Bir para 10 atışta <1> kez tura geldi. **1000** atışta ne beklersin?
+094ehra	yarıya daha yakın bir oran
+190nn2e	yaklaşık <1> kez tura
+1ja7eq4	daha az tura, çünkü yazı arayı kapatmalı
+0m95qey	Para hiçbir şeyi dengelemez. Baştaki rastlantıların etkisi çok atışta yalnızca azalır.
+0c4695l	Resim, birçok atıştan sonra altıların **oranını** gösteriyor. Ne görüyorsun? ![Çizgi: Oran başta çok oynar, sonra neredeyse hep 0,17'ye yakındır]<1>
+0ya3j9o	Oran sabit bir değere yaklaşır.
+0vbjvf1	Sonunda artık altı gelmez.
+1cds8si	Zar önceki atışları dengeler.
+0e1zbia	Çok atışta oran <1> değerine yakındır. Bu sırada hiçbir şey dengelenmez.
+19hzqlf	Resim, birçok para atışında turanın **oranını** gösteriyor. 1000 atıştan sonra ne beklenir? ![Çizgi: Oran başta çok oynar, sonra 0,5'e yakındır]<1>
+1rdpnyt	0,5'e yakın bir oran
+1h15s0h	tam 500 kez tura
+0sb0bkc	dengelemek için artık yalnızca yazı
+1l7xiqo	Oran bir değere oturur, hiçbir zaman tam 0,5 olmak zorunda değildir.
+1qqil8z	Resim, bir çarkıfelekteki kazançların **oranını** gösteriyor. Kazanma olasılığı yaklaşık nedir? ![Çizgi: Oran başta çok oynar, sonra 0,3'e yakındır]<1>
+1fbt1jk	0,6, en yüksek değer buydu
+1qbf782	0,5, ya kazanılır ya kazanılmaz
+1k6q4j8	Birçok çevirmeden sonraki oran en iyi tahmindir.
+0ghoaur	Bir torbada <1> kırmızı ve <2> mavi top var. Kırmızı gelme olasılığı nedir?
+17zo2c1	Uygun olanlar bölü **tüm** toplar.
+1jc3q5j	İki zar atılıyor. En olası olan hangisidir?
+0pnx0g7	toplam 7
+1jqiq3t	toplam 12
+0ypxh5a	Tüm toplamlar eşit olasılıklıdır.
+1y66nj0	7 için altı çift vardır, 12 için yalnızca bir.
+1etw0nn	İki zar atılıyor. Hangi toplam daha olasıdır: 6 mı 3 mü?
+0f2520q	ikisi de eşit
+00f0kz2	6 için beş çift vardır, 3 için yalnızca iki.
+1owu313	İki para atılıyor. En olası olan hangisidir?
+1bh9xww	bir tura, bir yazı
+09hvccq	iki tura
+0h02tde	hepsi eşit
+0m5f261	Tura–yazı ve yazı–tura iki ayrı yoldur.
+117m6u7	<1> tişört, <2> pantolon, <3> çift ayakkabı. Kaç kıyafet oluşturulabilir?

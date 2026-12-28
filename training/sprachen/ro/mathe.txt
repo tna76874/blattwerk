@@ -1125,3 +1125,207 @@
 0xs1nf2	în anul 5, este cel mai recent
 0heel75	în anul 1
 06daqog	Acolo linia este cel mai jos.
+0wur0uz	Ce se află în **cutia** unei diagrame boxplot?
+1tdyb6y	aproximativ jumătatea din mijloc a valorilor
+0sz62wq	toate valorile
+0ay60i9	media cu intervalul de eroare
+1y3clxn	Cutia se întinde de la cuartila inferioară până la cea superioară.
+0yrfhao	Ce arată linia **din** cutia unei diagrame boxplot?
+0yzeip6	mediana
+1jcvgax	media
+0xphjxq	valoarea cea mai frecventă
+1dbt5o8	Aproximativ jumătate din valori sunt sub ea, celelalte deasupra.
+0rjfoeq	Ce arată capetele mustăților unei diagrame boxplot?
+1a83y9w	cea mai mică și cea mai mare valoare
+1km8bt6	cuartilele
+0zoccx1	media plus și minus 1
+1m5417z	Așa se vede și amplitudinea.
+1gatmgs	Într-o diagramă boxplot, jumătatea dreaptă a cutiei este mult mai lungă decât cea stângă. Ce înseamnă asta?
+00ysk8y	Acolo valorile sunt mai depărtate între ele.
+19ahr9r	Acolo sunt mai multe valori.
+1nsh6bz	Mediana este desenată greșit.
+1wg85hh	În fiecare parte se află aproximativ 25 % din valori. Mai lung înseamnă doar: mai răspândite.
+0orwqmo	O mustață a unei diagrame boxplot este mult mai scurtă decât cealaltă. Ce înseamnă asta?
+14mzxoq	Acolo valorile sunt mai apropiate între ele.
+0d2ik14	Acolo sunt mai puține valori.
+1h3j5pt	Acolo lipsesc valori.
+1mqw4sn	Pe fiecare mustață se află aproximativ 25 % din valori.
+0xn8a52	Clasa A are cutia mai lungă, medianele sunt egale. Ce înseamnă asta?
+0ddtbe2	În clasa A valorile sunt mai împrăștiate.
+09or4l7	Clasa A este mai bună.
+0xzn40x	În clasa A sunt mai mulți copii.
+0135gy1	Cutia arată cât de întinsă este jumătatea din mijloc.
+12a6hml	Citește **mediana**. ![Boxplot: cea mai mică valoare <1>, cutia de la <2> la <3>, linia la <4>, cea mai mare valoare <5>]<6>
+0ixn4qv	Mediana este linia din cutie. Rezultat: <1>
+1n8o6my	Două clase au dat același test. ![Două diagrame boxplot. 8a: 4, 9, 12, 14, 19. 8b: 2, 6, 12, 17, 20 de puncte]<1>
+1dzm9cv	Mediana este aceeași în ambele clase.
+1c8wbnf	Ambele linii sunt la 12 puncte.
+0lko2kb	În 8b punctajele sunt mai depărtate între ele.
+0yaajb2	Cutia și amplitudinea sunt mai mari.
+0668hin	În 8a aproximativ jumătate au între 9 și 14 puncte.
+0ij1ya1	Cutia conține aproximativ jumătatea din mijloc a valorilor.
+10aix9s	Cel mai mare punctaj este în 8b.
+0r1cnn6	20 de puncte sunt mai multe decât 19.
+13i3z1b	În 8b sunt mai mulți copii, pentru că cutia este mai lungă.
+1mbvjls	Lungimea arată împrăștierea, nu numărul.
+11q836z	În partea dreaptă a cutiei pentru 8b sunt mai mulți copii decât în cea stângă.
+0wfdxou	În fiecare parte se află aproximativ un sfert din copii.
+1ulnx00	Media este sigur aceeași în ambele clase.
+1c5aoyg	O diagramă boxplot nu arată media.
+0e1twl2	În 8a toți au cel puțin 9 puncte.
+04kby91	Cea mai mică valoare este 4. Aproximativ un sfert este sub 9.
+0qftqlk	La cele <1> valori, cutia se află între <2> și <3>. Ce știi **sigur**? ![Boxplot cu o cutie de la <4> la <5>]<6>
+07yfw9h	Aproximativ <1> valori se află între <2> și <3>.
+1xm9vkm	Toate cele <1> valori se află sigur între <2> și <3>.
+03ioi2j	Media este <1>.
+0jplx4m	În cutie se află aproximativ jumătatea din mijloc a valorilor.
+0blnn2m	Câte ore petrec **cel mult** în fața ecranului <1> % dintre cei întrebați? ![Boxplot: cea mai mică valoare <2>, cutia de la <3> la <4>, linia la <5>, cea mai mare valoare 9 ore]<6>
+1jpbof4	De la stânga la dreapta, în fiecare dintre cele patru părți se află aproximativ un sfert din valori. Rezultat: <1> ore
+18883o1	Doar <1> se pot aduna între ele.
+06tngb2	Fiecare termen cu fiecare termen: patru produse.
+170c1ik	<1>, <2> rămâne.
+0r2k1i9	<1>, rămân 3 și <2>.
+0qcewp3	<1>, rămân 5 și <2>.
+0y8kjxf	Ce expresie dă aria întreagă? ![Dreptunghi cu laturile x plus <1> și y plus <2>]<3>
+0qgg7ds	Patru dreptunghiuri mai mici: <1>, <2>, <3> și <4>.
+1y4ptbp	Lea spune: „Expresiile <1> și <2> sunt echivalente, pentru că pentru <3> dau același rezultat.” Ce este adevărat?
+0p8kd5v	Sunt diferite, verifică <1>.
+0odcgq4	Sunt echivalente, exemplul o arată.
+0xe7e07	Sunt echivalente, paranteza nu este necesară.
+0s0lva2	Echivalent înseamnă: egal pentru **toate** numerele. Corect ar fi <1>.
+079g2y5	<1> are în mijloc de două ori <2>.
+0ju1k8q	<1> și <2> se reduc.
+1lcncd1	Un pătrat cu latura <1> este împărțit. Care sunt părțile? ![Pătrat, ambele laturi x plus <2>]<3>
+0je5y91	<1>, de două ori <2> și <3>
+1sydcb6	<1>, o dată <2> și <3>
+0bq6w2c	Pe lângă pătratul <1> și pătratul mic sunt două dreptunghiuri.
+00erocj	Cum calculezi isteț <1> · <2>?
+0tya7yr	Laturile unui pătrat (<1> cm) devin mai lungi **cu <2> cm**. Cu câți cm² crește aria?
+0dggvmo	cu <1>
+0nv76v8	Scrie ca produs: <1>
+0th4il7	Formula diferenței de pătrate, folosită invers.
+1od8inn	Fiecare termen se împarte la <1>.
+1buft5o	„Suma a două numere impare este pară.” Tim verifică <1> exemple. Toate sunt corecte. Este aceasta o demonstrație?
+155like	Nu, există o infinitate de cazuri.
+11nt64l	Da, <1> exemple sunt suficiente.
+1yoh9jg	Da, dacă niciunul nu este greșit.
+0rm8a8v	Doar o expresie este valabilă pentru toate cazurile: <1>.
+0bq83zt	„Trei numere consecutive au mereu ca sumă un multiplu de 3.” Mia verifică <1> exemple. Toate sunt corecte. Este aceasta o demonstrație?
+0t8re8x	Nu, doar o expresie arată asta pentru toate.
+0fz9gzu	„Orice număr impar este prim.” De câte contraexemple e nevoie pentru a infirma afirmația?
+0yz016s	unul
+1j3lraa	cel puțin <1>
+1542pmb	Trebuie verificate toate numerele.
+0s9p52j	Numărul 9 este suficient: 9 = 3 · 3.
+1203l9r	Ce expresie este **impară** pentru orice număr întreg <1>?
+0qwz80e	<1> este mereu par, cu unu mai mult este impar. <2> este par pentru <3>.
+1jxtf56	Ce expresie este **pară** pentru orice număr întreg <1>?
+1j8ffy4	<1> și 2 sunt pare. Pentru <2> celelalte sunt impare.
+0l92pmc	Ce expresie este **divizibilă cu 3** pentru orice număr întreg <1>?
+0ntr477	<1> și 3 sunt ambele divizibile cu 3.
+0a30ile	Jumătatea lui <1> este <2>, iar <3>² = <4>.
+1rmflpa	De ce este <1> par pentru orice număr natural <2>?
+1s5jfx4	<1>: unul dintre numere este par.
+0cmk92o	<1> și <2> sunt ambele mereu pare.
+0zror77	Este corect de la 1 la <1>, deci este mereu valabil.
+0gdd91f	Demonstrația se află în produs. Exemplele singure nu sunt suficiente.
+056czwr	Ce expresie reprezintă **trei numere pare consecutive**?
+1gzaftu	<1> este mereu par, următorul număr par este cu 2 mai mare.
+1s9uler	Ce expresie reprezintă **două numere impare consecutive**?
+0fw6gyu	<1> este mereu impar, următorul este cu 2 mai mare.
+1e5jdi5	Ce expresie reprezintă **doi multipli consecutivi ai lui 3**?
+1qidptl	<1> este mereu divizibil cu 3, următorul multiplu este cu 3 mai mare.
+0qndl3b	<1>. Ce s-a demonstrat astfel?
+0fthhco	Trei numere consecutive au suma divizibilă cu 3.
+1fwwu2h	Orice sumă de trei numere oarecare este divizibilă cu 3.
+0wtgqtq	Pentru <1> este corect, pentru alte numere nu se știe.
+1pyse6o	<1> reprezintă orice număr. Factorul 3 arată divizibilitatea.
+0dyh4mi	„<1> este mereu un număr prim.” Pentru <2> până la 9 este corect. Ce rezultă?
+1994o0w	Încă nimic, ar putea fi totuși fals.
+0f8pdmq	Afirmația este demonstrată, nouă exemple sunt suficiente.
+068iy56	Afirmația este aproape sigur corectă, asta ajunge.
+0gphaw3	Pentru <1> rezultă 121 = 11 · 11.
+0nsqa74	„Orice număr care se termină în 3 este prim.” Pentru 3, 13, 23 este corect. Ce rezultă?
+0lvp9s5	Încă nimic, 33 nu este număr prim.
+0xvh32f	Afirmația este demonstrată, pentru că este corectă de trei ori.
+0yud0m4	După trei potriviri, afirmația poate fi folosită.
+0pbb6hh	33 = 3 · 11. Un contraexemplu infirmă afirmația.
+14aw81x	„Pătratul unui număr este mereu mai mare decât numărul.” Pentru 2, 3, 4 este corect. Ce rezultă?
+1up2cgi	Încă nimic, pentru 0,5 este fals.
+0jhesaw	Afirmația este corectă, pentru că înmulțirea mărește.
+1gao6pn	0,5 · 0,5 = 0,25 este mai mic decât 0,5.
+1o9ah75	La un zar corect nu a ieșit șase de <1> ori la rând. Cât de probabil este acum un șase?
+07nmuuq	exact ca întotdeauna
+0mjsee5	mai mare decât de obicei
+17h2g24	mai mică decât de obicei
+1al1to1	Zarul nu ține minte nimic: mereu <1>.
+04c76el	La o monedă corectă a ieșit cap de <1> ori la rând. Ce este mai probabil să urmeze?
+0dko337	Ambele sunt la fel de probabile.
+0wa4bus	mai degrabă pajură
+10z1onn	mai degrabă tot cap
+0v2sio9	Moneda nu ține minte nimic.
+0p39wvh	La loto, numărul 13 nu a mai ieșit de <1> extrageri. Ar trebui să îl joci acum?
+0bvygf2	Nu contează.
+1vwmfum	Da, ar fi trebuit să iasă de mult.
+1w3o3k1	Nu, iese rar.
+0dywj1d	Fiecare număr este la fel de probabil la fiecare extragere.
+16793wq	O pioneză cade pe o parte sau pe cap. Care este probabilitatea pentru „cap”?
+1azxr0b	Trebuie încercat de multe ori.
+1smqcrp	50 %, sunt două posibilități
+0rkir0m	100 %, este grea
+0di2rll	Două rezultate nu trebuie să fie la fel de probabile.
+02cg6j4	O piesă Lego poate cădea pe 6 fețe. Cât de probabil este ca butonii să fie sus?
+1uw8l03	<1>, pentru că sunt 6 fețe
+1m52whg	<1>, sus sau nu
+0hed8s6	Fețele au mărimi diferite, deci nu sunt la fel de probabile.
+1whimk8	Mâine plouă sau nu plouă. Cât de probabilă este ploaia?
+116oes9	Asta depinde de vreme.
+14051jn	mereu la fel ca azi
+0hevxph	Două posibilități nu sunt automat la fel de probabile.
+0sxzi97	O monedă corectă este aruncată de <1> ori. De câte ori iese pajură?
+1qylyd1	aproximativ de <1> ori
+080idy7	exact de <1> ori
+1rgn9b7	Poate fi orice număr, la fel de probabil.
+02bugxg	Frecvența relativă este de obicei aproape de <1>, dar rareori exact atât.
+0xtkrvd	Un zar a fost aruncat de <1> ori. Ce concluzie tragi? ![Coloane pentru numerele de la 1 la 6, toate între <2> și <3>]<4>
+1v1pla0	Poate fi totuși corect.
+0p1u6o4	Este măsluit, altfel toate coloanele ar fi egale.
+1nduf0o	Urmează mai degrabă un 4, încă lipsește.
+15kyqfk	Fiecare număr este așteptat de aproximativ <1> ori, dar rareori exact.
+1e5meoa	Roata se oprește la întâmplare. Cât de probabil este **albastru**? ![Roata norocului cu <1> câmpuri egale, <2> dintre ele albastre]<3>
+0ywwogg	<1> din <2> câmpuri egale sunt albastre.
+14y6jjw	O monedă a dat cap de <1> ori din 10 aruncări. Ce te aștepți la **1000** de aruncări?
+094ehra	o proporție mai apropiată de jumătate
+190nn2e	cam de <1> ori cap
+1ja7eq4	mai puțin cap, pentru că pajura trebuie să recupereze
+0m95qey	Moneda nu compensează nimic. Întâmplările de la început contează doar mai puțin la multe aruncări.
+0c4695l	Imaginea arată **proporția** de șase după multe aruncări. Ce observi? ![Linie: proporția variază mult la început și apoi rămâne aproape mereu lângă 0,17]<1>
+0ya3j9o	Proporția se apropie de o valoare fixă.
+0vbjvf1	La final nu mai iese niciun șase.
+1cds8si	Zarul compensează aruncările anterioare.
+0e1zbia	La multe aruncări proporția este aproape de <1>. Nimic nu se compensează.
+19hzqlf	Imaginea arată **proporția** de cap la multe aruncări ale monedei. La ce te poți aștepta după 1000 de aruncări? ![Linie: proporția variază mult la început și apoi rămâne lângă 0,5]<1>
+1rdpnyt	o proporție apropiată de 0,5
+1h15s0h	exact de 500 de ori cap
+0sb0bkc	de acum doar pajură, pentru compensare
+1l7xiqo	Proporția se stabilizează, nu trebuie să fie niciodată exact 0,5.
+1qqil8z	Imaginea arată **proporția** câștigurilor la o roată a norocului. Cât este aproximativ probabilitatea de câștig? ![Linie: proporția variază mult la început și apoi rămâne lângă 0,3]<1>
+1fbt1jk	0,6, aceasta a fost cea mai mare valoare
+1qbf782	0,5, câștigi sau nu
+1k6q4j8	Proporția după multe rotiri este cea mai bună estimare.
+0ghoaur	Într-un săculeț sunt <1> bile roșii și <2> bile albastre. Care este probabilitatea pentru roșu?
+17zo2c1	Bilele favorabile împărțite la **toate** bilele.
+1jc3q5j	Se aruncă două zaruri. Ce este cel mai probabil?
+0pnx0g7	suma 7
+1jqiq3t	suma 12
+0ypxh5a	Toate sumele sunt la fel de probabile.
+1y66nj0	Pentru 7 există șase perechi, pentru 12 doar una.
+1etw0nn	Se aruncă două zaruri. Ce sumă este mai probabilă: 6 sau 3?
+0f2520q	ambele la fel
+00f0kz2	Pentru 6 există cinci perechi, pentru 3 doar două.
+1owu313	Se aruncă două monede. Ce este cel mai probabil?
+1bh9xww	o dată cap, o dată pajură
+09hvccq	de două ori cap
+0h02tde	toate la fel
+0m5f261	Cap–pajură și pajură–cap sunt două variante.
+117m6u7	<1> tricouri, <2> perechi de pantaloni, <3> perechi de pantofi. Câte ținute există?

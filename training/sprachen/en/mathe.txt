@@ -1125,3 +1125,207 @@
 0xs1nf2	in year 5, that is the most recent
 0heel75	in year 1
 06daqog	There the line is lowest.
+0wur0uz	What is inside the **box** of a box plot?
+1tdyb6y	about the middle half of the values
+0sz62wq	all values
+0ay60i9	the mean with its error range
+1y3clxn	The box goes from the lower to the upper quartile.
+0yrfhao	What does the line **inside** the box of a box plot show?
+0yzeip6	the median
+1jcvgax	the mean
+0xphjxq	the most frequent value
+1dbt5o8	About half of the values are below it, the others above.
+0rjfoeq	What do the ends of the whiskers of a box plot show?
+1a83y9w	the smallest and the largest value
+1km8bt6	the quartiles
+0zoccx1	the mean plus and minus 1
+1m5417z	This also shows you the range.
+1gatmgs	In a box plot, the right half of the box is much longer than the left half. What does that mean?
+00ysk8y	The values are further apart there.
+19ahr9r	There are more values there.
+1nsh6bz	The median is drawn in the wrong place.
+1wg85hh	Each part holds about 25 % of the values. Longer only means: more spread out.
+0orwqmo	One whisker of a box plot is much shorter than the other. What does that mean?
+14mzxoq	The values are closer together there.
+0d2ik14	There are fewer values there.
+1h3j5pt	Values are missing there.
+1mqw4sn	Each whisker holds about 25 % of the values.
+0xn8a52	Class A has the longer box, the medians are equal. What does that mean?
+0ddtbe2	Class A is more spread out.
+09or4l7	Class A is better.
+0xzn40x	There are more children in class A.
+0135gy1	The box shows how far apart the middle half is.
+12a6hml	Read off the **median**. ![Box plot: smallest value <1>, box from <2> to <3>, line at <4>, largest value <5>]<6>
+0ixn4qv	The median is the line inside the box. Result: <1>
+1n8o6my	Two classes took the same test. ![Two box plots. 8a: 4, 9, 12, 14, 19. 8b: 2, 6, 12, 17, 20 points]<1>
+1dzm9cv	The median is the same in both classes.
+1c8wbnf	Both lines are at 12 points.
+0lko2kb	In class 8b the points are further apart.
+0yaajb2	The box and the range are larger.
+0668hin	In class 8a about half have between 9 and 14 points.
+0ij1ya1	The box holds about the middle half of the values.
+10aix9s	The highest score is in class 8b.
+0r1cnn6	20 points are more than 19.
+13i3z1b	There are more children in class 8b, because the box is longer.
+1mbvjls	The length shows the spread, not the number.
+11q836z	In the right part of the box for 8b there are more children than in the left part.
+0wfdxou	Each part holds about a quarter of the children.
+1ulnx00	The mean is certainly the same in both classes.
+1c5aoyg	A box plot does not show the mean.
+0e1twl2	In class 8a everyone has at least 9 points.
+04kby91	The smallest value is 4. About a quarter is below 9.
+0qftqlk	For the <1> values the box lies between <2> and <3>. What do you know **for certain**? ![Box plot with a box from <4> to <5>]<6>
+07yfw9h	About <1> values lie between <2> and <3>.
+1xm9vkm	All <1> values certainly lie between <2> and <3>.
+03ioi2j	The mean is <1>.
+0jplx4m	The box holds about the middle half of the values.
+0blnn2m	How many hours **at most** do <1> % of the people asked spend at a screen? ![Box plot: smallest value <2>, box from <3> to <4>, line at <5>, largest value 9 hours]<6>
+1jpbof4	From left to right, each of the four parts holds about a quarter of the values. Result: <1> hours
+18883o1	Only the <1> belong together.
+06tngb2	Multiply each term by each term: four products.
+170c1ik	<1>, the <2> remains.
+0r2k1i9	<1>, 3 and <2> remain.
+0qcewp3	<1>, 5 and <2> remain.
+0y8kjxf	Which expression gives the whole area? ![Rectangle with sides x plus <1> and y plus <2>]<3>
+0qgg7ds	Four smaller rectangles: <1>, <2>, <3> and <4>.
+1y4ptbp	Lea says: “The expressions <1> and <2> are equivalent, because for <3> they give the same result.” What is true?
+0p8kd5v	They are different, check <1>.
+0odcgq4	They are equivalent, the example shows it.
+0xe7e07	They are equivalent, the brackets are not needed.
+0s0lva2	Equivalent means: equal for **all** numbers. <1> would be right.
+079g2y5	<1> has <2> twice in the middle.
+0ju1k8q	<1> and <2> cancel out.
+1lcncd1	A square with side <1> is cut into parts. Which parts are they? ![Square, both sides x plus <2>]<3>
+0je5y91	<1>, twice <2> and <3>
+1sydcb6	<1>, once <2> and <3>
+0bq6w2c	Next to the square <1> and the small square there are two rectangles.
+00erocj	What is a clever way to work out <1> · <2>?
+0tya7yr	The sides of a square (<1> cm) become longer **by <2> cm**. By how many cm² does the area grow?
+0dggvmo	by <1>
+0nv76v8	Write as a product: <1>
+0th4il7	Difference of two squares, used backwards.
+1od8inn	Every term is divided by <1>.
+1buft5o	“The sum of two odd numbers is even.” Tim checks <1> examples. All are right. Is that a proof?
+155like	No, there are infinitely many cases.
+11nt64l	Yes, <1> examples are enough.
+1yoh9jg	Yes, as long as none is wrong.
+0rm8a8v	Only an expression covers all cases: <1>.
+0bq83zt	“Three numbers in a row always add up to a multiple of 3.” Mia checks <1> examples. All are right. Is that a proof?
+0t8re8x	No, only an expression shows it for all numbers.
+0fz9gzu	“Every odd number is a prime number.” How many counterexamples do you need to disprove this?
+0yz016s	one
+1j3lraa	at least <1>
+1542pmb	You have to check all numbers.
+0s9p52j	9 is enough: 9 = 3 · 3.
+1203l9r	Which expression is **odd** for every whole number <1>?
+0qwz80e	<1> is always even, one more is odd. <2> is even for <3>.
+1jxtf56	Which expression is **even** for every whole number <1>?
+1j8ffy4	<1> and 2 are even. For <2> the others are odd.
+0l92pmc	Which expression is **divisible by 3** for every whole number <1>?
+0ntr477	<1> and 3 are both divisible by 3.
+0a30ile	Half of <1> is <2>, and <3>² = <4>.
+1rmflpa	Why is <1> even for every natural number <2>?
+1s5jfx4	<1>: one of the numbers is even.
+0cmk92o	<1> and <2> are both always even.
+0zror77	It is right for 1 to <1>, so it is always right.
+0gdd91f	The proof is in the product. Examples alone are not enough.
+056czwr	Which expression stands for **three even numbers in a row**?
+1gzaftu	<1> is always even, the next even number is 2 larger.
+1s9uler	Which expression stands for **two odd numbers in a row**?
+0fw6gyu	<1> is always odd, the next one is 2 larger.
+1e5jdi5	Which expression stands for **two multiples of 3 in a row**?
+1qidptl	<1> is always divisible by 3, the next multiple is 3 larger.
+0qndl3b	<1>. What does this prove?
+0fthhco	Three numbers in a row have a sum divisible by 3.
+1fwwu2h	Every sum of any three numbers is divisible by 3.
+0wtgqtq	It is right for <1>, for other numbers we do not know.
+1pyse6o	<1> stands for every number. The factor 3 shows that it is divisible.
+0dyh4mi	“<1> is always a prime number.” It is right for <2> to 9. What follows?
+1994o0w	Nothing yet, it could still be false.
+0f8pdmq	The statement is proved, nine examples are enough.
+068iy56	The statement is almost certainly right, that is enough.
+0gphaw3	For <1> the result is 121 = 11 · 11.
+0nsqa74	“Every number that ends in 3 is a prime number.” It is right for 3, 13, 23. What follows?
+0lvp9s5	Nothing yet, 33 is not a prime number.
+0xvh32f	The statement is proved because it is right three times.
+0yud0m4	After three hits you may use the statement.
+0pbb6hh	33 = 3 · 11. One counterexample disproves the statement.
+14aw81x	“The square of a number is always larger than the number.” It is right for 2, 3, 4. What follows?
+1up2cgi	Nothing yet, it is false for 0,5.
+0jhesaw	The statement is right, because multiplying makes things larger.
+1gao6pn	0,5 · 0,5 = 0,25 is smaller than 0,5.
+1o9ah75	A fair dice has shown no six <1> times in a row. How likely is a six now?
+07nmuuq	exactly the same as always
+0mjsee5	higher than usual
+17h2g24	lower than usual
+1al1to1	The dice remembers nothing: always <1>.
+04c76el	A fair coin has shown heads <1> times in a row. What is more likely next?
+0dko337	Both are equally likely.
+0wa4bus	rather tails
+10z1onn	rather heads again
+0v2sio9	The coin remembers nothing.
+0p39wvh	In the lottery, 13 has not been drawn for <1> draws. Should you pick it now?
+0bvygf2	It makes no difference.
+1vwmfum	Yes, it is overdue.
+1w3o3k1	No, it rarely comes up.
+0dywj1d	Every number is equally likely in every draw.
+16793wq	A drawing pin lands on its side or on its head. How likely is “head”?
+1azxr0b	You have to try it many times.
+1smqcrp	50 %, there are two possibilities
+0rkir0m	100 %, it is heavy
+0di2rll	Two outcomes do not have to be equally likely.
+02cg6j4	A Lego brick can land on 6 sides. How likely is it that the studs are on top?
+1uw8l03	<1>, because there are 6 sides
+1m52whg	<1>, on top or not
+0hed8s6	The sides have different sizes, so they are not equally likely.
+1whimk8	Tomorrow it will rain or it will not rain. How likely is rain?
+116oes9	That depends on the weather.
+14051jn	always the same as today
+0hevxph	Two possibilities are not automatically equally likely.
+0sxzi97	A fair coin is tossed <1> times. How often will tails come up?
+1qylyd1	about <1> times
+080idy7	exactly <1> times
+1rgn9b7	It can be any number, all equally likely.
+02bugxg	The relative frequency is mostly close to <1>, but rarely exactly that.
+0xtkrvd	A dice was rolled <1> times. What do you conclude? ![Bars for the numbers 1 to 6, all between <2> and <3>]<4>
+1v1pla0	It can still be fair.
+0p1u6o4	It is loaded, otherwise all bars would be equal.
+1nduf0o	A 4 is more likely next, it is still missing.
+15kyqfk	Each number is expected about <1> times, but rarely exactly.
+1e5meoa	The wheel stops at random. How likely is **blue**? ![Spinner with <1> equal sections, <2> of them blue]<3>
+0ywwogg	<1> of <2> equal sections are blue.
+14y6jjw	A coin showed heads <1> times in 10 tosses. What do you expect for **1000** tosses?
+094ehra	a share closer to one half
+190nn2e	around <1> heads
+1ja7eq4	fewer heads, because tails has to catch up
+0m95qey	The coin does not balance anything out. Early chance results just count for less when there are many tosses.
+0c4695l	The picture shows the **share** of sixes after many rolls. What do you notice? ![Line: the share varies a lot at first and is later almost always close to 0,17]<1>
+0ya3j9o	The share approaches a fixed value.
+0vbjvf1	At the end no more sixes come up.
+1cds8si	The dice makes up for earlier rolls.
+0e1zbia	After many rolls the share is close to <1>. Nothing is balanced out.
+19hzqlf	The picture shows the **share** of heads in many coin tosses. What can you expect after 1000 tosses? ![Line: the share varies a lot at first and is later close to 0,5]<1>
+1rdpnyt	a share close to 0,5
+1h15s0h	exactly 500 heads
+0sb0bkc	only tails from now on, to even things out
+1l7xiqo	The share settles down, it never has to be exactly 0,5.
+1qqil8z	The picture shows the **share** of wins on a spinner. What is the probability of winning, roughly? ![Line: the share varies a lot at first and is later close to 0,3]<1>
+1fbt1jk	0,6, that was the highest value
+1qbf782	0,5, you win or you do not
+1k6q4j8	The share after many spins is the best estimate.
+0ghoaur	A bag holds <1> red and <2> blue balls. What is the probability of red?
+17zo2c1	Favourable balls divided by **all** balls.
+1jc3q5j	Two dice are rolled. What is most likely?
+0pnx0g7	sum 7
+1jqiq3t	sum 12
+0ypxh5a	All sums are equally likely.
+1y66nj0	There are six pairs for 7, only one for 12.
+1etw0nn	Two dice are rolled. Which sum is more likely: 6 or 3?
+0f2520q	both the same
+00f0kz2	There are five pairs for 6, only two for 3.
+1owu313	Two coins are tossed. What is most likely?
+1bh9xww	one head, one tail
+09hvccq	two heads
+0h02tde	all the same
+0m5f261	Heads–tails and tails–heads are two ways.
+117m6u7	<1> T-shirts, <2> pairs of trousers, <3> pairs of shoes. How many outfits are there?
