@@ -33,9 +33,11 @@ services:
       TREFF_OIDC_AUSSTELLER: ${OIDC_ISSUER:?OIDC_ISSUER fehlt in der .env}
       TREFF_OIDC_ID: ${OIDC_CLIENT_ID:?OIDC_CLIENT_ID fehlt in der .env}
       TREFF_OIDC_GEHEIM: ${OIDC_CLIENT_SECRET:-}
-      # Arbeitsblätter und Lösungen für Lehrkräfte: diese zwei Zeilen und unten die bei volumes einschalten.
+      # Arbeitsblätter und Lösungen für Lehrkräfte: diese Zeile und unten die bei volumes einschalten. Wer sie bekommt, steht in TREFF_MATERIAL_FUER.
       # TREFF_MATERIAL: /material.json
-      # TREFF_MATERIAL_FUER: ${TREFF_MATERIAL_FUER:-}
+      TREFF_MATERIAL_FUER: ${TREFF_MATERIAL_FUER:-}
+      # Wer das Material ohne Neustart über das Netz aktualisieren darf (einzelne Adressen), mit dem Programm blattwerk-pflege. Leer: ausgeschaltet.
+      TREFF_PFLEGE: ${TREFF_PFLEGE:-}
       # Eigener Luanti-Server gleich mit dabei: compose.luanti.yaml. Oder fremde Luanti-Server, auf denen Gruppen spielen dürfen. Je Zeile: kennung | Name | rechner:port | Zusätze, siehe SERVER.md beim Treffpunkt.
       # TREFF_LUANTI: |
       #   bau | Bauserver der Schule | luanti.example.org:30000 | ohne-registrierung
