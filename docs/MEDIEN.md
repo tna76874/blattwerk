@@ -10,6 +10,7 @@
 |---|---|
 | `beitraege.json` | je Beitrag Code, Art, Titel, Quelle, Adresse, Datum, Lizenz, Themen und ein eigener Satz, bei Bedarf Länge, Ende der Verfügbarkeit und Hinweis |
 | `codes.json` | jeder je vergebene Mediencode |
+| `quellen.json` | Quellen der Blätter: Medienart, Titel, Urheber, Adresse, Lizenz, Prüftage, Blattnummern. Nie der Originaltext |
 | `muster/<fach>.json` | je Thema Titel und Suchmuster |
 | `allgemein.json` | freigegebene Hosts, Nachrichtenlisten, Reihen, Aussortierliste |
 
@@ -24,6 +25,7 @@ Vier Zeichen und ein Prüfzeichen aus `3479ACDEFHJKMNPRTWX`, auf dem Blatt mit d
 | Beitrag | ein fester Artikel, Film, Ton oder ein Lernspiel |
 | Suche | ein Thema; die Seite sucht beim Öffnen Aktuelles |
 | Medium | eine Nachrichtenliste oder ein Angebot |
+| Quelle | woher ein Text, Gesetz, Bild, Datensatz, eine Karte oder Noten auf einem Blatt stammen; mit Link zum Original, Lizenz, Prüftag und Blattnummern (`quellen.json`) |
 
 - Das Prüfzeichen erkennt jeden einzelnen Tippfehler und jedes Vertauschen zweier Zeichen.
 - Ein Code wird nie neu vergeben. Fehlt sein Beitrag, sagt die Seite das und bietet die Themen dazu an. Ist er überholt, nennt sie den Ersatz (`e` in `codes.json`) oder das Thema (`v`). Was überholt ist, entscheidet die Medienwartung im Inhalte-Repo, `werkzeuge/medien/wartung.py`. `auswahl.py` bricht ab, wenn ein veröffentlichter Code fehlt.

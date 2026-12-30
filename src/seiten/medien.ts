@@ -1,5 +1,5 @@
 import { h, speicher } from '../dom'; import { FAECHER, fach, nummer } from '../faecher'; import { robo, symbol, zeichen } from '../bilder';
-import { allgemein, beitraege, codes, sichereAdresse, themen, type Allgemein, type Beitrag, type Feed, type Themen } from '../medien/daten'; import { liesCode } from '../medien/codes'; import { erlaubt, frage, nimmZurueck } from '../medien/einwilligung'; import { artikelPasst, stufe } from '../medien/filter'; import { holeFeeds, sucheFrei, sucheThema, type Fund, type Meldung } from '../medien/holen';
+import { allgemein, beitraege, codes, quellAdresse, quellen, sichereAdresse, themen, type Allgemein, type Beitrag, type Feed, type Quelle, type Themen } from '../medien/daten'; import { liesCode } from '../medien/codes'; import { erlaubt, frage, nimmZurueck } from '../medien/einwilligung'; import { artikelPasst, stufe } from '../medien/filter'; import { holeFeeds, sucheFrei, sucheThema, type Fund, type Meldung } from '../medien/holen';
 const ART = { artikel: 'Artikel', video: 'Video', ton: 'Zum Hören', lernspiel: 'Lernspiel', sammlung: 'Seite' }, TUN = { artikel: 'Lesen', video: 'Ansehen', ton: 'Anhören', lernspiel: 'Spielen', sammlung: 'Öffnen' };
 const tag = (d: string | Date) => new Date(d).toLocaleDateString('de-DE', { day: 'numeric', month: 'long', year: 'numeric' }), lang = (s: number) => s < 90 ? 'etwa 1 Minute' : `${Math.round(s / 60)} Minuten`, klassenname = (k: string) => (/^\d/.test(k) ? 'Klasse ' : '') + k, klasse = (nr: string) => nr.split('-')[0];
 const wirt = (u: string) => new URL(u).hostname.replace(/^www\d?\./, '');
@@ -9,7 +9,7 @@ const lizenz = (l: string) => l === 'geschützt' ? 'urheberrechtlich geschützt'
 /** Der Mediencode, überall gleich gesetzt. was: „Suche“ oder „Liste“, wenn der Code nicht zu diesem einen Beitrag führt. */
 const mcode = (c: string, was = '') => h('span', { class: 'mcode' }, h('span', { class: 'nurleser' }, 'Mediencode '), (was ? was + ' ' : '') + c);
 /** Codes von Suchen („geografie/9-1.4“) und Listen („ts-start“) */
-const codeZu = async (): Promise<Map<string, string>> => new Map(Object.entries(await codes()).flatMap(([c, x]) => x.a === 'b' ? [] : [[x.z, c] as [string, string]]));
+const codeZu = async (): Promise<Map<string, string>> => new Map(Object.entries(await codes()).flatMap(([c, x]) => x.a === 'b' || x.a === 'q' ? [] : [[x.z, c] as [string, string]]));
 const zeile = (...t: (string | false | undefined)[]) => h('small', { class: 'mquelle' }, t.filter(Boolean).join(' · '));
 
 export function beitragKarte(b: Beitrag, a: Allgemein, gross = false): HTMLElement {
@@ -71,12 +71,22 @@ async function themaMedien(id: string, nr: string, a: Allgemein, o: { sofort?: b
     t.m ? aussen('Videos aus den Mediatheken', videos(th, id, nr, a, l, such), { knopf: 'Videos suchen', sofort: o.sofort }) : null, t.m && feedsZu(a, id, klasse(nr)).length ? aussen('Aktuelle Artikel', artikel(th, id, nr, a), { knopf: 'Artikel suchen', sofort: o.sofort }) : null, fuss(a));
 }
 const themenLinks = async (l: string[]) => h('ul', { class: 'mthemen' }, ...(await Promise.all(l.map(async x => { const [f, nr] = x.split('/'), t = fach(f) && (await themen(f))[nr]; return t ? h('li', {}, h('a', { href: `#/medien/${f}/${nr}` }, `${fach(f)!.name}, ${klassenname(klasse(nr))}: ${t.t}`)) : null; }))));
+const QUELLART = { text: 'Originaltext', gesetz: 'Gesetz', bild: 'Bild', daten: 'Daten', karte: 'Karte', noten: 'Noten' };
+/** Woher etwas auf einem Blatt stammt, damit es jeder nachprüfen kann. Der Text selbst steht nur beim Original. */
+function quelleKarte(c: string, x: Quelle): HTMLElement {
+  const u = quellAdresse(x.u), p = quellAdresse(x.p), punkt = (k: string, w?: string) => w ? [h('dt', {}, k), h('dd', {}, w)] : [];
+  return h('article', { class: 'medium gross' }, h('div', { class: 'medkopf' }, h('span', { class: 'nummer' }, QUELLART[x.m] ?? 'Quelle'), mcode(c)), h('h2', {}, x.t),
+    h('dl', { class: 'mangaben' }, ...punkt('Von', x.q), ...punkt('Titel beim Anbieter', x.o), ...punkt('Vorlage', x.v), ...punkt('Lizenz', x.l === 'nur Beleg' ? 'urheberrechtlich geschützt, auf dem Blatt nur sinngemäß wiedergegeben' : x.l), ...punkt('Abgerufen', x.d && tag(x.d)), ...punkt('Mit dem Original verglichen', x.g && tag(x.g))),
+    x.w ? h('p', { class: 'mhinweis' }, 'Beim letzten Nachsehen war diese Seite nicht mehr da.') : null, h('div', { class: 'leiste' }, u ? hinaus(u, 'Original ansehen', true) : null, p ? hinaus(p, 'Geprüfte Fassung') : null),
+    x.b.length ? h('p', {}, 'Steht auf ' + (x.b.length === 1 ? 'Blatt ' : 'den Blättern '), ...x.b.flatMap((b, i) => [i ? ', ' : '', h('a', { href: '#/' + b.replace(/[ab]$/, '') }, b)]), '.') : null);
+}
 /** #/med/R73WP: Ein gedruckter Code führt immer irgendwohin. Ist der Beitrag weg oder überholt, sagt die Seite das und nennt den Ersatz oder das Thema. */
 export async function codeSeite(roh: string): Promise<HTMLElement> {
   const a = await allgemein(), c = liesCode(decodeURIComponent(roh)), x = c ? (await codes())[c] : undefined; document.title = 'Medien';
   if (!c || !x) return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), h('h1', {}, 'Diesen Mediencode gibt es nicht'), h('p', {}, c ? `${c} ist nicht vergeben. Vielleicht ist dein Blatt neuer als diese Seite: Lade sie neu und versuch es noch einmal.` : 'Ein Mediencode hat fünf Zeichen. Mindestens eines stimmt nicht.'), codeFeld(roh.slice(0, 12)));
   const kopf = h('p', { class: 'pfad' }, 'Mediencode ' + c);
   if (x.a === 's') { const [f, nr] = x.z.split('/'); if (!fach(f)) return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), kopf, h('h1', {}, x.t), h('p', {}, 'Dieses Fach gibt es in Blattwerk noch nicht.')); return themaMedien(f, nr, a, { sofort: true }); }
+  if (x.a === 'q') { const w = (await quellen())[c]; return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), h('h1', {}, 'Woher das stammt'), w ? quelleKarte(c, w) : h('p', {}, `„${x.t}“ steht auf keinem Blatt mehr.`), h('p', { class: 'ziele' }, 'Stimmt etwas nicht überein? Sag es deiner Lehrkraft.'), fuss(a)); }
   if (x.a === 'm') { const u = sichereAdresse(x.u, a.hosts), f = a.feeds.find(y => y.id === x.z); return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), kopf, h('h1', {}, x.t), zeile('Quelle: ' + x.q), f ? aussen('Aktuelle Schlagzeilen', async () => [h('ul', { class: 'meldungen' }, ...(await holeFeeds([f], a)).slice(0, 15).map(meldungZeile))], { sofort: true }) : u ? h('div', { class: 'leiste' }, hinaus(u, 'Öffnen', true)) : null, fuss(a)); }
   const b = (await beitraege()).find(y => y.c === c); if (b) return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), h('h1', { class: 'nurleser' }, 'Mediencode ' + c), beitragKarte(b, a, true), h('h2', {}, 'Mehr zum Thema'), await themenLinks(b.th), fuss(a));
   const e = x.e ? (await beitraege()).find(y => y.c === x.e) : undefined;      // ausgetauscht: Der gedruckte Code führt zum besseren Beitrag

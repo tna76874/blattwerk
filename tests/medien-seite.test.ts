@@ -1,6 +1,6 @@
 // @vitest-environment jsdom
 import { readFileSync } from 'node:fs'; import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { codeSeite, medienSeite } from '../src/seiten/medien'; import { sichereAdresse, type Allgemein, type Beitrag, type Code } from '../src/medien/daten'; import { anfrage, liesFeed } from '../src/medien/holen'; import { speicher } from '../src/dom'; import { nummer } from '../src/faecher';
+import { codeSeite, medienSeite } from '../src/seiten/medien'; import { quellAdresse, sichereAdresse, type Allgemein, type Beitrag, type Code, type Quelle } from '../src/medien/daten'; import { anfrage, liesFeed } from '../src/medien/holen'; import { speicher } from '../src/dom'; import { nummer } from '../src/faecher';
 const lies = <T,>(n: string) => JSON.parse(readFileSync(`public/medien/${n}.json`, 'utf8')) as T, A = lies<Allgemein>('allgemein'), B = lies<Beitrag[]>('beitraege'), C = lies<Record<string, Code>>('codes');
 const RSS = `<?xml version="1.0"?><rss><channel><item><title>Vulkan &lt;img src=x onerror=alert(1)&gt; bricht aus</title><link>https://www.tagesschau.de/a-100.html</link><pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate></item><item><title>Fremd</title><link>https://boese.example/a</link></item><item><title>Skript</title><link>javascript:alert(1)</link></item></channel></rss>`;
 let aussen: [string, RequestInit | undefined][] = [], antwort: () => Response = () => new Response(RSS);
@@ -41,6 +41,11 @@ describe('Medien', () => {
     vi.stubGlobal('fetch', async (u: string, i?: RequestInit) => u === 'medien/codes.json' ? new Response(JSON.stringify({ ...C, [x]: { ...alt, e: neu.c }, [y]: alt })) : u === 'medien/beitraege.json' ? new Response(JSON.stringify(B.filter(b => b.c !== x && b.c !== y))) : echt(u, i));
     const { codeSeite: seite } = await import('../src/seiten/medien'); let el = await zeige(seite(x)); expect(el.querySelector('h1')!.textContent).toBe('Dafür gibt es etwas Neueres'); expect(el.querySelector('.medium')!.textContent).toContain(neu.t);
     el = await zeige(seite(y)); expect(el.querySelector('h1')!.textContent).toBe('Dieser Beitrag ist nicht mehr aktuell'); expect(el.querySelectorAll('.mthemen a').length).toBeGreaterThan(0);
+  });
+  it('jede Quelle eines Blatts ist prüfbar: Titel, Lizenz, Link zum Original und die Blätter', async () => {
+    const q = lies<Record<string, Quelle>>('quellen'), alle = Object.entries(q); expect(alle.length).toBeGreaterThan(400); for (const [c, x] of alle) { expect(C[c]?.a, c).toBe('q'); expect(quellAdresse(x.u), x.u).toBeTruthy(); expect(x.t && x.l && x.b.length, c).toBeTruthy(); }
+    for (const m of ['text', 'gesetz', 'bild', 'daten', 'karte', 'noten']) { const [c, x] = alle.find(([, y]) => y.m === m)!, el = await zeige(codeSeite(c)); expect(el.textContent).toContain(x.t); expect(el.querySelector<HTMLAnchorElement>('a.haupt')!.href).toBe(quellAdresse(x.u)); expect(el.textContent).toContain(x.b[0]); }
+    expect(aussen).toEqual([]); for (const u of ['javascript:alert(1)', 'http://a.de/', 'https://x@a.de/', 'https://a.de:8/']) expect(quellAdresse(u)).toBeNull();
   });
   it('erklärt falsche Codes', async () => { const el = await zeige(codeSeite('ABCDE')); expect(el.querySelector('h1')!.textContent).toBe('Diesen Mediencode gibt es nicht'); });
   it('Auswahl: Adressen, Lizenz, Codes und Themen stimmen', () => {
