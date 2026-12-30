@@ -13,12 +13,13 @@ export const FAECHER: Fach[] = [
   { id: 'gemeinschaftskunde', kuerzel: 'GK', name: 'Gemeinschaftskunde', werkstatt: 'Demokratie-Werkstatt', satz: 'Mitreden, abwägen, mitentscheiden', symbol: '<path d="M7 23h34v18H7zM4 23h40"/><path d="M18 23V7h12v16"/><path d="M20 14l3 3 5-6M18 30h12" class="dick"/>' },
   { id: 'geschichte', kuerzel: 'GE', name: 'Geschichte', werkstatt: 'Zeit-Werkstatt', satz: 'Spuren lesen, Ursachen finden, urteilen', symbol: '<path d="M12 6h24M12 42h24M15 6c0 10 5 12 9 18 4-6 9-8 9-18M15 42c0-10 5-12 9-18 4 6 9 8 9 18"/><path d="M18 38c2-4 4-5 6-5s4 1 6 5z" class="voll"/><path d="M24 25v5" class="dick"/>' },
   { id: 'wbs', kuerzel: 'WB', name: 'WBS', werkstatt: 'Wirtschafts-Werkstatt', satz: 'Wirtschaft verstehen, Berufe entdecken, entscheiden', symbol: '<path d="M8 20l3-11h26l3 11"/><path d="M8 20a4 4 0 0 0 8 0a4 4 0 0 0 8 0a4 4 0 0 0 8 0a4 4 0 0 0 8 0" class="dick"/><path d="M11 25v15h26V25M27 40V30h6v10"/><circle cx="18.500" cy="32" r="4" class="voll"/>' },
+  { id: 'ethik', kuerzel: 'ET', name: 'Ethik', werkstatt: 'Ethik-Werkstatt', satz: 'Nachdenken, Gründe prüfen, gut miteinander leben', symbol: '<path d="M24 8v32M15 40h18M9 14h30"/><path d="M9 14 4 27a5 5 0 0 0 10 0zM39 14l-5 13a5 5 0 0 0 10 0z" class="dick"/><circle cx="24" cy="8" r="3.600" class="voll"/>' },
 ];
 export const fach = (id: string) => FAECHER.find(f => f.id === id);
 export interface Ort { fach: string; klasse: string; nr: string; teil?: number }
-/** „7-2.3“, „M7-3.1“, „E8-2.1“, „PJ1-2.1“ und mit Übung „7-2.3-4“. Ohne Buchstabe: Informatik (so steht es auf den Blättern). */
+/** „7-2.3“, „M7-3.1“, „E8-2.1“, „PJ1-2.1“, „GK9-1.2“, „ET5-1.1“ und mit Übung „7-2.3-4“. Ohne Buchstabe: Informatik (so steht es auf den Blättern). */
 export function liesNummer(s: string): Ort | null {
-  const m = s.trim().replace(/\s/g, '').toUpperCase().replace(/^BLATT/, '').replace(',', '.').match(/^([A-IK-Z]?)(J?\d+)-(\d+\.\d+)[AB]?(?:-(\d+))?$/); if (!m) return null;
+  const m = s.trim().replace(/\s/g, '').toUpperCase().replace(/^BLATT/, '').replace(',', '.').match(/^([A-Z]{0,2}?)(J?\d+)-(\d+\.\d+)[AB]?(?:-(\d+))?$/); if (!m) return null;
   const f = FAECHER.find(x => x.kuerzel === (m[1] === 'I' ? '' : m[1])); return f ? { fach: f.id, klasse: m[2], nr: m[3], teil: m[4] ? Number(m[4]) : undefined } : null;
 }
 export const nummer = (o: Ort) => `${fach(o.fach)?.kuerzel ?? ''}${o.klasse}-${o.nr}${o.teil ? '-' + o.teil : ''}`;
