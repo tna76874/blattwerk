@@ -169,3 +169,178 @@
 1fsqv3c	să schimbe doar grosimea
 0hjyrrt	să schimbe grosimea și lungimea
 0w17m0h	să schimbe grosimea, lungimea și întinderea
+1b2ruan	Dacă schimbă mai multe lucruri, nu știe de unde vine diferența.
+0uk3wei	Ali vrea să știe dacă ceaiul într-o cană **cu capac** se răcește mai încet. Care comparație este corectă?
+0w162ax	două căni identice, una cu capac
+1iaqbt8	un pahar cu capac și o cană fără capac
+0nblxy9	o cană plină cu capac, una pe jumătate plină fără capac
+1xr4tga	Totul în afară de capac trebuie să fie la fel.
+1e5nqg6	Două grupe verifică dacă **sarea** face gheața să se topească mai repede. Care experiment este corect?
+0n0tyol	cuburi de gheață la fel de mari, unul cu sare
+1rxw5ot	un cub mare cu sare, unul mic fără sare
+0tefjee	unul cu sare la soare, unul fără sare la umbră
+0lolaia	Doar sarea are voie să facă diferența.
+1yqfons	Tim afirmă: „Obiectele mari sună **întotdeauna** mai jos decât cele mici.” El găsește o placă de metal mare și subțire care sună mai înalt decât o tobă mică și slab întinsă. Ce înseamnă asta?
+12r8m3j	Afirmația lui este infirmată.
+03j0oaj	Afirmația lui este totuși mereu adevărată.
+1lg5mzv	A auzit greșit, experimentul nu se pune.
+0cwr9tw	Un singur contraexemplu este suficient împotriva lui „întotdeauna”.
+13srrjq	Eva afirmă: „Toate metalele sunt magnetice.” Un magnet nu atrage o lingură din **aluminiu**. Ce înseamnă asta?
+038r36z	Afirmația ei este infirmată.
+18ryu0k	Afirmația ei este dovedită.
+1bm53h8	Experimentul nu spune nimic despre asta.
+06s64vw	Un contraexemplu ajunge pentru a infirma „toate”.
+036971d	Jan testează trei bucăți de lemn și toate trei plutesc. El spune: „Astfel este dovedit că **orice** lemn plutește.” Ce este corect?
+1sqg1x4	Trei experimente nu dovedesc asta.
+0jetqx8	Trei experimente sunt suficiente ca dovadă.
+0umdspw	Ar fi ajuns chiar și un singur experiment.
+0b01947	Există lemne grele, cum ar fi abanosul, care se scufundă.
+0mingcp	Pune pașii în ordinea corectă: experiment cu o coardă de chitară.
+0bbadag	Pune o întrebare: O coardă mai scurtă sună mai înalt?
+1fx7glg	Presupune: Da, sună mai înalt.
+10wnztx	Scurtează coarda, nu schimba nimic altceva
+0zdpulm	Notează: Sunetul a fost mai înalt.
+0579d4d	Explică: Coarda scurtă vibrează mai repede.
+1yj816o	Pune pașii în ordinea corectă: experiment cu două căni de ceai.
+0pxeew5	Pune o întrebare: Ajută un capac împotriva răcirii?
+08pj0pg	Presupune: Cu capac, ceaiul rămâne cald mai mult timp.
+14dwhli	umple două căni identice, acoperă una
+1algte6	Notează: 62 °C cu capac, 51 °C fără capac
+1nfurq2	Explică: Capacul reține aerul cald.
+01mz4me	Pune pașii în ordinea corectă: experiment cu umbra.
+09yankv	Pune o întrebare: Când este umbra mare?
+0rqx3aj	Presupune: Aproape de lampă este mare.
+01j2i2x	Mută figurina, lasă lampa și peretele pe loc
+1ynperl	Notează: Aproape de lampă avea 80 cm înălțime.
+1w0kgib	Explică: Razele de margine se depărtează mai mult.
+04vsn1y	Ordonează de la încet la tare.
+0xdn526	Șoaptă
+1siyxxh	conversație normală
+0bthwt0	Stradă principală
+0nin2xz	Ciocan pneumatic
+1sg7edm	Foșnet de frunze
+14cjx6n	Discuție în clasă
+093ojjh	Aspirator
+0dsp7tb	Avion la decolare
+1v11wtt	ceas care ticăie
+153bml7	Televizor la volum de cameră
+0pc7n5k	Moped
+12rtrme	Concert rock în fața boxei
+0fteo0y	Ben ascultă zilnic câteva ore muzică aproape la **volum maxim**. El spune: „Nu mă doare nimic, deci nu dăunează.” Ce este corect?
+170ie59	Leziunile urechii se observă adesea abia mai târziu.
+1je0fv2	Fără durere nu există leziuni.
+1trbnlj	Urechea se obișnuiește, celulele auditive cresc la loc.
+1c37yek	Chiar și zgomotul continuu de la aproximativ 85 dB dăunează. Celulele auditive distruse nu cresc la loc.
+0azykn7	După un concert, Ninei îi **țiuie** urechile. A doua zi a trecut. Ce este rezonabil?
+0yw8xmg	data viitoare să poarte dopuri de urechi
+0abezap	data viitoare să stea mai aproape de boxă
+06pivpw	nimic, pentru că urechea s-a antrenat
+0s6fdrz	Țiuitul a fost un semn de avertizare. Unele celule auditive nu își revin.
+1yg7zyu	Într-un atelier nivelul zgomotului este de **90 dB**. Șeful spune: „Doar cine se simte deranjat are nevoie de protecție auditivă.” Ce părere ai?
+0ivotah	Greșit, zgomotul dăunează chiar dacă nu deranjează.
+08nprry	Corect, răul apare doar din supărare.
+13igapd	Corect, doar sunetele de la 150 dB sunt dăunătoare.
+1krl8p8	De la aproximativ 85 dB pe durată lungă este nevoie de protecție auditivă.
+0wn2kw5	Unde este combătut zgomotul?
+1bl4yqw	Întreabă-te: Se face mai silențios ceea ce vibrează, se blochează drumul sau se protejează doar urechea?
+0g6pznj	la sursă
+1vscd3r	motor mai silențios
+057hkz9	a da radioul mai încet
+1r9cs9n	cauciuc sub mașina de spălat
+16zwsuw	pe drum
+15q91v0	perete antifonic
+09x7u3q	ferestre groase
+0ymwsqb	copaci și val de pământ
+1rje9n8	la ureche
+0sh7neq	dopuri de urechi
+16nzlfh	protecție auditivă pe șantier
+04uw0w7	mâinile pe urechi
+0r06yul	Apa fierbe într-o oală deschisă. Dai aragazul **și mai tare**. Ce face temperatura apei?
+1tfnjhn	Rămâne la aproximativ 100 °C.
+05n1zce	Crește în continuare.
+0303ym7	Crește de două ori mai repede.
+09jkrwj	Energia este folosită pentru a transforma apa în abur. Apa doar se evaporă mai repede.
+1v40nc7	Într-un pahar cu apă plutesc cuburi de gheață. Gheața **se topește încet**, iar tu amesteci. Ce arată termometrul cât timp mai este gheață?
+161k9jm	aproximativ 0 °C
+1c3t4m5	în fiecare minut puțin mai mult
+0lr21jx	imediat temperatura camerei
+1n19rw3	Cât timp gheața se topește, temperatura rămâne la 0 °C.
+19enoan	Cartofii fierb în apă clocotită. Ce se întâmplă dacă apa clocotește și mai **puternic**?
+1e3ewc1	Nu se fierb mai repede.
+0qayylh	Se fierb mult mai repede.
+0qsgkz6	Devin mai fierbinți de 100 °C.
+1q9d3p9	Apa rămâne la 100 °C. Economisești energie dacă dai plita mai încet.
+1q60829	Cum se numește trecerea?
+0x56qqf	din solid în lichid
+02f3gnu	topire
+0strmm3	din lichid în solid
+15hvv67	solidificare
+12nbkcw	din lichid în gaz
+0ju2z5x	vaporizare
+18h7aq0	din gaz în lichid
+0uw1a4m	condensare
+0u9voz0	Gheața devine apă
+0etlf30	Apa devine gheață
+012tj4u	Aburul aburește oglinda
+1dqkxas	o baltă se usucă
+1szlff0	Gheața este încălzită uniform. Termometrul urcă de la −10 °C la 0 °C, rămâne apoi **4 minute la 0 °C** și abia după aceea urcă mai departe. Ce se întâmplă în aceste 4 minute?
+146o0sg	Gheața se topește.
+1uy7a7w	Încălzirea este oprită.
+12k0eh4	Termometrul este stricat.
+0ion4sh	Energia este folosită la topire, nu la încălzire.
+1p7onan	Apa este încălzită uniform. Termometrul urcă până la 100 °C și **apoi rămâne pe loc**, deși flacăra arde în continuare. Ce se întâmplă acum?
+10mgbq7	Apa devine abur.
+0zgo6bq	Apa nu mai primește energie.
+0ra8c03	Termometrul ajunge doar până la 100 °C.
+0mhro9b	Energia se află apoi în abur.
+15dp6j6	Ceara lichidă se răcește. Temperatura scade, rămâne apoi câteva minute **aproape la fel**, iar după aceea scade în continuare. Ce se întâmplă în aceste minute?
+14iel9f	Ceara devine solidă.
+1f0l0ry	Camera este la fel de caldă.
+0rpwu4g	Ceara se vaporizează.
+0tdskur	La solidificare cedează energie fără să se răcească.
+0b643vl	O sticlă de sticlă plină **până la refuz** cu apă stă peste noapte în congelator. Ce se întâmplă probabil?
+03opz71	Crapă, pentru că gheața are nevoie de mai mult loc.
+1u3fosh	Rămâne întreagă, pentru că gheața are nevoie de mai puțin loc.
+03zljly	Crapă, pentru că frigul apasă din exterior.
+0aipld4	Apa se dilată cu aproximativ o zecime când îngheață.
+1n5ai1k	Iarna, conductele de apă din grădină sunt **golite**. De ce?
+0r9pcsj	Apa care îngheață poate sparge țevile.
+1td5kni	Apa rece face țevile să se contracte.
+1iweviu	Altfel frigul atacă metalul.
+15eq84f	Gheața are nevoie de mai mult loc decât apa dinainte.
+10p7ucc	După iernile geroase apar **gropi** în străzi. Care este cauza principală?
+04o72sz	Apa din crăpături îngheață și se dilată.
+19zltck	Zăpada apasă cu greutatea ei și face gropi.
+1w263fv	Gudronul se topește la frig.
+1grzcb8	Fiecare îngheț deschide crăpătura și mai mult.
+03ppg99	Scrie numărul sau cuvântul.
+090i8dh	La câte °C se topește gheața?
+17bflqp	0/0 °C/zero
+0oc58ah	Punctul de topire al apei este punctul zero al scării.
+12kl5sc	La câte °C fierbe apa la nivelul mării?
+0wp65yi	100/100 °C/o sută
+1ur362q	Punctul de fierbere este al doilea punct fix.
+0dsjuap	În câți pași egali a împărțit Celsius distanța dintre cele două puncte fixe?
+1xnxe7d	100/o sută
+1hk0yxk	De la 0 °C la 100 °C sunt 100 de pași.
+1525i3z	Un termometru nu are numere. În apă cu gheață coloana are <1> cm, în apă care fierbe <2> cm. Ce temperatură arată la <3> cm?
+154ngkp	20 cm înseamnă 100 °C, deci 1 cm înseamnă exact 5 °C. Se numără de la punctul de îngheț: <1> · 5. Rezultat: <2> °C
+18693rh	Noaptea sunt −<1> °C, la prânz <2> °C. Cu câte grade s-a încălzit?
+1bj9j0z	De la −<1> la 0 sunt <2> grade, apoi încă <3> grade. Rezultat: <4> °C
+1lxulw7	Luni au fost 10 °C, marți 20 °C. În ziar scrie: „Marți a fost **de două ori mai cald**.” Ce părere ai?
+0kt9xhp	Este o prostie, pentru că 0 °C este un punct ales arbitrar.
+0m6k03l	Este corect, pentru că 20 este dublul lui 10.
+1a16uyh	Este corect doar dacă strălucește soarele.
+1g48d17	0 °C nu înseamnă „fără căldură”. Pe altă scară nu ar fi dublul.
+10mm170	În frigider sunt 5 °C, în cameră 20 °C. Max spune: „În cameră este **de patru ori mai cald**.” Ce este corect?
+1ew3tmj	Ai voie să spui doar: cu 15 grade mai cald.
+1dgnr5x	Are dreptate, pentru că 4 · 5 = 20.
+033padq	Ar trebui să spună: de trei ori mai cald.
+1ffwycf	Punctul zero al scării Celsius este doar stabilit prin convenție.
+1kuigcu	Dimineața este 1 °C, la prânz 3 °C. Lena spune: „Acum este **de trei ori mai cald**.” Ce este corect?
+1d2ww9o	Este doar cu 2 grade mai cald.
+08ngxjn	Are dreptate.
+01hcwr6	Ar trebui să spună: de două ori mai cald.
+0zaz84h	Cu grade Celsius poți indica diferențe, dar nu multipli.
+0vy97n7	O substanță este încălzită uniform. ![Linie: de la −20 °C la 0 °C în 2 minute, la 0 °C până la minutul 5, apoi până la 80 °C la minutul 9]<1>
+0gd04ka	De la minutul 2 la 5 substanța se topește.

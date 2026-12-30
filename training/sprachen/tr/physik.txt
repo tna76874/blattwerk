@@ -169,3 +169,178 @@
 1fsqv3c	yalnızca kalınlığı değiştirmeli
 0hjyrrt	kalınlığı ve uzunluğu değiştirmeli
 0w17m0h	kalınlığı, uzunluğu ve gerginliği değiştirmeli
+1b2ruan	Birden çok şeyi değiştirirse farkın neden kaynaklandığını bilemez.
+0uk3wei	Ali, **kapaklı** bir bardaktaki çayın daha yavaş soğuyup soğumadığını bilmek istiyor. Hangi karşılaştırma adildir?
+0w162ax	iki aynı bardak, biri kapaklı
+1iaqbt8	kapaklı bir cam bardak ve kapaksız bir kupa
+0nblxy9	kapaklı dolu bir bardak, kapaksız yarı dolu bir bardak
+1xr4tga	Kapak dışında her şey aynı olmalıdır.
+1e5nqg6	İki grup, **tuzun** buzu daha hızlı eritip eritmediğini araştırıyor. Hangi deney adildir?
+0n0tyol	aynı büyüklükte buz küpleri, biri tuzlu
+1rxw5ot	tuzlu büyük bir küp, tuzsuz küçük bir küp
+0tefjee	güneşte tuzlu bir küp, gölgede tuzsuz bir küp
+0lolaia	Farkı yalnızca tuz yaratmalıdır.
+1yqfons	Tim şunu iddia ediyor: “Büyük cisimler **her zaman** küçüklerden daha pes ses çıkarır.” Küçük, gevşek bir davuldan daha tiz ses çıkaran büyük, ince bir metal levha buluyor. Bu ne demektir?
+12r8m3j	İddiası çürütülmüştür.
+03j0oaj	İddiası yine de her zaman doğrudur.
+1lg5mzv	Yanlış duydu, deney sayılmaz.
+0cwr9tw	“Her zaman” sözüne karşı tek bir karşı örnek yeter.
+13srrjq	Eva şunu iddia ediyor: “Bütün metaller manyetiktir.” Bir mıknatıs **alüminyum** bir kaşığı çekmiyor. Bu ne demektir?
+038r36z	İddiası çürütülmüştür.
+18ryu0k	İddiası kanıtlanmıştır.
+1bm53h8	Deney bu konuda hiçbir şey söylemez.
+06s64vw	“Bütün” iddiasını çürütmek için bir karşı örnek yeter.
+036971d	Jan üç tahta parçasını deniyor, üçü de yüzüyor. Şöyle diyor: “Böylece **her** tahtanın yüzdüğü kanıtlandı.” Hangisi doğru?
+1sqg1x4	Üç deney bunu kanıtlamaz.
+0jetqx8	Üç deney kanıt olarak yeterlidir.
+0umdspw	Tek bir deney bile yeterdi.
+0b01947	Abanoz gibi batan ağır ağaç türleri vardır.
+0mingcp	Adımları doğru sıraya koy: gitar teli deneyi.
+0bbadag	Soru sor: Daha kısa bir tel daha tiz mi ses çıkarır?
+1fx7glg	Tahmin et: Evet, daha tiz ses çıkarır.
+10wnztx	Teli kısalt, başka hiçbir şeyi değiştirme
+0zdpulm	Not et: Ses daha tizdi.
+0579d4d	Açıkla: Kısa tel daha hızlı titreşir.
+1yj816o	Adımları doğru sıraya koy: iki çay bardağı deneyi.
+0pxeew5	Soru sor: Kapak soğumayı önlemeye yardım eder mi?
+08pj0pg	Tahmin et: Kapakla çay daha uzun süre sıcak kalır.
+14dwhli	iki aynı bardağı doldur, birinin üstünü kapat
+1algte6	Not et: kapaklı 62 °C, kapaksız 51 °C
+1nfurq2	Açıkla: Kapak sıcak havayı içeride tutar.
+01mz4me	Adımları doğru sıraya koy: gölge deneyi.
+09yankv	Soru sor: Gölge ne zaman büyüktür?
+0rqx3aj	Tahmin et: Lambaya yakınken büyüktür.
+01j2i2x	Figürü kaydır, lambayı ve duvarı yerinde bırak
+1ynperl	Not et: Lambaya yakınken 80 cm yüksekti.
+1w0kgib	Açıkla: Kenar ışınları birbirinden daha çok uzaklaşır.
+04vsn1y	Hafiften gürültülüye doğru sırala.
+0xdn526	Fısıltı
+1siyxxh	normal konuşma
+0bthwt0	Ana cadde
+0nin2xz	Havalı kırıcı
+1sg7edm	Yaprak hışırtısı
+14cjx6n	Sınıfta konuşma
+093ojjh	Elektrikli süpürge
+0dsp7tb	Kalkan uçak
+1v11wtt	tik tak eden saat
+153bml7	Oda ses düzeyinde televizyon
+0pc7n5k	Moped
+12rtrme	Hoparlörün önünde rock konseri
+0fteo0y	Ben her gün birkaç saat neredeyse **sonuna kadar açık** sesle müzik dinliyor. Şöyle diyor: “Hiçbir yerim acımıyor, demek ki zararı yok.” Hangisi doğru?
+170ie59	Kulaktaki hasar çoğu zaman ancak sonra fark edilir.
+1je0fv2	Acı yoksa hasar da yoktur.
+1trbnlj	Kulak alışır, işitme hücreleri yeniden büyür.
+1c37yek	Yaklaşık 85 dB'den başlayan sürekli gürültü bile zarar verir. Yok olan işitme hücreleri yeniden büyümez.
+0azykn7	Bir konserden sonra Nina'nın kulakları **çınlıyor**. Ertesi gün geçiyor. Mantıklı olan nedir?
+0yw8xmg	bir dahaki sefere kulak tıkacı takmak
+0abezap	bir dahaki sefere hoparlöre daha yakın durmak
+06pivpw	hiçbir şey, çünkü kulak alıştırma yaptı
+0s6fdrz	Çınlama bir uyarı işaretiydi. Bazı işitme hücreleri iyileşmez.
+1yg7zyu	Bir atölyede gürültü düzeyi **90 dB**. Patron şöyle diyor: “Yalnızca rahatsız olanlar kulak koruyucu takmalı.” Buna ne dersin?
+0ivotah	Yanlış, gürültü rahatsız etmese de zarar verir.
+08nprry	Doğru, hasar yalnızca kızgınlıktan olur.
+13igapd	Doğru, ancak 150 dB'den sonraki sesler zararlıdır.
+1krl8p8	Uzun süreli yaklaşık 85 dB'den itibaren kulak koruyucu gerekir.
+0wn2kw5	Gürültüyle nerede mücadele ediliyor?
+1bl4yqw	Kendine sor: Titreşen şey mi sessizleştiriliyor, yol mu kapatılıyor, yoksa yalnızca kulak mı korunuyor?
+0g6pznj	kaynakta
+1vscd3r	daha sessiz motor
+057hkz9	radyonun sesini kısmak
+1r9cs9n	çamaşır makinesinin altına lastik
+16zwsuw	yolda
+15q91v0	gürültü perdesi
+09x7u3q	kalın pencereler
+0ymwsqb	ağaçlar ve toprak set
+1rje9n8	kulakta
+0sh7neq	kulak tıkacı
+16nzlfh	şantiyede kulak koruyucu
+04uw0w7	elleri kulaklara kapatmak
+0r06yul	Su açık bir tencerede kaynıyor. Ocağı **daha da açıyorsun**. Suyun sıcaklığı ne yapar?
+1tfnjhn	Yaklaşık 100 °C'de kalır.
+05n1zce	Yükselmeye devam eder.
+0303ym7	İki kat hızlı yükselir.
+09jkrwj	Enerji suyu buhara dönüştürmek için kullanılır. Su yalnızca daha hızlı kaynayıp azalır.
+1v40nc7	Bir bardak suda buz küpleri yüzüyor. Buz **yavaşça eriyor**, sen de karıştırıyorsun. Hâlâ buz varken termometre ne gösterir?
+161k9jm	yaklaşık 0 °C
+1c3t4m5	her dakika biraz daha fazla
+0lr21jx	hemen oda sıcaklığı
+1n19rw3	Buz eridiği sürece sıcaklık 0 °C'de kalır.
+19enoan	Patatesler fokurdayan suda pişiyor. Su daha da **güçlü** fokurdarsa ne olur?
+1e3ewc1	Daha hızlı pişmezler.
+0qayylh	Çok daha hızlı pişerler.
+0qsgkz6	100 °C'den daha sıcak olurlar.
+1q9d3p9	Su 100 °C'de kalır. Ocağı kısarsan enerji tasarrufu yaparsın.
+1q60829	Bu geçişin adı nedir?
+0x56qqf	katıdan sıvıya
+02f3gnu	erime
+0strmm3	sıvıdan katıya
+15hvv67	katılaşma
+12nbkcw	sıvıdan gaza
+0ju2z5x	buharlaşma
+18h7aq0	gazdan sıvıya
+0uw1a4m	yoğuşma
+0u9voz0	Buz suya dönüşür
+0etlf30	Su buza dönüşür
+012tj4u	Buhar aynayı buğulandırır
+1dqkxas	bir su birikintisi kurur
+1szlff0	Buz düzenli olarak ısıtılıyor. Termometre −10 °C'den 0 °C'ye çıkıyor, sonra **4 dakika 0 °C'de** kalıyor ve ancak ondan sonra yükselmeye devam ediyor. Bu 4 dakikada ne olur?
+146o0sg	Buz erir.
+1uy7a7w	Isıtıcı kapalıdır.
+12k0eh4	Termometre bozuktur.
+0ion4sh	Enerji ısıtmaya değil, eritmeye harcanır.
+1p7onan	Su düzenli olarak ısıtılıyor. Termometre 100 °C'ye çıkıyor ve alev yanmaya devam ettiği hâlde **orada kalıyor**. Şimdi ne oluyor?
+10mgbq7	Su buhara dönüşür.
+0zgo6bq	Su artık enerji almaz.
+0ra8c03	Termometre yalnızca 100 °C'ye kadar gösterir.
+0mhro9b	Enerji sonra buhardadır.
+15dp6j6	Sıvı mum soğuyor. Sıcaklık düşüyor, sonra birkaç dakika **neredeyse aynı** kalıyor ve ardından düşmeye devam ediyor. Bu dakikalarda ne olur?
+14iel9f	Mum katılaşır.
+1f0l0ry	Oda da aynı sıcaklıktadır.
+0rpwu4g	Mum buharlaşır.
+0tdskur	Katılaşırken soğumadan enerji verir.
+0b643vl	**Ağzına kadar** su dolu bir cam şişe gece boyunca buzlukta duruyor. Büyük olasılıkla ne olur?
+03opz71	Çatlar, çünkü buz daha çok yer kaplar.
+1u3fosh	Sağlam kalır, çünkü buz daha az yer kaplar.
+03zljly	Çatlar, çünkü soğuk dışarıdan bastırır.
+0aipld4	Su donarken yaklaşık onda bir oranında genleşir.
+1n5ai1k	Kışın bahçedeki su boruları **boşaltılır**. Neden?
+0r9pcsj	Donan su boruları patlatabilir.
+1td5kni	Soğuk su boruları büzer.
+1iweviu	Yoksa soğuk metali aşındırır.
+15eq84f	Buz, önceki sudan daha çok yer kaplar.
+10p7ucc	Dondurucu kışlardan sonra yollarda **çukurlar** oluşur. Bunun başlıca nedeni nedir?
+04o72sz	Çatlaklardaki su donar ve genleşir.
+19zltck	Kar ağırlığıyla çukur açar.
+1w263fv	Katran soğukta erir.
+1grzcb8	Her donma çatlağı biraz daha açar.
+03ppg99	Sayıyı veya sözcüğü yaz.
+090i8dh	Buz kaç °C'de erir?
+17bflqp	0/0 °C/sıfır
+0oc58ah	Suyun erime noktası ölçeğin sıfır noktasıdır.
+12kl5sc	Su deniz seviyesinde kaç °C'de kaynar?
+0wp65yi	100/100 °C/yüz
+1ur362q	Kaynama noktası ikinci sabit noktadır.
+0dsjuap	Celsius iki sabit nokta arasını kaç eşit adıma böldü?
+1xnxe7d	100/yüz
+1hk0yxk	0 °C'den 100 °C'ye 100 adım vardır.
+1525i3z	Bir termometrede sayı yok. Sütun buzlu suda <1> cm, kaynayan suda <2> cm yüksekliğinde. <3> cm'de hangi sıcaklığı gösterir?
+154ngkp	20 cm, 100 °C'ye karşılık gelir, yani 1 cm tam 5 °C'dir. Buz noktasından itibaren sayılır: <1> · 5. Sonuç: <2> °C
+18693rh	Gece −<1> °C, öğlen <2> °C. Hava kaç derece ısındı?
+1bj9j0z	−<1>'den 0'a <2> derece, sonra <3> derece daha. Sonuç: <4> °C
+1lxulw7	Pazartesi 10 °C, salı 20 °C idi. Gazetede şöyle yazıyor: “Salı **iki kat daha sıcaktı**.” Buna ne dersin?
+0kt9xhp	Bu saçma, çünkü 0 °C keyfî seçilmiş bir noktadır.
+0m6k03l	Bu doğru, çünkü 20, 10'un iki katıdır.
+1a16uyh	Bu yalnızca güneş varsa doğrudur.
+1g48d17	0 °C “hiç ısı yok” demek değildir. Başka bir ölçekte iki katı olmazdı.
+10mm170	Buzdolabında 5 °C, odada 20 °C var. Max şöyle diyor: “Oda **dört kat daha sıcak**.” Hangisi doğru?
+1ew3tmj	Yalnızca şu söylenebilir: 15 derece daha sıcak.
+1dgnr5x	Haklı, çünkü 4 · 5 = 20.
+033padq	Şöyle demeliydi: üç kat daha sıcak.
+1ffwycf	Celsius ölçeğinin sıfır noktası yalnızca öyle belirlenmiştir.
+1kuigcu	Sabah 1 °C, öğlen 3 °C var. Lena şöyle diyor: “Şimdi **üç kat daha sıcak**.” Hangisi doğru?
+1d2ww9o	Yalnızca 2 derece daha sıcaktır.
+08ngxjn	Haklı.
+01hcwr6	Şöyle demeliydi: iki kat daha sıcak.
+0zaz84h	Celsius derecesiyle farklar belirtilebilir, ama katlar belirtilemez.
+0vy97n7	Bir madde düzenli olarak ısıtılıyor. ![Çizgi: 2 dakikada −20 °C'den 0 °C'ye, 5. dakikaya kadar 0 °C'de, sonra 9. dakikaya kadar 80 °C'ye]<1>
+0gd04ka	Madde 2. dakikadan 5. dakikaya kadar erir.

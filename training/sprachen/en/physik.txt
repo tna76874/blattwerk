@@ -169,3 +169,178 @@
 1fsqv3c	change only the thickness
 0hjyrrt	change the thickness and the length
 0w17m0h	change the thickness, the length and the tension
+1b2ruan	If she changes several things, she does not know what caused the difference.
+0uk3wei	Ali wants to know whether tea in a cup **with a lid** cools down more slowly. Which comparison is fair?
+0w162ax	two identical cups, one with a lid
+1iaqbt8	a glass with a lid and a cup without
+0nblxy9	a full cup with a lid, a half-full one without
+1xr4tga	Everything except the lid must be the same.
+1e5nqg6	Two groups test whether **salt** makes ice melt faster. Which experiment is fair?
+0n0tyol	ice cubes of the same size, one with salt
+1rxw5ot	a large cube with salt, a small one without
+0tefjee	one with salt in the sun, one without in the shade
+0lolaia	Only the salt may make the difference.
+1yqfons	Tim claims: “Large objects **always** sound lower than small ones.” He finds a large, thin metal plate that sounds higher than a small, slack drum. What does that mean?
+12r8m3j	His claim is disproved.
+03j0oaj	His claim is still always true.
+1lg5mzv	He misheard, the experiment does not count.
+0cwr9tw	A single counterexample is enough against “always”.
+13srrjq	Eva claims: “All metals are magnetic.” A magnet does not attract a spoon made of **aluminium**. What does that mean?
+038r36z	Her claim is disproved.
+18ryu0k	Her claim is proved.
+1bm53h8	The experiment says nothing about it.
+06s64vw	One counterexample is enough to disprove “all”.
+036971d	Jan tests three pieces of wood, and all three float. He says: “This proves that **every** kind of wood floats.” What is right?
+1sqg1x4	Three experiments do not prove that.
+0jetqx8	Three experiments are enough as proof.
+0umdspw	Even one experiment would have been enough.
+0b01947	There are heavy woods such as ebony that sink.
+0mingcp	Put the steps in the right order: experiment with a guitar string.
+0bbadag	Ask a question: Does a shorter string sound higher?
+1fx7glg	Guess: Yes, it sounds higher.
+10wnztx	Shorten the string, change nothing else
+0zdpulm	Write down: The sound was higher.
+0579d4d	Explain: The short string vibrates faster.
+1yj816o	Put the steps in the right order: experiment with two cups of tea.
+0pxeew5	Ask a question: Does a lid help against cooling down?
+08pj0pg	Guess: With a lid the tea stays warm longer.
+14dwhli	fill two identical cups, cover one
+1algte6	Write down: 62 °C with, 51 °C without a lid
+1nfurq2	Explain: The lid keeps the warm air in.
+01mz4me	Put the steps in the right order: experiment with shadows.
+09yankv	Ask a question: When is the shadow large?
+0rqx3aj	Guess: Close to the lamp it is large.
+01j2i2x	Move the figure, leave the lamp and wall where they are
+1ynperl	Write down: Close to the lamp it was 80 cm high.
+1w0kgib	Explain: The edge rays spread further apart.
+04vsn1y	Order from quiet to loud.
+0xdn526	Whispering
+1siyxxh	normal conversation
+0bthwt0	Main road
+0nin2xz	Pneumatic drill
+1sg7edm	Rustling leaves
+14cjx6n	Talking in class
+093ojjh	Vacuum cleaner
+0dsp7tb	Aircraft taking off
+1v11wtt	ticking clock
+153bml7	Television at room volume
+0pc7n5k	Moped
+12rtrme	Rock concert in front of the speaker
+0fteo0y	Ben listens to music for several hours every day at almost **full volume**. He says: “Nothing hurts, so it does no harm.” What is right?
+170ie59	Damage in the ear is often noticed only later.
+1je0fv2	Without pain there is no damage.
+1trbnlj	The ear gets used to it, the hearing cells grow back.
+1c37yek	Constant noise from about 85 dB already does harm. Destroyed hearing cells do not grow back.
+0azykn7	After a concert there is a **ringing** in Nina's ears. The next day it is gone. What is sensible?
+0yw8xmg	wear earplugs next time
+0abezap	go closer to the speaker next time
+06pivpw	nothing, because the ear has trained itself
+0s6fdrz	The ringing was a warning sign. Some hearing cells do not recover.
+1yg7zyu	In a workshop the noise level is **90 dB**. The boss says: “Only people who feel disturbed need hearing protection.” What do you think of that?
+0ivotah	Wrong, the noise does harm even if it does not disturb.
+08nprry	Right, only annoyance causes damage.
+13igapd	Right, only sounds from 150 dB are harmful.
+1krl8p8	From about 85 dB over a long time, hearing protection is needed.
+0wn2kw5	Where is the noise being reduced?
+1bl4yqw	Ask yourself: Is the vibrating thing made quieter, is the path blocked, or is only the ear protected?
+0g6pznj	at the source
+1vscd3r	quieter engine
+057hkz9	turn down the radio
+1r9cs9n	rubber under the washing machine
+16zwsuw	on the way
+15q91v0	noise barrier
+09x7u3q	thick windows
+0ymwsqb	trees and an earth bank
+1rje9n8	at the ear
+0sh7neq	earplugs
+16nzlfh	ear defenders on the building site
+04uw0w7	hands over the ears
+0r06yul	Water is boiling in an open pot. You turn the cooker up **even higher**. What does the temperature of the water do?
+1tfnjhn	It stays at about 100 °C.
+05n1zce	It keeps rising.
+0303ym7	It rises twice as fast.
+09jkrwj	The energy is used to turn water into steam. The water just boils away faster.
+1v40nc7	Ice cubes are floating in a glass of water. The ice **melts slowly**, and you stir. What does the thermometer show as long as there is still ice?
+161k9jm	about 0 °C
+1c3t4m5	a little more every minute
+0lr21jx	room temperature at once
+1n19rw3	As long as ice is melting, the temperature stays at 0 °C.
+19enoan	Potatoes are cooking in bubbling water. What happens if the water bubbles even **more strongly**?
+1e3ewc1	They do not cook any faster.
+0qayylh	They cook much faster.
+0qsgkz6	They get hotter than 100 °C.
+1q9d3p9	The water stays at 100 °C. You save energy by turning the hob down.
+1q60829	What is this change of state called?
+0x56qqf	solid to liquid
+02f3gnu	melting
+0strmm3	liquid to solid
+15hvv67	solidifying
+12nbkcw	liquid to gas
+0ju2z5x	vaporising
+18h7aq0	gas to liquid
+0uw1a4m	condensing
+0u9voz0	Ice turns into water
+0etlf30	Water turns into ice
+012tj4u	Steam fogs up the mirror
+1dqkxas	a puddle dries up
+1szlff0	Ice is heated evenly. The thermometer rises from −10 °C to 0 °C, then stays **at 0 °C for 4 minutes** and only then keeps rising. What happens in these 4 minutes?
+146o0sg	The ice melts.
+1uy7a7w	The heating is off.
+12k0eh4	The thermometer is broken.
+0ion4sh	The energy is used for melting, not for heating up.
+1p7onan	Water is heated evenly. The thermometer rises to 100 °C and **then stops there**, although the flame keeps burning. What is happening now?
+10mgbq7	The water turns into steam.
+0zgo6bq	The water does not take in any more energy.
+0ra8c03	The thermometer only goes up to 100 °C.
+0mhro9b	Afterwards the energy is in the steam.
+15dp6j6	Liquid wax cools down. The temperature falls, then stays **almost the same** for a few minutes and falls further after that. What happens in these minutes?
+14iel9f	The wax becomes solid.
+1f0l0ry	The room is just as warm.
+0rpwu4g	The wax vaporises.
+0tdskur	While solidifying it gives off energy without getting colder.
+0b643vl	A glass bottle filled **to the brim** with water lies in the freezer overnight. What probably happens?
+03opz71	It bursts because ice needs more space.
+1u3fosh	It stays whole because ice needs less space.
+03zljly	It bursts because the cold presses from outside.
+0aipld4	Water expands by about one tenth when it freezes.
+1n5ai1k	In winter, water pipes in the garden are **drained**. Why?
+0r9pcsj	Freezing water can burst pipes.
+1td5kni	Cold water makes the pipes contract.
+1iweviu	Otherwise the cold attacks the metal.
+15eq84f	Ice needs more space than the water did before.
+10p7ucc	Roads get **holes** after frosty winters. What is the main reason?
+04o72sz	Water in cracks freezes and expands.
+19zltck	The weight of the snow presses holes into them.
+1w263fv	The tar melts in the cold.
+1grzcb8	Each time it freezes, the crack is pushed open further.
+03ppg99	Enter the number or the word.
+090i8dh	At how many °C does ice melt?
+17bflqp	0/0 °C/zero
+0oc58ah	The melting point of water is the zero point of the scale.
+12kl5sc	At how many °C does water boil at sea level?
+0wp65yi	100/100 °C/hundred
+1ur362q	The boiling point is the second fixed point.
+0dsjuap	Into how many equal steps did Celsius divide the distance between the two fixed points?
+1xnxe7d	100/hundred
+1hk0yxk	From 0 °C to 100 °C there are 100 steps.
+1525i3z	A thermometer has no numbers. In iced water the column is <1> cm high, in boiling water <2> cm. What temperature does it show at <3> cm?
+154ngkp	20 cm are 100 °C, so 1 cm is exactly 5 °C. Count from the ice point: <1> · 5. Result: <2> °C
+18693rh	At night it is −<1> °C, at noon <2> °C. By how many degrees has it got warmer?
+1bj9j0z	From −<1> to 0 it is <2> degrees, then another <3> degrees. Result: <4> °C
+1lxulw7	On Monday it was 10 °C, on Tuesday 20 °C. The newspaper says: “Tuesday was **twice as warm**.” What do you think of that?
+0kt9xhp	That is nonsense, because 0 °C is an arbitrary point.
+0m6k03l	That is right, because 20 is twice 10.
+1a16uyh	That is only right if the sun is shining.
+1g48d17	0 °C does not mean “no heat”. On another scale it would not be double.
+10mm170	In the fridge it is 5 °C, in the room 20 °C. Max says: “In the room it is **four times as warm**.” What is right?
+1ew3tmj	You may only say: 15 degrees warmer.
+1dgnr5x	He is right, because 4 · 5 = 20.
+033padq	He should say: three times as warm.
+1ffwycf	The zero point of the Celsius scale was simply chosen.
+1kuigcu	In the morning it is 1 °C, at noon 3 °C. Lena says: “It is now **three times as warm**.” What is right?
+1d2ww9o	It is only 2 degrees warmer.
+08ngxjn	She is right.
+01hcwr6	She should say: twice as warm.
+0zaz84h	With degrees Celsius you can state differences, but not multiples.
+0vy97n7	A substance is heated evenly. ![Line: from −20 °C to 0 °C in 2 minutes, at 0 °C until minute 5, then up to 80 °C by minute 9]<1>
+0gd04ka	The substance melts from minute 2 to 5.
