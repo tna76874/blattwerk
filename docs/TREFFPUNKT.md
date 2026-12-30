@@ -33,6 +33,27 @@ Das gilt für die Oberfläche. Die Leitung hat alle Schlüssel ausgegeben und k�
 
 Kennt die Website ihren Treffpunkt (`BLATTWERK_TREFFPUNKT`, siehe [DOCKER.md](DOCKER.md)), steht er unter „In eine Gruppe einwählen“ schon ausgewählt da. Die Klasse tippt nur PIN und Namen. Mit × verschwindet er, dann lässt sich eine andere Adresse eintragen, zum Beispiel die eines Treffpunkts im Schulnetz. „Wieder … nehmen“ holt ihn zurück.
 
+## Gerät wechseln
+
+Unten auf jeder Seite steht **Gerät wechseln**. Damit nimmt man seine Arbeit vom Schulcomputer aufs Handy mit und wieder zurück:
+
+1. Am alten Gerät **Mitnehmen**: Es zeigt einen QR-Code und einen Einmalcode wie `9UY7-JAEY`.
+2. Am neuen Gerät den QR-Code mit der Kamera scannen oder unter **Hierher holen** den Einmalcode eintippen.
+3. Beide zeigen dieselbe Zahl. Am alten Gerät auf **Ja, schicken** tippen.
+4. Danach bietet das alte Gerät **Hier löschen** oder **Hier abmelden** an, für Computer, die auch andere benutzen.
+
+| | |
+|---|---|
+| Ohne Gruppe | gelöste Aufgaben, „Wo stehe ich?“, Programme und Dateien. Liegt am neuen Gerät schon Arbeit, wird beides zusammengeführt |
+| In einer Gruppe | der eigene Platz. Das alte Gerät meldet erst „angekommen“, wenn die Arbeit am neuen da ist |
+| Bleibt da | laufende Tests, Klassenberichte, Material, die Leitung einer Gruppe |
+
+**Sicherheit:** Der Code gilt einmal, höchstens sechs Minuten und drei Versuche. Beide Geräte beweisen einander das Geheimnis, ohne es zu verraten (wie bei der PIN), alles Weitere ist Ende zu Ende verschlüsselt. Der Treffpunkt kennt nur die ersten vier Zeichen, hebt nichts auf und schreibt nichts mit. Wer den Code abfotografiert, bekommt trotzdem nichts, solange niemand die falsche Zahl bestätigt.
+
+**Voraussetzung** ist ein Treffpunkt: der zur Website eingetragene oder der der eigenen Gruppe. Ein Treffpunkt im Schulnetz geht nur mit QR-Code und im selben WLAN. Ohne Treffpunkt steckt wenig Arbeit direkt im QR-Code, mehr davon geht als Datei. Diese beiden Wege kennen keine Rückfrage: Wer Code oder Datei hat, hat eine Kopie.
+
+Quelltext: `src/treff/umzug.ts`, `src/seiten/umzug.ts`, beim Treffpunkt `gruppen/umzug.go`. Der Treffpunkt muss dafür auf dem neuesten Stand sein.
+
 ## E-Mail
 
 Jede Person hat eine Adresse, die zum Server der Gruppe passt: aus „Anna Müller“ wird `anna.mueller@treff.example.org`. Im Schulnetz hat der Server keinen Namen, dann endet sie auf `blattwerk.internal`. Gleich klingende Namen bekommen eine Zahl. **Die Adressen gelten nur in der Gruppe, ins echte Internet geht keine Post.**
