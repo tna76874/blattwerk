@@ -2,7 +2,7 @@
  *  mit jedem ab, der gerade da ist. Server vermitteln nur; es dürfen mehrere sein, im Schulnetz und im
  *  Internet zugleich, denn alle halten denselben Stand. Darauf bauen Chat, Runden, Arbeitsstand und jede weitere Anwendung (datenbank.ts) auf. */
 import { kurz, liesServer, schreibeServer, serverName, vereine } from '../adresse'; import { b64, sha, bytes, RUFZEICHEN, text, verbinde, vonB64 } from '../krypto'; import type { Post, Punkte, Raum, Runde } from '../treff';
-import { aes, type B, type Einladung, echt, Fluechtig, Ich, kennung, type Karte, type Klartext, oeffne, pruefeKarte, pruefeZeichen, satz, schreibeEinladung, type Stueck, versiegle, Wurzel } from './schluessel';
+import { echteQuittung, aes, type B, type Einladung, echt, Fluechtig, Ich, kennung, type Karte, type Klartext, oeffne, pruefeKarte, pruefeZeichen, satz, schreibeEinladung, type Stueck, versiegle, Wurzel } from './schluessel';
 import { type Funk, type Funker, funke, type LuantiFrage, type LuantiPost, type Zettel } from './funk'; import { type Lager, lager } from './lager'; import { type An, type Sammlung, Verzeichnis } from './datenbank'; import { neuePin, Pforte } from './einwahl'; import { menschenAus } from './liste'; import { wuerfle } from '../krypto';
 import { geht } from './regeln'; import { kantenVon, LEITSTELLE, wegVon } from './netzplan';
 
@@ -235,7 +235,7 @@ export class Gruppe {
       von: (nr, d) => { const g = this.da.get(k(nr)); if (gilt() && g) g.reihe = g.reihe.then(() => this.hoere(g, d)).catch(e => { console.warn('Paket verworfen', (e as Error).message); this.weg(g); }); },
       tuer: nr => { if (gilt()) { v.tuer = nr; this.geregt(); } }, klopf: (nr, d) => { if (gilt() && this.pforte) void this.pforte.klopf(serverName(s), v.tuer, nr, d).then(a => { if (a) v.funk?.an(nr, JSON.stringify(a)); }); },
       luanti: m => { if (gilt()) this.sagLuanti(s, m); },
-      marke: m => { if (gilt()) for (const f of [...this.zettelhoerer]) f(serverName(s), m); }, getrennt: () => { if (gilt()) spaeter(); }, nein: f => { if (!gilt()) return; if (/kennt der Server nicht|zu viele/.test(f)) return spaeter(); this.zu(); this.melde('ende', f as never); setTimeout(() => this.ende(), 0); }, geloescht: () => { if (gilt()) void this.vernichte(); },
+      marke: m => { if (gilt()) for (const f of [...this.zettelhoerer]) f(serverName(s), m); }, getrennt: () => { if (gilt()) spaeter(); }, nein: f => { if (!gilt()) return; if (/kennt der Server nicht|zu viele/.test(f)) return spaeter(); this.zu(); this.melde('ende', f as never); setTimeout(() => this.ende(), 0); }, geloescht: q => { if (gilt()) void echteQuittung(this.id, q).then(echt => { if (!gilt()) return; if (echt) return void this.vernichte(); if (this.wurzel || this.wege.size > 1) { spaeter(); this.geregt(); return; } this.zu(); this.melde('ende', 'Der Server führt diese Gruppe nicht mehr. Was dazu in diesem Browser liegt, bleibt erhalten. Frag deine Lehrkraft nach einem neuen Link.' as never); setTimeout(() => this.ende(), 0); }); },
     }); mein = v.funk = f; v.laeuft = false; if (!this.offen) f.zu(); } catch { spaeter(); }
   }
   private trenneAlle(v: Weg) { let war = v.an; v.an = false; if (war) this.sagLuanti(v.server, { was: 'weg', nr: 0 }); for (const [k, g] of this.da) if (g.v === v) { this.da.delete(k); g.holt.forEach(x => this.unterwegs.delete(x)); war = true; } if (war) this.verteile(); }
@@ -294,7 +294,7 @@ export class Gruppe {
   private get helfer() { return [...this.da.values()].find(x => x.schl && x.karte!.l); } get internet() { return !this.leitung && !!this.blatt.regeln.dienste.internet && !!this.helfer; }
   private holeUeberLeitung(d: { methode: string; pfad: string; frage: string; inhalt: string }) { const g = this.helfer; if (!this.blatt.regeln.dienste.internet) throw new Nein('Der Weg ins Internet ist in dieser Gruppe ausgeschaltet'); if (!g) throw new Nein('Dafür muss deine Lehrkraft gerade da sein'); const i = b64(wuerfle(9)); return new Promise((ja, nein) => { const u = setTimeout(() => nein(new Nein('Das hat zu lange gedauert')), 120_000); this.holt.set(i, { teile: [], ja: x => { clearTimeout(u); ja(x); }, nein: e => { clearTimeout(u); nein(e); } }); void this.schicke(g, { m: 'netz', i, ...d }); }).finally(() => this.holt.delete(i)); }
   private async holeFuer(g: Gegenueber, x: Record<string, never>) {
-    const i = x.i, sag = (f: string) => this.schicke(g, { m: 'netzda', i, f }); if (!this.blatt.regeln.dienste.internet) return sag('Der Weg ins Internet ist in dieser Gruppe ausgeschaltet'); if (this.holend >= 8) return sag('Gerade holen viele etwas aus dem Internet, versuch es gleich noch einmal'); this.holend++;
+    const i = x.i, sag = (f: string) => this.schicke(g, { m: 'netzda', i, f }); if (!/^(GET|POST)$/.test(String(x.methode)) || !nurGit(String(x.pfad))) return sag('Das holt der Treffpunkt nicht'); if (!this.blatt.regeln.dienste.internet) return sag('Der Weg ins Internet ist in dieser Gruppe ausgeschaltet'); if (this.holend >= 8) return sag('Gerade holen viele etwas aus dem Internet, versuch es gleich noch einmal'); this.holend++;
     try { const a = await this.hole(String(x.methode), String(x.pfad), String(x.frage), vonB64(x.inhalt)); if (a.inhalt.length > 15_000_000) return await sag('Das ist zu groß für den Weg über die Gruppe'); for (let n = 0; n === 0 || n < a.inhalt.length; n += 3_000_000) await this.schicke(g, { m: 'netzda', i, art: a.art, d: b64(a.inhalt.subarray(n, n + 3_000_000)), ...(n + 3_000_000 >= a.inhalt.length ? { fertig: 1 } : {}) }); } catch (e) { await sag((e as Error).message); } finally { this.holend--; }
   }
 
@@ -336,8 +336,8 @@ export class Gruppe {
   private sperrliste(v: Weg) { const ids = Object.keys(this.blatt.gesperrt).sort(); if (ids.length && v.an) v.funk!.leitung('sperre', this.zeichner(), ids); }
   async beendeRunde(id: string, weg: boolean) { this.chef(); const r = this.runden.get(id); if (!r || r.von) return; if (weg) { this.runden.delete(id); await this.schreibe('r:' + id, { t: 'weg' }); this.melde('runde.weg', id as never); this.geregt(); } else { await this.schreibe('r:' + id, { t: 'runde', r: { ...r, ende: this.jetzt(), stand: {} } }); } }
   alleRunden() { return [...this.runden.keys()].map(i => this.runde(i)!); }
-  /** Löscht die Gruppe an allen ihren Servern. Die sagen es allen: Verbundenen sofort, den anderen, sobald sie wieder online sind. */
-  loescheUeberall() { this.chef(); const l = [...this.wege.values()], aus = l.filter(v => !v.an).map(v => kurz(v.server)); if (!l.length || aus.length) throw new Nein(`Keine Verbindung zu ${aus.join(' und ')}. Erst wenn alle Server der Gruppe erreichbar sind, erfahren auch alle vom Löschen. Gibt es einen nicht mehr, nimm ihn vorher aus der Gruppe`); for (const v of l) v.funk!.leitung('loesche', this.zeichner()); }
+  /** Löscht die Gruppe an allen ihren Servern, mit Quittung. Die sagen es allen: Verbundenen sofort, den anderen, sobald sie wieder online sind. */
+  loescheUeberall() { this.chef(); const l = [...this.wege.values()], aus = l.filter(v => !v.an).map(v => kurz(v.server)); if (!l.length || aus.length) throw new Nein(`Keine Verbindung zu ${aus.join(' und ')}. Erst wenn alle Server der Gruppe erreichbar sind, erfahren auch alle vom Löschen. Gibt es einen nicht mehr, nimm ihn vorher aus der Gruppe`); for (const v of l) v.funk!.leitung('loesche', this.zeichner(), [], this.wurzel!.quittung()); }
   /** Die Gruppe trifft sich auch an diesem Server. Geöffnet sein muss sie dort schon. */
   async nimmServer(s: string) { this.chef(); this.e.server = vereine(this.e.server, [s]); await this.setzeBlatt({ server: this.server }); await this.merken(true); this.lerneWege(); }
   /** Die Adressen eines Servers im Schulnetz haben sich geändert: Die jetzigen kommen nach vorn. */
@@ -351,6 +351,8 @@ export class Gruppe {
   belegt() { let n = 0; for (const y of this.stuecke.get(this.ich.id)?.values() ?? []) n += y.l; return n; }
   zu() { this.offen = false; clearTimeout(this.pfortenuhr); this.pforte = null; clearInterval(this.takt); globalThis.removeEventListener?.('online', this.wach); for (const v of this.wege.values()) { clearTimeout(v.uhr); v.an = false; const f = v.funk; v.funk = null; f?.zu(); } this.da.clear(); }
 }
+/** Was die Leitung für andere holt. „..“ und Ähnliches löst erst der Browser auf, deshalb zählt, was er daraus macht. */
+export const nurGit = (pfad: string) => { try { return new URL('http://localhost' + pfad).pathname === pfad && /^\/git\/[^/]/.test(pfad); } catch { return false; } };
 const grusstext = (g: string, eph: string, von: string, an: string) => ['blattwerk gruss', g, eph, von, an] as const;
 const verschliesse = async (k: CryptoKey, b: B, dazu: string): Promise<B> => { const iv = wuerfle(12); return verbinde(iv, new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: bytes(dazu) }, k, b))) as B; };
 const entschluessle = async (k: CryptoKey, b: B, dazu: string): Promise<B> => new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.subarray(0, 12), additionalData: bytes(dazu) }, k, b.subarray(12)));

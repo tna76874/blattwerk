@@ -1,6 +1,6 @@
 /** Zugang zu einem Server für die Lehrkraft: Gruppen öffnen, auflisten, löschen. Mehr gibt es dort nicht zu verwalten. Ob der Server auf diesem Computer
  *  läuft (Zugang hat, wer davor sitzt) oder im Internet (Anmeldung mit OIDC), ist danach gleich. */
-import { netzweg } from '../notizbuch/bruecke'; import { schreibeServer, webAdresse } from './adresse'; import { anmeldung, MERK } from './anmeldung'; import { b64, b64url, sha, wuerfle } from './krypto'; import type { Wurzel } from './gruppe/schluessel';
+import { netzweg, zustand } from '../notizbuch/bruecke'; import { schreibeServer, webAdresse } from './adresse'; import { anmeldung, MERK } from './anmeldung'; import { b64, b64url, sha, wuerfle } from './krypto'; import type { Wurzel } from './gruppe/schluessel';
 export const PROTOKOLL = 2;
 export interface Zugang { /** Siehe adresse.ts. */ server: string; wer: string; ruf<T>(was: 'auf' | 'weg' | 'liste', d?: object): Promise<T>; /** Mit Anmeldung holen, mit d als POST. */ hol(pfad: string, d?: object): Promise<Response> }
 export class Abgemeldet extends Error {}
@@ -13,7 +13,7 @@ export async function oeffneAm(z: Zugang, w: Wurzel): Promise<void> { const { se
 
 // ---- auf diesem Computer
 export interface HostStand { name: string; version: string; protokoll: number; server: string; adressen: { name: string; adresse: string }[]; port: string; /** Das Programm kann zu Luanti-Servern weiterleiten. */ luanti?: boolean }
-export const hostStand = async (): Promise<HostStand | null> => { try { const a = await fetch(netzweg.bruecke + '/'); return a.ok ? await a.json() as HostStand : null; } catch { return null; } };
+export const hostStand = async (): Promise<HostStand | null> => await zustand() as unknown as HostStand | null;
 export async function hostTu(was: 'starte' | 'schliesse'): Promise<HostStand> { const a = await fetch(`${netzweg.bruecke}/${was}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: '{}' }); if (!a.ok) throw new Error(await a.text()); return await a.json() as HostStand; }
 /** Luanti-Server, die das Programm auf diesem Rechner erreichen darf. Adressen nennt es nie zurück. */
 export async function hostLuanti(was: 'liste' | 'frei' | 'weg', x: object = {}): Promise<{ id: string; name: string }[]> { const a = await fetch(`${netzweg.bruecke}/luanti/${was}`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(x) }); if (!a.ok) throw new Error(await a.text()); return await a.json() as { id: string; name: string }[]; }

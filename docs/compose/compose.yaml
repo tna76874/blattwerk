@@ -42,6 +42,7 @@ services:
     volumes:
       - treffpunkt:/daten
       # - ./material.json:/material.json:ro
+    mem_limit: 512m # läuft er voll, trifft es nicht den ganzen Rechner
     read_only: true
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

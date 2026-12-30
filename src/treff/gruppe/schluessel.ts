@@ -66,6 +66,8 @@ export class Wurzel {
   static async aus(saat: B) { const k = await leite(saat, 'gruppe'), pub = ed25519.getPublicKey(k) as B; return new Wurzel(saat, k, pub, await kennung(pub), b64url((await leite(saat, 'leitung')).subarray(0, 12))); }
   static neu() { return Wurzel.aus(wuerfle(32) as B); }
   server(zweck: string, ...t: string[]) { return serverZeichen(this.schluessel, zweck, ...t); }
+  /** Die Gruppe ist gelöscht: Schlüssel und Unterschrift. Nur damit entfernen die Browser, was sie haben. */
+  quittung() { return b64(verbinde(this.pub, zeichne(this.schluessel, 'blattwerk server v1 geloescht', this.gruppe))); }
   raum(e: number) { return leite(this.saat, `raum ${e}`); }
   /** person bleibt gleich, wenn jemand einen neuen Link bekommt; so bleibt der Arbeitsstand lesbar. */
   async einladung(server: string[], name: string, m: { id: string; name: string; echt: string; person: string }, e: number): Promise<Einladung> {
@@ -74,6 +76,8 @@ export class Wurzel {
   }
   e2e(id: string) { return leite(this.saat, `e2e ${id}`); }
 }
+/** Hat wirklich die Leitung gelöscht? Der Server allein kann das nicht behaupten. Der Schlüssel muss zur Kennung der Gruppe passen. */
+export async function echteQuittung(gruppe: string, q: unknown): Promise<boolean> { if (typeof q !== 'string' || q.length > 200) return false; try { const b = vonB64(q), pub = b.slice(0, 32); return b.length === 96 && await kennung(pub) === gruppe && stimmt(b.slice(32), pub, 'blattwerk server v1 geloescht', gruppe); } catch { return false; } }
 export const neueKennung = () => b64url(wuerfle(12));
 
 // ---- Versiegelte Stücke: Sie liegen bei allen, lesen kann sie nur, wer in „an“ steht (leer: die ganze Gruppe).

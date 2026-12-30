@@ -20,9 +20,10 @@ export async function waehleEin(server: string, pin: string, name: string, kanal
 
 /** Die Seite der Leitung. gib liefert die Einladung zu einem Namen oder wirft den Grund, warum es keine gibt. */
 export class Pforte {
-  falsch = 0; private gaeste = new Map<string, { gast: B; host: B; seite: PinSeite }>();
+  falsch = 0; private reihe: Promise<unknown> = Promise.resolve(); private gaeste = new Map<string, { gast: B; host: B; seite: PinSeite }>();
   constructor(readonly pin: string, readonly bis: number, private gib: (name: string) => Promise<string>, private zuviel: () => void) {}
-  klopf(server: string, tuer: string, nr: number, d: string): Promise<object | null> { return this.klopf_(server, tuer, nr, d).catch(() => ({ f: 'Die PIN stimmt nicht.' })); }
+  /** Einer nach dem anderen: Sonst kämen viele gleichzeitig an der Grenze für falsche PINs vorbei. */
+  klopf(server: string, tuer: string, nr: number, d: string): Promise<object | null> { const p = this.reihe.then(() => this.klopf_(server, tuer, nr, d)).catch(() => ({ f: 'Die PIN stimmt nicht.' })); this.reihe = p; return p; }
   private async klopf_(server: string, tuer: string, nr: number, d: string): Promise<object | null> {
     const k = `${server} ${nr}`, da = this.gaeste.get(k); let x: { g?: string; y?: string; b?: string; n?: string }; try { x = JSON.parse(d); } catch { return null; } if (this.falsch >= VERSUCHE || Date.now() > this.bis) return { f: 'Diese PIN gilt nicht mehr.' };
     if (!da) { const gast = vonB64(String(x.g)), host = wuerfle(16) as B; if (gast.length !== 16) return null; if (this.gaeste.size > 200) this.gaeste.clear(); const seite = await PinSeite.neu(this.pin, WO(tuer), gast, host); this.gaeste.set(k, { gast, host, seite }); return { h: b64(host), y: b64(seite.y) }; }

@@ -1,7 +1,7 @@
 -- Eigener Luanti-Server hinter dem Treffpunkt: Rechte für die Lehrkraft und das Klassenbuch, mit dem sie die Klasse im Spiel führt.
 -- Konten, die mit „Leitung-“ beginnen, lässt der Treffpunkt nur für die Leitung einer Gruppe zu. Daran hängen hier die Rechte. Das gilt nur für einen
 -- Server, den ausschließlich der Treffpunkt erreicht: Überall sonst könnte sich jeder so nennen.
-local NIE = {server = true, password = true} -- Server beenden und Passwörter ändern geht nur am Rechner selbst
+local NIE = {server = true, password = true, privs = true, basic_privs = true} -- Server beenden, Passwörter ändern und Rechte verteilen geht nur am Rechner selbst. Ohne die letzten beiden könnte sich die Leitung das Übrige selbst geben
 local lager, F = core.get_mod_storage(), core.formspec_escape
 local stand = core.deserialize(lager:get_string("stand")) or {}
 stand.steht, stand.nichtbauen, stand.name = stand.steht or {}, stand.nichtbauen or {}, stand.name or {} -- Konto → ja; dazu stand.alle_stehen, stand.keiner_baut, stand.start

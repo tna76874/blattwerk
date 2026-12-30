@@ -95,7 +95,7 @@ Mehr ist nicht nötig. Die Lehrkraft öffnet ihre Gruppe, tippt im Reiter **Luan
 | | |
 |---|---|
 | Konten | Jedes Mitglied bekommt von selbst ein Konto, zum Beispiel „Otter-k3m9xpa“. Dahinter liegt ein langes Zufallspasswort, das nur die Lehrkraft und das Kind verschlüsselt in der Gruppe haben. Leere Passwörter gibt es nicht. Kommt jemand neu dazu, muss die Lehrkraft einmal verbunden sein. |
-| Lehrkraft | Jede Lehrkraft, die eine Gruppe leitet, hat auf dem Server von selbst alle Rechte zum Verwalten. Ihr Konto beginnt mit „Leitung-“, solche Namen lässt der Treffpunkt nur für die Leitung zu. Den Server beenden und Passwörter ändern kann auch sie nicht. |
+| Lehrkraft | Jede Lehrkraft, die eine Gruppe leitet, hat auf dem Server von selbst alle Rechte zum Verwalten. Ihr Konto beginnt mit „Leitung-“, solche Namen lässt der Treffpunkt nur für die Leitung zu. Den Server beenden, Passwörter ändern und Rechte verteilen kann auch sie nicht. Befehle, die mit einem Schrägstrich beginnen, lässt der Treffpunkt nur bei ihr durch, Schilder dürfen alle beschriften. |
 | Spielzeiten | Zeitfenster, Minuten am Tag und Lernpausen stellt die Lehrkraft im Reiter ein: [SERVER.md](luanti/SERVER.md#spielzeiten) |
 | Gruppen | Alle Gruppen dieses Treffpunkts spielen in derselben Welt, und jede Lehrkraft kann dort alle anhalten oder trennen, auch Kinder anderer Gruppen. Für getrennte Welten den Dienst `luanti` unter anderem Namen und mit eigenem Volume wiederholen und in `TREFF_LUANTI` eine Zeile ergänzen. |
 | Anderes Spiel, Mods | Anderes Spiel nach `luanti/spiel` legen, weitere Mods nach `luanti/mods`, dann `docker compose … restart luanti`. Der Server hat kein Internet und lädt nichts selbst nach. Einstellungen stehen in `luanti/luanti.conf`. |

@@ -1,8 +1,10 @@
-# Die beiden Namen kommen aus der .env.
+# Die beiden Namen kommen aus der .env. Die Kopfzeile sagt dem Browser: hierher immer nur verschlüsselt.
 {$BLATT_HOST} {
+	header Strict-Transport-Security max-age=31536000
 	reverse_proxy blattwerk:8080
 }
 
 {$TREFF_HOST} {
+	header Strict-Transport-Security max-age=31536000
 	reverse_proxy treffpunkt:8080
 }
