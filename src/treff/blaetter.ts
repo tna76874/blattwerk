@@ -4,7 +4,9 @@
 import { dateiname, h, lade, speicher } from '../dom'; import { FAECHER, liesNummer, nummer } from '../faecher'; import { auswahl, feld, knopf, melder } from '../netz/seite'; import { anmeldung, hatMaterial } from './anmeldung'; import { Abgemeldet, meldeAb, netzZugang } from './verwaltung'; import { ausB64, leereVorrat, packe, Vorrat, vorratGroesse } from './vorrat';
 export interface Art { id: string; name: string; mehrzahl: string }
 export interface Datei { pfad: string; fach: string; klasse: string; einheit: string; blatt: string; art: string; titel: string; groesse: number; summe: string }
-export interface Katalog { format: number; stand: string; arten?: Art[]; dateien: Datei[] }
+export interface Katalog { format: number; stand: string; arten?: Art[]; dateien: Datei[]; /** fehlt bei älteren Servern und Sammlungen */ quizze?: Quiz[] }
+/** Quizrunde für Drehmoment (Abstimmung mit Karten A bis D). Ohne Blatt gehört sie zur ganzen Einheit. Fragen und Lösungen stehen nicht im Katalog, der Server gibt sie erst beim Öffnen heraus. */
+export interface Quiz { id: string; fach: string; klasse: string; einheit: string; blatt: string; runde: string; name: string; titel: string; fragen: number }
 export interface Wahl { fach: string; klasse: string; einheit: string; /** was nicht dabei sein soll */ ohne: string[] }
 export const groesse = (b: number) => b < 1e6 ? `${Math.max(1, Math.round(b / 1e3))} kB` : `${(b / 1e6).toLocaleString('de-DE', { maximumFractionDigits: b < 1e7 ? 1 : 0 })} MB`;
 /** Leer heißt: alles. Was zur ganzen Klasse gehört, fällt weg, sobald eine gewählt ist. */
@@ -23,7 +25,7 @@ export const ansichtVon = (d: Datei) => '#/blatt/' + encodeURIComponent(d.pfad);
 
 /** Arten in der Reihenfolge des Servers. Eine, die er nicht beschreibt, heißt wie ihre Kennung und steht hinten. */
 export const artenVon = (k: Katalog): Art[] => { const a = k.arten ?? [], da = new Set(k.dateien.map(d => d.art)); return [...a.filter(x => da.has(x.id)), ...[...da].filter(i => !a.some(x => x.id === i)).map(i => ({ id: i, name: i, mehrzahl: i }))]; };
-let arten: Art[] = []; const artName = (d: Datei) => arten.find(a => a.id === d.art)?.name ?? d.art;
+let arten: Art[] = [], quizze: Quiz[] = []; const artName = (d: Datei) => arten.find(a => a.id === d.art)?.name ?? d.art;
 const nachArt = (D: Datei[]) => { const o = (d: Datei) => arten.findIndex(a => a.id === d.art); return [...D].sort((a, b) => o(a) - o(b)); };
 
 let fuer = '', geholt: Promise<Katalog> | null = null, vorrat: Vorrat | null = null;
@@ -32,7 +34,7 @@ async function hole(pfad: string, d?: object): Promise<Response> { const z = net
 export async function katalog(): Promise<Katalog | null> {
   const a = anmeldung(); if (!a || !hatMaterial()) return null; if (fuer !== a.token || !geholt) { fuer = a.token; geholt = (async () => {
     const s = await (await hole('/material/stand')).json() as { kennung: string; schluessel: string }, v = vorrat = new Vorrat(ausB64(s.schluessel)), kk = 'katalog-' + s.kennung;
-    const k = JSON.parse(new TextDecoder().decode(await v.nimm(kk, async () => new Uint8Array(await (await hole('/material')).arrayBuffer())))) as Katalog; arten = artenVon(k); void v.raeume(new Set([kk, ...k.dateien.map(d => d.summe)])).catch(() => 0); return k;
+    const k = JSON.parse(new TextDecoder().decode(await v.nimm(kk, async () => new Uint8Array(await (await hole('/material')).arrayBuffer())))) as Katalog; arten = artenVon(k); quizze = k.quizze ?? []; void v.raeume(new Set([kk, ...k.dateien.map(d => d.summe)])).catch(() => 0); return k;
   })(); geholt.catch(() => { geholt = null; }); } return geholt;
 }
 /** Jede Datei kommt nur einmal vom Server, danach aus dem Vorrat dieses Browsers. Ändert sie sich dort, ändert sich auch ihre Prüfsumme. */
@@ -46,14 +48,26 @@ const SELBST = 60;
 export async function ladeHerunter(D: Datei[], name: string) { if (D.length === 1) lade(D[0].pfad.split('/').pop()!, await holeDatei(D[0]), 'application/pdf'); else if (D.length <= SELBST) { const T: { name: string; daten: Uint8Array<ArrayBuffer> }[] = []; let i = 0; await Promise.all([1, 2, 3, 4].map(async () => { while (i < D.length) { const n = i++; T[n] = { name: D[n].pfad, daten: await holeDatei(D[n]) }; } })); lade(dateiname('Blattwerk ' + name) + '.zip', packe(T), 'application/zip'); } else lade(dateiname('Blattwerk ' + name) + '.zip', new Uint8Array(await (await hole('/material/paket', { pfade: D.map(x => x.pfad) })).arrayBuffer()), 'application/zip'); }
 const summe = (D: Datei[]) => groesse(D.reduce((s, x) => s + x.groesse, 0));
 
+const DREHMOMENT = 'https://tna76874.github.io/drehmoment/#/import?z=';
+/** Der Teil hinter # bleibt im Browser. Das Paket kommt vom eigenen Server, in den Link darf trotzdem nur, was wie eines aussieht. */
+export const quizLink = (paket: unknown) => { if (typeof paket !== 'string' || !/^[\w-]+$/.test(paket)) throw new Error('Dieses Quiz ist beschädigt.'); return DREHMOMENT + paket; };
+export const quizzeZu = (Q: Quiz[], d: { fach: string; klasse: string; einheit: string; blatt: string }) => Q.filter(q => q.fach === d.fach && q.klasse === d.klasse && q.einheit === d.einheit && q.blatt === d.blatt);
+/** Je Runde ein Knopf, der das Quiz in einem neuen Tab öffnet. Der Tab muss sofort aufgehen, sonst hält ihn der Browser für Werbung. */
+export function quizReihe(Q: Quiz[], wozu: string): HTMLElement | null {
+  if (!Q.length) return null; const m = melder(), oeffne = (q: Quiz) => { const w = open('', '_blank'); void m.tu(async () => { try { if (!w) throw new Error('Dein Browser hat das neue Fenster verhindert. Erlaube es für diese Seite.'); const u = quizLink((await (await hole('/material/quiz?id=' + encodeURIComponent(q.id))).json() as { paket: unknown }).paket); w.opener = null; const a = w.document.createElement('a'); a.href = u; a.rel = 'noreferrer'; w.document.body.append(a); a.click(); } catch (e) { w?.close(); throw e; } }); };
+  return h('div', { class: 'tquiz' }, h('span', { class: 'leise' }, 'Quiz'), ...Q.map(q => knopf(q.name, () => oeffne(q), 'klein')).map((b, i) => { b.setAttribute('aria-label', `Quiz ${Q[i].name} zu ${wozu} in Drehmoment öffnen, neuer Tab`); b.title = `${Q[i].fragen} Fragen, öffnet Drehmoment`; return b; }), m.el);
+}
+
 const wort = (d: Datei) => d.art === 'loesung' ? 'Lösung' : d.art === 'blatt' ? 'Blatt' : 'Ansehen';
 /** In der Einheit heißt eine Datei wie ihre Art, wenn sie keinen eigenen Titel hat. */
-const zeile = (q: { titel: string; dateien: Datei[] }) => h('div', { class: 'tblatt' }, h('span', {}, q.titel), ...q.dateien.map(x => h('a', { class: 'knopf klein', href: ansichtVon(x), 'aria-label': `${q.titel}: ${wort(x)}` }, wort(x))));
+const zeile = (q: { titel: string; dateien: Datei[] }) => { const d = q.dateien[0], z = blattzeile(q), r = d.blatt ? quizReihe(quizzeZu(quizze, d), 'Blatt ' + q.titel) : null; return r ? h('div', { class: 'tmitquiz' }, z, r) : z; };
+const blattzeile = (q: { titel: string; dateien: Datei[] }) => h('div', { class: 'tblatt' }, h('span', {}, q.titel), ...q.dateien.map(x => h('a', { class: 'knopf klein', href: ansichtVon(x), 'aria-label': `${q.titel}: ${wort(x)}` }, wort(x))));
 /** Karte mit Ansehen und Herunterladen. */
 const karte = (d: Datei) => { const m = melder(), b = knopf('Herunterladen', () => void m.tu(async () => { b.disabled = true; try { m.sag('Lädt …'); await ladeHerunter([d], d.titel); m.sag(''); } finally { b.disabled = false; } }), 'klein'); return h('div', { class: 'uebung tkarte' }, h('b', {}, d.titel), artName(d).startsWith(d.titel) ? null : h('span', { class: 'leise' }, artName(d)), h('span', { class: 'leise' }, groesse(d.groesse)), h('div', { class: 'leiste' }, h('a', { class: 'knopf klein', href: ansichtVon(d), 'aria-label': `${d.titel} ansehen` }, 'Ansehen'), b), m.el); };
 const paketknopf = (D: Datei[], name: string) => { const m = melder(), b = knopf(`Alles als ZIP (${summe(D)})`, () => void m.tu(async () => { b.disabled = true; try { m.sag('Lädt …'); await ladeHerunter(D, name); m.sag('Heruntergeladen.'); } finally { b.disabled = false; } }), 'klein'); return h('div', { class: 'leiste' }, b, m.el); };
+const einheitQuiz = (d: Datei) => d.einheit ? quizReihe(quizzeZu(quizze, { ...d, blatt: '' }), 'Einheit ' + d.einheit) : null;
 /** Zugeklappter Block für eine Einheit auf der Seite des Fachs. */
-export const einheitBlock = (D: Datei[]) => D.length ? h('details', { class: 'uebung tmaterial' }, h('summary', {}, 'Blätter, Lösungen und Material'), ...zeilen(nachArt(D)).map(zeile), paketknopf(D, `${D[0].fach} ${D[0].klasse} ${D[0].einheit}`)) : null;
+export const einheitBlock = (D: Datei[]) => D.length ? h('details', { class: 'uebung tmaterial' }, h('summary', {}, 'Blätter, Lösungen und Material'), ...zeilen(nachArt(D)).map(zeile), einheitQuiz(D[0]), paketknopf(D, `${D[0].fach} ${D[0].klasse} ${D[0].einheit}`)) : null;
 /** Alles, was zur ganzen Klasse gehört: Arbeitsheft, Sammelband, Jahresübersicht, Zusatzmaterial … */
 export const klassenBlock = (D: Datei[]) => { const x = D.filter(d => !d.einheit); return x.length ? h('section', {}, h('h2', {}, 'Material für die Klasse'), h('div', { class: 'kacheln' }, ...nachArt(x).map(karte))) : null; };
 /** Blätter zu einer Nummer, offen. Für Lektion und Lösungen. */
@@ -73,7 +87,7 @@ export async function blaetterSeite(): Promise<HTMLElement> {
     setze(fach, 'fach', 'Alle Fächer', je(D.map(x => x.fach)).map(f => [f, f])); const F = D.filter(x => !w.fach || x.fach === w.fach); setze(klasse, 'klasse', 'Alle Klassen', je(F.map(x => x.klasse)).sort(nachKlasse).map(f => [f, klassenname(f)]));
     const eng = !!(w.fach && w.klasse); setze(einheit, 'einheit', 'Alle Einheiten', (eng ? je(F.filter(x => x.klasse === w.klasse && x.einheit).map(x => x.einheit)) : []).map(e => [e, e])); einheit.el.disabled = !eng;
     speicher.setze('treffwahl', w); jetzt = waehle(D, w); alle.disabled = laeuft || !jetzt.length; alle.textContent = jetzt.length ? `${jetzt.length === 1 ? 'Eine Datei' : `Alle ${jetzt.length.toLocaleString('de-DE')} Dateien`} laden (${summe(jetzt)})` : 'Nichts ausgewählt';
-    l.replaceChildren(...(eng ? je(jetzt.map(x => x.einheit)).map(e => h('section', {}, h('h3', {}, e || 'Ganze Klasse'), ...zeilen(jetzt.filter(x => x.einheit === e)).map(zeile))) : [h('p', { class: 'leise' }, 'Wähle Fach und Klasse, um einzelne Blätter zu sehen.')]));
+    l.replaceChildren(...(eng ? je(jetzt.map(x => x.einheit)).map(e => h('section', {}, h('h3', {}, e || 'Ganze Klasse'), ...zeilen(jetzt.filter(x => x.einheit === e)).map(zeile), e ? einheitQuiz(jetzt.find(x => x.einheit === e)!) : null)) : [h('p', { class: 'leise' }, 'Wähle Fach und Klasse, um einzelne Blätter zu sehen.')]));
   }
   male(); return h('div', {}, h('h1', {}, 'Blätter und Lösungen'), h('div', { class: 'uebung tmaterial' }, h('div', { class: 'nreihe' }, feld('Fach', fach.el), feld('Klasse', klasse.el), feld('Lerneinheit', einheit.el)), h('div', { class: 'tarten', role: 'group', 'aria-label': 'Was soll dabei sein?' }, ...haken), h('div', { class: 'leiste' }, alle), m.el, l, h('p', { class: 'leise' }, `Stand ${new Date(k.stand).toLocaleDateString('de-DE')}. Sammelbände enthalten Lösungen und Codes, sie sind nur für Lehrkräfte.`)), await vorratZeile());
 }
@@ -89,7 +103,7 @@ export async function blattSeite(pfad: string): Promise<HTMLElement> {
   void zeichne(flaeche, daten, d.titel).catch(e => flaeche.replaceChildren(h('p', { class: 'meldung schlecht' }, (e as Error).message)));
   const oeffne = () => { const w = open('', '_blank'); void m.tu(async () => { const u = URL.createObjectURL(new Blob([await daten], { type: 'application/pdf' })); if (w) w.location.href = u; else throw new Error('Dein Browser hat das neue Fenster verhindert. Lade das PDF herunter.'); setTimeout(() => URL.revokeObjectURL(u), 60_000); }); };
   return h('div', { class: 'f-' + fachId(d) }, h('div', { class: 'lektionskopf' }, h('a', { class: 'zurueck', href: fachId(d) ? '#/fach/' + fachId(d) : '#/' }, `← ${FAECHER.find(f => f.id === fachId(d))?.name ?? 'Start'}`), h('span', { class: 'nummer' }, n || klassenname(d.klasse)), h('h1', {}, d.blatt ? d.titel : [d.titel, d.einheit].filter(Boolean).join(': '))),
-    h('div', { class: 'leiste blattleiste' }, ...(paar.length > 1 ? paar.map(x => h('a', { class: 'knopf reiter', href: ansichtVon(x), ...(x === d ? { 'aria-current': 'page' } : {}) }, wort(x))) : []), h('span', { class: 'luft' }), o ? h('a', { class: 'knopf', href: '#/' + n.replace(/[ab]$/, '') }, 'Zur Lektion') : null, knopf('Drucken', oeffne), knopf(`Herunterladen (${groesse(d.groesse)})`, () => void m.tu(async () => lade(d.pfad.split('/').pop()!, await daten, 'application/pdf')), 'haupt')), m.el, flaeche);
+    h('div', { class: 'leiste blattleiste' }, ...(paar.length > 1 ? paar.map(x => h('a', { class: 'knopf reiter', href: ansichtVon(x), ...(x === d ? { 'aria-current': 'page' } : {}) }, wort(x))) : []), h('span', { class: 'luft' }), o ? h('a', { class: 'knopf', href: '#/' + n.replace(/[ab]$/, '') }, 'Zur Lektion') : null, knopf('Drucken', oeffne), knopf(`Herunterladen (${groesse(d.groesse)})`, () => void m.tu(async () => lade(d.pfad.split('/').pop()!, await daten, 'application/pdf')), 'haupt')), d.blatt ? quizReihe(quizzeZu(quizze, d), 'Blatt ' + d.titel) : null, m.el, flaeche);
 }
 async function zeichne(el: HTMLElement, daten: Promise<Uint8Array<ArrayBuffer>>, titel: string) {
   const [b, pdf] = await Promise.all([daten, import('pdfjs-dist/legacy/build/pdf.mjs')]); pdf.GlobalWorkerOptions.workerSrc = (await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')).default;

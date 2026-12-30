@@ -86,6 +86,8 @@ Arbeitsblätter, Lösungen, Lösungscodes, Sammelbände und Arbeitshefte liegen 
 
 Die Blätter öffnen sich direkt auf der Seite, von dort kann man sie drucken und herunterladen. Wer nicht angemeldet ist, sieht davon nichts, der Server prüft jeden Abruf.
 
+Zu vielen Blättern gibt es vier kurze Quizrunden für [Drehmoment](https://tna76874.github.io/drehmoment/), die Abstimmung mit Karten von A bis D: Einstieg, Übungsphase, Stundenabschluss und Wiederholung in der nächsten Stunde, dazu je Lerneinheit ein Quiz zum Abschluss. Ein Klick öffnet das Quiz in einem neuen Tab. Nach der Abstimmung steht in der Erklärung, welcher Denkfehler hinter jeder falschen Antwort steckt. Die Seite, die sich öffnet, zeigt schon die Lösungen: erst projizieren, wenn das Quiz gestartet ist.
+
 **Was erscheint, bestimmt der Server.** Seine Datei `material.json` nennt alle Dateien, ihre Arten, deren Namen und Reihenfolge. Kommt dort etwas Neues dazu, steht es hier ohne eine Änderung an der Website.
 
 **Nur einmal laden.** Was man öffnet, hebt der Browser auf und zeigt es danach ohne neuen Abruf, auch nach dem nächsten Anmelden. Es liegt verschlüsselt da, den Schlüssel gibt es nur nach der Anmeldung. Ändert sich ein Blatt auf dem Server, lädt der Browser es neu. Unter „Blätter und Lösungen“ steht, wie viel aufgehoben ist, dort kann man es leeren. Große Pakete über 60 Dateien kommen direkt vom Server und werden nicht aufgehoben.
