@@ -1,7 +1,7 @@
 /** Material für angemeldete Lehrkräfte: Arbeitsblätter, Lösungen, Codes, Sammelbände, Arbeitshefte, Einstiege und was sonst im Katalog steht. Sie liegen nur beim Treffpunkt-Server und kommen von dort,
  *  Blattwerk zeigt sie an den passenden Stellen: beim Fach, in der Lektion, bei den Lösungen und als Liste (#/blaetter). Was es gibt, wie es
  *  heißt und in welcher Reihenfolge es steht, bestimmt allein die Datei, die man ihm beim Start mitgibt (blattwerk-treffpunkt, docs/SERVER.md). */
-import { dateiname, h, lade, speicher } from '../dom'; import { FAECHER, liesNummer, nummer } from '../faecher'; import { auswahl, feld, knopf, melder } from '../netz/seite'; import { anmeldung, hatMaterial } from './anmeldung'; import { Abgemeldet, meldeAb, netzZugang } from './verwaltung'; import { ausB64, leereVorrat, packe, Vorrat, vorratGroesse } from './vorrat';
+import { dateiname, h, lade, speicher } from '../dom'; import { FAECHER, liesNummer, nummer } from '../faecher'; import { auswahl, feld, knopf, melder } from '../netz/seite'; import { anmeldung, hatMaterial } from './anmeldung'; import { Abgemeldet, meldeAb, netzZugang } from './verwaltung'; import { COMMIT } from '../marke'; import { ausB64, leereVorrat, packe, Vorrat, vorratGroesse } from './vorrat';
 export interface Art { id: string; name: string; mehrzahl: string }
 export interface Datei { pfad: string; fach: string; klasse: string; einheit: string; blatt: string; art: string; titel: string; groesse: number; summe: string }
 export interface Katalog { format: number; stand: string; arten?: Art[]; dateien: Datei[]; /** fehlt bei älteren Servern und Sammlungen */ quizze?: Quiz[] }
@@ -29,8 +29,10 @@ let arten: Art[] = [], quizze: Quiz[] = []; const artName = (d: Datei) => arten.
 const nachArt = (D: Datei[]) => { const o = (d: Datei) => arten.findIndex(a => a.id === d.art); return [...D].sort((a, b) => o(a) - o(b)); };
 
 let fuer = '', geholt: Promise<Katalog> | null = null, vorrat: Vorrat | null = null;
+/** Der Server gibt das Material heraus, das zu diesem Commit der Website gehört. Ältere Server übergehen die Angabe. */
+export const mitSeite = (weg: string, c = COMMIT) => /^[0-9a-f]{40}$/.test(c) ? `${weg}${weg.includes('?') ? '&' : '?'}seite=${c}` : weg;
 /** Läuft die Anmeldung ab, ist auch das Material weg. Die Seite baut sich dann neu auf. */
-async function hole(pfad: string, d?: object): Promise<Response> { const z = netzZugang(); try { if (!z) throw new Abgemeldet('Deine Anmeldung ist abgelaufen. Melde dich noch einmal an.'); return await z.hol(pfad, d); } catch (e) { if (e instanceof Abgemeldet) { await meldeAb(); dispatchEvent(new Event('lehrkraft')); } throw e; } }
+async function hole(weg: string, d?: object): Promise<Response> { const z = netzZugang(), pfad = mitSeite(weg); try { if (!z) throw new Abgemeldet('Deine Anmeldung ist abgelaufen. Melde dich noch einmal an.'); return await z.hol(pfad, d); } catch (e) { if (e instanceof Abgemeldet) { await meldeAb(); dispatchEvent(new Event('lehrkraft')); } throw e; } }
 export async function katalog(): Promise<Katalog | null> {
   const a = anmeldung(); if (!a || !hatMaterial()) return null; if (fuer !== a.token || !geholt) { fuer = a.token; geholt = (async () => {
     const s = await (await hole('/material/stand')).json() as { kennung: string; schluessel: string }, v = vorrat = new Vorrat(ausB64(s.schluessel)), kk = 'katalog-' + s.kennung;

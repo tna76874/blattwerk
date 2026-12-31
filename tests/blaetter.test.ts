@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest'; import { artenVon, blattnummer, type Datei, groesse, type Quiz, quizLink, quizReihe, quizzeZu, waehle, zeilen, zuNummer } from '../src/treff/blaetter';
+import { describe, expect, it } from 'vitest'; import { artenVon, blattnummer, type Datei, groesse, mitSeite, type Quiz, quizLink, quizReihe, quizzeZu, waehle, zeilen, zuNummer } from '../src/treff/blaetter';
 const d = (fach: string, klasse: string, einheit: string, blatt: string, art: string): Datei => ({ pfad: [fach, klasse, einheit, blatt, art].join('/'), fach, klasse, einheit, blatt, art, titel: 'T', groesse: 1000, summe: 's' });
 const D = [d('Deutsch', '9', '1 A', '1.1a', 'blatt'), d('Deutsch', '9', '1 A', '1.1a', 'loesung'), d('Deutsch', '9', '1 A', '', 'codes'), d('Deutsch', '9', '', '', 'sammelband'), d('Deutsch', '10', '1 A', '1.1a', 'blatt'), d('Physik', 'J1', '1 A', '1.1a', 'blatt')];
 describe('Materialkatalog', () => {
@@ -14,5 +14,6 @@ describe('Materialkatalog', () => {
     expect(quizzeZu(Q, D[0]).map(x => x.id)).toEqual(['9/1 A/1.1a/einstieg', '9/1 A/1.1a/abschluss']); expect(quizzeZu(Q, { ...D[0], blatt: '' }).map(x => x.runde)).toEqual(['einheit']); expect(quizzeZu(Q, D[5])).toEqual([]); expect(quizReihe([], 'x')).toBeNull();
   });
   it('baut nur Links zu Drehmoment', () => { expect(quizLink('Ab-_9')).toBe('https://tna76874.github.io/drehmoment/#/import?z=Ab-_9'); for (const x of ['', 'a&start=1', 'a b', 'a"', undefined, 7]) expect(() => quizLink(x)).toThrow(); });
+  it('nennt dem Server den Commit der Website', () => { const c = 'a1'.repeat(20); expect(mitSeite('/material/stand', c)).toBe('/material/stand?seite=' + c); expect(mitSeite('/material/datei?pfad=a%20b.pdf', c)).toBe(`/material/datei?pfad=a%20b.pdf&seite=${c}`); for (const x of ['', 'main', 'a1&b=2']) expect(mitSeite('/material', x)).toBe('/material'); });
   it('schreibt Größen lesbar', () => { expect([groesse(100), groesse(52_000), groesse(2_340_000), groesse(520_400_000)]).toEqual(['1 kB', '52 kB', '2,3 MB', '520 MB']); });
 });

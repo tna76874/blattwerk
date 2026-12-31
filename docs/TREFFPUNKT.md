@@ -94,7 +94,9 @@ Zu vielen Blättern gibt es vier kurze Quizrunden für [Drehmoment](https://tna7
 
 **Anmeldeknopf.** Ist ein Treffpunkt eingetragen, steht oben rechts „Anmelden“. Danach geht es zurück auf die Seite, von der man kam. Eintragen: im Docker-Image mit `BLATTWERK_TREFFPUNKT` ([DOCKER.md](DOCKER.md)), sonst in `public/einstellungen.json`: `{"treffpunkt":"treff.example.org"}`. Ohne Eintrag meldet man sich unter **Treffpunkt → Im Internet** an. Die Anmeldung gilt in diesem Tab, höchstens zwölf Stunden.
 
-Beim Server gehören dazu `TREFF_WEBSEITEN` (Adresse dieser Website) und `TREFF_MATERIAL`, siehe [SERVER.md](https://github.com/tna76874/blattwerk-treffpunkt/blob/main/docs/SERVER.md).
+**Passender Stand.** Bei jeder Anfrage nach Material nennt die Website den Commit, aus dem sie gebaut ist (`seite=…`). Holt der Server sein Material aus dem Repo `blattwerk-material`, gibt er den Stand heraus, der dazu gehört.
+
+Beim Server gehören dazu `TREFF_WEBSEITEN` (Adresse dieser Website) und `TREFF_MATERIAL_SCHLUESSEL` oder `TREFF_MATERIAL`, siehe [SERVER.md](https://github.com/tna76874/blattwerk-treffpunkt/blob/main/docs/SERVER.md).
 
 ## Weg ins Internet
 

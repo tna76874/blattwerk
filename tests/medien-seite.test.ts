@@ -45,7 +45,7 @@ describe('Medien', () => {
   it('jede Quelle eines Blatts ist prüfbar: Titel, Lizenz, Link zum Original und die Blätter', async () => {
     const q = lies<Record<string, Quelle>>('quellen'), alle = Object.entries(q); expect(alle.length).toBeGreaterThan(400); for (const [c, x] of alle) { expect(C[c]?.a, c).toBe('q'); expect(quellAdresse(x.u), x.u).toBeTruthy(); expect(x.t && x.l && x.b.length, c).toBeTruthy(); }
     for (const m of ['text', 'gesetz', 'bild', 'daten', 'karte', 'noten']) { const [c, x] = alle.find(([, y]) => y.m === m)!, el = await zeige(codeSeite(c)); expect(el.textContent).toContain(x.t); expect(el.querySelector<HTMLAnchorElement>('a.haupt')!.href).toBe(quellAdresse(x.u)); expect(el.textContent).toContain(x.b[0]); }
-    expect(aussen).toEqual([]); for (const u of ['javascript:alert(1)', 'http://a.de/', 'https://x@a.de/', 'https://a.de:8/']) expect(quellAdresse(u)).toBeNull();
+    expect(aussen).toEqual([]); expect(quellAdresse('http://www.zeno.org/nid/1')).toBeTruthy(); for (const u of ['javascript:alert(1)', 'http://a.de/', 'http://www.zeno.org.a.de/', 'http://www.zeno.org:81/', 'https://x@a.de/', 'https://a.de:8/']) expect(quellAdresse(u)).toBeNull();
   });
   it('erklärt falsche Codes', async () => { const el = await zeige(codeSeite('ABCDE')); expect(el.querySelector('h1')!.textContent).toBe('Diesen Mediencode gibt es nicht'); });
   it('Auswahl: Adressen, Lizenz, Codes und Themen stimmen', () => {

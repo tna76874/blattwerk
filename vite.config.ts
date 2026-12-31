@@ -1,4 +1,4 @@
-import { defineConfig, type Plugin } from 'vite';
+import { defineConfig, type Plugin } from 'vite'; import { execFileSync } from 'node:child_process';
 import { createReadStream, existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
 import { load } from 'js-yaml';
 import { join, resolve } from 'node:path';
@@ -36,4 +36,6 @@ const LOKAL = resolve('src/lernmodell/lernmodell.lokal.wasm');
 const lokal = (): Plugin => ({ name: 'lernmodell-lokal', apply: 'serve', enforce: 'pre', resolveId: q => !process.env.VITEST && /lernmodell\/lernmodell\.wasm\?url$|^\.\/lernmodell\.wasm\?url$/.test(q) && existsSync(LOKAL) ? LOKAL + '?url' : null });
 /** Adresse der Website, nur an einer Stelle: public/CNAME, die GitHub Pages ohnehin braucht. */
 const SEITE = `https://${(process.env.BLATTWERK_SEITE || readFileSync('public/CNAME', 'utf8')).trim().replace(/^https?:\/\/|\/+$/g, '')}/`;
-export default defineConfig({ define: { __SEITE__: JSON.stringify(SEITE) }, base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen(), lokal()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500, /* Der zweite Eingang ist der Editor des Bauroboters im Spielfenster. */ rolldownOptions: { input: { index: 'index.html', editor: 'luanti/editor.html' } } } });
+/** Commit, aus dem gebaut wird. Der Treffpunkt-Server gibt damit das Material heraus, das zu dieser Fassung der Website gehört. Unbekannt: leer, dann gilt sein neuestes. */
+const COMMIT = (() => { if (process.env.GITHUB_SHA && process.env.GITHUB_EVENT_NAME !== 'pull_request') return process.env.GITHUB_SHA; try { return execFileSync('git', ['rev-parse', 'HEAD'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).trim(); } catch { return ''; } })();
+export default defineConfig({ define: { __SEITE__: JSON.stringify(SEITE), __COMMIT__: JSON.stringify(COMMIT) }, base: './', resolve: { alias: { 'node:zlib': resolve('src/leer/zlib.ts') } }, plugins: [beilagen(), koepfe(), quellen(), lokal()], server: { host: true, port: 5173 }, worker: { format: 'es' }, build: { target: 'es2022', chunkSizeWarningLimit: 1500, /* Der zweite Eingang ist der Editor des Bauroboters im Spielfenster. */ rolldownOptions: { input: { index: 'index.html', editor: 'luanti/editor.html' } } } });

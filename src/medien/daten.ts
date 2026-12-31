@@ -15,4 +15,6 @@ export function sichereAdresse(u: string | undefined, hosts: string[]): string |
   try { const x = new URL((u ?? '').trim().replace(/^http:/, 'https:')); return x.protocol === 'https:' && !x.username && !x.password && !x.port && hosts.includes(x.hostname) ? x.href : null; } catch { return null; }
 }
 /** Quellen der Blätter liegen auf vielen Seiten, deshalb ohne Hostliste. Nur https, ohne Anmeldedaten und ohne eigenen Port. */
-export function quellAdresse(u: string | undefined): string | null { try { const x = new URL(u ?? ''); return x.protocol === 'https:' && !x.username && !x.password && !x.port ? x.href : null; } catch { return null; } }
+/** zeno.org bietet kein https an. Dort stehen nur gemeinfreie Texte, und es bleibt bei einem Link: Die Website lädt nichts von dort. */
+const OHNE_TLS = 'www.zeno.org';
+export function quellAdresse(u: string | undefined): string | null { try { const x = new URL(u ?? ''); return (x.protocol === 'https:' || x.protocol === 'http:' && x.hostname === OHNE_TLS) && !x.username && !x.password && !x.port ? x.href : null; } catch { return null; } }
