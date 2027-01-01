@@ -6,8 +6,8 @@ import sprecher
 W = pathlib.Path(__file__).resolve().parent; BW = W.parents[1]; LAGER = pathlib.Path(os.environ.get("ERKLAER_LAGER", W / "lager")).resolve(); F = LAGER / "fertig"
 BIN = pathlib.Path(sys.executable).parent; ENV = {**os.environ, "PATH": f"{BIN}:{os.environ['PATH']}", "PYTHONDONTWRITEBYTECODE": "1", "ERKLAER_LAGER": str(LAGER), "OMP_NUM_THREADS": "2", "PYTHONPATH": f"{W}:{W / 'vorbereitet'}"}
 ROH = LAGER / "roh"; quelle = sprecher.quelle
-def nutzt(q, m): return any(k == m or nutzt(W / f"{k}.py", m) for k in re.findall(r"^from (geometrie|zufall|raum) import", q.read_text("utf8"), re.M))
-def abdruck(n): return hashlib.sha256(sprecher.NACHWEIS.encode() + b"".join(p.read_bytes() for p in (*map(quelle, sprecher.kette(n)), *[W / f"{m}.py" for m in ("geometrie", "zufall", "raum") if nutzt(quelle(sprecher.kette(n)[-1]), m)], W / "rahmen.py", W / "graphen.py", W / "sprecher.py", W / "bauen.py", BW / "src/logo/figur_winkt.svg", *map(sprecher.ton, sprecher.saetze(n))))).hexdigest()[:12]
+def nutzt(q, m): return any(k == m or nutzt(W / f"{k}.py", m) for k in re.findall(r"^from (geometrie|zufall|raum|bausteine) import", q.read_text("utf8"), re.M))
+def abdruck(n): return hashlib.sha256(sprecher.NACHWEIS.encode() + b"".join(p.read_bytes() for p in (*map(quelle, sprecher.kette(n)), *[W / f"{m}.py" for m in ("geometrie", "zufall", "raum", "bausteine") if nutzt(quelle(sprecher.kette(n)[-1]), m)], W / "rahmen.py", W / "graphen.py", W / "sprecher.py", W / "bauen.py", BW / "src/logo/figur_winkt.svg", *map(sprecher.ton, sprecher.saetze(n))))).hexdigest()[:12]
 def angaben(n):
     """nummer, titel, kurz und code stehen als einfache Zuweisungen oben in der Klasse"""
     s = quelle(n).read_text("utf8"); a, b = re.search(r'nummer, titel = "(.*?)", "(.*?)"', s).groups(); c, d = re.search(r'kurz, code = "(.*?)", "(.*?)"', s).groups(); return {"n": a, "d": n, "t": b, "k": c, "c": d}

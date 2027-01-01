@@ -1,0 +1,103 @@
+"""bausteine.py: kurze Schreibweise für Erklärvideos und Zeichnungen für die Klassen 5 und 6. Ergänzt geometrie.py und zufall.py.
+Video kann mehr als Erklaervideo: teil("Überschrift") räumt auf und beginnt einen Abschnitt, in sag() darf ein Ding ohne FadeIn stehen, heft() stellt die Aufgabe zum Anhalten."""
+from zufall import *
+BLAUFELD = "#b9d0f5"; PETROLHELL = "#bfe3e0"
+
+
+def _fein(a):
+    if isinstance(a, Mobject): return FadeIn(a)
+    return [x for k in a for x in (lambda q: q if isinstance(q, list) else [q])(_fein(k))] if isinstance(a, (list, tuple)) else a
+class Video(Erklaervideo):
+    _kopf = ()
+    def teil(self, t, **k):
+        if self._lief: self.leere()
+        self._lief, self._kopf = True, (kopf(t, **k),)
+    _lief = False
+    def sag(self, satz, *a, **k):
+        a = [_fein(x) for x in a]
+        if self._kopf: v = [FadeIn(q) for q in self._kopf]; a = [v + (a[0] if isinstance(a[0], list) else [a[0]])] + a[1:] if a else [v]; self._kopf = ()
+        super().sag(satz, *a, **k)
+    def heft(self, *t, y=2.3, g=36):
+        """Aufgabe zum Anhalten, steht links unter dem Ring. Erste Zeile fett. Gibt die Zeilen zurück."""
+        if self._lief: self.leere()
+        z = [passt(satz("Im Heft: " + q if i == 0 else q, -6.4, y - i * .68, g=g - (2 if i else 0), fett=i == 0)) for i, q in enumerate(t)]; self._lief, self._kopf = True, tuple(z); return z
+    def kasten(self, t, *z):
+        if self._lief: self.leere()
+        k, m = self.merke(t, *z); return k, list(m)
+
+
+def passt(m, bis=6.8):
+    """zu breite Zeile etwas kleiner setzen, links bleibt sie stehen"""
+    l = m.get_left()[0]; b = 5.2 if m.get_bottom()[1] < -2 else bis
+    if m.get_right()[0] > b:
+        f = (b - l) / m.width; m.scale(f, about_edge=LEFT)
+        if f < .8: print("ENG", round(f, 2), getattr(m, "t", ""))
+    return m
+def zl(*t, x=-5.6, y=1.9, d=.95, g=40, bis=6.8, **k):
+    """Zeilen untereinander: "Text" oder ("Text", [Lesefolge], ("3", M_), …)"""
+    r = []
+    for i, q in enumerate(t):
+        q = (q,) if isinstance(q, str) else q; z = q[1] if len(q) > 1 and isinstance(q[1], str) else None; m = satz(q[0], x, y - i * d, g=g, z=z, **k)
+        if not re.search("[a-zA-Zα-ω]", re.sub(r"\\[a-zA-Z]+", "", "".join(q[0].split("$")[1::2]))): faerbe(m, k.get("farbe", DUNKEL))      # reine Zahlen: keine Farben nach Muster, nur die angegebenen
+        p = q[2 if z else 1:]; r.append(passt(male(m, *p) if p else m, bis))
+    return r
+def gut(*t, x=-5.6, y=.4, d=.95, g=40): return zl(*[(q if isinstance(q, str) else q[0]) + " ✓" for q in t], x=x, y=y, d=d, g=g, farbe=GRUEN, fett=True)      # Lösungen
+def feld(P, b, h, farbe=WHITE, w=4): return Rectangle(width=b, height=h, color=DUNKEL, stroke_width=w, fill_color=farbe, fill_opacity=1).move_to(pt(*P))
+def karten(t, P, b=.9, h=.95, farbe=WHITE, g=40):
+    """Kästchen nebeneinander, je ein Text, Mitte bei P. farbe: eine oder eine Liste"""
+    n = len(t); return VGroup(*[VGroup(feld((P[0] + (i - (n - 1) / 2) * b, P[1]), b, h, farbe[i] if isinstance(farbe, (list, tuple)) else farbe), *([text(q, g).move_to(pt(P[0] + (i - (n - 1) / 2) * b, P[1]))] if q else [])) for i, q in enumerate(t)])
+
+
+class Strahl(VGroup):
+    """Zahlengerade von a bis b. p(w): Stelle der Zahl w. marke(): Punkt mit Namen, bogen(): Sprung mit Beschriftung."""
+    def __init__(self, a, b, schritt=1, ort=(-5.8, 0), breit=11, jede=1, klein=0, g=30, form=str):
+        super().__init__(); self.a, self.e = a, breit / (b - a); self.o = pt(*ort); P = self.p; R = np.arange(round((b - a) / schritt) + 1) * schritt + a
+        self.add(Arrow(self.o + LEFT * (.3 if a else 0), P(b) + RIGHT * .5, buff=0, color=DUNKEL, stroke_width=4, tip_length=.2, max_stroke_width_to_length_ratio=99))
+        if klein: self.add(*[Line(P(w) + DOWN * .09, P(w) + UP * .09, color=DUNKEL, stroke_width=3) for w in np.arange(round((b - a) / klein) + 1) * klein + a])
+        self.z = {}
+        for i, w in enumerate(R):
+            self.add(Line(P(w) + DOWN * .16, P(w) + UP * .16, color=DUNKEL, stroke_width=4)); w = round(float(w), 6); w = int(w) if w == int(w) else w
+            if i % jede == 0: self.z[w] = text(form(w).replace("-", "−").replace(".", ","), g, X_).next_to(P(w), DOWN, buff=.3); self.add(self.z[w])
+    def p(self, w): return self.o + RIGHT * (w - self.a) * self.e
+    def marke(self, w, name=None, farbe=ROT, d=UP, g=34): return punkt(self.p(w), name, d, farbe, r=.12, g=g, buff=.18)
+    def bogen(self, u, v, t, farbe=M_, unten=False):
+        o = (DOWN if unten else UP) * .18; k = CurvedArrow(self.p(u) + o, self.p(v) + o, angle=(-1 if v > u else 1) * (-1 if unten else 1) * PI / 2.6, color=farbe, stroke_width=5, tip_length=.2); return VGroup(k, text(t, 34, farbe).next_to(k, DOWN if unten else UP, buff=.1))
+
+
+def gitter(P, n, m, e=.6, farbe=BLAUFELD):
+    """n mal m Kästchen, P: Ecke links unten. farbe(i, j) darf eine Funktion sein, None lässt ein Kästchen weg"""
+    f = farbe if callable(farbe) else lambda i, j: farbe; return VGroup(*[Rectangle(width=e, height=e, color=DUNKEL, stroke_width=2.5, fill_color=f(i, j), fill_opacity=1).move_to(pt(P[0] + (i + .5) * e, P[1] + (j + .5) * e)) for j in range(m) for i in range(n) if f(i, j)])
+def masse(A, B, t, d=DOWN, farbe=DUNKEL, g=34, ab=.25):
+    """Maßpfeil zwischen A und B, d: auf welcher Seite"""
+    A, B = pt(*A[:2]) + d * ab, pt(*B[:2]) + d * ab; return VGroup(DoubleArrow(A, B, buff=0, color=farbe, stroke_width=4, tip_length=.18, max_stroke_width_to_length_ratio=99, max_tip_length_to_length_ratio=.4), text(t, g, farbe).next_to((A + B) / 2, d, buff=.14))
+def schriftlich(zeilen, P, strich=(), e=.55, h=.72, g=42, klein=(), farben={}):
+    """Schriftliches Rechnen: Zeichen in Spalten, rechtsbündig bei P (rechts oben). strich: nach diesen Zeilen ein Strich. klein: Zeilen mit Überträgen. Gibt die Zeilen und die Striche zurück."""
+    Z = []; w = max(map(len, zeilen)); S = []
+    for i, r in enumerate(zeilen): Z.append(VGroup(*[text(c, g * (.6 if i in klein else 1), farben.get(i, ROT if i in klein else DUNKEL)).move_to(pt(P[0] - (len(r) - 1 - j) * e, P[1] - i * h - (.22 if c == "," else 0))) for j, c in enumerate(r) if c != " "]))
+    for i in strich: S.append(Line(pt(P[0] - (w - .5) * e, P[1] - (i + .5) * h), pt(P[0] + .5 * e, P[1] - (i + .5) * h), color=DUNKEL, stroke_width=4))
+    return Z, S
+
+
+def uhr(h, m, P, r=1.3, g=26):
+    M = pt(*P); z = lambda w, l, s: Line(M, polar(M, l, 90 - w), color=DUNKEL, stroke_width=s); return VGroup(Circle(r, color=DUNKEL, stroke_width=5, fill_color=WHITE, fill_opacity=1).move_to(M), *[text(str(i), g).move_to(polar(M, r * .8, 90 - 30 * i)) for i in range(1, 13)], z(h % 12 * 30 + m / 2, r * .48, 9), z(m * 6, r * .68, 5), Dot(M, .07, color=DUNKEL))
+def quader(P, a, b, c, t=None, farbe=BLAUFELD, q=.4, g=34):
+    """Quader im Schrägbild, P: Ecke vorn links unten; a breit, b tief, c hoch, t: Maße (a, b, c)"""
+    o = pt(*P); v = np.array([b * q * .9, b * q * .9, 0]); A, B, C, D = o, o + RIGHT * a, o + RIGHT * a + UP * c, o + UP * c; k = dict(color=DUNKEL, stroke_width=4, fill_opacity=.55)
+    V = VGroup(Polygon(A, B, C, D, fill_color=farbe, **k), Polygon(D, C, C + v, D + v, fill_color=WHITE, **k), Polygon(B, B + v, C + v, C, fill_color=farbe, **k), *[DashedLine(x, y, color=DUNKEL, stroke_width=3, dash_length=.12) for x, y in ((A, A + v), (A + v, B + v), (A + v, D + v))])
+    if t: V.add(text(t[0], g, X_).next_to((A + B) / 2, DOWN, buff=.15), text(t[1], g, C_).next_to((B + B + v) / 2, DR, buff=.06), text(t[2], g, Y_).next_to((A + D) / 2, LEFT, buff=.15))
+    return V
+def wuerfelbau(P, n, m, k, e=.6, farbe=BLAUFELD):
+    """n breit, m tief, k hoch, gestapelte Einheitswürfel. Gibt Schichten von unten nach oben zurück"""
+    return VGroup(*[VGroup(*[quader((P[0] + i * e + j * e * .36, P[1] + s * e + j * e * .36), e, e, e, farbe=farbe)[:3].set_fill(opacity=1) for j in reversed(range(m)) for i in range(n)]) for s in range(k)])
+def kreisteile(n, k, P, r=1.3, farbe=BLAUFELD, rest=WHITE, start=90):
+    """Kreis in n gleiche Teile, k davon gefärbt"""
+    return VGroup(*[Sector(radius=r, start_angle=(start - (i + 1) * 360 / n) * DEGREES, angle=TAU / n, arc_center=pt(*P), fill_color=farbe if i < k else rest, fill_opacity=1, stroke_color=DUNKEL, stroke_width=4) for i in range(n)])
+def balken(n, k, P, b=5, h=.9, farbe=BLAUFELD, rest=WHITE):
+    """Streifen in n gleiche Teile, k davon gefärbt. P: Mitte links"""
+    return VGroup(*[Rectangle(width=b / n, height=h, color=DUNKEL, stroke_width=4, fill_color=farbe if i < k else rest, fill_opacity=1).move_to(pt(P[0] + (i + .5) * b / n, P[1])) for i in range(n)])
+def vieleck(*Q, farbe=BLAUFELD, w=5, deckung=.7): return Polygon(*[pt(*q[:2]) for q in Q], color=DUNKEL, stroke_width=w, fill_color=farbe, fill_opacity=deckung)
+def tabelle(reihen, P, breit=(2.4,), hoch=.75, g=32, kopf=True, farben={}):
+    """Tabelle mit Mitte P. breit: Breiten der Spalten (die letzte gilt weiter). Gibt (Gitter, Zellen[i][j]) zurück"""
+    n = len(reihen[0]); B = [breit[min(j, len(breit) - 1)] for j in range(n)]; x = P[0] - sum(B) / 2; o = P[1] + len(reihen) * hoch / 2; X = [x + sum(B[:j]) for j in range(n)]
+    G = VGroup(*[Rectangle(width=B[j], height=hoch, color=DUNKEL, stroke_width=3, fill_color=HELL if kopf and i == 0 else WHITE, fill_opacity=1).move_to(pt(X[j] + B[j] / 2, o - (i + .5) * hoch)) for i in range(len(reihen)) for j in range(n)])
+    return G, [[text(t, g, farben.get(j, DUNKEL), kopf and i == 0).move_to(pt(X[j] + B[j] / 2, o - (i + .5) * hoch)) if t else VGroup() for j, t in enumerate(r)] for i, r in enumerate(reihen)]
