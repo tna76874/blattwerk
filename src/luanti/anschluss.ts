@@ -9,7 +9,7 @@ export const siegel = (g: Gruppe, welt: string): Siegel => ({
 });
 export const register = (g: Gruppe, server: string, welt: string): Register => { const z = g.zettel(server, 'welt-' + welt), m = (x: { nr: number; marke: string }) => x.marke ? { nr: x.nr, d: x.marke } : null; return { lies: async () => m(await z.lies()), halte: async nr => (await z.halte(nr)).ok, setze: async (nr, d, o) => { const a = await z.setze(nr, d, o); return { ok: a.ok, m: m(a), grund: a.grund }; }, hoere: f => z.hoere(x => { if (x.marke) f({ nr: x.nr, d: x.marke }); }) }; };
 export function bote(g: Gruppe): Bote {
-  const k = g.kanal('luanti-welt'); return { ich: g.name, istLeitung: n => n === 'lehrkraft', anwesend: () => g.namenDa(), an: (wem, m) => { k.an(wem, m.t === 'teil' ? { ...m, d: b64(m.d) } : m); },
+  const k = g.kanal('luanti-welt'); return { ich: g.name, istLeitung: n => g.leitet(n), anwesend: () => g.namenDa(), an: (wem, m) => { k.an(wem, m.t === 'teil' ? { ...m, d: b64(m.d) } : m); },
     hoere: f => k.hoere((von, m) => { const x = m as { t?: unknown; d?: unknown } | null; if (x?.t === 'teil') { let d: Uint8Array; try { d = vonB64(String(x.d)); } catch { return; } f(von, { ...x, d } as Nachricht); } else f(von, m); }) };
 }
 export function uhr(): Uhr & { zu(): void } {

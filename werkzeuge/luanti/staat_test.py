@@ -15,6 +15,7 @@ def ab(x):
     return x
 g.py_w=lambda t: json.dumps(zu(t)); g.py_r=lambda s: ab(json.loads(s))
 lua.execute(r'''
+bw_leitet=function(n) return n=="chefin" end -- absichtlich anders benannt: Rechte hängen an der Rolle
 JETZT=1000; os.time=function() return JETZT end
 SP={}; LAG={}; CHAT={}; FORM={}; EMPF=nil; NODES={}
 core={registered_items=setmetatable({},{__index=function(_,k) return {description=k} end}),
@@ -39,10 +40,10 @@ n=0
 def ok(b,was):
     global n; n+=1
     if not b: sys.exit('FEHLER: '+str(was))
-for k in ['ada','ben','cem','dea','eva','lehrkraft']: g.komm(k)
+for k in ['ada','ben','cem','dea','eva','chefin']: g.komm(k)
 S.richte(t({'an':True,'form':'demokratie','start':50,'monat':5}))
 summe=lambda: sum(D().konto[k] for k in D().konto)+D().kasse
-s0=summe(); ok(s0==500+250,'Start'); ok(D().konto['lehrkraft'] is None,'Lehrkraft kein Konto')
+s0=summe(); ok(s0==500+250,'Start'); ok(D().konto['chefin'] is None,'Lehrkraft kein Konto')
 ok(tu('zahle','ada',an='ben',betrag='20') is None and D().konto['ada']==30 and D().konto['ben']==68 and D().kasse==502,'Steuer')
 for b in ['-5','1.5','x','99','0','1e9','nan','inf']: ok(tu('zahle','ada',an='ben',betrag=b),'Betrag '+b)
 ok(tu('zahle','ada',an='ada',betrag='5'),'an sich'); ok(tu('zahle','ada',an='fremd',betrag='5'),'fremd')
@@ -53,7 +54,7 @@ ok(S.wahl('regierung'),'kein Rat'); ok(S.wahl('rat',3) is None,'Wahl'); ok(tu('w
 for k in ['ada','ben','cem','dea']: tu('kandidiere',k,text='Für faire Regeln')
 S.weiter(); 
 for a,b in [('ada','ben'),('ben','ben'),('cem','ada')]: ok(tu('waehle',a,wen=b) is None,'Stimme')
-ok(tu('waehle','ada',wen='ben'),'doppelt'); ok(tu('waehle','lehrkraft',wen='ben'),'Lehrkraft stimmt nicht')
+ok(tu('waehle','ada',wen='ben'),'doppelt'); ok(tu('waehle','chefin',wen='ben'),'Lehrkraft stimmt nicht')
 S.sichere(); roh=g.LAG['staat']; w=json.loads(roh)['wahl']; ok('ada' in w['hat'] and 'wen' not in roh,'geheim'); S.lade(); ok(D().wahl.zahl['ben']==2,'geladen')
 tu('waehle','dea',wen='cem'); tu('waehle','eva',wen='cem'); rat=sorted(D().rat.values()); ok(rat==['ada','ben','cem'] and D().wahl is None,'Rat '+str(rat))
 ok(S.wahl('regierung') is None,'Reg'); [tu('kandidiere',k,text='x') for k in ['dea','eva','ben']]; S.weiter(); ok(tu('waehle','eva',wen='dea'),'nur Rat')
@@ -70,7 +71,7 @@ tu('klage','cem',gegen='gesetz',gesetz=str(D().gesetze[1].id),text='ungerecht');
 # Arbeit, Land, Schutz
 ok(tu('auftrag','ada',text='Brücke',lohn='30'),'nur Regierung'); tu('auftrag','dea',text='Brücke',lohn='30'); a=D().arbeit[1]; P=lambda x,n: g.core.is_protected(t({'x':x,'y':1,'z':0}),n)
 ok(P(50,'cem'),'Gemeindeland zu'); tu('uebernimm','cem',id=str(a.id)); ok(not P(50,'cem'),'mit Auftrag'); ok(tu('uebernimm','ben',id=str(a.id)),'schon'); v=D().konto['cem']; tu('bezahle','dea',id=str(a.id)); ok(D().konto['cem']==v+30 and P(50,'cem'),'Lohn')
-ok(P(0,'ben'),'frei gesperrt'); ok(tu('land','ben',id='1') is None and not P(0,'ben') and P(0,'ada'),'Land'); ok(tu('land','ben',id='2'),'nur eins'); tu('mitbauen','ben',an='ada'); ok(not P(0,'ada'),'mit'); ok(not P(0,'lehrkraft'),'Lehrkraft'); ok(tu('land','ada',id='9'),'gibt es nicht')
+ok(P(0,'ben'),'frei gesperrt'); ok(tu('land','ben',id='1') is None and not P(0,'ben') and P(0,'ada'),'Land'); ok(tu('land','ben',id='2'),'nur eins'); tu('mitbauen','ben',an='ada'); ok(not P(0,'ada'),'mit'); ok(not P(0,'chefin'),'Lehrkraft'); ok(tu('land','ada',id='9'),'gibt es nicht')
 s1=summe(); S.tick(301); ok(summe()==s1 and D().monat==1,'Monat'); D().kasse=0; S.tick(301); ok(summe()==s1-(s1-sum(D().konto[k] for k in D().konto)) and 'nicht für alle' in D().chronik[len(D().chronik)][2],'arme Kasse')
 S.sichere(); S.lade(); ok(not P(0,'ada') and P(0,'cem'),'Land geladen')
 # Fristen
@@ -78,15 +79,15 @@ S.wahl('frage',None,'Mehr Bäume?'); g.JETZT=2000; S.tick(1); ok(D().wahl is Non
 # alle Seiten für alle
 tu('klage','ada',gegen='ben',text='x]y;z'); tu('antrag','ada',art='text',text='a[b],c'); S.wahl('rat',2); tu('kandidiere','ada',text='q'); tu('auftrag','dea',text='Turm',lohn='5'); g.komm('ada'); tu('biete','ada',preis='3')
 for ph in (0,1):
-    for who in ['ada','ben','cem','dea','eva','lehrkraft']:
+    for who in ['ada','ben','cem','dea','eva','chefin']:
         for s in 'start geld laden markt arbeit land wahl gesetze gericht chronik'.split():
             S.zeige(who,s); f=g.FORM[who]; ok(f and 'nil' not in f and f.replace('\\[','').replace('\\]','').count('[')==f.replace('\\[','').replace('\\]','').count(']'),who+' '+s)
     S.weiter()
 def feld(n,seite,**f): S.zeige(n,seite); g.EMPF(g.SP[n],'blattwerk:rathaus',t(f)); return g.FORM[n]
 D().konto['ada']=100; feld('ada','geld',tu_zahle='x',an='1',betrag='10',zweck='Brot'); ok(D().konto['ada']==90,'Formular'); ok('Erledigt' in g.FORM['ada'],'Meldung')
-v=len(D().antraege); feld('lehrkraft','gesetze',tu_antrag='x',art='1',text='hallo'); ok(len(D().antraege)==v,'Lehrkraft schaut zu')
+v=len(D().antraege); feld('chefin','gesetze',tu_antrag='x',art='1',text='hallo'); ok(len(D().antraege)==v,'Lehrkraft schaut zu')
 feld('ada','gesetze',tu_antrag='x',art='2',wert='30',text=''); ok(len(D().antraege)==v+1 and D().antraege[v+1].art=='steuer','Auswahl')
-ok(not g.core.is_creative_enabled('ada') and g.core.is_creative_enabled('lehrkraft'),'kreativ'); 
+ok(not g.core.is_creative_enabled('ada') and g.core.is_creative_enabled('chefin'),'kreativ'); 
 for form in ['los','direkt','allein']:
     S.leite(t({'was':'neu'})); S.richte(t({'an':True,'form':form})); S.wahl('rat',2); ok((len(D().rat)==2)==(form=='los'),form)
 S.leite(t({'was':'neu'})); S.leite(t({'was':'amt','art':'regierung','n':'ada'})); tu('antrag','ada',art='steuer',wert='50'); ok(D().regel.steuer==50,'Alleinherrschaft'); tu('antrag','ben',art='steuer',wert='0'); ok(tu('stimme','ben',id=str(D().antraege[1].id),ja=True),'nur eine Person'); tu('stimme','ada',id=str(D().antraege[1].id),ja=False); ok(D().regel.steuer==50 and len(D().antraege)==0,'abgelehnt')

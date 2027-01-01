@@ -19,6 +19,11 @@ describe('Luanti verwalten', () => {
     expect(await chef.auftrag({ tu: 'heilen', n: 'ada' })).toMatchObject({ ok: true, t: 'getan heilen' }); expect(await ben.auftrag({ tu: 'heilen', n: 'ada' })).toMatchObject({ ok: false }); const n = a.auftraege.length, amt = ada.welt!.kopf!.amt;
     for (const x of [{ tu: 'heilen', n: 'ben' }, { tu: 'ordnung', o: {} }]) { ben.g.kanal('luanti').an('ada', { t: 'auftrag', g: 'x'.repeat(16), amt, nr: 1, x }); chef.g.kanal('luanti').an('ada', { t: 'auftrag', g: 'x'.repeat(16), amt: amt + 5, nr: 1, x }); } chef.g.kanal('luanti').an('ada', { t: 'auftrag', g: 'x'.repeat(16), amt, nr: 1, x: { tu: 'ordnung', o: {} } }); await warte(80); expect(a.auftraege.length).toBe(n); zu();
   }, 30_000);
+  it('Rechte hängen an der unterschriebenen Rolle, nicht am Namen', async () => {
+    const { D: [chef, ada, ben], spiele, zu } = await aufbau('ada', 'ben'); expect([ada, ben, chef].map(d => d.g.leitende())).toEqual([['lehrkraft'], ['lehrkraft'], ['lehrkraft']]); expect([ada.g.leitet('lehrkraft'), ada.g.leitet('ben'), ada.g.leitet('ada'), chef.g.leitet('lehrkraft')]).toEqual([true, false, false, true]);
+    await chef.g.setzeLeitname('Kim Muster'); await bis(() => ada.g.blatt.leitname); const a = spiele(ada); await bis(() => a.ordnung); expect(a.start).toMatchObject({ leitet: false, leitung: ['lehrkraft'] }); expect(a.ordnung).toMatchObject({ leitname: 'Kim Muster', leitung: ['lehrkraft'] });
+    await bis(() => chef.welt!.kopf?.fuehrt === 'ada'); expect(await chef.auftrag({ tu: 'ort', von: 'ben' })).toMatchObject({ ok: true }); expect(a.auftraege.at(-1)).toMatchObject({ tu: 'ort', von: 'lehrkraft' }); const c = spiele(chef); await bis(() => c.start); expect(c.start).toMatchObject({ rolle: 'gast', leitet: true }); zu();
+  }, 30_000);
   it('eine Antwort zählt nur vom Browser, in dem die Welt läuft', async () => {
     const { D: [chef, ada, ben], spiele, zu } = await aufbau('ada', 'ben'), a = spiele(ada); await bis(() => a.ordnung); await bis(() => chef.welt!.kopf?.fuehrt === 'ada'); a.stumm = true; const p = chef.auftrag({ tu: 'lage' }); for (let nr = 1; nr < 10; nr++) ben.g.kanal('luanti').an('lehrkraft', { t: 'antwort', g: 'x'.repeat(16), w: { nr, ok: true, t: 'gefälscht' } }); expect(await p).toMatchObject({ ok: false, t: 'Das Spiel antwortet nicht.' });
     zu();

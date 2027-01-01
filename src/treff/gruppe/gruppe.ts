@@ -178,6 +178,9 @@ export class Gruppe {
   async verschliesseRaum(b: B, zweck: string): Promise<B> { const e = Math.max(...this.raeume.keys()), k = new Uint8Array(4); new DataView(k.buffer).setUint32(0, e); return verbinde(k, await verschliesse(this.raeume.get(e)!, b, zweck)) as B; }
   async oeffneRaum(b: B, zweck: string): Promise<B> { const k = this.raeume.get(new DataView(b.buffer, b.byteOffset).getUint32(0)); if (!k) throw new Nein('Dafür fehlt der Schlüssel'); return entschluessle(k, b.subarray(4) as B, zweck); }
   /** Wer gerade da ist, je Name einmal. */
+  /** Wer leitet, steht unterschrieben auf der Karte. Der Name sagt darüber nichts. */
+  leitet(n: string): boolean { return n === this.name ? this.leitung : !!this.karteVon(n)?.l; }
+  leitende(): string[] { return [...new Set([...this.karten.values()].filter(k => k.l && this.blatt.gesperrt[k.i] === undefined).map(k => k.n))].sort(); }
   namenDa(): string[] { const s = new Set<string>(); for (const g of this.da.values()) if (g.schl && g.karte!.n !== this.name) s.add(g.karte!.n); return [...s]; }
 
   /** So steht ein Name auf dem Bildschirm. Nur die Leitung wählt ihn frei, deshalb steht dahinter immer, dass sie es ist. */

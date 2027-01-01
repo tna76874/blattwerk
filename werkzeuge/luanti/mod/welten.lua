@@ -259,7 +259,7 @@ end
 -- Hier zählt nur, was man selbst sammelt: Der Rucksack ist am Anfang fast leer, ein Baum braucht Zeit, verletzt wird trotzdem niemand.
 if W.modus == "wald" then
 	local frei = core.is_creative_enabled
-	function core.is_creative_enabled(n) if n and n ~= "" and n ~= "lehrkraft" then return false end; return frei(n) end
+	function core.is_creative_enabled(n) if n and n ~= "" and not bw_leitet(n) then return false end; return frei(n) end
 	core.register_on_newplayer(function(sp) local i = sp:get_inventory(); i:set_list("main", {}); i:set_stack("main", 1, "default:axe_stone"); i:set_stack("main", 2, "default:torch 4") end)
 	core.register_on_mods_loaded(function() core.override_item("", {range = 5, tool_capabilities = {full_punch_interval = 0.9, max_drop_level = 0, damage_groups = {}, groupcaps = {
 		crumbly = {times = {[2] = 3, [3] = 0.7}, uses = 0, maxlevel = 1}, snappy = {times = {[3] = 0.4}, uses = 0, maxlevel = 1}, oddly_breakable_by_hand = {times = {[1] = 3.5, [2] = 2, [3] = 0.7}, uses = 0}}}}) end)
@@ -304,7 +304,6 @@ end
 
 -- ---- Was in dieser Welt gilt: erlaubte Blöcke, Anzeige, Frage zum Start, geschützter Eingang
 if W.modus ~= "" then
-	local LEITUNG = "lehrkraft"
 	local darf, reihe = {}, {}
 	for n in (core.settings:get("blattwerk_bloecke") or ""):gmatch("%S+") do if core.registered_items[n] then darf[n] = true; table.insert(reihe, n) else core.log("error", "[blattwerk] unbekannter Block " .. n) end end
 	if #reihe > 0 then
@@ -317,14 +316,14 @@ if W.modus ~= "" then
 		local alt = core.item_place_node
 		function core.item_place_node(stapel, spieler, ...)
 			local n = spieler and spieler:is_player() and spieler:get_player_name() or ""
-			if n ~= "" and n ~= LEITUNG and not darf[stapel:get_name()] then core.chat_send_player(n, "Diesen Block gibt es in dieser Welt nicht."); return stapel, nil end
+			if n ~= "" and not bw_leitet(n) and not darf[stapel:get_name()] then core.chat_send_player(n, "Diesen Block gibt es in dieser Welt nicht."); return stapel, nil end
 			return alt(stapel, spieler, ...)
 		end
 		if W.modus ~= "bauroboter" and W.modus ~= "wald" then core.register_on_newplayer(function(sp) for i = 1, math.min(8, #reihe) do sp:get_inventory():set_stack("main", i, reihe[i]) end end) end
 	end
 	local alt = core.is_protected
 	function core.is_protected(pos, name)
-		if name ~= LEITUNG and W.start and math.abs(pos.x) <= 17 and math.abs(pos.z - (W.start.z + 12)) <= 5 then return true end
+		if not bw_leitet(name) and W.start and math.abs(pos.x) <= 17 and math.abs(pos.z - (W.start.z + 12)) <= 5 then return true end
 		return alt(pos, name)
 	end
 	local ort, tafeln = core.settings:get_bool("blattwerk_ort", false), {}

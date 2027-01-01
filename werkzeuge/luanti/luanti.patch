@@ -7,7 +7,7 @@ index 54ca68eab..acfb42ab5 100644
  			end
  		-- For the admin, give everything
 -		elseif name == core.settings:get("name") then
-+		elseif name == "lehrkraft" then
++		elseif (" " .. (core.settings:get("blattwerk_leitung") or "") .. " "):find(" " .. name .. " ", 1, true) then
  			for priv, def in pairs(core.registered_privileges) do
  				if def.give_to_admin then
  					privileges[priv] = true
@@ -20,7 +20,7 @@ index adc9f59a8..a1384091d 100644
  	description = S("Show the name of the server owner"),
  	func = function(name)
 -		local admin = core.settings:get("name")
-+		local admin = "lehrkraft"
++		local admin = core.settings:get("blattwerk_leitung")
  		if admin then
  			return true, S("The administrator of this server is @1.", admin)
  		else
@@ -29,7 +29,7 @@ index adc9f59a8..a1384091d 100644
  	local is_singleplayer = core.is_singleplayer()
  	local is_admin = not is_singleplayer
 -			and revokename == core.settings:get("name")
-+			and revokename == "lehrkraft"
++			and (" " .. (core.settings:get("blattwerk_leitung") or "") .. " "):find(" " .. revokename .. " ", 1, true)
  			and revokename ~= ""
  	if revokeprivstr == "all" then
  		revokeprivs = table.copy(privs)

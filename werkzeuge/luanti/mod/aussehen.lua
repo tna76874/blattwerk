@@ -1,5 +1,4 @@
 -- Das Aussehen von Blattwerk: Figuren, Fenster, Leiste, Himmel und ein paar eigene Blöcke. Die Bilder zeichnet ../aussehen/gestalt.py.
-local LEITUNG = "lehrkraft"
 local HEMDEN = {"blau", "rot", "gruen", "gelb", "lila", "orange", "tuerkis", "rosa"}
 
 local fenster = "bgcolor[#17324D99;true]listcolors[#FFFFFF24;#FFC83D70;#FFFFFF38;#17324D;#FFFFFF]" ..
@@ -18,7 +17,7 @@ end
 
 -- Wie die Lehrkraft heißt, steht in der Ordnung (init.lua). Ihr Spielname bleibt immer derselbe.
 function bw_schild(spieler)
-	local chef = spieler:get_player_name() == LEITUNG
+	local chef = bw_leitet(spieler:get_player_name())
 	if chef and bw_unsichtbar then spieler:set_nametag_attributes({text = "", color = {a = 0, r = 0, g = 0, b = 0}, bgcolor = false}); return end
 	spieler:set_nametag_attributes({text = bw_nenne(spieler:get_player_name()), color = chef and "#17324D" or "#FFFFFF", bgcolor = chef and "#FFC83DEE" or "#17324DCC"})
 end
@@ -28,7 +27,7 @@ core.register_on_joinplayer(function(spieler)
 	spieler:set_formspec_prepend(fenster)
 	spieler:hud_set_hotbar_image("gui_hotbar.png")
 	spieler:hud_set_hotbar_selected_image("gui_hotbar_selected.png")
-	player_api.set_textures(spieler, {"blattwerk_figur_" .. (name == LEITUNG and "lehrkraft" or hemd(name)) .. ".png"})
+	player_api.set_textures(spieler, {"blattwerk_figur_" .. (bw_leitet(name) and "lehrkraft" or hemd(name)) .. ".png"})
 	bw_schild(spieler)
 	spieler:set_sky({type = "regular", clouds = true, sky_color = {day_sky = "#6FC3F7", day_horizon = "#CFEBFB", dawn_sky = "#F9B9A0", dawn_horizon = "#FFE2B0", night_sky = "#22406B", night_horizon = "#3C5F8F", fog_sun_tint = "#FFD98A", fog_moon_tint = "#A9C4E6", fog_tint_type = "custom"}})
 	spieler:set_sun({texture = "blattwerk_sonne.png", scale = 1.6, sunrise_visible = false})

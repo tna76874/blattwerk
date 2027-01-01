@@ -138,7 +138,7 @@ export class Fern {
       this.h.sag('Verbinde mit dem Luanti-Server …'); let a; try { a = await this.g.luanti(z.server).frag({ was: 'auf' }, this.g.leitung); } catch (e) { a = { ok: false, nr: 0, f: (e as Error).message }; } if (!gilt()) { if (a.ok) this.g.luanti(z.server).spiel(a.nr, null); return; }
       const keine = !a.ok && 'd' in a ? auskunftAus(a.d) : null; if (keine?.rest === 0) { this.merkeAuskunft(keine); this.h.schliesse(warum(keine)); return; }
       if (!a.ok) { this.h.sag(`${a.f}. Es geht von selbst weiter.`); await this.h.schlaf(/Minute/.test(a.f) ? 20_000 : WARTEN); continue; }
-      this.sitzung = { nr: a.nr, server: serverName(z.server), konto: k, port: 0, fenster: f, seit: Date.now() }; this.h.sag(`Du spielst auf dem Luanti-Server „${z.name}“.`); f.an({ a: 'start', rolle: 'fern', name: this.g.name, konto: { name: k.name, pw: k.pw }, befehle: this.g.leitung, ablage: this.fach(z), titel: z.name, ip: IP, port: PORT, chat: this.h.chat() }); this.h.geregt(); return;
+      this.sitzung = { nr: a.nr, server: serverName(z.server), konto: k, port: 0, fenster: f, seit: Date.now() }; this.h.sag(`Du spielst auf dem Luanti-Server „${z.name}“.`); f.an({ a: 'start', rolle: 'fern', name: this.g.name, leitet: this.g.leitung, konto: { name: k.name, pw: k.pw }, befehle: this.g.leitung, ablage: this.fach(z), titel: z.name, ip: IP, port: PORT, chat: this.h.chat() }); this.h.geregt(); return;
     }
   }
   beende() { const s = this.sitzung; if (!s) return; this.sitzung = null; this.g.luanti(s.server).spiel(s.nr, null); }

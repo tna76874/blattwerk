@@ -7,11 +7,12 @@ def ok(b,t):
     global n; n+=1
     if not b: raise SystemExit('FEHLER: '+t)
 lua.execute(r'''
+bw_leitet=function(n) return n=="chefin" end -- absichtlich anders benannt: Rechte hängen an der Rolle
 NODES={}; FORM={}; CHAT={}; LAG={}; RUHT=false; LOG={}; RUF={}
 local function k(p) return p.x..","..p.y..","..p.z end
 vector={distance=function(a,b) return math.sqrt((a.x-b.x)^2+(a.y-b.y)^2+(a.z-b.z)^2) end}
 local function sp(n) return {name=n,get_player_name=function() return n end,is_player=function() return true end,get_pos=function() return {x=n=="ben" and 24 or 0,y=9,z=-20} end,set_pos=function(_,p) HIN=p end,set_look_horizontal=function() end,set_look_vertical=function() end} end
-SP={ada=sp("ada"),ben=sp("ben"),cem=sp("cem"),lehrkraft=sp("lehrkraft")}
+SP={ada=sp("ada"),ben=sp("ben"),cem=sp("cem"),chefin=sp("chefin")}
 core={registered_nodes=setmetatable({air={buildable_to=true},gras={buildable_to=true}},{__index=function() return {} end}),
  get_mod_storage=function() return {get_string=function(_,x) return LAG[x] or "" end,set_string=function(_,x,v) LAG[x]=v end} end,formspec_escape=function(t) return t end,
  is_protected=function(p,n) return not ((n=="ada" or n=="cem") and p.x<10 or n=="ben" and p.x>20) end,register_on_protection_violation=function() end,register_on_player_receive_fields=function(f) EMPF=f end,

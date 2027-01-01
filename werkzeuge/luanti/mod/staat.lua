@@ -1,6 +1,5 @@
 -- Ein kleiner Staat: Geld, Ämter, Wahlen, Gesetze, Gericht, Land. Eingeschaltet und beaufsichtigt von der Lehrkraft (ordnung.staat).
 -- Alles, was jemand tut, wird hier geprüft, nie nur in der Anzeige. Wahlen sind geheim: Gespeichert wird, wer gewählt hat, nicht wen.
-local LEITUNG = "lehrkraft"
 local lager = core.get_mod_storage()
 local W = bw_welten
 local S = {an = false, form = "demokratie", start = 50, monat = 5}
@@ -26,7 +25,7 @@ lade()
 local dirty = false
 local function sichere() if dirty then lager:set_string("staat", core.write_json(d)); dirty = false end end
 
-local function da() local l = {}; for _, s in ipairs(core.get_connected_players()) do local n = s:get_player_name(); if n ~= LEITUNG then table.insert(l, n) end end; table.sort(l); return l end
+local function da() local l = {}; for _, s in ipairs(core.get_connected_players()) do local n = s:get_player_name(); if not bw_leitet(n) then table.insert(l, n) end end; table.sort(l); return l end
 local function hat(l, n) for i, x in ipairs(l or {}) do if x == n then return i end end end
 local function N(n) return bw_nenne and bw_nenne(n) or n end -- so heißt die Person bei allen
 local function NN(l) local r = {}; for _, n in ipairs(l) do table.insert(r, N(n)) end; return table.concat(r, ", ") end
@@ -111,7 +110,7 @@ end
 function tu.mitbauen(n, f) for _, x in pairs(d.land) do if x.von == n then if not buerger(f.an) or f.an == n then return "Wähle eine Person." end; local k = hat(x.mit, f.an); if k then table.remove(x.mit, k) else table.insert(x.mit, f.an) end; dirty = true; return end end; return "Du hast noch kein Grundstück." end
 local geschuetzt = core.is_protected
 function core.is_protected(pos, n)
-	if S.an and W.modus == "staat" and n ~= LEITUNG then
+	if S.an and W.modus == "staat" and not bw_leitet(n) then
 		local i = platz_an(pos)
 		if i then local x = d.land[tostring(i)]; if not x or x.von ~= n and not hat(x.mit, n) then return true end
 		elseif d.regel.gemeinde ~= 1 and d.regierung ~= n then
@@ -122,7 +121,7 @@ function core.is_protected(pos, n)
 	return geschuetzt(pos, n)
 end
 core.register_on_protection_violation(function(pos, n)
-	if S.an and W.modus == "staat" and n ~= "" and n ~= LEITUNG then local i = platz_an(pos); local x = i and d.land[tostring(i)]; sag(n, i and (x and "Dieses Grundstück gehört " .. N(x.von) .. "." or "Dieses Grundstück ist noch zu haben: Rathaus, Seite Land.") or "Das ist Gemeindeland. Hier baut, wer einen Auftrag der Regierung hat.") end
+	if S.an and W.modus == "staat" and n ~= "" and not bw_leitet(n) then local i = platz_an(pos); local x = i and d.land[tostring(i)]; sag(n, i and (x and "Dieses Grundstück gehört " .. N(x.von) .. "." or "Dieses Grundstück ist noch zu haben: Rathaus, Seite Land.") or "Das ist Gemeindeland. Hier baut, wer einen Auftrag der Regierung hat.") end
 end)
 
 -- ---- Wahlen. art: rat, regierung, gericht oder frage. Erst Kandidatur, dann Wahl.

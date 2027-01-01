@@ -3,7 +3,7 @@
 local R = {}
 bw_roboter = R
 if bw_welten.modus ~= "bauroboter" then return end
-local LEITUNG, B, HOCH, STAU = "lehrkraft", 8, 20, 6000
+local B, HOCH, STAU = 8, 20, 6000
 -- Dieselben Zeichen wie in src/luanti/bauwelt.ts
 local BLOCK = {R = "wool:red", B = "wool:blue", G = "wool:yellow", U = "wool:green", W = "wool:white", S = "wool:black", O = "wool:orange", L = "wool:violet", T = "wool:cyan", P = "wool:pink", C = "default:glass", H = "default:wood", Q = "default:stonebrick", Z = "default:brick", M = "default:meselamp"}
 local ZEICHEN = {}; for c, k in pairs(BLOCK) do ZEICHEN[k] = c end
@@ -17,9 +17,9 @@ for i, p in ipairs(bw_welten.plaetze) do local t = lager:get_string("robo" .. i)
 -- a: Felder nach rechts, v: Felder nach hinten, beide ab der Ecke vorn links. h: Schicht, in die er setzt. Er selbst schwebt eine darüber.
 local function ort(r, h, a, v) return {x = r.p.x - r.p.r + (a or r.a), y = B + (h or r.h + 1), z = r.p.z - r.p.r + (v or r.v)} end
 local baut = core.is_protected
-function core.is_protected(pos, name) if name == LEITUNG then return baut(pos, name) end; return true end -- Von Hand baut hier niemand.
+function core.is_protected(pos, name) if bw_leitet(name) then return baut(pos, name) end; return true end -- Von Hand baut hier niemand.
 core.register_on_protection_violation(function(_, name) if name ~= "" then core.chat_send_player(name, "Hier baut nur der Roboter. Öffne ihn oben mit „Roboter“.") end end)
-local function darf(r, n) return n == LEITUNG or not baut({x = r.p.x, y = B + 1, z = r.p.z}, n) end
+local function darf(r, n) return bw_leitet(n) or not baut({x = r.p.x, y = B + 1, z = r.p.z}, n) end
 local function leer(k) local d = core.registered_nodes[k]; return d ~= nil and (k == "air" or d.buildable_to == true) end
 local function setze(r, pos, k) local alt = core.get_node(pos); if alt.name == k then return end; core.set_node(pos, {name = k}); bw_merke(r.wer, pos, alt, {name = k}) end
 local function heisst(r) return "Team " .. (TEAMS[r.i] or r.i) end
@@ -54,7 +54,7 @@ local function meiner(n) -- der eigene, sonst der nächste, den man steuern darf
 	for _, r in ipairs(alle) do if darf(r, n) then local w = vector.distance(sp:get_pos(), ort(r)); if w < weit then gut, weit = r, w end end end
 	return gut
 end
-local function andere(r, n) local l = {}; for m, i in pairs(offen) do if i == r.i and m ~= n and m ~= LEITUNG then table.insert(l, bw_nenne(m)) end end; table.sort(l); return l end
+local function andere(r, n) local l = {}; for m, i in pairs(offen) do if i == r.i and m ~= n and not bw_leitet(m) then table.insert(l, bw_nenne(m)) end end; table.sort(l); return l end
 local tu = {}
 function tu.auf(n) local r = meiner(n); if not r then error({t = "Du hast hier noch keinen Bauplatz. Frag deine Lehrkraft."}) end; oeffne(n, r) end
 function tu.zu(n) if offen[n] then offen[n] = nil; core.close_formspec(n, "blattwerk:roboter") end end
@@ -65,7 +65,7 @@ function tu.karte(n, r)
 	local t = tu.stand(n, r); t.seite = s + 1; t.bloecke = table.concat(l); return t
 end
 function tu.text(n, r, x) if type(x.text) == "string" and #x.text <= 8000 then r.text = x.text; lager:set_string("robo" .. r.i, x.text) end end
-local function frei(n, r) if n ~= LEITUNG and bw_ruht(n) then error({t = "Gerade ist Pause."}) end; if r.wer ~= n and (wartet(r) > 0 or r.ruhe > 0) then error({t = bw_nenne(r.wer) .. " lässt den Roboter gerade laufen."}) end end
+local function frei(n, r) if not bw_leitet(n) and bw_ruht(n) then error({t = "Gerade ist Pause."}) end; if r.wer ~= n and (wartet(r) > 0 or r.ruhe > 0) then error({t = bw_nenne(r.wer) .. " lässt den Roboter gerade laufen."}) end end
 function tu.los(n, r) frei(n, r); if r.wer == n then while wartet(r) > 0 do r.n = r.n + 1; if schritt(r, r.folge:sub(r.n, r.n)) then break end end end; zum_start(r); r.wer = n; r.ruhe = 5; r.fehler = nil end
 function tu.folge(n, r, x)
 	frei(n, r); if r.wer ~= n then error({t = "Drücke noch einmal auf Start."}) end
@@ -73,13 +73,13 @@ function tu.folge(n, r, x)
 	local f = tostring(x.f); if #f > 1000 or f:find("[^vzhtlrn" .. "RBGUWSOLTPCHQZM" .. "]") or wartet(r) + #f > STAU then error({t = "Diese Schritte kann der Roboter nicht lesen."}) end
 	r.folge = r.folge:sub(r.n + 1) .. f; r.n = 0; r.ruhe = 5; return {wartet = wartet(r)}
 end
-function tu.halt(n, r) if r.wer == n or n == LEITUNG then halt(r); r.ruhe = 0 end end
+function tu.halt(n, r) if r.wer == n or bw_leitet(n) then halt(r); r.ruhe = 0 end end
 function tu.leeren(n, r)
 	frei(n, r); r.wer = n; local s = 2 * r.p.r; core.load_area(ort(r, 1, 0, 0), ort(r, HOCH, s, s)); for h = 1, HOCH do for a = 0, s do for v = 0, s do local q = ort(r, h, a, v); if core.get_node(q).name ~= "air" then setze(r, q, "air") end end end end
 	zum_start(r)
 end
 --- Vor den Platz, mit Blick zur Ecke, an der er startet.
-function tu.hin(n, r) if n ~= LEITUNG and bw_ruht(n) then error({t = "Gerade ist Pause."}) end; local sp = core.get_player_by_name(n); if sp then sp:set_pos({x = r.p.x, y = B + 1, z = r.p.z - r.p.r - 7}); sp:set_look_horizontal(.35); sp:set_look_vertical(0) end end
+function tu.hin(n, r) if not bw_leitet(n) and bw_ruht(n) then error({t = "Gerade ist Pause."}) end; local sp = core.get_player_by_name(n); if sp then sp:set_pos({x = r.p.x, y = B + 1, z = r.p.z - r.p.r - 7}); sp:set_look_horizontal(.35); sp:set_look_vertical(0) end end
 function R.tu(x)
 	local n, f = tostring(x.n), tu[x.was]; if not f or not core.get_player_by_name(n) then error({t = "Dafür musst du in der Welt sein."}) end
 	if x.was == "auf" or x.was == "zu" then return f(n) end
@@ -95,7 +95,7 @@ core.register_on_leaveplayer(function(sp) offen[sp:get_player_name()] = nil end)
 -- Den Roboter soll man auch vom Rand des Platzes aus anklicken können.
 core.register_on_mods_loaded(function() core.override_item("", {range = 16}) end)
 -- Gebaut wird nicht von Hand, also braucht es unten auch keine Leiste mit Dingen.
-core.register_on_joinplayer(function(sp) if sp:get_player_name() ~= LEITUNG then sp:hud_set_flags({hotbar = false, wielditem = false}) end end)
+core.register_on_joinplayer(function(sp) if not bw_leitet(sp:get_player_name()) then sp:hud_set_flags({hotbar = false, wielditem = false}) end end)
 
 -- ---- Die Figur
 local function klick(self, sp)
@@ -117,7 +117,7 @@ core.register_globalstep(function(dt)
 			if da then r.obj = nil; r.obj = core.add_entity(ort(r), "blattwerk:roboter", tostring(r.i)); if r.obj then r.obj:set_yaw(-r.d * math.pi / 2); r.obj:set_properties({nametag = heisst(r)}) end end
 		end
 		if r.ruhe > 0 then r.ruhe = r.ruhe - dt end
-		if wartet(r) > 0 and (r.wer == LEITUNG or not bw_ruht(r.wer)) then
+		if wartet(r) > 0 and (bw_leitet(r.wer) or not bw_ruht(r.wer)) then
 			-- Er holt auf, wenn viele Schritte warten, bleibt aber sichtbar in Bewegung.
 			core.load_area(ort(r)); for _ = 1, math.max(1, math.ceil(wartet(r) / 60)) do r.n = r.n + 1; local f = schritt(r, r.folge:sub(r.n, r.n)); if f then r.fehler = f; halt(r); break end; if wartet(r) == 0 then break end end
 			zeig_figur(r)
@@ -130,6 +130,6 @@ sfinv.register_page("blattwerk:roboter", {title = "Roboter",
 	get = function(_, sp, kontext) return sfinv.make_formspec(sp, kontext, "label[0.4,0.6;" .. core.formspec_escape("Dein Team baut mit einem Roboter. Er steht auf eurem Platz.\nZum Programmieren drückst du oben auf „Roboter“.\nOder du klickst ihn mit der rechten Maustaste an.") .. "]button[0.4,2.4;4,1;hin;Zum Roboter gehen]", false) end,
 	on_player_receive_fields = function(_, sp, _, f) if f.hin then local n = sp:get_player_name(); local r = meiner(n); if r then core.close_formspec(n, ""); pcall(tu.hin, n, r) end; return true end end})
 core.register_on_mods_loaded(function()
-	for name, s in pairs(sfinv.pages) do if name ~= "blattwerk:roboter" then local alt = s.is_in_nav; s.is_in_nav = function(self, sp, ...) if sp:get_player_name() ~= LEITUNG then return false end; return alt == nil or alt(self, sp, ...) end end end
-	local alt = sfinv.get_homepage_name; function sfinv.get_homepage_name(sp) if sp:get_player_name() ~= LEITUNG then return "blattwerk:roboter" end; return alt(sp) end
+	for name, s in pairs(sfinv.pages) do if name ~= "blattwerk:roboter" then local alt = s.is_in_nav; s.is_in_nav = function(self, sp, ...) if not bw_leitet(sp:get_player_name()) then return false end; return alt == nil or alt(self, sp, ...) end end end
+	local alt = sfinv.get_homepage_name; function sfinv.get_homepage_name(sp) if not bw_leitet(sp:get_player_name()) then return "blattwerk:roboter" end; return alt(sp) end
 end)
