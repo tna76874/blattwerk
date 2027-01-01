@@ -79,7 +79,7 @@ Arbeitsblätter, Lösungen, Lösungscodes, Sammelbände und Arbeitshefte liegen 
 
 | Seite | dazu nach der Anmeldung |
 |---|---|
-| Startseite | ein Suchfeld über alles („Mathe 7 Terme“, „M7-2.3“, „Wetter“), die zuletzt benutzten Klassen, Wege zu Querbeet, Luanti, Heften und Bänden |
+| Startseite | ein Suchfeld über alles („Mathe 7 Terme“, „M7-2.3“, „Wetter“), die zuletzt benutzten Klassen, Wege zu Querbeet, Luanti, Praktikum, Heften und Bänden |
 | Fach | je Nummer eine Zeile mit Blatt und Lösung (Basis und Vertiefung), Üben, Medien und Quiz, darüber die Planung der Einheit, oben Arbeitsheft, Sammelband und Jahresübersicht. Darunter Querbeet- und Luanti-Einheiten mit diesem Fach |
 | Lektion | die passenden Blätter mit Lösung und der Weg zur ganzen Einheit |
 | Lösungen vergleichen | dazu bei jeder Aufgabe **Lösung anzeigen**: öffnet sie ohne Eintippen und zeigt den Code groß an, zum Besprechen und Abschreiben |

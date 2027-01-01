@@ -1,13 +1,13 @@
 /** Ordnet das Material so, wie man es im Unterricht sucht: eine Nummer, eine Zeile, alles dran. Ohne Bildschirm, damit es sich prüfen lässt. */
 import type { Datei } from './blaetter'; import { FAECHER, nummer } from '../faecher'; import type { Ziel } from '../suchen';
-export type Regal = 'fach' | 'querbeet' | 'luanti';
+export type Regal = 'fach' | 'querbeet' | 'luanti' | 'praktikum';
 /** Querbeet heißt am Server vielleicht anders, seine Nummern beginnen immer mit FG. */
-export const regalVon = (d: Pick<Datei, 'einheit'>): Regal => /\bFG\d+\b/.test(d.einheit) ? 'querbeet' : /^Luanti:/.test(d.einheit) ? 'luanti' : 'fach';
+export const regalVon = (d: Pick<Datei, 'einheit'>): Regal => /\bFG\d+\b/.test(d.einheit) ? 'querbeet' : /^Luanti:/.test(d.einheit) ? 'luanti' : d.einheit === 'Praktikum' ? 'praktikum' : 'fach';
 export interface Ort2 { fach: string; klasse: string }
 /** Ein Blatt mit seiner Lösung. kurz: „Basis“, wenn sich die Blätter einer Nummer nur darin unterscheiden, sonst der ganze Titel. */
 export interface Teil { blatt: string; kurz: string; titel: string; dateien: Datei[] }
 export interface Reihe { /** ohne a und b: „2.3“, „FG46“ */ nr: string; titel: string; teile: Teil[] }
-export interface Einheit { regal: Regal; /** wie am Server, zum Beispiel „2 Lineare Gleichungen“ */ name: string; /** für Menschen */ titel: string; /** „FG46“, „LU2“, sonst die Nummer der Einheit */ nr: string; orte: Ort2[]; reihen: Reihe[]; /** Übersicht, Verlauf, Einstiege, Codes … */ dazu: Datei[]; alle: Datei[] }
+export interface Einheit { regal: Regal; /** wie am Server, zum Beispiel „2 Lineare Gleichungen“ */ name: string; /** für Menschen */ titel: string; /** „FG46“, „LU2“, „praktikum“, sonst die Nummer der Einheit */ nr: string; orte: Ort2[]; reihen: Reihe[]; /** Übersicht, Verlauf, Einstiege, Codes … */ dazu: Datei[]; alle: Datei[] }
 const stamm = (b: string) => b.replace(/[a-z]$/, ''), teile = (t: string) => t.match(/^(.*) – ([^–]+)$/);
 /** Sammelband und Übersicht von Querbeet liegen bei jeder Einheit, gehören aber zu allen. */
 export const istBand = (d: Datei) => regalVon(d) === 'querbeet' && !d.blatt && !/\bFG\d+\b/.test(d.titel);
@@ -23,7 +23,7 @@ export function einheiten(D: Datei[]): Einheit[] {
   const m = new Map<string, Datei[]>(); for (const d of D) if (d.einheit) { const r = regalVon(d), k = r === 'querbeet' ? d.einheit : `${d.fach}|${d.klasse}|${d.einheit}`, l = m.get(k); if (l) l.push(d); else m.set(k, [d]); }
   return [...m.values()].map(l => {
     const a = l[0], regal = regalVon(a), orte = [...new Map(l.map(d => [d.fach + d.klasse, { fach: d.fach, klasse: d.klasse }])).values()], eigen = l.filter(d => d.fach === a.fach && d.klasse === a.klasse && !istBand(d)), R = reihen(eigen);
-    const nr = regal === 'querbeet' ? a.einheit.match(/\bFG\d+\b/)![0] : regal === 'luanti' ? R[0]?.nr ?? '' : a.einheit.match(/^\d+/)?.[0] ?? '', name = regal === 'querbeet' ? a.einheit.split(nr)[1].trim() : a.einheit.replace(/^(\d+|Luanti:) /, '');
+    const nr = regal === 'querbeet' ? a.einheit.match(/\bFG\d+\b/)![0] : regal === 'luanti' ? R[0]?.nr ?? '' : regal === 'praktikum' ? 'praktikum' : a.einheit.match(/^\d+/)?.[0] ?? '', name = regal === 'querbeet' ? a.einheit.split(nr)[1].trim() : a.einheit.replace(/^(\d+|Luanti:) /, '');
     if (regal === 'luanti') R.forEach(r => r.teile.forEach(t => { t.kurz = t.titel.replace(name + ': ', ''); }));
     return { regal, name: a.einheit, titel: name || (R[0]?.teile.map(t => t.titel).slice(0, 2).join(' · ') ?? '') || nr, nr, orte, reihen: R, dazu: eigen.filter(d => !d.blatt), alle: eigen };
   });
