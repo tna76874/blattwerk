@@ -6,7 +6,7 @@ FELD, STROM, KRAFT, LAENGE, SPANNUNG = X_, M_, Y_, C_, ZWEI      # Ursache rot, 
 F_ = {}
 def groessen(**k): F_.clear(); F_.update(k)
 # Einheit -> Größen, die so gemessen werden. Die erste, die im Video eine Farbe hat, gilt.
-EINHEIT = {"T mT μT nT": "B", "A mA": "I", "V mV kV": "U", "N mN cN kN": "F", "m cm mm km nm μm": "s d l r h b x λ a", "m/s km/s km/h": "v", "s ms μs min h": "t T", "Hz kHz MHz GHz": "f", "Vs mVs": "Φ", "J mJ kJ eV keV": "E W", "kg g": "m", "C nC μC": "q Q e",
+EINHEIT = {"T mT μT nT": "B", "A mA": "I", "V mV kV": "U", "N mN cN kN": "F", "m cm mm km nm μm": "s d l r h b x λ a", "m/s km/s km/h": "v c", "s ms μs min h": "t T", "Hz kHz MHz GHz": "f", "Vs mVs": "Φ", "J mJ kJ eV keV": "E W", "kg g": "m", "C nC μC": "q Q e",
            "Ω kΩ": "R", "F μF nF mF": "C", "H mH": "L", "°": "α φ β", "m² cm² mm²": "A", "N/A mN/A": "k", "N/m": "D", "m/s²": "a g", "V/m kV/m": "E", "W kW mW": "P", "K °C": "T ϑ", "V/s T/s mT/s": "k", "Vs/Am": "μ", "J/K": "", "kg/m": "", "1/s": "f ω", "eVs Js": "h"}
 _E = {e: g.split() for k, g in EINHEIT.items() for e in k.split()}; _U = "|".join(sorted(map(re.escape, _E), key=len, reverse=True))
 def _einheit(u):
@@ -28,7 +28,7 @@ def _ende(s, i):
     raise ValueError(s)
 def _mathe(s, farbe=None):
     """Formel -> (LaTeX, [(Zeichen, Farbe), …] in Lesefolge). <B|…> gibt allem darin die Farbe von B."""
-    L, Z, i = "", [], 0; setze = lambda l, t, f: (Z.extend((c, farbe or f) for c in t), l)[1]
+    L, Z, i, vor = "", [], 0, ""; setze = lambda l, t, f: (Z.extend((c, farbe or f) for c in t), l)[1]
     while i < len(s):
         r = s[i:]
         if m := re.match(r"\s+|\\[,;! ]|\\quad|\\left|\\right", r): L += m[0]; i += len(m[0]); continue
@@ -41,10 +41,11 @@ def _mathe(s, farbe=None):
         if m := re.match(r"'([^']+)'", r): L += r"\mathrm{" + m[1] + "}"; Z += [(c, farbe) for c in m[1]]; i += len(m[0]); continue      # 'N': aufrecht
         if m := re.match(r"\\(sin|cos|tan|ln|log)", r): L += m[0] + " "; Z += [(c, farbe) for c in m[1]]; i += len(m[0]); continue
         if m := re.match(r"(\d[\d,]*)(\s*·\s*10\^\{(-?\d+)\})?(?:\s*(" + _U + r")(?![A-Za-zΑ-ω]))?", r):
-            f = next((F_[g] for g in _E[m[4]] if g in F_), None) if m[4] else None; l, t = _einheit(m[4]) if m[4] else ("", "")
+            f = (F_[vor] if vor in _E[m[4]] and vor in F_ else next((F_[g] for g in _E[m[4]] if g in F_), None)) if m[4] else None;      # „λ = 4 cm“: Farbe von λ, auch wenn cm sonst zu s gehört
+            l, t = _einheit(m[4]) if m[4] else ("", "")
             L += setze(m[1] + (r" \cdot 10^{%s}" % m[3] if m[2] else "") + l, m[1] + ("·10" + m[3].replace("-", "−") if m[2] else "") + t, f); i += len(m[0]); continue
         if m := re.match(r"(Δ?)(?:\\(vec|dot|hat)\{([A-Za-zΑ-ω])\}|([A-Za-zΑ-ω]))(?:_(?:\{([^{}]*)\}|(\w)))?", r):
-            b, u = m[3] or m[4], m[5] or m[6] or ""; q = lambda c: ZEICHEN.get(c, c); f = F_.get(b + u, F_.get(b))
+            b, u = m[3] or m[4], m[5] or m[6] or ""; vor = b; q = lambda c: ZEICHEN.get(c, c); f = F_.get(m[1] + b + u, F_.get(b + u, F_.get(b)))
             L += setze((q("Δ") if m[1] else "") + (f"\\{m[2]}{{{q(b)}}}" if m[2] else q(b)) + (("_{" + ("\\mathrm{%s}" % u if len(u) > 1 and u.isalpha() else q(u)) + "}") if u else ""), m[1] + {"vec": "→", "dot": "˙", "hat": "^", None: ""}[m[2]] + b + u, f); i += len(m[0]); continue
         c = r[0]; L += {"-": "-", "[": "[", "%": r"\%"}.get(c, ZEICHEN.get(c, c)); Z += [("−" if c == "-" else c, farbe)] * (2 if c == "≠" else 1); i += 1
     return L, Z
@@ -154,7 +155,7 @@ class Diagramm(VGroup):
         fx, fy = (next((c for z, c in reversed(_mathe(q.split("$")[1])[1]) if c), DUNKEL) if "$" in q else DUNKEL for q in namen); z0 = P(x[0], y[0])
         if zahlen[0]: self.add(*[schild(text(f"${n(k)}$", g, fx), GRUND).next_to([P(k, 0)[0], (P(0, nx) if y[0] >= 0 else P(0, 0))[1], 0], DOWN, buff=.1) for k in R(x) if k or (x[0] == 0 == y[0])])
         if zahlen[1]: self.add(*[text(f"${n(k)}$", g, fy).next_to([P(ny, 0)[0], P(0, k)[1], 0], LEFT, buff=.14) for k in R(y) if k])
-        self.add(ph(namen[0], g + 4).next_to(P(x[1], nx) + RIGHT * .35, DOWN if y[0] < 0 else UP, buff=.58 if y[0] < 0 and zahlen[0] else .16).align_to(P(x[1], 0) + RIGHT * .5, RIGHT), ph(namen[1], g + 4).next_to(P(ny, y[1]) + UP * .25, RIGHT, buff=.16))
+        self.add((schild(ph(namen[0], g + 4), GRUND) if y[0] < 0 else ph(namen[0], g + 4)).next_to(P(x[1], nx) + RIGHT * .35, DOWN if y[0] < 0 else UP, buff=.58 if y[0] < 0 and zahlen[0] else .16).align_to(P(x[1], 0) + RIGHT * .5, RIGHT), ph(namen[1], g + 4).next_to(P(ny, y[1]) + UP * .25, RIGHT, buff=.16))
     def p(self, a, b): return self.o + pt((a - self.x[0]) * self.ex, (b - self.y[0]) * self.ey)
     def kreuze(self, X, Y, farbe=DUNKEL, r=.1): return VGroup(*[VGroup(Line(self.p(a, b) + pt(-r, -r), self.p(a, b) + pt(r, r), color=farbe, stroke_width=5), Line(self.p(a, b) + pt(-r, r), self.p(a, b) + pt(r, -r), color=farbe, stroke_width=5)) for a, b in zip(X, Y)])
     def gerade(self, m, c, farbe=DUNKEL, a=None, e=None, strich=False): a, e = self.x[0] if a is None else a, self.x[1] if e is None else e; return strecke(self.p(a, m * a + c), self.p(e, m * e + c), farbe, 6, strich)
