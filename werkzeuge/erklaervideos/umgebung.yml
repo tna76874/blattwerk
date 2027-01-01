@@ -4,6 +4,3 @@ dependencies:
   - python=3.12
   - manim=0.22.1
   - ffmpeg
-  - pip
-  - pip:
-      - piper-tts==1.9.3

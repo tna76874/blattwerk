@@ -24,7 +24,7 @@ simulatoren-neu: node_modules/.fertig ## neueste Fassung beider Simulatoren hole
 	@echo "Passt alles im Browser? Dann: git add werkzeuge/simulatoren && git commit"
 
 erklaervideos: ## Erklärvideos bauen, nur geänderte (werkzeuge/erklaervideos/LIESMICH.md)
-	werkzeuge/erklaervideos/lager/umgebung/bin/python werkzeuge/erklaervideos/bauen.py nach public/erklaervideos
+	werkzeuge/erklaervideos/lager/umgebung/bin/python werkzeuge/erklaervideos/bauen.py nach ../blattwerk-material/erklaervideos
 
 dev: simulatoren ## Entwicklungsserver, lädt bei jeder Änderung neu (PORT=5173)
 	npx vite --host --port $(PORT) --strictPort

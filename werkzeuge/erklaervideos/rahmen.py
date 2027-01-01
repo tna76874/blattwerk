@@ -3,25 +3,19 @@ Ein Video ist eine Klasse mit `nummer`, `titel` und `inhalt()`. Gesprochen wird 
 sich gleichmäßig auf die Dauer des Satzes, danach geht es weiter. So passen Bild und Ton immer zusammen, auch wenn ein Text sich ändert."""
 import hashlib, os, pathlib, re, shutil, subprocess, tempfile, wave
 import manimpango
+import sprecher
 from manim import *
 W = pathlib.Path(__file__).resolve().parent; BW = W.parents[1]; LAGER = pathlib.Path(os.environ.get("ERKLAER_LAGER", W / "lager"))      # Stimme, Zwischenstände, fertige Videos: nicht im Repo
 for s in ("Regular", "Bold"): manimpango.register_font(str(BW / f"werkzeuge/luanti/aussehen/schrift/AtkinsonHyperlegible-{s}.ttf"))
 SCHRIFT = "Atkinson Hyperlegible"; DUNKEL, GRUND, HELL, GELB, BLAU, BLAUHELL, GRUEN, ROT, GRAU = "#17324d", "#eef4f9", "#d5dfe8", "#ffc83d", "#1f5fc4", "#dbe8fc", "#1c7a46", "#b3261e", "#52687c"
 config.background_color = GRUND
-STIMME = os.environ.get("STIMME", "de_DE-thorsten-high"); TEMPO = 1.12      # größer = langsamer
 MASS = .00031      # Größe von Latin Modern, geeicht an der Ziffernhöhe der Hausschrift
-_stimme = None
 
 
 def sprich(text):
-    """Satz -> (WAV-Datei, Dauer). Jeder Satz wird nur einmal erzeugt."""
-    global _stimme
-    z = LAGER / "ton" / (hashlib.sha256(f"{STIMME}|{TEMPO}|{text}".encode()).hexdigest()[:20] + ".wav")
-    if not z.exists():
-        from piper_tts import PiperVoice, SynthesisConfig
-        _stimme = _stimme or PiperVoice.load(str(LAGER / f"stimmen/{STIMME}.onnx")); z.parent.mkdir(parents=True, exist_ok=True); t = z.with_suffix(".teil")
-        with wave.open(str(t), "wb") as w: _stimme.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=TEMPO, noise_scale=.5, noise_w_scale=.6))
-        t.rename(z)
+    """Satz -> (WAV-Datei, Dauer). Gesprochen wurde er vorher (sprecher.py)."""
+    q = sprecher.ton(text); z = LAGER / "ton" / f"{q.stem}-{hashlib.sha256(q.read_bytes()).hexdigest()[:8]}.wav"; z.parent.mkdir(parents=True, exist_ok=True)
+    if not z.exists(): t = z.with_suffix(f".{os.getpid()}.wav"); subprocess.run([shutil.which("ffmpeg"), "-y", "-loglevel", "error", "-i", q, t], check=True); t.rename(z)
     with wave.open(str(z)) as w: return str(z), w.getnframes() / w.getframerate()
 
 
@@ -96,21 +90,22 @@ class Erklaervideo(Scene):
     def schriftzug(self, h=.9):
         m = VGroup(*hausschrift("Blatt", 72, DUNKEL), *hausschrift("werk", 72, GRUEN)); a, b = VGroup(*m[:5]), VGroup(*m[5:]); b.next_to(a, RIGHT, buff=.05, aligned_edge=DOWN); return VGroup(a, b).scale_to_fit_height(h)
     def vorspann(self):
+        q = text(sprecher.NACHWEIS, 13.5, GRAU).to_corner(DL, buff=.3)      # Herkunft und Lizenz der Stimme
         f = self.figur().move_to([-3.1, .1, 0]); schatten, rest = f[0].set_opacity(.14), VGroup(*f[1:]); arm = VGroup(*f[3:6]); gelenk = f[3].get_corner(DL); s = self.schriftzug().next_to(f, RIGHT, buff=.7).shift(UP * .35)
         unter = text("erklärt", 40, GRAU).next_to(s, DOWN, buff=.25, aligned_edge=LEFT); ziel = rest.get_center(); rest.shift(UP * 7)
-        self.play(rest.animate(rate_func=rate_functions.ease_in_quad).move_to(ziel), GrowFromCenter(schatten), run_time=.55)
+        self.play(rest.animate(rate_func=rate_functions.ease_in_quad).move_to(ziel), GrowFromCenter(schatten), FadeIn(q), run_time=.55)
         fuss = rest.get_bottom(); self.play(rest.animate.stretch(.86, 1, about_point=fuss), run_time=.1); self.play(rest.animate(rate_func=rate_functions.ease_out_back).stretch(1 / .86, 1, about_point=fuss), run_time=.3)
-        datei, d = sprich("Blattwerk erklärt."); self.add_sound(datei)
+        datei, d = sprich(sprecher.FEST[0]); self.add_sound(datei)
         self.play(LaggedStart(*[FadeIn(b, shift=UP * .35) for g in s for b in g], lag_ratio=.12), Rotate(arm, .32, about_point=gelenk, rate_func=there_and_back), run_time=.8)
         self.play(FadeIn(unter), Rotate(arm, .32, about_point=gelenk, rate_func=there_and_back), run_time=.6); self.wait(.3)
         t = VGroup(text(self.nummer, 34, BLAU, True), text(self.titel, 52, DUNKEL, True)).arrange(DOWN, buff=.35); t[1].scale_to_fit_width(min(12.4, t[1].width)); t.arrange(DOWN, buff=.35)
         marke = VGroup(schatten, rest)
         self.play(FadeOut(VGroup(s, unter), shift=UP * .5), marke.animate.scale(.3).to_corner(DR, buff=.3), FadeIn(t, shift=UP * .4), run_time=.8); self.remove(marke, schatten, rest); self.marke = marke; self.add(marke)
-        self.sag(self.titel if self.titel[-1] in "?!" else self.titel + ".", unter=self.titel, pause=.5); self.play(FadeOut(t, shift=UP * .4), run_time=.5)
+        self.sag(sprecher.titelsatz(self.titel), unter=self.titel, pause=.5); self.play(FadeOut(t, shift=UP * .4), FadeOut(q), run_time=.5)
     def abspann(self):
         self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke], run_time=.6)
         t = VGroup(text("Mehr üben in Blattwerk:", 36, GRAU), text(self.nummer, 84, BLAU, True), text("Dieses Video noch einmal: Mediencode \\textbf{" + self.code + "}", 32, GRAU)).arrange(DOWN, buff=.45)
-        self.sag("Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter der Nummer auf deinem Blatt.", FadeIn(t, shift=UP * .3), unter=f"Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter {self.nummer}.", pause=1)
+        self.sag(sprecher.FEST[1], FadeIn(t, shift=UP * .3), unter=f"Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter {self.nummer}.", pause=1)
         self.play(FadeOut(t), FadeOut(self.marke), run_time=.6)
     def leere(self, *behalten): self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke and m not in behalten], run_time=.6)
     def merke(self, kopf, *zeilen):

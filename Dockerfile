@@ -3,6 +3,7 @@
 FROM nginxinc/nginx-unprivileged:stable-alpine
 LABEL org.opencontainers.image.title="Blattwerk" org.opencontainers.image.url="https://s.hilberg.eu"
 COPY werkzeuge/docker/nginx.conf /etc/nginx/conf.d/default.conf
+COPY werkzeuge/docker/videos.conf /etc/nginx/videos.conf
 # Ausführbar im Repo (Git merkt sich das Recht). Der Name ordnet es vor den Start von nginx ein.
 COPY --chmod=755 werkzeuge/docker/einstellungen.sh /docker-entrypoint.d/50-blattwerk.sh
 COPY LICENSE LICENSE-INHALTE src/lernmodell/LIZENZ.md /usr/share/doc/blattwerk/
