@@ -4,7 +4,7 @@ from rahmen import _fertig
 # Exponentialgleichungen und Potenzen, Hochzahl ohne ^ geschrieben
 HOCH = [(r"f\(x\)=(\d+)·([\d,]+)x", C_, M_), (r"f\((\d+)\)=(\d+)·(\d,\d\d)(\d+)=(.+)", X_, C_, M_, X_, Y_), (r"(\d+)·([\d,]+)x", C_, M_), (r"(\d+)·(\d+)x=(\d+)", C_, M_, Y_), (r"(\d+)x=(\d+)", M_, Y_), (r"y=(\d+)x", M_),
         (r"x=log(\d+)\((\d+)\)", M_, Y_), (r"log(\d+)\((.+)\)=(−?\d+)", M_, Y_, X_), (r"(\d+)·a(\d)=(\d+)", C_, X_, Y_), (r"a(\d)=\d+", X_), (r"(3)((?:·2)+)=(\d+)", C_, M_, Y_), (r"\((−\d)\)\d=(−?\d+)", X_, Y_), (r"(0,5)\d=([\d,]+)", X_, Y_), (r"(2)[\dn]=(\d+)", X_, Y_)]
-NETZ = "#c3d1dd"; KLAR = {r"\cdot": "·", r"\approx": "=", r"\log": "log", r"\,": "", r"\;": ""}
+OCKERHELL, LILAHELL, ROTHELL = "#f7e6c0", "#dcb8ea", "#f3c1bb"; NETZ = "#c3d1dd"; KLAR = {r"\cdot": "·", r"\approx": "=", r"\log": "log", r"\,": "", r"\;": "", r"\%": "%"}
 _x = []
 def _ist_x(m):
     """Ist dieses Zeichen ein kursives x? Verglichen wird die Form, einmal normal und einmal als Hochzahl gesetzt."""
@@ -72,3 +72,14 @@ class Tafel(VGroup):
     def spalte(self, j): return VGroup(*[r[j] for r in self.z])
     def bogen(self, a, b, t, unten=False, farbe=ROT):
         y = self.ys[-1] - .08 if unten else self.ys[0] + .08; p, q = ([self.z[0][j].get_center()[0], y, 0] for j in (a, b)); k = CurvedArrow(p, q, angle=(1 if unten else -1) * (1 if b > a else -1) * PI / 2.4, color=farbe, stroke_width=5, tip_length=.2); return VGroup(k, text(t, 34, farbe, True).next_to(k, DOWN if unten else UP, buff=.1))
+
+
+class Streifen(VGroup):
+    """Prozentstreifen: Länge b ist das Ganze (ocker), anteil davon ist der Prozentwert (violett). marke() beschriftet eine Stelle mit Strich."""
+    def __init__(self, anteil=0, ort=(0, 0), b=9, hoch=.8, farbe=LILAHELL):
+        super().__init__(); self.b, self.h = b, hoch; self.l = np.array([ort[0] - b / 2, ort[1], 0]); R = lambda w, f: Rectangle(width=w, height=hoch, color=DUNKEL, stroke_width=4, fill_color=f, fill_opacity=1)
+        self.ganz = R(b, OCKERHELL).move_to(self.l, aligned_edge=LEFT); self.add(self.ganz); self.teil = None
+        if anteil: self.teil = R(b * anteil, farbe).move_to(self.l, aligned_edge=LEFT); self.add(self.teil)
+    def stelle(self, a, oben=True): return self.l + np.array([self.b * a, (1 if oben else -1) * self.h / 2, 0])
+    def marke(self, a, t, farbe, oben=True, g=34):
+        p = self.stelle(a, oben); d = UP if oben else DOWN; s = Line(p, p + d * .16, color=DUNKEL, stroke_width=4); return VGroup(s, text(t, g, farbe).next_to(s, d, buff=.1))

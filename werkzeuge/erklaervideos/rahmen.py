@@ -29,7 +29,7 @@ def sprich(text):
 
 
 def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
-ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "→": r"\to ", "€": r"\text{\euro}"}
+ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}"}
 def latex(t):
     """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
     z = LAGER / "tex" / (hashlib.sha256(t.encode()).hexdigest()[:20] + ".svg")
@@ -47,10 +47,10 @@ def latex(t):
     k = LAGER / f"roh/{z.stem}_{os.getpid()}.svg"      # eigener Name je Satz: Manim merkt sich Dateien nach Namen
     k.parent.mkdir(parents=True, exist_ok=True); shutil.copy(z, k); m = SVGMobject(str(k), height=None, width=None); k.unlink(); return VGroup(*m.family_members_with_points())
 def _fertig(m, g, farbe): return m.scale(g * MASS, about_point=ORIGIN).set_fill(farbe, 1).set_stroke(farbe, .5).move_to(ORIGIN)      # feiner Strich: Latin Modern ist für Bildschirme etwas dünn
-ROLLE = {"x": X_, "y": Y_, "m": M_, "a": M_, "c": C_, "b": Y_}
+ROLLE = {"x": X_, "y": Y_, "m": M_, "a": M_, "c": C_, "b": Y_, "G": C_, "W": Y_, "K": C_, "Z": Y_, "p": M_}
 # Gleichungen, deren Zahlen von selbst die Farbe ihrer Rolle bekommen (ganze Zeile muss passen, Hochzahlen stehen einfach dahinter)
 MUSTER = [(r"y=(−?\d*)x\+?(−?\d+)?", M_, C_), (r"y=(−?\d+)/(\d+)x\+?(−?\d+)", M_, X_, C_), (r"(?:y=)?(−?\d+)·(\(?−?\d+\)?)\+?(−?\d+)=(−?\d+)", M_, X_, C_, Y_), (r"(−?\d+)=(−?\d+)·(\d+)\+c", Y_, M_, X_), (r"(−?\d+)=c", C_), (r"c=(−?\d+)", C_), (r"a=([\d,]+)", M_), (r"x=(−?[\d,]+)", X_)]
-def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ",")).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace("-", "−"))
+def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ",")).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
 def faerbe(m, f):
     for z in m: z.set_fill(f, 1).set_stroke(f, 1)
     return m
