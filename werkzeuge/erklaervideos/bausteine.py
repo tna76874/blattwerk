@@ -126,3 +126,22 @@ def geodreieck(M, L=2.6, dreh=0):
     G = VGroup(Polygon(polar(M, L, dreh), polar(M, L, 90 + dreh), polar(M, L, 180 + dreh), color=DUNKEL, stroke_width=4, fill_color=PETROLHELL, fill_opacity=.45), *[Line(polar(M, L * (.6 if i % 30 else .56), i + dreh), polar(M, L * .67, i + dreh), color=DUNKEL, stroke_width=2) for i in range(0, 181, 10)])
     for i in range(30, 180, 30): G.add(text(str(i), 22).move_to(polar(M, L * .48, i + dreh)), text(str(180 - i), 20, GRAU).move_to(polar(M, L * .33, i + dreh)))
     return G
+
+
+class Glocke(VGroup):
+    """Glockenkurve zur Normalverteilung (m, s). ort: linkes Ende der Achse, b: Breite, h: Höhe, r: so viele σ nach jeder Seite. marken: beschriftete Werte."""
+    def __init__(self, m, s, ort=(-6.4, -1.5), b=5, h=2.7, r=3.3, marken=None, farbe=Y_, name="$x$", g=26):
+        super().__init__(); self.m, self.s_, self.h, self.a, self.e, self.o = m, s, h, m - r * s, b / (2 * r * s), pt(*ort); o = self.o; marken = [m - 2 * s, m - s, m, m + s, m + 2 * s] if marken is None else marken
+        self.add(Arrow(o + LEFT * .1, o + RIGHT * (b + .4), color=DUNKEL, stroke_width=4, buff=0, tip_length=.18, max_stroke_width_to_length_ratio=99, max_tip_length_to_length_ratio=1), text(name, g + 4, X_).next_to(o + RIGHT * (b + .4), DOWN, buff=.14))
+        for w in marken: q = self.p(w, 0); self.add(Line(q + UP * .07, q + DOWN * .07, color=DUNKEL, stroke_width=4), text(f"{w:g}".replace(".", ","), g, X_).next_to(q, DOWN, buff=.16))
+        self.kurve = self.linie(m, s, farbe); self.add(self.kurve)
+    def hoehe(self, x, m=None, s=None): m, s = self.m if m is None else m, s or self.s_; return self.h * self.s_ / s * float(np.exp(-.5 * ((x - m) / s) ** 2))
+    def p(self, x, y=0): return self.o + np.array([(x - self.a) * self.e, y, 0])
+    def linie(self, m, s, farbe=Y_, strich=False):
+        """Kurve zu anderen Kenngrößen auf derselben Achse, Flächen bleiben vergleichbar"""
+        k = VMobject(color=farbe, stroke_width=7).set_points_smoothly([self.p(x, self.hoehe(x, m, s)) for x in np.linspace(self.a, 2 * self.m - self.a, 90)]); return DashedVMobject(k, num_dashes=34, dashed_ratio=.6) if strich else k
+    def flaeche(self, a=None, b=None, farbe=BLAUFELD):
+        """Fläche von a bis b (None: bis zum Rand)"""
+        a = self.a if a is None else a; b = 2 * self.m - self.a if b is None else b; x = np.linspace(a, b, 60)
+        return Polygon(self.p(a), *[self.p(t, self.hoehe(t)) for t in x], self.p(b), color=DUNKEL, stroke_width=2, fill_color=farbe, fill_opacity=.85).set_z_index(-1)
+    def lot(self, x, farbe=X_): return DashedLine(self.p(x), self.p(x, self.hoehe(x)), color=farbe, stroke_width=5)

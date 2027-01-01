@@ -5,6 +5,8 @@ import ast, hashlib, json, os, pathlib, re, sys
 W = pathlib.Path(__file__).resolve().parent; STUECKE = pathlib.Path(os.environ.get("SPRACHE", W.parents[2] / "blattwerk-inhalt/sprache")) / "stuecke"; SPRACHE = "German"
 _l = json.loads((STUECKE.parent / "stimmen.json").read_text("utf8")); STIMME = _l["aktiv"]; NACHWEIS = _l["stimmen"][STIMME]["nachweis"]      # gewechselt wird mit SPRACHE/stimme.py nimm NAME
 SCHLUSS = "Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter der Nummer auf deinem Blatt."
+SCHLUSS_SIE = "Jetzt sind Sie dran. Aufgaben dazu finden Sie in Blattwerk unter der Nummer auf Ihrem Blatt."
+def schluss(n): return SCHLUSS_SIE if n.startswith("MJ") else SCHLUSS      # in der Kursstufe wird gesiezt
 def name(text, stimme=None):
     k = text.lower()
     for a, b in zip("äöüß", ("ae", "oe", "ue", "ss")): k = k.replace(a, b)
@@ -29,7 +31,7 @@ def saetze(n):
     for k in sorted(A, key=lambda k: (k.lineno, k.col_offset)):
         if not isinstance(k.args[0], ast.Constant): raise SystemExit(f"{n}, Zeile {k.lineno}: sag() braucht einen festen Satz")
         S.append(k.args[0].value)
-    return S + [SCHLUSS]
+    return S + [schluss(n)]
 def videos(): return sorted(p.stem.upper() for o in (W, W / "vorbereitet") for p in o.glob("[a-z]*_*_*.py"))
 
 

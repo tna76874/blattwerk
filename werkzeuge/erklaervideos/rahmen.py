@@ -29,7 +29,7 @@ def sprich(text):
 
 
 def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
-ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "⊥": r"\perp ", "∥": r"\parallel "}
+ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "μ": r"\mu ", "σ": r"\sigma ", "⊥": r"\perp ", "∥": r"\parallel "}
 def latex(t):
     t = re.sub(r"\|[-−](?=[\d\\a-z])", "|{-}", t)      # Punkte wie P(3|−4): kein Abstand vor dem Minus
     """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
@@ -203,7 +203,7 @@ class Erklaervideo(Scene):
     def abspann(self):
         self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke], run_time=.6)
         t = VGroup(text("Mehr üben in Blattwerk:", 36, GRAU), text(self.nummer, 84, BLAU, True), text("Dieses Video noch einmal: Mediencode \\textbf{" + self.code + "}", 32, GRAU)).arrange(DOWN, buff=.45)
-        self.sag(sprecher.SCHLUSS, FadeIn(t, shift=UP * .3), unter=f"Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter {self.nummer}.", pause=1)
+        s = sprecher.schluss(self.nummer); self.sag(s, FadeIn(t, shift=UP * .3), unter=s.split("unter der")[0] + f"unter {self.nummer}.", pause=1)
         self.play(FadeOut(t), FadeOut(self.marke), run_time=.6)
     def leere(self, *behalten): self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke and m not in behalten], run_time=.6)
     def merke(self, kopf, *zeilen):
