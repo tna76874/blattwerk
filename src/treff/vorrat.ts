@@ -26,17 +26,3 @@ export class Vorrat {
 /** Wie viel in diesem Browser liegt. */
 export async function vorratGroesse(): Promise<number> { if (!('caches' in globalThis) || !await caches.has(NAME)) return 0; const c = await caches.open(NAME); let n = 0; for (const q of await c.keys()) n += Number((await c.match(q))?.headers.get('Content-Length') ?? 0); return n; }
 export const leereVorrat = async () => { if ('caches' in globalThis) await caches.delete(NAME); };
-
-const TAFEL = Uint32Array.from({ length: 256 }, (_, n) => { for (let i = 0; i < 8; i++) n = n & 1 ? 0xedb88320 ^ (n >>> 1) : n >>> 1; return n >>> 0; });
-export const crc = (d: Uint8Array) => { let c = ~0; for (const b of d) c = TAFEL[(c ^ b) & 255] ^ (c >>> 8); return ~c >>> 0; };
-/** ZIP ohne Verkleinern, bei PDFs lohnt es nicht. */
-export function packe(D: { name: string; daten: Daten }[]): Daten {
-  const teile: Daten[] = [], ende: Daten[] = []; let ort = 0;
-  const kopf = (n: number, f: (v: DataView) => void) => { const b = new Uint8Array(n); f(new DataView(b.buffer)); return b; };
-  for (const { name, daten } of D) {
-    const n = new TextEncoder().encode(name), p = crc(daten), gleich = (v: DataView, a: number) => { v.setUint16(a, 20, true); v.setUint16(a + 2, 0x800, true); v.setUint16(a + 8, 0x5c21, true); v.setUint32(a + 10, p, true); v.setUint32(a + 14, daten.length, true); v.setUint32(a + 18, daten.length, true); v.setUint16(a + 22, n.length, true); };
-    ende.push(kopf(46, v => { v.setUint32(0, 0x02014b50, true); v.setUint16(4, 20, true); gleich(v, 6); v.setUint32(42, ort, true); }), n); teile.push(kopf(30, v => { v.setUint32(0, 0x04034b50, true); gleich(v, 4); }), n, daten); ort += 30 + n.length + daten.length;
-  }
-  const l = ende.reduce((s, x) => s + x.length, 0); teile.push(...ende, kopf(22, v => { v.setUint32(0, 0x06054b50, true); v.setUint16(8, D.length, true); v.setUint16(10, D.length, true); v.setUint32(12, l, true); v.setUint32(16, ort, true); }));
-  const z = new Uint8Array(ort + l + 22); let i = 0; for (const x of teile) { z.set(x, i); i += x.length; } return z;
-}

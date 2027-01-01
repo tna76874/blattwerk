@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from 'vitest'; import { crc, packe, Vorrat, vorratGroesse } from '../src/treff/vorrat';
+import { beforeEach, describe, expect, it, vi } from 'vitest'; import { Vorrat, vorratGroesse } from '../src/treff/vorrat';
 const b = (s: string) => new TextEncoder().encode(s), t = (d: Uint8Array) => new TextDecoder().decode(d), schluessel = (n: number) => new Uint8Array(32).fill(n);
 let lager: Map<string, Response>;
 beforeEach(() => {
@@ -19,5 +19,4 @@ describe('Vorrat im Browser', () => {
     await expect(v.nimm('c', async () => { throw new Error('weg'); })).rejects.toThrow('weg'); expect(t(await v.nimm('c', async () => b('da')))).toBe('da');
   });
   it('geht auch ohne Speicher', async () => { vi.stubGlobal('caches', { open: async () => { throw new Error('privat'); } }); expect(t(await new Vorrat(schluessel(1)).nimm('a', async () => b('x')))).toBe('x'); });
-  it('packt ein gültiges ZIP', () => { expect(crc(b('123456789'))).toBe(0xcbf43926); const z = packe([{ name: 'Ü/a.pdf', daten: b('AAA') }, { name: 'b.pdf', daten: b('') }]), v = new DataView(z.buffer); expect(v.getUint32(z.length - 22, true)).toBe(0x06054b50); expect(v.getUint32(v.getUint32(z.length - 6, true), true)).toBe(0x02014b50); });
 });

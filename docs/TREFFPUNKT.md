@@ -79,10 +79,15 @@ Arbeitsblätter, Lösungen, Lösungscodes, Sammelbände und Arbeitshefte liegen 
 
 | Seite | dazu nach der Anmeldung |
 |---|---|
-| Fach | „Material für die Klasse“ mit Arbeitsheft, Sammelband, Jahresübersicht und Zusatzmaterial, je Einheit alle Blätter mit Lösungen, Codes, Einstiegen und Planung, auch als ZIP |
-| Lektion | die passenden Blätter mit Lösung |
+| Startseite | ein Suchfeld über alles („Mathe 7 Terme“, „M7-2.3“, „Wetter“), die zuletzt benutzten Klassen, Wege zu Querbeet, Luanti, Heften und Bänden |
+| Fach | je Nummer eine Zeile mit Blatt und Lösung (Basis und Vertiefung), Üben, Medien und Quiz, darüber die Planung der Einheit, oben Arbeitsheft, Sammelband und Jahresübersicht. Darunter Querbeet- und Luanti-Einheiten mit diesem Fach |
+| Lektion | die passenden Blätter mit Lösung und der Weg zur ganzen Einheit |
 | Lösungen vergleichen | dazu bei jeder Aufgabe **Lösung anzeigen**: öffnet sie ohne Eintippen und zeigt den Code groß an, zum Besprechen und Abschreiben |
-| Blätter und Lösungen (Menü oben rechts) | alles, nach Fach, Klasse und Einheit |
+| Blätter (Hauptmenü) | das Regal: nach Fach und Klasse, **Querbeet** (Einheiten für mehrere Fächer, jede einmal, nach Klasse und Fach wählbar), **Luanti**, **Hefte und Bände** |
+
+Jede Ansicht im Regal hat eine eigene Adresse, zum Beispiel `#/blaetter/Mathematik/7/2` für die zweite Einheit, `#/blaetter/querbeet/5` oder `#/blaetter/suche/Terme`. So lässt sie sich als Lesezeichen ablegen. Mehrere Dateien auf einmal gibt es als ZIP je Einheit, je Klasse oder für ein ganzes Fach.
+
+**Dein Name steht im PDF.** Der Server trägt in jedes PDF ein, für welche Schule es ausgestellt ist, wer es geladen hat und wann. Die Angaben stehen in den Dokumenteigenschaften, nicht auf der Seite.
 
 Die Blätter öffnen sich direkt auf der Seite, von dort kann man sie drucken und herunterladen. Wer nicht angemeldet ist, sieht davon nichts, der Server prüft jeden Abruf.
 
@@ -90,7 +95,7 @@ Zu vielen Blättern gibt es vier kurze Quizrunden für [Drehmoment](https://tna7
 
 **Was erscheint, bestimmt der Server.** Seine Datei `material.json` nennt alle Dateien, ihre Arten, deren Namen und Reihenfolge. Kommt dort etwas Neues dazu, steht es hier ohne eine Änderung an der Website.
 
-**Nur einmal laden.** Was man öffnet, hebt der Browser auf und zeigt es danach ohne neuen Abruf, auch nach dem nächsten Anmelden. Es liegt verschlüsselt da, den Schlüssel gibt es nur nach der Anmeldung. Ändert sich ein Blatt auf dem Server, lädt der Browser es neu. Unter „Blätter und Lösungen“ steht, wie viel aufgehoben ist, dort kann man es leeren. Große Pakete über 60 Dateien kommen direkt vom Server und werden nicht aufgehoben.
+**Zum Ansehen nur einmal laden.** Was man öffnet, hebt der Browser auf und zeigt es danach ohne neuen Abruf, auch nach dem nächsten Anmelden. Es liegt verschlüsselt da, den Schlüssel gibt es nur nach der Anmeldung. Ändert sich ein Blatt auf dem Server, lädt der Browser es neu. Unter „Blätter“ steht, wie viel aufgehoben ist, dort kann man es leeren. Jede Person hat ihren eigenen Vorrat. „Herunterladen“ und ZIP kommen immer frisch vom Server, damit Name und Uhrzeit stimmen.
 
 **Anmeldeknopf.** Ist ein Treffpunkt eingetragen, steht oben rechts „Anmelden“. Danach geht es zurück auf die Seite, von der man kam. Eintragen: im Docker-Image mit `BLATTWERK_TREFFPUNKT` ([DOCKER.md](DOCKER.md)), sonst in `public/einstellungen.json`: `{"treffpunkt":"treff.example.org"}`. Ohne Eintrag meldet man sich unter **Treffpunkt → Im Internet** an. Die Anmeldung gilt in diesem Tab, höchstens zwölf Stunden.
 
@@ -133,7 +138,7 @@ Ein Paket fasst 8000 Zeichen, von jeder Person kommen höchstens 200 je Sekunde 
 - `src/treff/adresse.ts`: wo ein Server steht. `leitung.ts`: Verbindung, WebRTC im selben Netz oder WebSocket ins Internet.
 - `src/treff/gruppe/`: `gruppe.ts` (Abgleich über alle Server, Regeln, Leitung), `datenbank.ts` (Fächer der Anwendungen), `schluessel.ts` (Schlüssel, Einladungen, versiegelte Einträge), `einwahl.ts` (PIN), `lager.ts` (IndexedDB), `funk.ts` (Protokoll des Servers), `aufraeumen.ts` (löscht beim Start, was inzwischen gelöscht wurde).
 - `src/treff/treff.ts`: der eigene Platz für die Oberfläche. Solange man in einer Gruppe ist, liegt der Arbeitsstand unverschlüsselt nur im `sessionStorage` dieses Tabs.
-- `src/treff/seite.ts`, `leiten.ts`, `verwaltung.ts`: Seiten für Klasse und Leitung, Zugang zum Server. `anmeldung.ts`: wer angemeldet ist, eingetragener Server. `blaetter.ts`: Material vom Server zeigen und laden. `vorrat.ts`: verschlüsselter Vorrat im Browser.
+- `src/treff/seite.ts`, `leiten.ts`, `verwaltung.ts`: Seiten für Klasse und Leitung, Zugang zum Server. `anmeldung.ts`: wer angemeldet ist, eingetragener Server. `blaetter.ts`: Material vom Server laden, einzelnes PDF zeigen. `regal.ts`: das Regal, `ordnen.ts`: was zu einer Nummer und Einheit gehört. `vorrat.ts`: verschlüsselter Vorrat im Browser.
 - `src/treff/runde.ts`: Aufgaben und Punkte. `src/netz/`: Chat, E-Mail (`mail.ts`, `postfach.ts`), Spiel, Webserver, Befehle, Python-Modul. `src/netzwerk/`: virtuelles Netzwerk.
 
 Wer den Quelltext der Website verändert, kann Schlüssel abfangen. Die Verschlüsselung schützt vor dem Server und seinem Betreiber, nicht vor dem Betreiber der Website.

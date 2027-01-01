@@ -10,6 +10,8 @@ Auf jedem Arbeitsblatt steht eine Nummer, zum Beispiel **M7-2.3a**. Hier eingeti
 
 ![Startseite mit Eingabefeld für die Blattnummer](bilder/start.webp)
 
+Das Feld nimmt die Nummer vom Blatt oder ein Thema: Bei „Brüche 6“ stehen die passenden Lektionen sofort darunter. Wer einmal **Meine Klasse** antippt, landet in jedem Fach gleich bei der eigenen Klasse.
+
 Jedes Fach hat eine eigene Farbe und eine Übersicht nach Klassen und Themen.
 
 ![Übersicht der Mathe-Themen für Klasse 5 mit Fortschrittskreisen](bilder/fach.webp)
@@ -19,7 +21,7 @@ Jedes Fach hat eine eigene Farbe und eine Übersicht nach Klassen und Themen.
 - Auswahl: erst das Fach, dann die Klasse, dann das Thema oder „Bunt gemischt“. Mit der Nummer vom Blatt geht es direkt.
 - Drei Stufen: Einstieg, Training, Knobelei. Die Zahlen wechseln bei jeder Runde.
 - Tipps, Lösungsweg und sofortige Rückmeldung.
-- „Einfach loslegen“ stellt in Mathe, Physik und Deutsch eine Aufgabe nach der anderen, passend zum eigenen Stand.
+- Unter **Wo stehe ich?** stellt „Einfach loslegen“ eine Aufgabe nach der anderen, passend zum eigenen Stand.
 
 ![Übungsaufgabe mit Eingabefeld, Tipp und Lösung](bilder/ueben.webp)
 
@@ -126,7 +128,7 @@ Wie geprüft wird und worauf es sich stützt, ist offen erklärt.
 
 ![Übersicht der Werkzeuge für Lehrkräfte](bilder/lehrkraft.webp)
 
-Gehört zu dieser Website ein Treffpunkt-Server, steht oben rechts **Anmelden**. Danach stehen bei jedem Fach und jeder Lektion die passenden Arbeitsblätter mit Lösungen, dazu Codes, Sammelbände und Arbeitshefte. Mehr dazu: [TREFFPUNKT.md](TREFFPUNKT.md#arbeitsblätter-für-lehrkräfte).
+Gehört zu dieser Website ein Treffpunkt-Server, steht oben rechts **Anmelden**. Danach findet ein Suchfeld auf der Startseite jedes Blatt, und je Nummer stehen Blatt, Lösung, Übungen, Medien und Quiz in einer Zeile. Querbeet, Luanti, Hefte und Bände haben eigene Seiten. Mehr dazu: [TREFFPUNKT.md](TREFFPUNKT.md#arbeitsblätter-für-lehrkräfte).
 
 ### Klassenbild
 
