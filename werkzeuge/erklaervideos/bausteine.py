@@ -101,3 +101,8 @@ def tabelle(reihen, P, breit=(2.4,), hoch=.75, g=32, kopf=True, farben={}):
     n = len(reihen[0]); B = [breit[min(j, len(breit) - 1)] for j in range(n)]; x = P[0] - sum(B) / 2; o = P[1] + len(reihen) * hoch / 2; X = [x + sum(B[:j]) for j in range(n)]
     G = VGroup(*[Rectangle(width=B[j], height=hoch, color=DUNKEL, stroke_width=3, fill_color=HELL if kopf and i == 0 else WHITE, fill_opacity=1).move_to(pt(X[j] + B[j] / 2, o - (i + .5) * hoch)) for i in range(len(reihen)) for j in range(n)])
     return G, [[text(t, g, farben.get(j, DUNKEL), kopf and i == 0).move_to(pt(X[j] + B[j] / 2, o - (i + .5) * hoch)) if t else VGroup() for j, t in enumerate(r)] for i, r in enumerate(reihen)]
+def geodreieck(M, L=2.6, dreh=0):
+    """Geodreieck mit der Null in M, lange Seite nach rechts (dreh: Grad). Beide Skalen, Beschriftung alle 30 Grad"""
+    G = VGroup(Polygon(polar(M, L, dreh), polar(M, L, 90 + dreh), polar(M, L, 180 + dreh), color=DUNKEL, stroke_width=4, fill_color=PETROLHELL, fill_opacity=.45), *[Line(polar(M, L * (.6 if i % 30 else .56), i + dreh), polar(M, L * .67, i + dreh), color=DUNKEL, stroke_width=2) for i in range(0, 181, 10)])
+    for i in range(30, 180, 30): G.add(text(str(i), 22).move_to(polar(M, L * .48, i + dreh)), text(str(180 - i), 20, GRAU).move_to(polar(M, L * .33, i + dreh)))
+    return G

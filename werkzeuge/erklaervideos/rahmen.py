@@ -46,9 +46,16 @@ def latex(t):
             v = re.sub(r'<use xlink:href="#(glyph[\w-]+)" x="([\d.-]+)" y="([\d.-]+)"/>', lambda m: f'<path transform="translate({m[2]} {m[3]})" d="{d[m[1]]}"/>' if d[m[1]] else "", v); t_.write_text(v, "utf8"); t_.rename(z)
     k = LAGER / f"roh/{z.stem}_{os.getpid()}.svg"      # eigener Name je Satz: Manim merkt sich Dateien nach Namen
     k.parent.mkdir(parents=True, exist_ok=True); shutil.copy(z, k); m = SVGMobject(str(k), height=None, width=None); k.unlink(); return VGroup(*m.family_members_with_points())
-def _fertig(m, g, farbe): return m.scale(g * MASS, about_point=ORIGIN).set_fill(farbe, 1).set_stroke(farbe, .5).move_to(ORIGIN)      # feiner Strich: Latin Modern ist für Bildschirme etwas dünn
+def _fertig(m, g, farbe):
+    m.scale(g * MASS, about_point=ORIGIN).set_fill(farbe, 1).set_stroke(farbe, .5).move_to(ORIGIN)      # feiner Strich: Latin Modern ist für Bildschirme etwas dünn
+    for c in m.submobjects:
+        if len(c.get_all_points()) and c.height < .025 and c.width > .1: c.set_stroke(width=2)      # Bruchstriche und Periodenstriche
+    return m
 ROLLE = {"x": X_, "y": Y_, "m": M_, "a": M_, "c": C_, "b": Y_, "G": C_, "W": Y_, "K": C_, "Z": Y_, "p": M_, "α": X_, "β": Y_, "γ": C_}; _ROLLE = dict(ROLLE)
-def rolle(**k): ROLLE.clear(); ROLLE.update(_ROLLE | k)      # am Anfang von inhalt(): andere Buchstabenfarben nur für dieses Video
+def rolle(**k):
+    ROLLE.clear(); ROLLE.update(_ROLLE | k)
+    for i, (t, *_) in enumerate(MUSTER):      # „a=7“ bekommt dieselbe Farbe wie a
+        if t[0] in k and t[1] == "=" and "(−?\\d*)x" not in t and t.count("(") == 1: MUSTER[i] = (t, k[t[0]])      # am Anfang von inhalt(): andere Buchstabenfarben nur für dieses Video
 # Gleichungen, deren Zahlen von selbst die Farbe ihrer Rolle bekommen (ganze Zeile muss passen, Hochzahlen stehen einfach dahinter)
 MUSTER = [(r"y=(−?\d*)x\+?(−?\d+)?", M_, C_), (r"y=(−?\d+)/(\d+)x\+?(−?\d+)", M_, X_, C_), (r"(?:y=)?(−?\d+)·(\(?−?\d+\)?)\+?(−?\d+)=(−?\d+)", M_, X_, C_, Y_), (r"(−?\d+)=(−?\d+)·(\d+)\+c", Y_, M_, X_), (r"(−?\d+)=c", C_), (r"c=(−?\d+)", C_), (r"a=([\d,]+)", M_), (r"x=(−?[\d,]+)", X_)]
 def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ",")).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\left", "").replace(r"\right", "").replace(r"\!", "").replace(r"\;", "").replace(r"\sin", "sin").replace(r"\cos", "cos").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
