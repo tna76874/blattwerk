@@ -8,6 +8,7 @@ from manim import *
 W = pathlib.Path(__file__).resolve().parent; BW = W.parents[1]; LAGER = pathlib.Path(os.environ.get("ERKLAER_LAGER", W / "lager"))      # Stimme, Zwischenstände, fertige Videos: nicht im Repo
 for s in ("Regular", "Bold"): manimpango.register_font(str(BW / f"werkzeuge/luanti/aussehen/schrift/AtkinsonHyperlegible-{s}.ttf"))
 SCHRIFT = "Atkinson Hyperlegible"; DUNKEL, GRUND, HELL, GELB, BLAU, BLAUHELL, GRUEN, ROT, GRAU = "#17324d", "#eef4f9", "#d5dfe8", "#ffc83d", "#1f5fc4", "#dbe8fc", "#1c7a46", "#b3261e", "#52687c"
+X_, Y_, M_, C_, ZWEI = BLAU, "#8a2fa8", ROT, "#a05f00", "#00787a"      # feste Farbrollen in Bild, Formel, Text: x, y, Steigung/Faktor, c/Startwert, zweiter Graph
 config.background_color = GRUND
 STUMM = os.environ.get("ERKLAER_STUMM") == "1"; TEMPO = 15      # bauen.py stumm: Zeichen je Sekunde, gemessen an den ersten drei Videos
 MASS = .00031      # Größe von Latin Modern, geeicht an der Ziffernhöhe der Hausschrift
@@ -46,6 +47,42 @@ def latex(t):
     k = LAGER / f"roh/{z.stem}_{os.getpid()}.svg"      # eigener Name je Satz: Manim merkt sich Dateien nach Namen
     k.parent.mkdir(parents=True, exist_ok=True); shutil.copy(z, k); m = SVGMobject(str(k), height=None, width=None); k.unlink(); return VGroup(*m.family_members_with_points())
 def _fertig(m, g, farbe): return m.scale(g * MASS, about_point=ORIGIN).set_fill(farbe, 1).set_stroke(farbe, .5).move_to(ORIGIN)      # feiner Strich: Latin Modern ist für Bildschirme etwas dünn
+ROLLE = {"x": X_, "y": Y_, "m": M_, "a": M_, "c": C_, "b": Y_}
+# Gleichungen, deren Zahlen von selbst die Farbe ihrer Rolle bekommen (ganze Zeile muss passen, Hochzahlen stehen einfach dahinter)
+MUSTER = [(r"y=(−?\d*)x\+?(−?\d+)?", M_, C_), (r"y=(−?\d+)/(\d+)x\+?(−?\d+)", M_, X_, C_), (r"(?:y=)?(−?\d+)·(\(?−?\d+\)?)\+?(−?\d+)=(−?\d+)", M_, X_, C_, Y_), (r"(−?\d+)=(−?\d+)·(\d+)\+c", Y_, M_, X_), (r"(−?\d+)=c", C_), (r"c=(−?\d+)", C_), (r"a=([\d,]+)", M_), (r"x=(−?[\d,]+)", X_)]
+def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ",")).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace("-", "−"))
+def faerbe(m, f):
+    for z in m: z.set_fill(f, 1).set_stroke(f, 1)
+    return m
+def male(m, *paare):
+    """Teile eines gesetzten Textes in die Farbe ihrer Rolle: male(t, ("4", C_), ("2", M_)). Dritter Wert: das wievielte Vorkommen (ab 0), None = alle."""
+    t = klar(m.t)
+    for l in ("ffi", "ffl", "ff", "fi", "fl"): t = t.replace(l, "\0") if len(t) > len(m) else t
+    assert len(t) == len(m), (t, len(t), len(m))
+    for s, f, *nr in paare:
+        o = [k.start() for k in re.finditer(re.escape(s), t)]; assert o, (s, t)
+        for k in o if nr == [None] else [o[nr[0] if nr else 0]]: faerbe(m[k:k + len(s)], f)
+    return m
+def rollen(m, t, muster=MUSTER):
+    """Buchstaben und Zahlen einer Gleichung nach ihrer Rolle färben, t: ein Zeichen je Teil von m"""
+    for z, c in zip(m, re.sub("log", "···", t)):
+        if c in ROLLE: faerbe([z], ROLLE[c])
+    if t.startswith("f("): faerbe([m[0], m[1], m[t.index(")")]], Y_)
+    for k in re.finditer(r"\((−?\d+)\|(−?\d+)\)", t): faerbe(m[k.start(1):k.end(1)], X_); faerbe(m[k.start(2):k.end(2)], Y_)
+    for p, *f in muster:
+        if k := re.fullmatch(p, t):
+            for i, c in enumerate(f, 1):
+                if c and k[i]: faerbe(m[k.start(i):k.end(i)], c)
+            break
+def glieder(*ms):
+    """Gleichung mit x: Glieder mit x blau wie die Schachteln, Zahlen ocker wie die Kugeln"""
+    for m in ms:
+        for k in re.finditer(r"(\d*)x|\d+", klar(m.t)): faerbe(m[k.start():k.end()], X_ if "x" in k[0] else C_)
+    return ms[0]
+class hebe(Indicate):
+    """kurz größer werden, ohne die Farbe zu wechseln: Die Farbe steht für die Rolle"""
+    def __init__(self, m, scale_factor=1.3, **k): super().__init__(m, scale_factor=scale_factor, **k)
+    def create_target(self): return self.mobject.copy().scale(self.scale_factor)
 def spaet(p): return smooth(min(max((p - .6) / .4, 0), 1))      # erst am Ende der Bewegung
 def flug(q, z, bogen=.7): return TransformFromCopy(q, z, path_arc=bogen)      # ein Zeichen wandert an seinen neuen Platz
 def schick(q, z, bogen=.5):
@@ -71,17 +108,21 @@ def teil(m, s, nr=0):
 def ohne(m, *weg): return VGroup(*[c for c in m if not any(c is w for w in weg)])      # nie zwei Bewegungen für dasselbe Zeichen: Es verschwände
 def text(t, g=34, farbe=DUNKEL, fett=False):
     """Text in Latin Modern. Alles Mathematische steht zwischen $…$."""
-    o = t.split("$"); roh = re.sub(r"[\s$]", "", t)
+    o = t.split("$"); roh_ = list(o); roh = re.sub(r"[\s$]", "", t)
     for i, a in enumerate(o):
         for k, v in ZEICHEN.items(): a = a.replace(k, v if i % 2 else {"−": "--", "€": r"\,\euro{}", "·": "$\\cdot$", "≠": "$\\neq$"}.get(k, v))
         o[i] = a if i % 2 else re.sub(" {2,}", lambda m: r"\hspace*{%.1fem}" % (len(m[0]) * .3), a.replace(" \\,", "\\,")).replace("…", r"\dots{}").replace("✓", r"\ding{51}").replace("✗", r"\ding{55}").replace("%", r"\%")
-    t = "$".join(o); m = _fertig(latex(r"\boldmath\textbf{" + t + "}" if fett else t), g * 1.12, farbe); m.t = roh; return m
+    t = "$".join(o); m = _fertig(latex(r"\boldmath\textbf{" + t + "}" if fett else t), g * 1.12, farbe); m.t = roh; i = 0
+    for k, a in enumerate(roh_):
+        a = klar(a) if k % 2 else re.sub("ffi|ffl|ff|fi|fl", "\0", re.sub(r"\s", "", a)); roh_[k] = (i, a); i += len(a)
+    if str(farbe) == DUNKEL and i == len(m):
+        for k, a in roh_[1::2]: rollen(m[k:k + len(a)], a)
+    return m
 def gl(t, g=46, farbe=DUNKEL):
-    """Gleichung in einer Zeile, gesetzt mit LaTeX. x ist kursiv und blau. Die Zeichen sind einzeln ansprechbar: gl("3x + 2")[1] ist das x."""
+    """Gleichung in einer Zeile, gesetzt mit LaTeX. Buchstaben und Zahlen bekommen die Farbe ihrer Rolle (rollen, male). Die Zeichen sind einzeln ansprechbar: gl("3x + 2")[1] ist das x."""
     o = [c for c in t if c != " "]; r = "".join(ZEICHEN.get(c, c) for c in t); r = re.sub(r"(^|[=<>(]\s*)-", r"\1{-}", r)      # Vorzeichen ohne Abstand
     m = _fertig(latex(f"${r}$"), g, farbe); assert len(o) == len(m), (t, len(o), len(m)); m.t = "".join(o)
-    for c, z in zip(o, m):
-        if c == "x": z.set_fill(BLAU).set_stroke(BLAU, 1)
+    if str(farbe) == DUNKEL: rollen(m, klar(m.t))
     return m
 def untereinander(*z, abstand=.78, oben=3.1, mitte=0.0, g=46):
     """Gleichungen so setzen, dass die Gleichheitszeichen untereinander stehen. z: Texte; zurück: Liste von Formeln"""

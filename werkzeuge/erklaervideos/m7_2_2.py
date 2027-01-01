@@ -14,7 +14,7 @@ class M7_2_2(Erklaervideo):
         return r
 
     def inhalt(self):
-        a = VGroup(text("Im Kletterpark kostet die Ausrüstung 6 €,", 38), text("dazu kommen 4 € für jede Stunde.", 38), text("Mia bezahlt 18 €. Wie lange war sie dort?", 38)).arrange(DOWN, buff=.28, aligned_edge=LEFT).move_to([0, 2.5, 0])
+        a = VGroup(text("Im Kletterpark kostet die Ausrüstung 6 €,", 38), text("dazu kommen 4 € für jede Stunde.", 38), text("Mia bezahlt 18 €. Wie lange war sie dort?", 38)).arrange(DOWN, buff=.28, aligned_edge=LEFT).move_to([0, 2.5, 0]); male(a[0], ("6€", C_)); male(a[1], ("4€", X_)); male(a[2], ("18€", Y_))
         self.sag("Im Kletterpark kostet die Ausrüstung sechs Euro. Dazu kommen vier Euro für jede Stunde.", FadeIn(a[0]), FadeIn(a[1]), unter="Im Kletterpark kostet die Ausrüstung 6 €. Dazu kommen 4 € für jede Stunde.")
         self.sag("Mia bezahlt achtzehn Euro. Wie lange war sie dort?", FadeIn(a[2]), unter="Mia bezahlt 18 €. Wie lange war sie dort?")
         s = [VGroup(Circle(.3, color=BLAU, fill_color=BLAU, fill_opacity=1), text(str(i + 1), 30, WHITE, True), text(t, 32)) for i, t in enumerate(("Wofür steht $x$?", "Gleichung aufstellen", "Gleichung lösen", "Am Text prüfen, antworten"))]
@@ -24,17 +24,17 @@ class M7_2_2(Erklaervideo):
         x = text("$x$: Anzahl der Stunden", 36, DUNKEL, True).move_to([X, .55, 0], aligned_edge=LEFT)
         self.sag("Erstens: Schreibe auf, wofür x steht. Gesucht ist die Zeit, also ist x die Anzahl der Stunden.", m(0), FadeIn(x))
         self.sag("Zweitens: Stelle die Gleichung auf. Lies dazu den Text noch einmal Stück für Stück.", m(1))
-        t = VGroup(gl("6"), gl("+"), gl("4x"), gl("="), gl("18")).arrange(RIGHT, buff=.28).move_to([X, -.4, 0], aligned_edge=LEFT)
-        self.sag("Sechs Euro zahlt Mia auf jeden Fall.", Indicate(teil(a[0], "6€"), color=BLAU, scale_factor=1.3), flug(teil(a[0], "6")[0], t[0][0]))
-        self.sag("Jede Stunde kostet vier Euro. Bei x Stunden sind das vier mal x.", Indicate(teil(a[1], "4€"), color=BLAU, scale_factor=1.3), [FadeIn(t[1]), flug(teil(a[1], "4")[0], t[2][0])], flug(x[0], t[2][1]), unter="Jede Stunde kostet 4 €. Bei x Stunden sind das 4 · x.")
-        self.sag("Zusammen sind es achtzehn Euro.", Indicate(teil(a[2], "18€"), color=BLAU, scale_factor=1.3), [FadeIn(t[3]), *[flug(p, q) for p, q in zip(teil(a[2], "18"), t[4])]], unter="Zusammen sind es 18 €.")
-        b = self.streifen([(6, "6", "#ffe9ad")] + [(4, "4", WHITE)] * 3, -3.3, 7.6, -6.3); b.add(text("$= 18$", 40, GRUEN, True).next_to(b, RIGHT, buff=.3))
+        t = VGroup(gl("6"), gl("+"), gl("4x"), gl("="), gl("18")).arrange(RIGHT, buff=.28).move_to([X, -.4, 0], aligned_edge=LEFT); glieder(t[0], t[2]); faerbe(t[4], Y_)
+        self.sag("Sechs Euro zahlt Mia auf jeden Fall.", hebe(teil(a[0], "6€"), scale_factor=1.3), flug(teil(a[0], "6")[0], t[0][0]))
+        self.sag("Jede Stunde kostet vier Euro. Bei x Stunden sind das vier mal x.", hebe(teil(a[1], "4€"), scale_factor=1.3), [FadeIn(t[1]), flug(teil(a[1], "4")[0], t[2][0])], flug(x[0], t[2][1]), unter="Jede Stunde kostet 4 €. Bei x Stunden sind das 4 · x.")
+        self.sag("Zusammen sind es achtzehn Euro.", hebe(teil(a[2], "18€"), scale_factor=1.3), [FadeIn(t[3]), *[flug(p, q) for p, q in zip(teil(a[2], "18"), t[4])]], unter="Zusammen sind es 18 €.")
+        b = self.streifen([(6, "6", "#ffe9ad")] + [(4, "4", WHITE)] * 3, -3.3, 7.6, -6.3); faerbe(b[0][1], C_); [faerbe(q[1], X_) for q in b[1:]]; b.add(text("$= 18$", 40, Y_, True).next_to(b, RIGHT, buff=.3))
         z1, z2 = gl("4x = 12").move_to([X, -1.3, 0], aligned_edge=LEFT), gl("x = 3").move_to([X, -2.2, 0], aligned_edge=LEFT)
         for z in (z1, z2): z.shift([t[3].get_center()[0] - z[-3 if z is z1 else -2].get_center()[0], 0, 0])
-        T = VGroup(*[c for g in t for c in g]); T.t = "6+4x=18"
+        faerbe(z1[:2], X_); T = VGroup(*[c for g in t for c in g]); T.t = "6+4x=18"
         u1, u2 = umformung("− 6", t, 4.6), umformung(": 4", z1, 4.6)
         self.sag("Drittens: Löse die Gleichung. Zuerst minus sechs, dann geteilt durch vier. Also ist x gleich drei.", m(2), [FadeIn(u1), *wird(T, z1)], [FadeIn(u2), *wird(z1, z2)], unter="Drittens: Löse die Gleichung. Zuerst − 6, dann : 4. Also x = 3.")
-        self.sag("Viertens: Prüfe am Text. Sechs Euro für die Ausrüstung und dreimal vier Euro, das sind achtzehn Euro. Passt!", m(3), schick(t[0], b[0]), [x for q in b[1:4] for x in schick(t[2][0], q)], schick(t[4], b[4]), Indicate(b, color=GRUEN, scale_factor=1.04), unter="Viertens: Prüfe am Text. 6 € für die Ausrüstung und dreimal 4 €, das sind 18 €. Passt!")
+        self.sag("Viertens: Prüfe am Text. Sechs Euro für die Ausrüstung und dreimal vier Euro, das sind achtzehn Euro. Passt!", m(3), schick(t[0], b[0]), [x for q in b[1:4] for x in schick(t[2][0], q)], schick(t[4], b[4]), hebe(b, scale_factor=1.04), unter="Viertens: Prüfe am Text. 6 € für die Ausrüstung und dreimal 4 €, das sind 18 €. Passt!")
         ant = text("Mia war 3 Stunden im Kletterpark.", 36, GRUEN, True).move_to(b).align_to(b, LEFT)
         self.sag("Und ganz wichtig: Antworte im Satz. Mia war drei Stunden im Kletterpark.", FadeOut(b), FadeIn(ant), unter="Und ganz wichtig: Antworte im Satz. Mia war 3 Stunden im Kletterpark."); self.leere()
         # zweites Beispiel: Rechteck
@@ -42,7 +42,7 @@ class M7_2_2(Erklaervideo):
         self.sag("Noch ein Beispiel. Ein Rechteck ist drei Zentimeter länger als breit. Sein Umfang beträgt sechsundzwanzig Zentimeter.", FadeIn(k[0]), FadeIn(k[1]), unter="Noch ein Beispiel. Ein Rechteck ist 3 cm länger als breit. Sein Umfang beträgt 26 cm.")
         r = Rectangle(width=4, height=2.5, color=DUNKEL, stroke_width=6, fill_color=WHITE, fill_opacity=1).move_to([-3.9, -.6, 0]); sb = [gl("x").next_to(r, d, buff=.2) for d in (LEFT, RIGHT)]; sl = [gl("x + 3", 40).next_to(r, d, buff=.2) for d in (UP, DOWN)]
         self.sag("Eine Skizze hilft. Die Breite nennen wir x. Dann ist die Länge x plus drei.", Create(r), FadeIn(VGroup(*sb)), FadeIn(VGroup(*sl)), unter="Eine Skizze hilft. Die Breite nennen wir x. Dann ist die Länge x + 3.")
-        z = untereinander("x + x + 3 + x + x + 3 = 26", "4x + 6 = 26", "4x = 20", "x = 5", oben=.9, mitte=5.2, abstand=.85)
+        z = untereinander("x + x + 3 + x + x + 3 = 26", "4x + 6 = 26", "4x = 20", "x = 5", oben=.9, mitte=5.2, abstand=.85); glieder(*z); faerbe(z[0][12:], Y_); male(k[0], ("3cm", C_)); male(k[1], ("26cm", Y_)); [glieder(q) for q in sl]
         for q in z: q.scale(.82, about_point=[5.2, q.get_center()[1], 0])
         self.sag("Der Umfang ist einmal außen herum: vier Seiten zusammen.", *[[Create(Line(r.get_corner(e), r.get_corner(f), color=GELB, stroke_width=12)), *[flug(p, q) for p, q in zip(s, z[0][i:i + len(s)])], *([FadeIn(z[0][i - 1])] if i else [])]
             for s, i, e, f in ((sb[0], 0, DL, UL), (sl[0], 2, UL, UR), (sb[1], 6, UR, DR), (sl[1], 8, DR, DL))], [FadeIn(z[0][11]), *[flug(p, q) for p, q in zip(teil(k[1], "26"), z[0][12:])]], takt=1.05)      # Seite für Seite außen herum, zuletzt der Umfang aus dem Text

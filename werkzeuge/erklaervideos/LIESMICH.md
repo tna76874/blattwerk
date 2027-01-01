@@ -26,6 +26,7 @@ Erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen. Da
 - Formeln im gesprochenen Satz ausschreiben („drei x plus zwei“), im Untertitel als Formel (`unter=`).
 - In Mathematik und Physik steht alles in LaTeX-Schrift: `gl()` für Gleichungen, `text()` für Text mit `$…$`. Nur der Schriftzug „Blattwerk“ hat seine Hausschrift.
 - Teile einer Gleichung kommen sichtbar von dort, wo sie herstammen: aus der Skizze, dem Text oder der Zeile darüber. `schick(Dinge, Ziel)` lässt Dinge in die Gleichung fliegen, `flug(Zeichen, Zeichen)` ein einzelnes Zeichen, `wird(Zeile, Zeile)` macht aus einer Zeile die nächste, `teil(text, "26")` findet Zeichen im Text. Nie zwei Bewegungen für dasselbe Zeichen in einem Schritt (`ohne`).
+- **Feste Farben, in Bild und Formel gleich:** x blau (`X_`), y und Ergebniswerte violett (`Y_`), Steigung oder Faktor rot (`M_`), c, Startwert oder Grundwert ocker (`C_`), zweiter Graph petrol und gestrichelt (`ZWEI`), erster Graph dunkel. Das meiste färbt das Gerüst selbst (`rollen`, `MUSTER`, `Netz`, `Tafel`), den Rest mit `male(text, ("4 €", C_))`. Achtung: in `male` ohne Leerzeichen suchen. Grün und Rot mit ✓ und ✗ stehen nur für richtig und falsch. Hervorheben mit `hebe`, nie mit Farbwechsel.
 - Der Vorspann bleibt stumm („Blattwerk erklärt“ wird geschrieben, nicht gesprochen). Der erste Satz ist der Titel.
 - Alles muss ohne Ton und ohne Farbe verständlich sein. Unten rechts ist Platz für das Maskottchen frei.
 - Nach dem Rendern Standbilder ansehen und den Ton anhören.
