@@ -3,7 +3,7 @@
 Kurze Videos zu den Lektionen: Animation mit Manim, Sprecher mit Qwen3-TTS, Untertitel aus demselben Text.
 
 - `rahmen.py`: Vorspann mit dem Blattwerk-Zeichen, Sprecher, Untertitel, LaTeX-Satz, Merkkasten, Waage, Abspann
-- `geometrie.py`: Punkte, Winkel, Dreiecke und ein Zirkel, der Bögen zeichnet (`zirkel`). Seite a und α blau, b und β violett, c und γ ocker. Andere Buchstabenfarben für ein Video: `rolle(a=X_, …)` am Anfang von `inhalt`
+- `geometrie.py`: Punkte, Winkel, Dreiecke und ein Zirkel, der Bögen zeichnet (`zirkel`), dazu Körper im Schrägbild (`Zylinder`, `Kegel`, `Kugel`, `rumpf` für Wasser). Seite a und α blau, b und β violett, c und γ ocker. Andere Buchstabenfarben für ein Video: `rolle(a=X_, …)` am Anfang von `inhalt`
 - `neu.py`: legt ein neues Video mit Mediencode in `vorbereitet/` an
 - `graphen.py`: Koordinatensystem (`Netz`), Formeln mit Hochzahlen und Brüchen (`formel`), Tabellen mit Rechenpfeilen (`Tafel`)
 - `m7_2_1.py` …: je Video eine Klasse mit `nummer`, `titel`, `kurz`, `code` und `inhalt()`. `sag("Satz", Animation, …)` spricht den Satz und verteilt die Animationen auf seine Dauer.

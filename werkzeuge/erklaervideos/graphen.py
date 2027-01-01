@@ -26,6 +26,9 @@ def zeilen(*m, x=0.0, oben=3.0, abstand=.95):
     for i, q in enumerate(m): q.shift(np.array([x, oben - i * abstand, 0]) - q[q.t.index("=")].get_center())
     return list(m)
 def links(m, x, y): return m.move_to([x, y, 0], aligned_edge=LEFT)
+def satz(t, x, y, *m, g=36, z=None, farbe=DUNKEL, fett=False):
+    """Text linksbündig bei (x|y), Teile gefärbt wie bei male(). z: Lesefolge, wenn klar() sie nicht kennt, etwa bei Wurzeln („√/x“) oder Hochzahlen in Brüchen"""
+    q = links(text(t, g, farbe, fett), x, y); q.t = z or q.t; return male(q, *m) if m else q
 def unterlegt(m): return VGroup(Rectangle(width=m.width + .16, height=m.height + .12, stroke_width=0, fill_color=GRUND, fill_opacity=.9).move_to(m).set_z_index(1), m.set_z_index(2))      # Schrift auf dem Gitter bleibt lesbar
 def fahre(u, a, b): return UpdateFromAlphaFunc(u, lambda m, t: m.set_value(a + (b - a) * t), rate_func=linear)      # u.animate geht je Satz nur einmal: Das zweite Ziel überschreibt das erste
 def weg(*m): return [FadeOut(q) for q in m]

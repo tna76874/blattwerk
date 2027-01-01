@@ -1,0 +1,27 @@
+"""M7-1.3 Ausmultiplizieren und Ausklammern"""
+from geometrie import *
+
+
+class M7_1_3(Erklaervideo):
+    nummer, titel = "M7-1.3", "Ausmultiplizieren und Ausklammern"
+    kurz, code = "Mit dem Distributivgesetz hin und zurück", "KP4WE"
+
+    def inhalt(self):
+        K = lambda t, y=3.3: text(t, 38, DUNKEL, True).move_to([-.3, y, 0]); e = .62
+        h = K("Ein Rechteck, zwei Wege"); o = pt(-5.4, -1); R = lambda x, b, f: Rectangle(width=b, height=4 * e, color=DUNKEL, stroke_width=5, fill_color=f, fill_opacity=1).move_to(o + [x + b / 2, 2 * e, 0]); A, B = R(0, 3, "#b9d0f5"), R(3, 3 * e, OCKERHELL); n = [text("4", 34, M_).next_to(A, LEFT, buff=.15), text("$x$", 34).next_to(A, DOWN, buff=.15), text("3", 34, C_).next_to(B, DOWN, buff=.15)]; f = satz("$4 · (x + 3)$", 1.2, 1.6, ("4", M_), ("3", C_), g=48)
+        self.sag("Dieses Rechteck ist vier hoch und x plus drei breit. Sein Flächeninhalt ist vier mal Klammer auf x plus drei.", [FadeIn(h), FadeIn(A), FadeIn(B)], [FadeIn(q) for q in n], FadeIn(f), unter="Dieses Rechteck ist 4 hoch und x + 3 breit. Sein Flächeninhalt ist 4 · (x + 3).")
+        t = [text("$4x$", 38, X_).move_to(A).set_z_index(3), text("12", 38, C_).move_to(B).set_z_index(3)]; g = satz("$= 4x + 12$", 1.2, .5, ("4x", X_), ("12", C_), g=48); self.sag("Du kannst auch beide Teile einzeln berechnen: links vier x, rechts vier mal drei, also zwölf.", [FadeIn(t[0]), *[q.animate.shift(LEFT * .12) for q in (A, n[0], n[1])]], FadeIn(t[1]), [*schick([t[0]], VGroup(*g[1:3])), *schick([t[1]], VGroup(*g[4:])), FadeIn(g[0]), FadeIn(g[3])], unter="Du kannst auch beide Teile einzeln berechnen: links 4x, rechts 4 · 3 = 12.")
+        u = text("Der Faktor geht an jeden Summanden.", 34, DUNKEL, True).move_to([-.9, -2.5, 0]); self.sag("Beides ist gleich. Der Faktor wird mit jedem Summanden in der Klammer multipliziert. Das nennt man Ausmultiplizieren.", FadeIn(u)); self.leere()
+        # Bögen, Minus
+        h = K("Ausmultiplizieren mit Minus"); a = satz("$-2 · (3x - 5)$", -4.4, 1.3, ("−2", M_), ("3x", X_), ("−5", C_), g=56); b = satz("$= -6x + 10$", -4.4, -.2, ("−6x", X_), ("+10", C_), g=56); bo = [CurvedArrow(a[1].get_top() + UP * .1, a[j].get_top() + UP * .1, angle=-PI / 2.6, color=M_, stroke_width=5, tip_length=.18) for j in (4, 7)]
+        self.sag("Ist der Faktor negativ, achte auf die Vorzeichen. Minus zwei mal drei x ist minus sechs x.", [FadeIn(h), FadeIn(a)], Create(bo[0]), [*schick([VGroup(*a[4:6])], VGroup(*b[1:4])), FadeIn(b[0])], unter="Ist der Faktor negativ, achte auf die Vorzeichen. −2 · 3x = −6x."); self.sag("Und minus zwei mal minus fünf ist plus zehn.", Create(bo[1]), schick([VGroup(*a[6:8])], VGroup(*b[4:])), unter="Und −2 · (−5) = +10."); self.leere()
+        # Ausklammern
+        h = K("Ausklammern: der Rückweg"); z = [satz(t, -5, y, *m, g=50) for t, y, *m in (("$12x + 18$", 2), ("$= 6 · 2x + 6 · 3$", .9, ("6", M_), ("2x", X_), ("6", M_, 1), ("3", C_)), ("$= 6 · (2x + 3)$", -.2, ("6", M_), ("2x", X_), ("3", C_)))]; z[0].align_to(z[1][1], LEFT)
+        self.sag("Umgekehrt geht es auch. Welche Zahl steckt in zwölf und in achtzehn? Die größte ist die Sechs.", [FadeIn(h), FadeIn(z[0])], FadeIn(z[1]), [hebe(z[1][1], 1.6), hebe(z[1][6], 1.6)], unter="Umgekehrt geht es auch. Welche Zahl steckt in 12 und in 18? Die größte ist die 6.")
+        self.sag("Diesen gemeinsamen Faktor schreibst du vor die Klammer. Was übrig bleibt, kommt hinein.", [*schick([z[1][1], z[1][6]], z[2][1]), FadeIn(z[2][0])], [*[flug(z[1][i], z[2][j], .3) for i, j in ((3, 4), (4, 5), (5, 6), (8, 7))], FadeIn(VGroup(z[2][2], z[2][3], z[2][8]))]); p = satz("Probe: $6 · 2x + 6 · 3 = 12x + 18$ ✓", -5, -1.6, g=36); self.sag("Zur Probe multiplizierst du wieder aus.", FadeIn(p)); self.leere()
+        # Kopfrechnen
+        h = K("Trick fürs Kopfrechnen"); z = [satz(t, -5, y, *m, g=48) for t, y, *m in (("$6 · 49$", 1.9, ("6", M_)), ("$= 6 · (50 - 1)$", .9, ("6", M_)), ("$= 300 - 6$", -.1), ("$= 294$", -1.1, ("294", Y_)))]; z[0].align_to(z[1][1], LEFT); self.sag("Das hilft sogar im Kopf. Sechs mal neunundvierzig ist sechs mal fünfzig minus sechs, also zweihundertvierundneunzig.", [FadeIn(h), FadeIn(z[0])], FadeIn(z[1]), FadeIn(z[2]), FadeIn(z[3]), unter="Das hilft sogar im Kopf. 6 · 49 = 6 · 50 − 6 = 294."); self.leere()
+        # selbst
+        h = text("Im Heft", 38, DUNKEL, True).move_to([-5, 3, 0]); q = [satz(t, -5.8, y, g=38) for t, y in (("(1) Multipliziere aus und fasse zusammen:  $5 · (2x - 3) + 4x$", 2), ("(2) Klammere aus:  $14x - 21$", -.5))]; L = [satz(t, -4.9, y, g=42, farbe=GRUEN, fett=True) for t, y in (("$10x - 15 + 4x = 14x - 15$", 1), ("$7 · (2x - 3)$", -1.5))]; [m.scale(.92, about_edge=LEFT) for m in q]
+        self.sag("Jetzt du: Multipliziere den ersten Term aus, und klammere beim zweiten eine möglichst große Zahl aus. Halte das Video dafür an.", FadeIn(h), FadeIn(q[0]), FadeIn(q[1])); self.denkpause(); self.sag("Zehn x minus fünfzehn plus vier x sind vierzehn x minus fünfzehn. Und in vierzehn und einundzwanzig steckt die Sieben.", FadeIn(L[0]), FadeIn(L[1]), unter="10x − 15 + 4x = 14x − 15. Und in 14 und 21 steckt die 7."); self.leere()
+        k, m = self.merke("Distributivgesetz", "Ausmultiplizieren: $a · (b + c) = a · b + a · c$", "Ausklammern: $a · b + a · c = a · (b + c)$"); self.sag("Merke: Beim Ausmultiplizieren geht der Faktor an jeden Summanden in der Klammer.", FadeIn(k), FadeIn(m[0])); self.sag("Beim Ausklammern gehst du den Weg zurück und holst den gemeinsamen Faktor nach vorn.", FadeIn(m[1]), pause=.8)

@@ -41,3 +41,21 @@ class Dreieck(VGroup):
             setattr(self, n, None)
             if t: k = text(t, g + 2); k.move_to(P + einheit(P - s) * .36); setattr(self, n, k); self.add(k)
     def winkel(self, i, name=None, farbe=None, **k): S, P, Q = self.e[i], self.e[i - 2], self.e[i - 1]; return Winkel(S, P, Q, farbe or (X_, Y_, C_)[i], name, **k)
+
+
+def ellipse(M, r, von=0, bis=360, farbe=DUNKEL, strich=False, q=.28, w=5):
+    """Kreis im Schrägbild, von und bis in Grad. Unten (180 bis 360) ist vorn."""
+    m = VMobject(color=farbe, stroke_width=w).set_points_smoothly([M + np.array([r * np.cos(a), q * r * np.sin(a), 0]) for a in np.linspace(von * DEGREES, bis * DEGREES, 40)]); return DashedVMobject(m, num_dashes=max(8, int(r * 9)), dashed_ratio=.55) if strich else m
+def rumpf(M, r, R, h, farbe, deckung=1, q=.28):
+    """Gefüllter Körper ohne Rand: unten Radius r, oben R. Für Zylinder, Kegel und das Wasser darin."""
+    P = [M + np.array([r * np.cos(a), q * r * np.sin(a), 0]) for a in np.linspace(PI, TAU, 30)] + [M + np.array([R * np.cos(a), h + q * R * np.sin(a), 0]) for a in np.linspace(0, PI, 30)]; return Polygon(*P, stroke_width=0, fill_color=farbe, fill_opacity=deckung)
+class Zylinder(VGroup):
+    """M: Mitte der Grundfläche"""
+    def __init__(self, M, r, h, farbe="#dbe8fc"):
+        super().__init__(); o = M + UP * h; self.M, self.r, self.h = M, r, h; self.feld = rumpf(M, r, r, h, farbe, .7); self.deckel = ellipse(o, r); self.boden = VGroup(ellipse(M, r, 0, 180, strich=True, w=3), ellipse(M, r, 180, 360)); self.add(self.feld, self.boden, self.deckel, *[Line(M + d * r, o + d * r, color=DUNKEL, stroke_width=5) for d in (LEFT, RIGHT)])
+class Kegel(VGroup):
+    """Spitze oben, kopf=True: Spitze unten wie ein Trichter. M: Mitte der Kreisfläche"""
+    def __init__(self, M, r, h, farbe="#dbe8fc", kopf=False):
+        super().__init__(); s = M + (DOWN if kopf else UP) * h; self.M, self.s = M, s; self.feld = (rumpf(s, 0, r, h, farbe, .7) if kopf else rumpf(M, r, 0, h, farbe, .7)); self.add(self.feld, *([ellipse(M, r)] if kopf else [ellipse(M, r, 0, 180, strich=True, w=3), ellipse(M, r, 180, 360)]), *[Line(M + d * r, s, color=DUNKEL, stroke_width=5) for d in (LEFT, RIGHT)])
+class Kugel(VGroup):
+    def __init__(self, M, r, farbe="#dbe8fc"): super().__init__(); self.M = M; self.add(Circle(r, color=DUNKEL, stroke_width=5, fill_color=farbe, fill_opacity=.7).move_to(M), ellipse(M, r, 0, 180, strich=True, w=3), ellipse(M, r, 180, 360, w=3))
