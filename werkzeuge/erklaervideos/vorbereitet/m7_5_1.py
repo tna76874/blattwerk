@@ -1,0 +1,39 @@
+"""M7-5.1 Ortslinien"""
+from geometrie import *
+
+
+class M7_5_1(Erklaervideo):
+    nummer, titel = "M7-5.1", "Ortslinien"
+    kurz, code = "Alle Punkte mit demselben Abstand finden", "9T9KW"
+
+    def inhalt(self):
+        K = lambda t, y=3.3: text(t, 38, DUNKEL, True).move_to([-.3, y, 0]); R = lambda t, y, *m: male(links(text(t, 31), .9, y), *m)
+        # Kreis
+        M = pt(-3.2, 0); h = K("3 m Leine: Wo kann der Hund sein?"); m = punkt(M, "$M$", DL); D = Dot(M + RIGHT * 2.4, .16, color=Y_).set_z_index(3); l = Line(M, D.get_center(), color=M_, stroke_width=5); w = ValueTracker(0); D.add_updater(lambda q: q.move_to(polar(M, 2.4, w.get_value()))); l.add_updater(lambda q: q.put_start_and_end_on(M, polar(M, 2.4, w.get_value()))); S = always_redraw(lambda: Arc(2.4, 0, max(w.get_value(), .1) * DEGREES, arc_center=M, color=ZWEI, stroke_width=6))
+        self.sag("Ein Hund ist an einer drei Meter langen Leine angebunden. Die Leine ist straff. Wo kann er stehen?", FadeIn(h), [FadeIn(m), Create(l), FadeIn(D)], unter="Ein Hund ist an einer 3 m langen Leine angebunden. Die Leine ist straff. Wo kann er stehen?"); self.add(S)
+        t = [R("Kreis", 1, ("Kreis", ZWEI)), R("fester Abstand zu einem Punkt", .2)]; self.sag("Er läuft im Kreis. Alle Punkte auf diesem Kreis haben denselben Abstand zum Pflock.", fahre(w, 0, 360), [FadeIn(t[0]), FadeIn(t[1])])
+        u = R("Ortslinie: alle Punkte mit", -1), R("derselben Eigenschaft", -1.6); self.sag("So eine Linie heißt Ortslinie. Auf ihr liegen alle Punkte, die dieselbe Bedingung erfüllen.", [FadeIn(q) for q in u]); [q.clear_updaters() for q in (D, l, S)]; self.leere()
+        # Mittelsenkrechte
+        A, B = pt(-5.2, -.3), pt(-1.4, -.3); r = 2.5; h = K("Gleich weit weg von $A$ und $B$"); a, b = punkt(A, "$A$", DL), punkt(B, "$B$", DR); o, n = kreise(A, r, B, r); s = strecke(A, B)
+        self.sag("Zweite Frage: Welche Punkte sind von A und B gleich weit entfernt?", FadeIn(h), [FadeIn(a), FadeIn(b), Create(s)])
+        k1, z1 = zirkel(A, r, -58, 58); k2, z2 = zirkel(B, r, 122, 238); self.sag("Nimm den Zirkel. Zeichne um A einen Bogen und mit derselben Öffnung einen Bogen um B.", z1, z2)
+        g = strecke(o, n, ZWEI, 7, ueber=.55); p = [Dot(q, .11, color=Y_).set_z_index(3) for q in (o, n)]; rw = Winkel((A + B) / 2, B, o, ZWEI, r=.5, recht=True); t = [R("Mittelsenkrechte", 1.4, ("Mittelsenkrechte", ZWEI)), R("gleicher Abstand zu $A$ und $B$", .6)]
+        self.sag("Beide Schnittpunkte sind von A und B gleich weit weg. Die Gerade durch sie ist die Mittelsenkrechte.", [FadeIn(q, scale=2) for q in p], [Create(g), FadeIn(rw)], [FadeIn(q) for q in t])
+        v = ValueTracker(0); C = lambda: np.array([(A[0] + B[0]) / 2, v.get_value() - .3, 0]); L = [always_redraw(lambda P=P: Line(P, C(), color=M_, stroke_width=5)) for P in (A, B)]; X = always_redraw(lambda: Dot(C(), .13, color=Y_).set_z_index(4))
+        self.sag("Egal, wo du auf ihr stehst: Die Wege zu A und zu B sind immer gleich lang.", [FadeOut(k1), FadeOut(k2), *weg(*p), *[FadeIn(q) for q in (*L, X)]], fahre(v, 0, 2), fahre(v, 2, -1.6)); [q.clear_updaters() for q in (*L, X)]; self.leere()
+        # Winkelhalbierende
+        S = pt(-5.6, -1.6); w = 56; h = K("Gleich weit weg von beiden Schenkeln"); s1, s2 = (Line(S, polar(S, 5.2, q), color=DUNKEL, stroke_width=5) for q in (0, w)); sp = punkt(S, "$S$", DL); self.sag("Dritte Frage: Was ist gleich weit von den beiden Schenkeln eines Winkels entfernt?", FadeIn(h), [FadeIn(sp), Create(s1), Create(s2)])
+        P, Q = polar(S, 2.4, 0), polar(S, 2.4, w); k0, z0 = zirkel(S, 2.4, -6, w + 6); k1, z1 = zirkel(P, 1.9, 38, 98); k2, z2 = zirkel(Q, 1.9, -42, 18); RR = max(kreise(P, 1.9, Q, 1.9), key=lambda q: laenge(q, S)); pq = [punkt(P, "$P$", DR), punkt(Q, "$Q$", UL)]
+        self.sag("Ein Kreis um den Scheitel trifft beide Schenkel. Von diesen Punkten aus zeichnest du zwei gleich große Bögen.", z0, [FadeIn(q) for q in pq], z1, z2)
+        g = Line(S, polar(S, 5.4, w / 2), color=ZWEI, stroke_width=7); t = [R("Winkelhalbierende", 1.4, ("Winkelhalbierende", ZWEI)), R("gleicher Abstand zu", .6), R("beiden Schenkeln", 0)]; [q.shift(RIGHT * .1) for q in t]; self.sag("Vom Scheitel durch den Schnittpunkt verläuft die Winkelhalbierende.", FadeIn(Dot(RR, .11, color=Y_).set_z_index(3), scale=2), Create(g), [FadeIn(q) for q in t])
+        X = polar(S, 4.7, w / 2); F = [lot(X, S, polar(S, 1, q)) for q in (0, w)]; self.sag("Den Abstand zu einer Geraden misst man dabei immer senkrecht.", [FadeIn(Dot(X, .12, color=Y_).set_z_index(3)), *[Create(strecke(X, q, M_)) for q in F]], [FadeIn(Winkel(F[0], S, X, M_, r=.4, recht=True)), FadeIn(Winkel(F[1], S, X, M_, r=.4, recht=True))]); self.leere()
+        # Parallelen
+        h = K("2 cm entfernt von einer Geraden $g$"); g = Line(pt(-6.4, 0), pt(-.2, 0), color=DUNKEL, stroke_width=6); gn = text("$g$", 34).next_to(g, LEFT, buff=.1).shift(UP * .25); par = [Line(pt(-6.4, y), pt(-.2, y), color=ZWEI, stroke_width=7) for y in (1.5, -1.5)]; ab = [strecke(pt(-3.2, 0), pt(-3.2, y), M_) for y in (1.5, -1.5)]; cm = [text("2 cm", 30, M_).move_to([-2.6, y, 0]) for y in (.75, -.75)]; rw = [Winkel(pt(-3.2, 0), pt(-4, 0), pt(-3.2, y), M_, r=.4, recht=True) for y in (1, -1)]; t = [R("Parallelenpaar", 1, ("Parallelenpaar", ZWEI)), R("fester Abstand zu einer Geraden", .2)]
+        self.sag("Und alle Punkte, die zwei Zentimeter von einer Geraden entfernt sind? Das sind zwei Parallelen, eine auf jeder Seite.", [FadeIn(h), Create(g), FadeIn(gn)], [*[Create(q) for q in ab], *[FadeIn(q) for q in (*cm, *rw)]], [*[Create(q) for q in par], *[FadeIn(q) for q in t]], unter="Und alle Punkte, die 2 cm von einer Geraden entfernt sind? Das sind zwei Parallelen, eine auf jeder Seite."); self.leere()
+        # selbst
+        h = VGroup(text("Im Heft: $P$ liegt auf der Geraden $g$.", 36, DUNKEL, True), text("Welche Punkte sind 3 cm von $g$ und 5 cm von $P$ entfernt?", 32)).arrange(DOWN, buff=.25).move_to([-.9, 3.15, 0])
+        self.sag("Jetzt du: Finde alle Punkte, die drei Zentimeter von g und fünf Zentimeter von P entfernt sind. P liegt auf g. Halte das Video dafür an.", FadeIn(h), unter="Jetzt du: Finde alle Punkte, die 3 cm von g und 5 cm von P entfernt sind. P liegt auf g. Halte das Video dafür an."); self.denkpause()
+        e = .54; P = pt(-3.2, -.7); g = Line(P + LEFT * 3.4, P + RIGHT * 3.4, color=DUNKEL, stroke_width=6); par = [Line(P + [-3.4, y, 0], P + [3.4, y, 0], color=ZWEI, stroke_width=6) for y in (3 * e, -3 * e)]; k, z = zirkel(P, 5 * e, 0, 360, M_, 5); X = [P + [a * 4 * e, b * 3 * e, 0] for a in (1, -1) for b in (1, -1)]; t = [R("3 cm von $g$: zwei Parallelen", .9, ("Parallelen", ZWEI)), R("5 cm von $P$: ein Kreis", .1, ("Kreis", M_)), links(text("Es gibt 4 Punkte.", 36, GRUEN, True), .9, -.9)]
+        self.sag("Drei Zentimeter von g: Das sind zwei Parallelen. Fünf Zentimeter von P: Das ist ein Kreis. Beides zugleich gilt nur an den Schnittpunkten. Es sind vier.", [Create(g), FadeIn(punkt(P, "$P$", DR)), *[Create(q) for q in par], FadeIn(t[0])], z + [FadeIn(t[1])], [*[FadeIn(Dot(q, .14, color=Y_).set_z_index(4), scale=2) for q in X], FadeIn(t[2])], unter="3 cm von g: Das sind zwei Parallelen. 5 cm von P: Das ist ein Kreis. Beides zugleich gilt nur an den Schnittpunkten. Es sind 4."); self.leere()
+        k, m = self.merke("Ortslinien", "Abstand zu einem Punkt: Kreis", "gleich weit von zwei Punkten: Mittelsenkrechte", "gleich weit von zwei Schenkeln: Winkelhalbierende", "Abstand zu einer Geraden: zwei Parallelen")
+        self.sag("Merke: Ein fester Abstand zu einem Punkt gibt einen Kreis. Gleich weit von zwei Punkten ist die Mittelsenkrechte.", FadeIn(k), FadeIn(m[0]), FadeIn(m[1])); self.sag("Gleich weit von zwei Schenkeln ist die Winkelhalbierende. Und ein fester Abstand zu einer Geraden gibt zwei Parallelen.", FadeIn(m[2]), FadeIn(m[3]), pause=.8)

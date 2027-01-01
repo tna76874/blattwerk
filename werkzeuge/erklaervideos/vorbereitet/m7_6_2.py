@@ -1,0 +1,29 @@
+"""M7-6.2 Gleichschenklig und Thales"""
+from geometrie import *
+
+
+class M7_6_2(Erklaervideo):
+    nummer, titel = "M7-6.2", "Gleichschenklig und Thales"
+    kurz, code = "Basiswinkel nutzen und rechte Winkel im Halbkreis finden", "FDT73"
+
+    def inhalt(self):
+        rolle(r=ZWEI); K = lambda t, y=3.3: text(t, 38, DUNKEL, True).move_to([-.3, y, 0]); T = lambda t, y, *m, g=32: male(links(text(t, g), 1, y), *m)
+        # Basiswinkel
+        h = K("Zwei Seiten sind gleich lang"); A, B, C = pt(-5.9, -1.5), pt(-.9, -1.5), pt(-3.4, .598); M = (A + B) / 2; D = Dreieck(A, B, C, seiten=None, farben=None); s = [strecke(P, C, ZWEI, 8) for P in (A, B)]; t = [T("Schenkel: gleich lang", 1.5, ("Schenkel", ZWEI)), T("Basis: die dritte Seite", .9)]
+        self.sag("Dieses Dreieck hat zwei gleich lange Seiten. Es heißt gleichschenklig. Die dritte Seite ist die Basis.", [FadeIn(h), FadeIn(D)], [*[Create(q) for q in s], FadeIn(t[0])], [hebe(D.c, 1.1), FadeIn(t[1])])
+        w = [Winkel(A, B, C, X_, "$40°$", r=1.1, weit=.66), Winkel(B, A, C, X_, "$40°$", r=1.1, weit=.66)]; ax = strecke(C + UP * .6, M + DOWN * .5, GRAU, 4, True); H = Polygon(A, M, C, stroke_width=0, fill_color=OCKERHELL, fill_opacity=.9).set_z_index(1); H2 = Polygon(B, M, C, stroke_width=0, fill_color=OCKERHELL, fill_opacity=.9).set_z_index(1); t2 = T("Basiswinkel: gleich groß", .1, ("Basiswinkel", X_))
+        self.sag("Falte es in der Mitte. Beide Hälften liegen genau aufeinander. Also sind die beiden Winkel an der Basis gleich groß.", [FadeOut(D.C), Create(ax), FadeIn(H)], Transform(H, H2), [FadeOut(H), FadeIn(w[0]), FadeIn(w[1]), FadeIn(t2)])
+        g = Winkel(C, A, B, C_, "$γ$", r=.75); f = [male(links(text(q, 38), 1, y), *m) for q, y, *m in (("$γ = 180° - 40° - 40°$", -.9, ("40°", X_), ("40°", X_, 1)), ("$γ = 100°$", -1.6, ("100°", C_)))]; self.sag("Ist ein Basiswinkel vierzig Grad, dann ist der andere es auch. Für die Spitze bleiben hundert Grad.", hebe(w[0], 1.2), [hebe(w[1], 1.2), FadeIn(g)], FadeIn(f[0]), FadeIn(f[1]), unter="Ist ein Basiswinkel 40°, dann ist der andere es auch. Für die Spitze bleiben 100°."); self.leere()
+        # Thales
+        h = K("Ein Dreieck im Halbkreis"); M, r = pt(-3.3, -1.4), 2.9; A, B = M + LEFT * r, M + RIGHT * r; v = ValueTracker(70); C = lambda: polar(M, r, v.get_value()); hk = Arc(r, 0, PI, arc_center=M, color=ZWEI, stroke_width=5); ab = strecke(A, B, DUNKEL, 6); p = [punkt(A, "$A$", DL), punkt(B, "$B$", DR), punkt(M, "$M$", DOWN)]; L = [always_redraw(lambda P=P: Line(P, C(), color=DUNKEL, stroke_width=6)) for P in (A, B)]; X = always_redraw(lambda: Dot(C(), .12, color=C_).set_z_index(4)); R = always_redraw(lambda: Winkel(C(), A, B, C_, r=.6, recht=True)); cn = always_redraw(lambda: text("$C$", 34).move_to(polar(M, r + .38, v.get_value())))
+        self.sag("Jetzt ein Halbkreis über der Strecke A B. Auf ihm wählen wir irgendeinen Punkt C.", FadeIn(h), [Create(ab), *[FadeIn(q) for q in p], Create(hk)], [FadeIn(q) for q in (*L, X, cn)])
+        t = T("bei $C$: immer 90°", 1.2, ("90°", C_)); self.sag("Wandert C auf dem Halbkreis, ändert sich das Dreieck. Aber der Winkel bei C bleibt immer ein rechter.", FadeIn(R), fahre(v, 70, 130), fahre(v, 130, 40), [fahre(v, 40, 62), FadeIn(t)]); [q.clear_updaters() for q in (*L, X, R, cn)]
+        t2 = T("Satz des Thales", 1.9, g=38); self.sag("Das ist der Satz des Thales. Und warum ist das so?", FadeIn(t2)); C = polar(M, r, 62); mc = strecke(M, C, ZWEI, 6); rr = [text("$r$", 32).move_to(q) for q in ((A + M) / 2 + UP * .28, (M + B) / 2 + UP * .28, (M + C) / 2 + LEFT * .28 + UP * .05)]
+        self.sag("Verbinde C mit dem Mittelpunkt. A, B und C sind alle gleich weit von M entfernt. So entstehen zwei gleichschenklige Dreiecke.", [Create(mc), FadeOut(R)], [FadeIn(q) for q in rr])
+        W = [Winkel(A, B, C, X_, "$α$", r=.95, weit=.7), Winkel(C, A, M, X_, "$α$", r=.95, weit=.72), Winkel(B, A, C, Y_, "$β$", r=.75), Winkel(C, M, B, Y_, "$β$", r=.75)]; self.sag("In jedem sind die Basiswinkel gleich: zweimal Alpha und zweimal Beta.", [FadeIn(W[0]), FadeIn(W[1])], [FadeIn(W[2]), FadeIn(W[3])])
+        f = [links(text(q, 40), 1, y) for q, y in (("$α + α + β + β = 180°$", .2), ("$α + β = 90°$", -.6))]; self.sag("Alle zusammen sind hundertachtzig Grad. Die Hälfte davon, also neunzig Grad, liegt bei C.", FadeIn(f[0]), FadeIn(f[1]), hebe(VGroup(W[1], W[3]), 1.2), unter="Alle zusammen sind 180°. Die Hälfte davon, also 90°, liegt bei C."); self.leere()
+        # selbst
+        h = text("Im Heft: $C$ liegt auf dem Halbkreis. Wie groß ist $β$?", 32, DUNKEL, True).move_to([-1, 3.2, 0]); C = polar(M, r, 70); D = Dreieck(A, B, C, seiten=None, farben=None); w, b = Winkel(A, B, C, X_, "$35°$", r=1.15, weit=.68), Winkel(B, A, C, Y_, "$β$", r=.75); self.sag("Jetzt du: C liegt auf dem Halbkreis. Wie groß ist Beta? Halte das Video dafür an.", FadeIn(h), [Create(hk), FadeIn(D), FadeIn(punkt(M, "$M$", DOWN))], [FadeIn(w), FadeIn(b)]); self.denkpause()
+        f = [T("Thales: $γ = 90°$", 1, ("90°", C_), g=36), male(links(text("$β = 180° - 90° - 35°$", 38), 1, .1), ("90°", C_), ("35°", X_)), links(text("$β = 55°$ ✓", 44, GRUEN, True), 1, -.9)]; self.sag("Nach Thales liegt bei C ein rechter Winkel. Hundertachtzig minus neunzig minus fünfunddreißig ergibt fünfundfünfzig Grad.", [FadeIn(Winkel(C, A, B, C_, r=.6, recht=True)), FadeIn(f[0])], FadeIn(f[1]), FadeIn(f[2]), unter="Nach Thales liegt bei C ein rechter Winkel. 180° − 90° − 35° = 55°."); self.leere()
+        k, m = self.merke("Zwei Sätze", "Gleichschenklig: Die Basiswinkel sind gleich groß.", "Thales: $C$ auf dem Halbkreis über $AB$ $\\Rightarrow$ 90° bei $C$")
+        self.sag("Merke: Sind zwei Seiten gleich lang, dann sind auch die Basiswinkel gleich groß.", FadeIn(k), FadeIn(m[0])); self.sag("Und liegt C auf dem Halbkreis über A B, dann ist bei C ein rechter Winkel. Das ist der Satz des Thales.", FadeIn(m[1]), pause=.8)

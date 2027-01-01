@@ -29,7 +29,7 @@ def sprich(text):
 
 
 def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
-ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}"}
+ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "⊥": r"\perp ", "∥": r"\parallel "}
 def latex(t):
     """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
     z = LAGER / "tex" / (hashlib.sha256(t.encode()).hexdigest()[:20] + ".svg")
@@ -47,10 +47,11 @@ def latex(t):
     k = LAGER / f"roh/{z.stem}_{os.getpid()}.svg"      # eigener Name je Satz: Manim merkt sich Dateien nach Namen
     k.parent.mkdir(parents=True, exist_ok=True); shutil.copy(z, k); m = SVGMobject(str(k), height=None, width=None); k.unlink(); return VGroup(*m.family_members_with_points())
 def _fertig(m, g, farbe): return m.scale(g * MASS, about_point=ORIGIN).set_fill(farbe, 1).set_stroke(farbe, .5).move_to(ORIGIN)      # feiner Strich: Latin Modern ist für Bildschirme etwas dünn
-ROLLE = {"x": X_, "y": Y_, "m": M_, "a": M_, "c": C_, "b": Y_, "G": C_, "W": Y_, "K": C_, "Z": Y_, "p": M_}
+ROLLE = {"x": X_, "y": Y_, "m": M_, "a": M_, "c": C_, "b": Y_, "G": C_, "W": Y_, "K": C_, "Z": Y_, "p": M_, "α": X_, "β": Y_, "γ": C_}; _ROLLE = dict(ROLLE)
+def rolle(**k): ROLLE.clear(); ROLLE.update(_ROLLE | k)      # am Anfang von inhalt(): andere Buchstabenfarben nur für dieses Video
 # Gleichungen, deren Zahlen von selbst die Farbe ihrer Rolle bekommen (ganze Zeile muss passen, Hochzahlen stehen einfach dahinter)
 MUSTER = [(r"y=(−?\d*)x\+?(−?\d+)?", M_, C_), (r"y=(−?\d+)/(\d+)x\+?(−?\d+)", M_, X_, C_), (r"(?:y=)?(−?\d+)·(\(?−?\d+\)?)\+?(−?\d+)=(−?\d+)", M_, X_, C_, Y_), (r"(−?\d+)=(−?\d+)·(\d+)\+c", Y_, M_, X_), (r"(−?\d+)=c", C_), (r"c=(−?\d+)", C_), (r"a=([\d,]+)", M_), (r"x=(−?[\d,]+)", X_)]
-def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ",")).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
+def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ",")).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\left", "").replace(r"\right", "").replace(r"\!", "").replace(r"\;", "").replace(r"\sin", "sin").replace(r"\cos", "cos").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
 def faerbe(m, f):
     for z in m: z.set_fill(f, 1).set_stroke(f, 1)
     return m
@@ -65,7 +66,7 @@ def male(m, *paare):
     return m
 def rollen(m, t, muster=MUSTER):
     """Buchstaben und Zahlen einer Gleichung nach ihrer Rolle färben, t: ein Zeichen je Teil von m"""
-    for z, c in zip(m, re.sub("log", "···", t)):
+    for z, c in zip(m, re.sub("log|sin|cos", "···", t)):
         if c in ROLLE: faerbe([z], ROLLE[c])
     if t.startswith("f("): faerbe([m[0], m[1], m[t.index(")")]], Y_)
     for k in re.finditer(r"\((−?\d+)\|(−?\d+)\)", t): faerbe(m[k.start(1):k.end(1)], X_); faerbe(m[k.start(2):k.end(2)], Y_)
@@ -88,7 +89,7 @@ def flug(q, z, bogen=.7): return TransformFromCopy(q, z, path_arc=bogen)      # 
 def schick(q, z, bogen=.5):
     """Dinge aus der Zeichnung (oder mehrere Zeichen) fliegen zu z und werden dort zu z. So sieht man, woher ein Teil der Gleichung kommt."""
     r = []
-    for m in q if isinstance(q, (list, tuple)) else [q]: c = m.copy(); e = m.copy(); e.scale(min(1, z.height * 1.2 / e.height)).move_to(z); r.append(Transform(c, e, path_arc=bogen, remover=True))
+    for m in q if isinstance(q, (list, tuple)) else [q]: c = m.copy(); e = m.copy(); e.scale(min(1, z.height * 1.2 / max(e.height, e.width / 9, 1e-6))).move_to(z); r.append(Transform(c, e, path_arc=bogen, remover=True))
     return r + [FadeIn(z, rate_func=spaet)]
 def wird(a, b):
     """Zeile a wird zu Zeile b: Links bleibt links, rechts bleibt rechts. Was bleibt, wandert, was verrechnet wird, verschmilzt."""
@@ -110,7 +111,7 @@ def text(t, g=34, farbe=DUNKEL, fett=False):
     """Text in Latin Modern. Alles Mathematische steht zwischen $…$."""
     o = t.split("$"); roh_ = list(o); roh = re.sub(r"[\s$]", "", t)
     for i, a in enumerate(o):
-        for k, v in ZEICHEN.items(): a = a.replace(k, v if i % 2 else {"−": "--", "€": r"\,\euro{}", "·": "$\\cdot$", "≠": "$\\neq$"}.get(k, v))
+        for k, v in ZEICHEN.items(): a = a.replace(k, v if i % 2 else {"−": "--", "€": r"\,\euro{}", "·": "$\\cdot$", "≠": "$\\neq$", "°": r"${}^{\circ}$"}.get(k, v))
         o[i] = a if i % 2 else re.sub(" {2,}", lambda m: r"\hspace*{%.1fem}" % (len(m[0]) * .3), a.replace(" \\,", "\\,")).replace("…", r"\dots{}").replace("✓", r"\ding{51}").replace("✗", r"\ding{55}").replace("%", r"\%")
     t = "$".join(o); m = _fertig(latex(r"\boldmath\textbf{" + t + "}" if fett else t), g * 1.12, farbe); m.t = roh; i = 0
     for k, a in enumerate(roh_):
@@ -137,7 +138,7 @@ class Erklaervideo(Scene):
     """nummer: Lektion, titel, kurz: was man danach kann, code: Mediencode aus blattwerk-inhalt/medien/codes.json"""
     nummer = titel = kurz = code = ""
     def construct(self):
-        self.spur = []; self.vorspann(); self.inhalt(); self.abspann(); self.untertitel()
+        rolle(); self.spur = []; self.vorspann(); self.inhalt(); self.abspann(); self.untertitel()
     # ------------------------------------------------ Sprecher
     def sag(self, satz, *anim, unter=None, pause=.35, takt=.5):
         """satz: so, wie er gesprochen wird („drei x“). unter: abweichender Untertitel („3x“). takt: so lange dauert jede Animation mindestens, auch über den Satz hinaus."""
