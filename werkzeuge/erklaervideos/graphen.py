@@ -31,6 +31,11 @@ def satz(t, x, y, *m, g=36, z=None, farbe=DUNKEL, fett=False):
     q = links(text(t, g, farbe, fett), x, y); q.t = z or q.t; return male(q, *m) if m else q
 def kopf(t, y=3.4, g=38, x=-.3): return text(t, g, DUNKEL, True).move_to([x, y, 0])      # Überschrift eines Abschnitts
 def farbig(m, f, *i): faerbe([m[k] for k in i], f); return m      # einzelne Zeichen nach ihrer Stelle färben
+def striche(w):
+    """Funktionsklammern färben: f violett, erste Ableitung rot wie die Steigung, zweite petrol, dritte ocker"""
+    t = klar(w.t); t = t.replace("≠", "≠≠") if len(t) < len(w) else t; assert len(t) == len(w), (t, len(t), len(w)); w.t = t      # „≠“ besteht aus zwei Zeichen
+    for m in re.finditer(r"f('*)\(([^()]*)\)", t): farbig(w, (Y_, M_, ZWEI, C_)[len(m[1])], *range(m.start(), m.start(2)), m.end() - 1)
+    return w
 def unterlegt(m): return VGroup(Rectangle(width=m.width + .16, height=m.height + .12, stroke_width=0, fill_color=GRUND, fill_opacity=.9).move_to(m).set_z_index(1), m.set_z_index(2))      # Schrift auf dem Gitter bleibt lesbar
 def fahre(u, a, b): return UpdateFromAlphaFunc(u, lambda m, t: m.set_value(a + (b - a) * t), rate_func=linear)      # u.animate geht je Satz nur einmal: Das zweite Ziel überschreibt das erste
 def weg(*m): return [FadeOut(q) for q in m]
