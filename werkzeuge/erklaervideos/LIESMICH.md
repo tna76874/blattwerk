@@ -3,9 +3,12 @@
 Kurze Videos zu den Lektionen: Animation mit Manim, Sprecher mit Qwen3-TTS, Untertitel aus demselben Text.
 
 - `rahmen.py`: Vorspann mit dem Blattwerk-Zeichen, Sprecher, Untertitel, LaTeX-Satz, Merkkasten, Waage, Abspann
+- `graphen.py`: Koordinatensystem (`Netz`), Formeln mit Hochzahlen und Brüchen (`formel`), Tabellen mit Rechenpfeilen (`Tafel`)
 - `m7_2_1.py` …: je Video eine Klasse mit `nummer`, `titel`, `kurz`, `code` und `inhalt()`. `sag("Satz", Animation, …)` spricht den Satz und verteilt die Animationen auf seine Dauer.
 - `sprecher.py`: schreibt für jeden Satz einen Auftrag nach `blattwerk-inhalt/sprache/stuecke` und meldet, welcher Ton fehlt oder angehört werden sollte. Gesprochen wird dort mit `sprechen.py`, siehe `blattwerk-inhalt/sprache/LIESMICH.md`. `bauen.py` baut nur Videos, deren Sätze alle da sind.
-- `bauen.py [schnell] [nach ORDNER] [M7_2_1 …]`: baut nur Geändertes nach `lager/fertig/`. „schnell“ rendert klein zum Ansehen.
+- `bauen.py [schnell] [nach ORDNER] [M7_2_1 …]`: baut nur Geändertes nach `lager/fertig/`. „schnell“ rendert klein zum Ansehen, „stumm“ ebenso, aber ohne dass schon Ton da sein muss.
+- `vorbereitet/`: fertig geschriebene Videos, deren Ton noch fehlt. Sie werden nicht veröffentlicht und haben noch keinen vergebenen Mediencode.
+- `pruefe.py [bilder] [M7_3_1 …]`: läuft in Sekunden durch die Szenen und meldet Fehler, Überdeckungen und was aus dem Bild ragt. Mit `bilder` legt es nach jedem Satz ein Standbild auf Kontaktbögen in `lager/boegen/` ab. Immer auch ansehen, der Prüfer findet nicht alles.
 
 Gerendert wird nur auf dem eigenen Rechner: `make erklaervideos` baut Geändertes und legt MP4, Untertitel, Titelbild und `liste.json` nach `blattwerk-material/erklaervideos/`, offen und unverschlüsselt. Auf GitHub wird nichts gerendert. Zum Veröffentlichen `material.sh videos` im Inhalte-Repo aufrufen: Es baut und hält den Stand fest, danach `repos/push.sh`. So bleiben Website und Image klein.
 
@@ -13,9 +16,9 @@ Erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen. Da
 
 ## Neues Video
 
-1. Datei schreiben, Name wie die Lektion (`m7_2_1.py`, Klasse `M7_2_1`).
-2. Mediencode: Titel in `blattwerk-inhalt/medien/erklaervideos.json` eintragen, dort in `werkzeuge/medien` `codes.py vergeben` und `auswahl.py` aufrufen, Code in die Datei schreiben. Der Test `tests/erklaervideos.test.ts` prüft, ob alles zusammenpasst.
-3. `sprecher.py` aufrufen, dann `sprechen.py` im Inhalte-Repo.
+1. Datei in `vorbereitet/` schreiben, Name wie die Lektion (`m7_2_1.py`, Klasse `M7_2_1`). `pruefe.py` aufrufen, dann `bauen.py stumm` und ansehen (`lager/fertig/<Name>_stumm.mp4`).
+2. `sprecher.py` schreibt die Sprechaufträge, auch für `vorbereitet/`. Irgendwann, wenn der Rechner Zeit hat: `sprechen.py` im Inhalte-Repo.
+3. Sind alle Sätze gesprochen: Datei aus `vorbereitet/` hierher verschieben. Titel in `blattwerk-inhalt/medien/erklaervideos.json` eintragen, dort in `werkzeuge/medien` `codes.py vergeben` und `auswahl.py` aufrufen. Der Code steht in der Datei schon so, wie `codes.py` ihn berechnet. Der Test `tests/erklaervideos.test.ts` prüft, ob alles zusammenpasst.
 4. Mit `bauen.py schnell` ansehen und anhören, dann `material.sh videos`. Quellen und Töne committen. Die Medienseite, die Lektion und der Code finden das Video von selbst.
 
 ## Regeln

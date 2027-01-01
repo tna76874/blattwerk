@@ -16,15 +16,18 @@ def auftrag(s, fuer, stimme=None):
 def titelsatz(t): return t if t[-1] in "?!" else t + "."
 
 
+def quelle(n):
+    """W oder vorbereitet/: Dort warten Videos, deren Ton noch fehlt."""
+    p = W / f"{n.lower()}.py"; return p if p.exists() else W / "vorbereitet" / p.name
 def saetze(n):
     """der Titel und alle fest geschriebenen Sätze in sag("…"), in der Reihenfolge des Videos"""
-    q = (W / f"{n.lower()}.py").read_text("utf8"); S = [titelsatz(re.search(r'nummer, titel = ".*?", "(.*?)"', q)[1])]
+    q = quelle(n).read_text("utf8"); S = [titelsatz(re.search(r'nummer, titel = ".*?", "(.*?)"', q)[1])]
     A = [k for k in ast.walk(ast.parse(q)) if isinstance(k, ast.Call) and isinstance(k.func, ast.Attribute) and k.func.attr == "sag"]
     for k in sorted(A, key=lambda k: (k.lineno, k.col_offset)):
         if not isinstance(k.args[0], ast.Constant): raise SystemExit(f"{n}, Zeile {k.lineno}: sag() braucht einen festen Satz")
         S.append(k.args[0].value)
     return S + [SCHLUSS]
-def videos(): return sorted(p.stem.upper() for p in W.glob("[a-z]*_*_*.py"))
+def videos(): return sorted(p.stem.upper() for o in (W, W / "vorbereitet") for p in o.glob("[a-z]*_*_*.py"))
 
 
 def auftraege():

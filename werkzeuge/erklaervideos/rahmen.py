@@ -9,18 +9,26 @@ W = pathlib.Path(__file__).resolve().parent; BW = W.parents[1]; LAGER = pathlib.
 for s in ("Regular", "Bold"): manimpango.register_font(str(BW / f"werkzeuge/luanti/aussehen/schrift/AtkinsonHyperlegible-{s}.ttf"))
 SCHRIFT = "Atkinson Hyperlegible"; DUNKEL, GRUND, HELL, GELB, BLAU, BLAUHELL, GRUEN, ROT, GRAU = "#17324d", "#eef4f9", "#d5dfe8", "#ffc83d", "#1f5fc4", "#dbe8fc", "#1c7a46", "#b3261e", "#52687c"
 config.background_color = GRUND
+STUMM = os.environ.get("ERKLAER_STUMM") == "1"; TEMPO = 15      # bauen.py stumm: Zeichen je Sekunde, gemessen an den ersten drei Videos
 MASS = .00031      # Größe von Latin Modern, geeicht an der Ziffernhöhe der Hausschrift
 
 
 def sprich(text):
-    """Satz -> (WAV-Datei, Dauer). Gesprochen wurde er vorher (sprecher.py)."""
+    """Satz -> (WAV-Datei, Dauer). Gesprochen wurde er vorher (sprecher.py). In der stummen Vorschau: Stille, so lang wie der Satz ungefähr dauert."""
+    if STUMM:
+        d = .5 + len(text) / TEMPO; z = LAGER / f"ton/stille-{round(d * 10)}.wav"; z.parent.mkdir(parents=True, exist_ok=True)
+        if not z.exists():
+            t = z.with_suffix(f".{os.getpid()}.wav")
+            with wave.open(str(t), "wb") as w: w.setparams((1, 2, 24000, 0, "NONE", "")); w.writeframes(bytes(2 * int(2400 * round(d * 10))))
+            t.rename(z)
+        return str(z), round(d * 10) / 10
     q = sprecher.ton(text); z = LAGER / "ton" / f"{q.stem}-{hashlib.sha256(q.read_bytes()).hexdigest()[:8]}.wav"; z.parent.mkdir(parents=True, exist_ok=True)
     if not z.exists(): t = z.with_suffix(f".{os.getpid()}.wav"); subprocess.run([shutil.which("ffmpeg"), "-y", "-loglevel", "error", "-i", q, t], check=True); t.rename(z)
     with wave.open(str(z)) as w: return str(z), w.getnframes() / w.getframerate()
 
 
 def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
-ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "€": r"\text{\euro}"}
+ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "→": r"\to ", "€": r"\text{\euro}"}
 def latex(t):
     """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
     z = LAGER / "tex" / (hashlib.sha256(t.encode()).hexdigest()[:20] + ".svg")
@@ -104,7 +112,7 @@ class Erklaervideo(Scene):
             for x in t.split(): zeilen[-1:] = [zeilen[-1] + " " + x if zeilen[-1] else x] if len(zeilen) == k or len(zeilen[-1]) + len(x) / 2 < ziel else [zeilen[-1], x]
             n, v = sum(map(len, zeilen)), a
             for y in zeilen: e = v + (b - a) * len(y) / n; aus += [f"{z(v)} --> {z(e)}", y, ""]; v = e
-        (LAGER / "fertig").mkdir(parents=True, exist_ok=True); (LAGER / f"fertig/{type(self).__name__}.vtt").write_text("\n".join(aus), "utf8")
+        (LAGER / "fertig").mkdir(parents=True, exist_ok=True); (LAGER / f"fertig/{type(self).__name__}{'_stumm' if STUMM else ''}.vtt").write_text("\n".join(aus), "utf8")
     # ------------------------------------------------ Vorspann und Abspann
     def figur(self, h=3.4):
         """Das Blattwerk-Blatt. Teile in Zeichenreihenfolge: Schatten, Beine, linker Arm, rechter Arm, Stift (2), Blatt …"""
