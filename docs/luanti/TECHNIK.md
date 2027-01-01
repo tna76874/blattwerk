@@ -125,6 +125,7 @@ Der Editor (`luanti/editor.html`, `src/luanti/editor.ts`) ist die Umgebung der P
 ## Handy und Tablet
 
 - Die Knöpfe zeichnet Luanti selbst. Ihre Lage steht in `spiel.js` (`KNOEPFE`), damit sie nicht auf der Blockleiste liegen.
+- **Größe:** Luanti misst Knöpfe, Blockleiste und Schrift an `devicePixelRatio`. Unser Bild ist gröber (`dichte()`), damit einfache Handys mitkommen. `display_density_factor` rechnet das um. Setzt man dort `dichte()` selbst ein, wird alles bis zu dreimal so groß wie gewollt.
 - **Berührungen** nimmt `CIrrDeviceSDL.cpp` selbst entgegen, nicht SDL. SDL fragt bei jeder Berührung im Hauptfenster nach der Größe der Fläche und verarbeitet beim Warten schon das nächste Ereignis. So könnte das letzte „Bewegen“ nach dem „Loslassen“ ankommen, und die Figur liefe weiter.
 - **Tippen:** Im Spiel gibt es keine Bildschirmtastatur. Luanti meldet über `bw_tippen`, wo das Textfeld liegt. Tippt jemand darauf, erscheint oben eine Schreibzeile, deren Änderungen als Tasten ins Spiel gehen.
 - **Wer führt:** Handys und Tablets übernehmen die Welt nie von selbst (`mobil` in `dienst.ts`). Ohne Computer gibt es den Knopf „Trotzdem hier starten“.

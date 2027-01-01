@@ -83,6 +83,43 @@ function T.schulhaus()
 end
 function T.baubote() for _, p in ipairs(W.plaetze) do q(p.x - (p.x > 0 and 7 or -7), 1, p.z - 5, 1, 4, 11, "default:brick") end
 	for i, m in ipairs({{0, 1, 0, "red"}, {1, 1, 0, "yellow"}, {2, 1, 0, "red"}, {0, 1, 1, "blue"}, {0, 2, 0, "yellow"}, {0, 3, 0, "green"}, {2, 2, 0, "blue"}, {1, 2, 0, "green"}}) do s(-1 + m[1], m[2], 54 + m[3], "wool:" .. m[4]) end end
+function T.regelwelt() -- Bäche trennen die Nachbarn: Eine Brücke geht nur gemeinsam. Hinten ein beschädigtes Haus als Gesprächsanlass
+	for _, x in ipairs({-18, 18}) do for _, z in ipairs({7, 24, 41}) do q(x - 8, 0, z, 17, 1, 4, "default:river_water_source"); q(x - 8, 1, z, 17, 1, 4, "air") end end
+	haus(-4, 68, 9, 7, 3, "default:wood", "brick", "default:tree"); q(-5, 2, 67, 4, 6, 3, "air"); q(2, 4, 67, 4, 4, 4, "air"); s(-3, 1, 68, "air")
+	for _, k in ipairs({{-6, 65}, {-3, 64}, {-7, 68}, {5, 65}, {7, 67}}) do s(k[1], 1, k[2], k[1] % 2 == 0 and "default:wood" or "default:brick") end
+	q(-13, 1, 66, 5, 3, 1, "default:stonebrick"); schild(-11, 2, 65, "Was ist hier passiert?"); q(9, 1, 66, 5, 3, 1, "default:stonebrick"); schild(11, 2, 65, "Wer hilft beim Aufbauen?")
+	q(4, 1, 60, 7, 4, 1, "default:stone_block"); q(3, 1, 60, 1, 5, 1, "default:tree"); q(11, 1, 60, 1, 5, 1, "default:tree"); schild(7, 4, 59, "Regelwand: Hier hängt ihr eure Regeln auf.")
+end
+function T.kulisse() -- Von vorn ein Schloss, von hinten eine Wand mit Stützen
+	local z, w = 72, "default:silver_sandstone_block"
+	q(-12, 1, z, 25, 8, 1, w); for x = -12, 12, 2 do s(x, 9, z, w) end
+	for _, x in ipairs({-16, 12}) do q(x, 1, z, 5, 13, 1, "default:stonebrick"); for i = 0, 4, 2 do s(x + i, 14, z, "default:stonebrick") end; for _, h in ipairs({4, 8, 11}) do s(x + 2, h, z, "default:glass") end end
+	q(-4, 1, z, 9, 15, 1, "default:stonebrick"); for i = 0, 4 do q(-4 + i, 16 + i, z, 9 - 2 * i, 1, 1, "wool:red") end; q(-1, 1, z, 3, 4, 1, "default:tree"); s(0, 12, z, "default:goldblock"); for _, x in ipairs({-2, 2}) do q(x, 8, z, 1, 2, 1, "default:glass") end
+	for _, x in ipairs({-9, -6, 6, 9}) do q(x, 4, z, 1, 2, 1, "default:glass") end
+	for _, x in ipairs({-14, -7, 7, 14}) do for i = 1, 5 do s(x, 7 - i, z + i, "default:wood") end; s(x, 1, z + 6, "default:tree") end
+	for i, k in ipairs({{0, 61, "Kamera 1: Was siehst du?"}, {-24, 74, "Kamera 2: Was hat sich geändert?"}, {0, 84, "Kamera 3: Und jetzt?"}}) do s(k[1], 0, k[2], "wool:yellow"); q(k[1] + 2, 1, k[2] + 1, 1, 2, 1, "default:tree"); schild(k[1] + 2, 2, k[2], k[3]) end
+	for _, p in ipairs(W.plaetze) do s(p.x + (p.x > 0 and -5 or 5), 0, p.z, "wool:yellow") end
+end
+function T.ausstellung() -- Je Platz eine Rückwand für Tafeln, hinten ein Beispiel
+	for _, p in ipairs(W.plaetze) do q(p.x - 4, 1, p.z + 5, 9, 3, 1, "default:silver_sandstone_block"); q(p.x - 4, 4, p.z + 5, 9, 1, 1, "wool:white") end
+	for x = -13, 13 do for z = 62, 84 do s(x, 0, z, (x + z) % 2 == 0 and "default:silver_sandstone_block" or "default:stone_block"); s(x, 1, z, "air") end end
+	for h = 1, 15 do q(-2, h, 72, 5, 1, 5, math.floor((h - 1) / 3) % 2 == 0 and "wool:white" or "wool:red", true) end; q(-3, 16, 71, 7, 1, 7, "default:stonebrick"); q(-1, 17, 73, 3, 3, 3, "default:glass", true); q(0, 17, 74, 1, 2, 1, "default:meselamp"); q(-2, 20, 72, 5, 1, 5, "wool:red"); q(-1, 21, 73, 3, 1, 3, "wool:red")
+	q(-10, 1, 68, 5, 3, 1, "wool:white"); q(6, 1, 68, 5, 3, 1, "wool:white"); q(6, 1, 80, 5, 3, 1, "wool:white")
+	schild(-8, 2, 67, "Leuchtturm. Sein Licht zeigt Schiffen nachts den Weg."); schild(8, 2, 67, "Jeder Turm blinkt in einem eigenen Takt. So erkennt man ihn."); schild(8, 2, 79, "Und woher wissen wir das? Hier steht eure Quelle.")
+end
+function T.nochrunde() -- Jahrmarkt mit sechs Tricks, mit denen Spiele uns festhalten
+	for x = -20, 20 do for z = 60, 92 do s(x, 0, z, (x + z) % 2 == 0 and "default:sandstone_block" or "default:silver_sandstone_block"); s(x, 1, z, "air") end end
+	local x0, z0 = -17, 76; q(x0 + 1, 1, z0 + 1, 5, 25, 5, "wool:violet") -- Turm mit Treppe rundherum
+	local ring = {}; for i = 0, 6 do table.insert(ring, {i, 0}) end; for i = 1, 6 do table.insert(ring, {6, i}) end; for i = 5, 0, -1 do table.insert(ring, {i, 6}) end; for i = 5, 1, -1 do table.insert(ring, {0, i}) end
+	for k = 0, 47 do local r = ring[k % 24 + 1]; s(x0 + r[1], 1 + math.floor(k / 2), z0 + r[2], k % 4 < 2 and "wool:yellow" or "wool:orange") end
+	schild(x0 + 3, 4, z0, "Nur noch 3 Stufen!"); schild(x0 + 3, 16, z0, "Fast oben! Nur noch 3 Stufen!"); q(x0 + 3, 26, z0 + 3, 1, 2, 1, "default:goldblock"); schild(x0 + 3, 26, z0 + 2, "Bald kommt Stufe 2. Bleib dran!")
+	local function bude(x, z, f, text) q(x, 1, z, 7, 4, 1, "wool:" .. f); for i = 0, 6 do q(x + i, 5, z - 2, 1, 1, 3, i % 2 == 0 and "wool:white" or "wool:" .. f) end; q(x, 1, z - 2, 1, 4, 1, "default:tree"); q(x + 6, 1, z - 2, 1, 4, 1, "default:tree"); schild(x + 3, 3, z - 1, text) end
+	bude(-16, 68, "red", "Was ist drin? Öffne noch eine!"); for i = 1, 5, 2 do s(-16 + i, 1, 67, "default:chest", 2) end
+	bude(-4, 74, "blue", "Tag 6 von 7. Morgen nicht vergessen!"); for i = 0, 6 do s(-4 + i, 4, 74, i < 6 and "wool:green" or "default:goldblock") end
+	bude(10, 68, "green", "Du bist auf Platz 4. Nur 2 Punkte fehlen!"); q(11, 6, 68, 1, 2, 1, "default:stone_block"); q(13, 6, 68, 1, 3, 1, "default:goldblock"); q(15, 6, 68, 1, 1, 1, "default:brick")
+	bude(10, 82, "pink", "Nur noch heute!"); for i = 1, 5, 2 do s(10 + i, 1, 81, "default:goldblock") end
+	q(-4, 1, 91, 9, 6, 1, "wool:dark_grey"); q(-1, 1, 91, 3, 3, 1, "air"); schild(0, 5, 90, "Ausgang. Willst du wirklich schon gehen?")
+end
 function T.laufstrecke()
 	for i = 0, 5 do local x = -21 + i * 8; weg(x, -10, x + 3, 90, i % 2 == 0 and "default:silver_sandstone_block" or "default:sandstone_block"); for z = -10, 90, 10 do local n = (z + 10) / 10; q(x, 0, z, 4, 1, 1, "wool:" .. (n % 5 == 0 and "red" or "yellow")); s(x + 4, 1, z, "wool:" .. FARBEN[i + 1]); s(x + 4, 2, z, "default:torch", 1) end end
 	for _, z in ipairs({-10, 90}) do q(-23, 1, z, 1, 7, 1, "default:tree"); q(24, 1, z, 1, 7, 1, "default:tree"); for x = -23, 24 do for h = 6, 7 do s(x, h, z, (x + h) % 2 == 0 and "wool:black" or "wool:white") end end end

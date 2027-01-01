@@ -2,7 +2,7 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1">
 <meta name="robots" content="noindex">
 <!-- Das Spiel spricht nur mit dieser Website, nie mit anderen Servern. -->
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' blob: 'wasm-unsafe-eval' 'unsafe-eval'; worker-src 'self' blob:; connect-src 'self' blob:; style-src 'unsafe-inline'; img-src 'self' blob: data:; font-src 'self'; media-src blob:; frame-src 'self'; base-uri 'none'; form-action 'none'">
@@ -16,7 +16,7 @@ html{--oben:48px}html.mobil{--oben:42px;touch-action:none;overscroll-behavior:no
 .marke{flex:none;height:36px;padding:2px 10px 2px 6px;border-radius:11px;background:#fff}.marke img{display:block;height:32px}#was{flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#was.schlimm{color:var(--gelb);font-weight:700}
 button{font:inherit;font-weight:700;min-height:2.4rem;padding:.3rem 1rem;border:2px solid var(--li);border-bottom-width:4px;border-radius:13px;background:#fff;color:var(--dk);cursor:pointer}button:hover{background:#edf3f8}button:active{transform:translateY(2px);border-bottom-width:2px;margin-bottom:2px}button:focus-visible{outline:3px solid #e08a00;outline-offset:1px}button.haupt{background:var(--blau);border-color:var(--blau);border-bottom-color:#0005;color:#fff;padding:.5rem 1.3rem}
 #leiste button{min-height:0;height:34px;padding:0 .8rem;border-width:0 0 3px;border-color:#0003;border-radius:11px}#verwalten{background:var(--gelb)!important}
-#canvas{position:absolute;top:var(--oben);left:0;touch-action:none;outline:0;background:#9fd6f7}
+#canvas{position:absolute;top:var(--oben);left:0;width:100%;height:calc(100% - var(--oben));touch-action:none;outline:0;background:#9fd6f7}
 #vorn{position:absolute;inset:var(--oben) 0 0 0;touch-action:pan-y;display:flex;overflow:auto;padding:1.2rem;background:linear-gradient(#8fd0f7,#dff1fb 60%,#bfe6c8 60%,#a5d9b2)}
 #karte{margin:auto;background:#fff;border-radius:28px;padding:0 1.8rem 1.6rem;max-width:42rem;width:100%;box-shadow:0 10px 0 #17324d22}#karte .bild{display:block;height:min(30vh,15rem);margin:-.4rem auto 0;max-width:100%}
 #karte h1{margin:.2rem 0 .3rem;font-size:1.9rem;line-height:1.15;text-align:center;text-wrap:balance}#text{margin:.2rem 0 .9rem;text-align:center}#konto{display:grid;gap:.6rem;max-width:22rem;margin:0 auto}#konto label{display:grid;font-weight:700}#konto input{font:inherit;font-weight:400;min-height:2.6rem;padding:.3rem .8rem;border:2px solid var(--li);border-radius:12px;min-width:0}#knoepfe{display:flex;justify-content:center;margin:.6rem 0 0}

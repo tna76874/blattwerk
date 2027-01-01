@@ -2,7 +2,7 @@
 
 Beim Anlegen einer Welt wählst du ein Thema. Dann steht die Landschaft schon, die Bauplätze sind verteilt, und im Rucksack liegen nur die Blöcke, die zur Aufgabe passen. Ändern kannst du alles.
 
-Die Bilder sind im Spiel aufgenommen. Figuren und Bauten auf den Plätzen sind gestellt: So könnte es aussehen, wenn eine Klasse eine Weile gebaut hat. Mit einer echten Klasse ist es noch nicht erprobt.
+Die Bilder sind im Spiel aufgenommen. Bei den vier Welten zur Medienbildung siehst du sie leer, wie beim Start. Bei den übrigen sind Figuren und Bauten auf den Plätzen gestellt: So könnte es aussehen, wenn eine Klasse eine Weile gebaut hat. Mit einer echten Klasse ist es noch nicht erprobt.
 
 ## Schatzkarte
 
@@ -27,6 +27,30 @@ Klasse 5–6: Mathe, Geografie, BNT. Wie groß ist unsere Schule, wenn ein Block
 Klasse 5–6: Deutsch, Englisch. Wie erkläre ich etwas, das die andere Person nicht sehen kann?
 
 ![Baubote: die Welt mit einer Klasse](../bilder/luanti-welt-baubote.webp)
+
+## Mein Bau, dein Bau
+
+Klasse 5–6: Medienbildung, Ethik. Welche Regeln braucht eine Welt, die allen gehört?
+
+![Mein Bau, dein Bau: die Welt beim Start](../bilder/luanti-welt-regelwelt.webp)
+
+## Nur Kulisse
+
+Klasse 5–6: Medienbildung, Deutsch, Kunst. Woran merkt man, dass ein Bild nur die halbe Wahrheit zeigt?
+
+![Nur Kulisse: die Welt beim Start](../bilder/luanti-welt-kulisse.webp)
+
+## Unsere Ausstellung
+
+Klasse 5–6: Medienbildung, Deutsch. Wann lernt ein Gast etwas aus unserer Ausstellung?
+
+![Unsere Ausstellung: die Welt beim Start](../bilder/luanti-welt-ausstellung.webp)
+
+## Noch eine Runde
+
+Klasse 5–6: Medienbildung, Deutsch. Wer entscheidet, wann Schluss ist, das Spiel oder ich?
+
+![Noch eine Runde: die Welt beim Start](../bilder/luanti-welt-nochrunde.webp)
 
 ## Laufstrecke
 
