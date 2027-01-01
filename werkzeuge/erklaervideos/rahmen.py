@@ -1,7 +1,7 @@
 """Gemeinsamer Rahmen der Erklärvideos: Vorspann mit dem Blattwerk-Zeichen, Sprecher, Untertitel, Formeln, Waage.
 Ein Video ist eine Klasse mit `nummer`, `titel` und `inhalt()`. Gesprochen wird mit sag("Satz", Animation, …): Die Animationen verteilen
 sich gleichmäßig auf die Dauer des Satzes, danach geht es weiter. So passen Bild und Ton immer zusammen, auch wenn ein Text sich ändert."""
-import hashlib, os, pathlib, re, shutil, subprocess, tempfile, wave
+import difflib, hashlib, os, pathlib, re, shutil, subprocess, tempfile, wave
 import manimpango
 import sprecher
 from manim import *
@@ -38,17 +38,40 @@ def latex(t):
     k = LAGER / f"roh/{z.stem}_{os.getpid()}.svg"      # eigener Name je Satz: Manim merkt sich Dateien nach Namen
     k.parent.mkdir(parents=True, exist_ok=True); shutil.copy(z, k); m = SVGMobject(str(k), height=None, width=None); k.unlink(); return VGroup(*m.family_members_with_points())
 def _fertig(m, g, farbe): return m.scale(g * MASS, about_point=ORIGIN).set_fill(farbe, 1).set_stroke(farbe, .5).move_to(ORIGIN)      # feiner Strich: Latin Modern ist für Bildschirme etwas dünn
+def spaet(p): return smooth(min(max((p - .6) / .4, 0), 1))      # erst am Ende der Bewegung
+def flug(q, z, bogen=.7): return TransformFromCopy(q, z, path_arc=bogen)      # ein Zeichen wandert an seinen neuen Platz
+def schick(q, z, bogen=.5):
+    """Dinge aus der Zeichnung (oder mehrere Zeichen) fliegen zu z und werden dort zu z. So sieht man, woher ein Teil der Gleichung kommt."""
+    r = []
+    for m in q if isinstance(q, (list, tuple)) else [q]: c = m.copy(); e = m.copy(); e.scale(min(1, z.height * 1.2 / e.height)).move_to(z); r.append(Transform(c, e, path_arc=bogen, remover=True))
+    return r + [FadeIn(z, rate_func=spaet)]
+def wird(a, b):
+    """Zeile a wird zu Zeile b: Links bleibt links, rechts bleibt rechts. Was bleibt, wandert, was verrechnet wird, verschmilzt."""
+    i, j = (next(k for k, c in enumerate(m.t) if c in "=<>≤≥") for m in (a, b)); r = [flug(a[i], b[j], 0)]
+    for A, B in ((range(i), range(j)), (range(i + 1, len(a.t)), range(j + 1, len(b.t)))):
+        p = [(A[x.a + n], B[x.b + n]) for x in difflib.SequenceMatcher(None, [a.t[k] for k in A], [b.t[k] for k in B], autojunk=False).get_matching_blocks() for n in range(x.size)]
+        r += [flug(a[x], b[y], 0) for x, y in p]; neu = [y for y in B if y not in {q for _, q in p}]; alt = [x for x in A if x not in {q for q, _ in p} and a.t[x].isdigit()]
+        if neu: z = VGroup(*[b[y] for y in neu]); r += schick([VGroup(*[a[x] for x in alt])], z, 0) if alt else [FadeIn(z)]
+    return r
+def teil(m, s, nr=0):
+    """die Zeichen von s im gesetzten Text m, z. B. teil(aufgabe, "26")"""
+    t = m.t
+    for l in ("ffi", "ffl", "ff", "fi", "fl"): t = t.replace(l, "\0")
+    assert len(t) == len(m), (t, len(t), len(m)); k = -1
+    for _ in range(nr + 1): k = t.index(s, k + 1)
+    return VGroup(*m[k:k + len(s)])
+def ohne(m, *weg): return VGroup(*[c for c in m if not any(c is w for w in weg)])      # nie zwei Bewegungen für dasselbe Zeichen: Es verschwände
 def text(t, g=34, farbe=DUNKEL, fett=False):
     """Text in Latin Modern. Alles Mathematische steht zwischen $…$."""
-    o = t.split("$")
+    o = t.split("$"); roh = re.sub(r"[\s$]", "", t)
     for i, a in enumerate(o):
         for k, v in ZEICHEN.items(): a = a.replace(k, v if i % 2 else {"−": "--", "€": r"\,\euro{}", "·": "$\\cdot$", "≠": "$\\neq$"}.get(k, v))
         o[i] = a if i % 2 else re.sub(" {2,}", lambda m: r"\hspace*{%.1fem}" % (len(m[0]) * .3), a.replace(" \\,", "\\,")).replace("…", r"\dots{}").replace("✓", r"\ding{51}").replace("✗", r"\ding{55}").replace("%", r"\%")
-    t = "$".join(o); return _fertig(latex(r"\boldmath\textbf{" + t + "}" if fett else t), g * 1.12, farbe)
+    t = "$".join(o); m = _fertig(latex(r"\boldmath\textbf{" + t + "}" if fett else t), g * 1.12, farbe); m.t = roh; return m
 def gl(t, g=46, farbe=DUNKEL):
     """Gleichung in einer Zeile, gesetzt mit LaTeX. x ist kursiv und blau. Die Zeichen sind einzeln ansprechbar: gl("3x + 2")[1] ist das x."""
     o = [c for c in t if c != " "]; r = "".join(ZEICHEN.get(c, c) for c in t); r = re.sub(r"(^|[=<>(]\s*)-", r"\1{-}", r)      # Vorzeichen ohne Abstand
-    m = _fertig(latex(f"${r}$"), g, farbe); assert len(o) == len(m), (t, len(o), len(m))
+    m = _fertig(latex(f"${r}$"), g, farbe); assert len(o) == len(m), (t, len(o), len(m)); m.t = "".join(o)
     for c, z in zip(o, m):
         if c == "x": z.set_fill(BLAU).set_stroke(BLAU, 1)
     return m
@@ -67,11 +90,11 @@ class Erklaervideo(Scene):
     def construct(self):
         self.spur = []; self.vorspann(); self.inhalt(); self.abspann(); self.untertitel()
     # ------------------------------------------------ Sprecher
-    def sag(self, satz, *anim, unter=None, pause=.35):
-        """satz: so, wie er gesprochen wird („drei x“). unter: abweichender Untertitel („3x“)."""
+    def sag(self, satz, *anim, unter=None, pause=.35, takt=.5):
+        """satz: so, wie er gesprochen wird („drei x“). unter: abweichender Untertitel („3x“). takt: so lange dauert jede Animation mindestens, auch über den Satz hinaus."""
         datei, d = sprich(satz); t0 = self.time; self.add_sound(datei); n = len(anim); self.spur.append((t0, t0 + d, unter or satz))
         for i, a in enumerate(anim):
-            a = a if isinstance(a, (list, tuple)) else [a]; rest = t0 + d * (i + 1) / n - self.time; z = min(max(rest, .5), 1.4); self.play(*a, run_time=z)
+            a = a if isinstance(a, (list, tuple)) else [a]; rest = t0 + d * (i + 1) / n - self.time; z = min(max(rest, takt), 1.4); self.play(*a, run_time=z)
             if (r := t0 + d * (i + 1) / n - self.time) > .05: self.wait(r)
         if (r := t0 + d + pause - self.time) > .05: self.wait(r)
     def untertitel(self):

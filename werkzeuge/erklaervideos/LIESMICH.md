@@ -9,19 +9,20 @@ Kurze Videos zu den Lektionen: Animation mit Manim, Sprecher mit Qwen3-TTS, Unte
 
 Gerendert wird nur auf dem eigenen Rechner: `make erklaervideos` baut Geändertes und legt MP4, Untertitel, Titelbild und `liste.json` nach `blattwerk-material/erklaervideos/`, offen und unverschlüsselt. Auf GitHub wird nichts gerendert. Zum Veröffentlichen `material.sh videos` im Inhalte-Repo aufrufen: Es baut und hält den Stand fest, danach `repos/push.sh`. So bleiben Website und Image klein.
 
-Jede neue Fassung bleibt in der Git-Geschichte liegen (einige MB je Video). Deshalb erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen.
+Erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen. Das Materialrepo hat immer nur einen Commit, alte Fassungen bleiben dort nicht liegen.
 
 ## Neues Video
 
 1. Datei schreiben, Name wie die Lektion (`m7_2_1.py`, Klasse `M7_2_1`).
 2. Mediencode: Titel in `blattwerk-inhalt/medien/erklaervideos.json` eintragen, dort in `werkzeuge/medien` `codes.py vergeben` und `auswahl.py` aufrufen, Code in die Datei schreiben. Der Test `tests/erklaervideos.test.ts` prüft, ob alles zusammenpasst.
 3. `sprecher.py` aufrufen, dann `sprechen.py` im Inhalte-Repo.
-4. Mit `bauen.py schnell` ansehen und anhören, dann `make erklaervideos` und alles committen. Die Medienseite, die Lektion und der Code finden das Video von selbst.
+4. Mit `bauen.py schnell` ansehen und anhören, dann `material.sh videos`. Quellen und Töne committen. Die Medienseite, die Lektion und der Code finden das Video von selbst.
 
 ## Regeln
 
 - Formeln im gesprochenen Satz ausschreiben („drei x plus zwei“), im Untertitel als Formel (`unter=`).
 - In Mathematik und Physik steht alles in LaTeX-Schrift: `gl()` für Gleichungen, `text()` für Text mit `$…$`. Nur der Schriftzug „Blattwerk“ hat seine Hausschrift.
+- Teile einer Gleichung kommen sichtbar von dort, wo sie herstammen: aus der Skizze, dem Text oder der Zeile darüber. `schick(Dinge, Ziel)` lässt Dinge in die Gleichung fliegen, `flug(Zeichen, Zeichen)` ein einzelnes Zeichen, `wird(Zeile, Zeile)` macht aus einer Zeile die nächste, `teil(text, "26")` findet Zeichen im Text. Nie zwei Bewegungen für dasselbe Zeichen in einem Schritt (`ohne`).
 - Alles muss ohne Ton und ohne Farbe verständlich sein. Unten rechts ist Platz für das Maskottchen frei.
 - Nach dem Rendern Standbilder ansehen und den Ton anhören.
 
