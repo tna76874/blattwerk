@@ -256,6 +256,28 @@ bewegung:
     - {s: 1, t: Diagramm und Bewegung, paare: [['waagerechte Linie im $t$-$s$-Diagramm', der Wagen steht], ['waagerechte Linie im $t$-$v$-Diagramm', gleich bleibende Geschwindigkeit], ['steigende Gerade im $t$-$v$-Diagramm', gleichmäßiges Anfahren], ['fallende Gerade im $t$-$v$-Diagramm bis 0', gleichmäßiges Bremsen]]}
     - {s: 2, t: Fläche im Diagramm, text: 'Ein Wagen fährt {t} s lang mit {v} m/s und bremst dann in {b} s gleichmäßig bis zum Stand. Berechne den gesamten Weg.', zahlen: {t: 2..10, v: 4..20/2, b: 2..8}, loesung: v*t+v*b/2, einheit: m, tipp: 'Rechteck und Dreieck unter dem Graphen', weg: '${v} \cdot {t} + \frac{{v} \cdot {b}}{2} = {=v*t+v*b/2}$'}
     - {s: 3, t: Fehler beim Bremsweg, text: 'Ein Auto fährt mit {k} km/h und bremst mit 5 m/s².', zahlen: {k: 36..144/9}, fehler: ['$v = {k} : 3{,}6 = {=k/3.6}\,\frac{\text{m}}{\text{s}}$', '$t = {=k/3.6} : 5 = {=k/18}\,\text{s}$', '$s = \frac{5}{2} \cdot {=k/18}^2 = {=round(2.5*(k/18)^2,2)}\,\text{m}$'], falsch: [[1, '$v = {k} \cdot 3{,}6 = {=k*3.6}\,\frac{\text{m}}{\text{s}}$', '$t = {=k*3.6} : 5 = {=k*0.72}\,\text{s}$', '$s = \frac{5}{2} \cdot {=k*0.72}^2 = {=round(2.5*(k*0.72)^2,2)}\,\text{m}$', '!Von km/h in m/s teilt man durch 3,6.'], [3, '$s = 5 \cdot {=k/18}^2 = {=round(5*(k/18)^2,2)}\,\text{m}$', '!Der Faktor $\frac{1}{2}$ fehlt.']]}
+schaltung:
+  probiere:
+    - ['Wähle „Zwei Lampen parallel“ und öffne einen der unteren Schalter. Was macht die andere Lampe?', 'Sie leuchtet unverändert weiter. An ihr liegt immer noch die volle Spannung der Batterie.']
+    - ['Wähle „Zwei Lampen in Reihe“. Vergleiche die Helligkeit mit dem einfachen Stromkreis.', 'Beide leuchten schwächer. Die Spannung der Batterie teilt sich auf die Lampen auf.']
+    - ['Öffne „Strom und Spannung messen“. Verdopple den Widerstand mit einem Doppelklick. Was zeigt der Strommesser?', 'Nur noch die Hälfte. Bei gleicher Spannung ist die Stromstärke umgekehrt proportional zum Widerstand.']
+    - ['Baue die Wechselschaltung auf der leeren Fläche selbst nach. Jeder Schalter soll die Lampe ein- und ausschalten.', 'Du brauchst zwei Umschalter. Zwei Leitungen verbinden ihre Ausgänge, und die Lampe leuchtet, wenn beide auf derselben Leitung stehen.']
+  aus: ['physik/9:2.1', 'physik/9:2.4']
+  aufgaben:
+    - {s: 1, t: Schaltzeichen, paare: [[Kreis mit Kreuz, Lampe], [Rechteck, Widerstand], [Kreis mit A, Strommesser], [Kreis mit V, Spannungsmesser], [langer und kurzer Strich, Batterie]]}
+    - {s: 2, t: Vorwiderstand, text: 'Eine Leuchtdiode braucht {u} V und {i} mA. Sie hängt an {U} V. Berechne den Vorwiderstand in Ohm.', zahlen: {u: [2, 3], i: [10, 20], U: [5, 9, 12]}, loesung: (U-u)/(i/1000), einheit: Ω, weg: '$R = \frac{{U} - {u}}{{=i/1000}} = {=(U-u)/(i/1000)}\,\Omega$'}
+    - {s: 3, t: Was geschieht?, aussagen: ['+ Überbrückt man eine von zwei Lampen in Reihe, leuchtet die andere heller. | An ihr liegt dann die ganze Spannung.', '- Ein Spannungsmesser gehört in Reihe zur Lampe. | Er wird parallel angeschlossen.', '+ Ein Strommesser direkt an der Batterie verursacht einen Kurzschluss. | Er hat fast keinen Widerstand.', '- Hinter der Lampe ist der Strom kleiner als davor. | In einem einfachen Kreis ist er überall gleich.']}
+optik:
+  probiere:
+    - ['Wähle „Von Glas in Luft“ und drehe den Strahl langsam zur Seite. Ab welchem Winkel kommt kein Licht mehr aus dem Glas?', 'Ab etwa 42° bei der Brechzahl 1,5. Dann wird alles Licht reflektiert, das nutzt der Lichtleiter.']
+    - ['Wähle „Bild einer Kerze“. Verschiebe den Schirm, bis beide Lichtpunkte scharf sind. Was fällt an ihrer Lage auf?', 'Oben und unten sind vertauscht. Das Bild einer Sammellinse auf dem Schirm steht auf dem Kopf.']
+    - ['Stelle bei „Sammellinse und Brennpunkt“ eine kleinere Brennweite ein. Wohin wandert der Brennpunkt?', 'Näher an die Linse. Eine Linse mit kleiner Brennweite knickt das Licht stärker.']
+    - ['Baue auf der leeren Fläche aus zwei Spiegeln ein Gerät, mit dem man um die Ecke sehen kann.', 'Zwei parallele Spiegel, beide um 45° geneigt, lenken das Licht zweimal um 90° um. So arbeitet ein Periskop.']
+  aus: ['physik/8:2.1', 'physik/8:2.2']
+  aufgaben:
+    - {s: 1, t: Spiegel oder Linse?, sorten: {wirft Licht zurück: [Badspiegel, Rückspiegel, Reflektor am Fahrrad], bricht Licht: [Lupe, Brille, Wassertropfen]}}
+    - {s: 2, t: Brennpunkt, text: 'Paralleles Licht trifft auf eine Sammellinse und trifft sich {b} cm dahinter in einem Punkt. Gib ihre Brennweite in cm an.', zahlen: {b: 5..40/5}, loesung: b, einheit: cm, weg: 'Paralleles Licht trifft sich im Brennpunkt. Sein Abstand zur Linse ist die Brennweite, also {b} cm.'}
+    - {s: 3, t: Licht im Glas, aussagen: ['+ Beim Übergang von Luft in Glas wird Licht zum Lot hin gebrochen. | Im Glas ist das Licht langsamer.', '- Senkrecht auf Glas treffendes Licht wird stark gebrochen. | Es läuft geradeaus weiter.', '+ Totalreflexion gibt es nur beim Übergang von Glas in Luft, nicht umgekehrt. | Nur dann wird vom Lot weg gebrochen.', '- Halbiert man eine Linse, zeigt sie nur noch das halbe Bild. | Das Bild bleibt ganz, es wird nur dunkler.']}
 stromkreis:
   probiere:
     - ['Vergrößere in der Reihenschaltung $R_1$. Was passiert mit dem Strom?', 'Er wird im ganzen Kreis kleiner, denn der Gesamtwiderstand wächst.']

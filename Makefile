@@ -3,7 +3,7 @@ PORT ?= 5173
 QUELLEN ?= ../blattwerk-inhalt/katalog
 export QUELLEN
 .DEFAULT_GOAL := hilfe
-.PHONY: hilfe dev test bau vorschau katalog generator neu sauber
+.PHONY: hilfe simulatoren simulatoren-neu dev test bau vorschau katalog generator neu sauber
 
 hilfe: ## diese Übersicht
 	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/^([a-z]+):.*## (.*)/  \1\t\2/' | expand -t 14
@@ -14,10 +14,19 @@ node_modules/.fertig: package-lock.json
 	npm install --no-save --no-audit --no-fund --no-update-notifier
 	@touch $@
 
-dev: node_modules/.fertig ## Entwicklungsserver, lädt bei jeder Änderung neu (PORT=5173)
+simulatoren: node_modules/.fertig ## Schaltungs- und Optiksimulator aus den Submodulen bauen (nur wenn etwas neu ist)
+	node werkzeuge/simulatoren/bauen.mjs
+
+simulatoren-neu: node_modules/.fertig ## neueste Fassung beider Simulatoren holen, bauen und prüfen (braucht Git und Netz)
+	git submodule update --init --remote werkzeuge/simulatoren/circuitjs1 werkzeuge/simulatoren/ray-optics
+	node werkzeuge/simulatoren/bauen.mjs
+	npx vitest run tests/simulatoren.test.ts
+	@echo "Passt alles im Browser? Dann: git add werkzeuge/simulatoren && git commit"
+
+dev: simulatoren ## Entwicklungsserver, lädt bei jeder Änderung neu (PORT=5173)
 	npx vite --host --port $(PORT) --strictPort
 
-test: node_modules/.fertig ## Typen prüfen, alle Lektionen und Musterlösungen ausführen
+test: simulatoren ## Typen prüfen, alle Lektionen und Musterlösungen ausführen
 	npx tsc --noEmit
 	npx vitest run
 

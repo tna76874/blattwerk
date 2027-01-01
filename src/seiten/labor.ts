@@ -9,15 +9,15 @@ export function laboreSeite() {
   const such = h('input', { type: 'search', placeholder: 'Suchen, z. B. Winkel oder Bits', 'aria-label': 'Labore durchsuchen', oninput: () => { const q = such.value.toLowerCase().trim(); for (const t of teile) { t.l.forEach(x => { x.el.hidden = !x.t.includes(q); }); t.el.hidden = t.l.every(x => x.el.hidden); } leer.hidden = teile.some(t => !t.el.hidden); } });
   return h('div', {}, h('h1', {}, 'Labore'), h('p', { class: 'vorspann' }, 'Regler ziehen, vermuten, nachprüfen. Zu jedem Labor gibt es Forscheraufträge und Übungen in drei Stufen.'), h('div', { class: 'laborsuche' }, such), leer, ...teile.map(t => t.el));
 }
-/** #/labor/<name>: Labor, Forscheraufträge und Übungsrunde mit eigenen und passenden Aufgaben. */
-export async function laborSeite(name: string, liste: Eintrag[]) {
+/** #/labor/<name>, bei den Simulatoren auch #/labor/<name>/<aufbau>: Labor, Forscheraufträge und Übungsrunde mit eigenen und passenden Aufgaben. */
+export async function laborSeite(name: string, liste: Eintrag[], aufbau = '') {
   const l = LABORE.find(x => x[0] === name); if (!l) throw new Error('Dieses Labor gibt es nicht.');
   const H = HEFTE[name], quellen = (H?.aus ?? []).map(liesQuelle), dazu = (await Promise.all(quellen.map(async q => (await heft(q.fach, q.klasse))[q.nr] ?? []))).flat(), alle = [...(H?.aufgaben ?? []), ...dazu], fach = LABORE.filter(x => x[2] === l[2]), i = fach.indexOf(l), themen = quellen.flatMap(q => liste.filter(x => x.fach === q.fach && x.klasse === q.klasse && x.nr === q.nr));
   const k = 'labor:' + name, erledigt = new Set(speicher.lies<number[]>(k, []));
   const auftraege = H?.probiere.map(([t, e], n) => { const c = h('input', { type: 'checkbox', checked: erledigt.has(n), 'aria-label': `Auftrag ${n + 1} erledigt`, onchange: () => { if (c.checked) erledigt.add(n); else erledigt.delete(n); speicher.setze(k, [...erledigt]); } }); return h('li', {}, c, h('div', {}, mdEl(t), h('details', {}, h('summary', {}, 'Was steckt dahinter?'), mdEl(e)))); }) ?? [];
   const nb = (x: (typeof LABORE)[number] | undefined, pfeil: (t: string) => string) => x ? h('a', { class: 'knopf', href: '#/labor/' + x[0] }, pfeil(x[1])) : null;
   return h('div', { class: 'f-' + l[2] }, h('div', { class: 'lektionskopf' }, h('a', { class: 'zurueck', href: '#/labore' }, '← Labore'), h('h1', {}, l[1]), h('p', { class: 'vorspann' }, l[3])),
-    h('div', { class: 'laborseite' }, h('section', { class: 'uebung' }, labor(name, { seite: true })), auftraege.length ? h('aside', { class: 'forscher' }, h('h2', {}, 'Forscheraufträge'), h('p', {}, 'Vermute zuerst, dann probiere aus.'), h('ol', {}, ...auftraege)) : null),
+    h('div', { class: 'laborseite' }, h('section', { class: 'uebung' }, labor(name, { seite: true, aufbau })), auftraege.length ? h('aside', { class: 'forscher' }, h('h2', {}, 'Forscheraufträge'), h('p', {}, 'Vermute zuerst, dann probiere aus.'), h('ol', {}, ...auftraege)) : null),
     alle.length ? h('section', {}, h('h2', {}, 'Übungen dazu'), runde(alle, 'labor-' + name)) : null,
     themen.length ? h('section', {}, h('h2', {}, 'Passt zu diesen Themen'), h('div', { class: 'reihe-regler' }, ...themen.map(x => h('a', { class: 'knopf', href: '#/' + nummer(x) }, `${nummer(x)} ${x.kopf.titel}`)))) : null,
     h('nav', { class: 'leiste blaettern', 'aria-label': 'Weitere Labore' }, nb(fach[i - 1], t => '← ' + t), h('span', { class: 'luft' }), nb(fach[i + 1], t => t + ' →')));

@@ -9,7 +9,7 @@ const lizenz = (l: string) => l === 'geschützt' ? 'urheberrechtlich geschützt'
 /** Der Mediencode, überall gleich gesetzt. was: „Suche“ oder „Liste“, wenn der Code nicht zu diesem einen Beitrag führt. */
 const mcode = (c: string, was = '') => h('span', { class: 'mcode' }, h('span', { class: 'nurleser' }, 'Mediencode '), (was ? was + ' ' : '') + c);
 /** Codes von Suchen („geografie/9-1.4“) und Listen („ts-start“) */
-const codeZu = async (): Promise<Map<string, string>> => new Map(Object.entries(await codes()).flatMap(([c, x]) => x.a === 'b' || x.a === 'q' ? [] : [[x.z, c] as [string, string]]));
+const codeZu = async (): Promise<Map<string, string>> => new Map(Object.entries(await codes()).flatMap(([c, x]) => x.a === 'b' || x.a === 'q' || x.a === 'l' ? [] : [[x.z, c] as [string, string]]));
 const zeile = (...t: (string | false | undefined)[]) => h('small', { class: 'mquelle' }, t.filter(Boolean).join(' · '));
 
 export function beitragKarte(b: Beitrag, a: Allgemein, gross = false): HTMLElement {
@@ -96,6 +96,7 @@ export async function codeSeite(roh: string): Promise<HTMLElement> {
   if (!c || !x) return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), h('h1', {}, 'Diesen Mediencode gibt es nicht'), h('p', {}, c ? `${c} ist nicht vergeben. Vielleicht ist dein Blatt neuer als diese Seite: Lade sie neu und versuch es noch einmal.` : 'Ein Mediencode hat fünf Zeichen. Mindestens eines stimmt nicht.'), codeFeld(roh.slice(0, 12)));
   const kopf = h('p', { class: 'pfad' }, 'Mediencode ' + c);
   if (x.a === 's') { const [f, nr] = x.z.split('/'); if (!fach(f)) return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), kopf, h('h1', {}, x.t), h('p', {}, 'Dieses Fach gibt es in Blattwerk noch nicht.')); return themaMedien(f, nr, a, { sofort: true }); }
+  if (x.a === 'l') { location.replace('#/labor/' + x.z); return h('div', {}, h('p', {}, `Das Labor „${x.t}“ wird geöffnet …`)); }
   if (x.a === 'q') { const w = (await quellen())[c]; return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), h('h1', {}, 'Woher das stammt'), w ? quelleKarte(c, w) : h('p', {}, `„${x.t}“ steht auf keinem Blatt mehr.`), h('p', { class: 'ziele' }, 'Stimmt etwas nicht überein? Sag es deiner Lehrkraft.'), fuss(a)); }
   if (x.a === 'm') { const u = sichereAdresse(x.u, a.hosts), f = a.feeds.find(y => y.id === x.z); return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), kopf, h('h1', {}, x.t), zeile('Quelle: ' + x.q), f ? aussen('Aktuelle Schlagzeilen', async () => [h('ul', { class: 'meldungen' }, ...(await holeFeeds([f], a)).slice(0, 15).map(meldungZeile))], { sofort: true }) : u ? h('div', { class: 'leiste' }, hinaus(u, 'Öffnen', true)) : null, fuss(a)); }
   const b = (await beitraege()).find(y => y.c === c); if (b) return h('div', { class: 'medien' }, zurueck('#/medien', 'Medien'), h('h1', { class: 'nurleser' }, 'Mediencode ' + c), beitragKarte(b, a, true), h('h2', {}, 'Mehr zum Thema'), await themenLinks(b.th), fuss(a));

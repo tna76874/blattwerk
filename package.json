@@ -8,7 +8,7 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "test": "vitest run"
+    "test": "vitest run --exclude werkzeuge/simulatoren/circuitjs1 --exclude werkzeuge/simulatoren/ray-optics"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
@@ -36,6 +36,10 @@
   "devDependencies": {
     "@types/js-yaml": "^4.0.9",
     "@types/node": "^26.6.12",
+    "bootstrap": "^4.6.2",
+    "jquery": "^3.8.0",
+    "knockout": "^3.5.3",
+    "lz-string": "^1.5.0",
     "typescript": "^7.1.2",
     "vite": "^8.4.5",
     "vitest": "^5.1.2"

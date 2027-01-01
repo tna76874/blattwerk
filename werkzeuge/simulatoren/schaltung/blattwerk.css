@@ -1,0 +1,9 @@
+/* Aussehen von CircuitJS1 in Blattwerk. Überschreibt nur die Farb- und Maßvariablen und wenige Flächen von style.css. */
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../schrift/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../schrift/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+:root,:root[data-theme]{--font-ui:"Atkinson Hyperlegible",system-ui,sans-serif;--font-size-ui:15px;--radius:12px;--radius-sm:9px;--bg:#fff;--bg-chrome:#edf3f8;--surface:#fff;--surface-raised:#fff;--hover:#fde4d6;--border:#d5dfe8;--border-strong:#a8bac9;--text:#17324d;--text-muted:#52687c;--accent:#b8440b;--accent-text:#fff;--accent-subtle:#fde4d6;--focus-ring:rgba(224,138,0,.55);--danger:#b3261e;--danger-bg:#1c7a46;--shadow:0 10px 28px rgba(23,50,77,.18),0 1px 3px rgba(23,50,77,.12);--toast-bg:#17324d;--slider-track:#d5dfe8;--slider-fill:#b8440b;--slider-thumb-border:#b8440b;--slider-arrow:#52687c;--slider-button-hover:#fde4d6;--slider-button-active:#f8c9b0}
+button{border-radius:10px;font-weight:700}
+.sidebarButtons>.topButton,.sidebarButtons>.topButton-red{min-height:36px}
+dialog.circuitDialog{border-radius:18px;padding:18px 20px}
+/* Name der Schaltung steht schon über dem Rahmen */.sidebarSection:has(+.sidebarCircuitTitle),.sidebarCircuitTitle{display:none}
+.toptriggerlabel,.triggerLabel,.toptriggerlabel:hover{background:#b8440b!important;color:#fff!important;border-radius:10px}

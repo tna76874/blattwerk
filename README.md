@@ -11,7 +11,7 @@ Digitale Begleitung für den Unterricht in Mathe, Informatik, Physik, Biologie, 
 [![Startseite von Blattwerk](docs/bilder/start.webp)](docs/FUNKTIONEN.md)
 
 - **Katalog:** alle Übungen und Labore durchsuchen, sammeln und als Link teilen. Jede hat eine eigene Nummer, zum Beispiel `M7-3.2-2`.
-- **Labore:** 25 für Mathe, 24 für Physik, 26 für Informatik, 12 für Biologie, 12 für Chemie, 6 für Deutsch und 6 für Englisch. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
+- **Labore:** 25 für Mathe, 26 für Physik, 26 für Informatik, 12 für Biologie, 12 für Chemie, 6 für Deutsch und 6 für Englisch. Die Lernenden bearbeiten darin die Aufgaben von ihrem Blatt selbst; das Labor prüft und hilft. Jedes Labor hat eine eigene Seite mit Forscheraufträgen und Übungen.
 - **Rechnen mit wechselnden Zahlen, Zeichnen im Koordinatensystem**, Auswahl, Lücken, Zuordnen und mehr.
 - **Programmieren** mit Blöcken, Python und Struktogramm nebeneinander, dazu ein Notizbuch (`.ipynb`) für Python, Java und SQL.
 - **Eigenes Material und Tests** im Browser schreiben, über Moodle verteilen, auswerten.
@@ -101,6 +101,8 @@ Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt sein
 - **Programm** (alles außer den Inhalten und dem Lernmodell): [AGPL 3.0 oder später](LICENSE). Jede und jeder darf die Seite selbst betreiben und verändern, muss den geänderten Quelltext aber offenlegen.
 - **Aufgaben und Inhalte** (`katalog/`, `training/`, `loesungen/`): [CC BY-NC-SA 4.0](LICENSE-INHALTE), Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk“.
 - **Lernmodell** (`src/lernmodell/*.wasm`): [alle Rechte vorbehalten](src/lernmodell/LIZENZ.md). Diese Dateien dürfen nicht weitergegeben, anderswo eingesetzt oder entschlüsselt werden.
+
+Zwei Labore sind eigenständige Programme in einem eigenen Rahmen: der Schaltungssimulator [CircuitJS1](https://github.com/pfalstad/circuitjs1) (GPL 2 oder später) und die [Ray Optics Simulation](https://github.com/pfalstad/ray-optics) (Apache 2.0). Herkunft, Anpassungen und neue Fassungen: [werkzeuge/simulatoren](werkzeuge/simulatoren/LIESMICH.md).
 
 Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly und pdf.js (Apache 2.0), Pyodide (MPL 2.0), Peewee und SQLAlchemy (MIT), CodeMirror und KaTeX (MIT), der Java-Übersetzer aus TeaVM (Apache 2.0) und OpenJDK (GPL 2 mit Classpath Exception, siehe [public/java](public/java/LIESMICH.md)) und die Schrift Atkinson Hyperlegible (OFL).
 

@@ -1,0 +1,8 @@
+[submodule "werkzeuge/simulatoren/circuitjs1"]
+	path = werkzeuge/simulatoren/circuitjs1
+	url = https://github.com/pfalstad/circuitjs1
+	shallow = true
+[submodule "werkzeuge/simulatoren/ray-optics"]
+	path = werkzeuge/simulatoren/ray-optics
+	url = https://github.com/pfalstad/ray-optics
+	shallow = true

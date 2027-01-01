@@ -1,0 +1,29 @@
+/* Aussehen der Ray Optics Simulation in Blattwerk. Die Zeichenfläche bleibt dunkel: So sieht man die Lichtstrahlen. */
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../schrift/atkinson-hyperlegible-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Atkinson Hyperlegible";src:url(../schrift/atkinson-hyperlegible-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+body,input,button,.popover{font-family:"Atkinson Hyperlegible",system-ui,sans-serif!important;color:#17324d}
+body{background:#0c1a29!important}
+#toolbar{display:flex;flex-wrap:wrap;gap:.3rem 1rem;padding:.45rem .6rem;background:#edf3f8!important;border-bottom:2px solid #d5dfe8;font-size:15px}
+#toolbar .btn-group{align-items:center;gap:.25rem;margin:0}
+#toolbar .input-group-text{border:0;background:none;color:#52687c;font-size:.85rem;font-weight:700;padding:0 .2rem 0 0;min-width:0}
+#toolbar .btn{display:inline-flex;align-items:center;min-height:36px;margin:0;padding:.2rem .7rem;border:2px solid #d5dfe8;border-radius:10px!important;background:#fff;color:#17324d;font-size:15px;font-weight:400;line-height:1.2;box-shadow:none;text-align:left}
+#toolbar .btn:hover{background:#fde4d6;border-color:#b8440b}
+#toolbar .btn.active{background:#b8440b!important;border-color:#b8440b!important;color:#fff!important}
+#toolbar .btn:focus-within{outline:3px solid #e08a00;outline-offset:1px}
+#toolbar .btn-static{gap:.45rem;border-color:transparent;background:none}#toolbar .btn-static:hover{background:none;border-color:transparent}
+#toolbar .btn-static input[type=text]{width:64px!important;border:2px solid #a8bac9;border-radius:8px;padding:.1rem .4rem}
+#toolbar .btn-static input[type=range]{accent-color:#b8440b;width:110px}
+#toolbar .dropdown-toggle{position:relative}
+#toolbar .dropdown-menu{border:2px solid #d5dfe8;border-radius:12px;padding:.3rem!important;box-shadow:0 10px 28px rgba(0,0,0,.35);z-index:1070}
+#toolbar .dropdown-menu .btn{border-color:transparent;width:100%;white-space:nowrap}
+.popover{max-width:330px;border:2px solid #d5dfe8;border-radius:12px;font-size:14px}.popover-header{background:#edf3f8;color:#17324d}.popover-body b{font-weight:400}
+.settingsbox{display:inline-block;width:auto!important;margin:.5rem;padding:.5rem .8rem!important;border-radius:12px;background:#fff!important;color:#17324d!important;opacity:1!important;font-size:15px!important}
+.settingsbox input[type=button],.saveBox input[type=button]{min-height:34px;padding:.1rem .8rem;border:2px solid #d5dfe8;border-radius:10px;background:#fff}
+.settingsbox input[type=range]{accent-color:#b8440b;vertical-align:middle}.settingsbox input[type=text]{width:64px!important;border:2px solid #a8bac9;border-radius:8px}
+.saveBox{margin:.5rem;padding:.6rem .8rem!important;border-radius:12px}
+.forcestopbox{margin:.5rem;padding:.4rem .8rem;border-radius:10px;background:#b3261e!important;opacity:1!important}
+body>div:has(>#footer_message){padding:.2rem .6rem}body>div:has(>#footer_message),#homepage,#source{color:#a8bac9!important}
+#toolbar .btn{flex:0 0 auto}
+#toolbar .btn-static:has(input[type=range]) input[type=text]{display:none}
+#klappe{display:none;min-height:36px;padding:.2rem .8rem;border:0;border-radius:10px;background:#b8440b;color:#fff;font-weight:700}
+@media(max-width:700px){#klappe{display:block}#toolbar{max-height:92vh;overflow:auto}#toolbar:not(.offen)>:not(#klappe){display:none!important}#toolbar .btn-group{flex-wrap:wrap}#footer_message,#homepage,#source{display:none}}

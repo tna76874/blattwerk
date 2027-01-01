@@ -34,6 +34,7 @@ jobs:
       LM_TOKEN: ${{ secrets.LERNMODELL_TOKEN }}
     steps:
       - uses: actions/checkout@v4
+        with: { submodules: true }
       - uses: actions/setup-node@v4
         with: { node-version: 22, cache: npm }
       # Das Lernmodell (src/lernmodell/*.wasm) liegt als Release im privaten Repo blattwerk-lernmodell (docs/LERNMODELL.md).

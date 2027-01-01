@@ -35,6 +35,10 @@ Gezeichnete Versuche zum Ausprobieren, mit Forscheraufträgen und Übungen: Regl
 
 ![Übersicht der Labore](bilder/labore.webp)
 
+Zwei große Simulatoren sind dabei: **Schaltungen bauen** und die **Optische Bank**. Beide haben fertige Aufbauten, eine leere Fläche und ein Vollbild. Jeder Aufbau hat eine eigene Adresse und einen Mediencode, so öffnet ein Code auf dem Arbeitsblatt genau den passenden Versuch.
+
+![Schaltungslabor mit Spannungsteiler](bilder/schaltungslabor.webp)
+
 | Mathe: Gleichungswaage | Physik: Stromkreis |
 |---|---|
 | ![Balkenwaage mit x-Blöcken und Gewichten](bilder/labor-waage.webp) | ![Reihenschaltung mit zwei Lampen und Batterie](bilder/labor-stromkreis.webp) |
