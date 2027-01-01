@@ -19,10 +19,13 @@ def titelsatz(t): return t if t[-1] in "?!" else t + "."
 def quelle(n):
     """W oder vorbereitet/: Dort warten Videos, deren Ton noch fehlt."""
     p = W / f"{n.lower()}.py"; return p if p.exists() else W / "vorbereitet" / p.name
+def kette(n):
+    """n und, wenn das Video nur unter anderer Nummer wiederkehrt (class M8_1_1(M7_4_1)), seine Vorlage"""
+    m = re.search(r"^class \w+\(([A-Z]+\d*_\d+_\d+)\)", quelle(n).read_text("utf8"), re.M); return [n] + (kette(m[1]) if m else [])
 def saetze(n):
     """der Titel und alle fest geschriebenen Sätze in sag("…"), in der Reihenfolge des Videos"""
     q = quelle(n).read_text("utf8"); S = [titelsatz(re.search(r'nummer, titel = ".*?", "(.*?)"', q)[1])]
-    A = [k for k in ast.walk(ast.parse(q)) if isinstance(k, ast.Call) and isinstance(k.func, ast.Attribute) and k.func.attr == "sag"]
+    A = [k for k in ast.walk(ast.parse(quelle(kette(n)[-1]).read_text("utf8"))) if isinstance(k, ast.Call) and isinstance(k.func, ast.Attribute) and k.func.attr == "sag"]
     for k in sorted(A, key=lambda k: (k.lineno, k.col_offset)):
         if not isinstance(k.args[0], ast.Constant): raise SystemExit(f"{n}, Zeile {k.lineno}: sag() braucht einen festen Satz")
         S.append(k.args[0].value)

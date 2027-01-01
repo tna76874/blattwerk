@@ -29,6 +29,8 @@ def links(m, x, y): return m.move_to([x, y, 0], aligned_edge=LEFT)
 def satz(t, x, y, *m, g=36, z=None, farbe=DUNKEL, fett=False):
     """Text linksbündig bei (x|y), Teile gefärbt wie bei male(). z: Lesefolge, wenn klar() sie nicht kennt, etwa bei Wurzeln („√/x“) oder Hochzahlen in Brüchen"""
     q = links(text(t, g, farbe, fett), x, y); q.t = z or q.t; return male(q, *m) if m else q
+def kopf(t, y=3.4, g=38, x=-.3): return text(t, g, DUNKEL, True).move_to([x, y, 0])      # Überschrift eines Abschnitts
+def farbig(m, f, *i): faerbe([m[k] for k in i], f); return m      # einzelne Zeichen nach ihrer Stelle färben
 def unterlegt(m): return VGroup(Rectangle(width=m.width + .16, height=m.height + .12, stroke_width=0, fill_color=GRUND, fill_opacity=.9).move_to(m).set_z_index(1), m.set_z_index(2))      # Schrift auf dem Gitter bleibt lesbar
 def fahre(u, a, b): return UpdateFromAlphaFunc(u, lambda m, t: m.set_value(a + (b - a) * t), rate_func=linear)      # u.animate geht je Satz nur einmal: Das zweite Ziel überschreibt das erste
 def weg(*m): return [FadeOut(q) for q in m]
