@@ -113,22 +113,38 @@ class Erklaervideo(Scene):
     def schriftzug(self, h=.9):
         m = VGroup(*hausschrift("Blatt", 72, DUNKEL), *hausschrift("werk", 72, GRUEN)); a, b = VGroup(*m[:5]), VGroup(*m[5:]); b.next_to(a, RIGHT, buff=.05, aligned_edge=DOWN); return VGroup(a, b).scale_to_fit_height(h)
     def vorspann(self):
+        """Ohne Sprecher: Das Blatt landet, sein Stift schreibt „Blattwerk“ auf Heftlinien, unterstreicht „erklärt“ und kommt zurück in die Hand."""
         q = text(sprecher.NACHWEIS, 13.5, GRAU).to_corner(DL, buff=.3)      # Herkunft und Lizenz der Stimme
-        f = self.figur().move_to([-3.1, .1, 0]); schatten, rest = f[0].set_opacity(.14), VGroup(*f[1:]); arm = VGroup(*f[3:6]); gelenk = f[3].get_corner(DL); s = self.schriftzug().next_to(f, RIGHT, buff=.7).shift(UP * .35)
-        unter = text("erklärt", 40, GRAU).next_to(s, DOWN, buff=.25, aligned_edge=LEFT); ziel = rest.get_center(); rest.shift(UP * 7)
-        self.play(rest.animate(rate_func=rate_functions.ease_in_quad).move_to(ziel), GrowFromCenter(schatten), FadeIn(q), run_time=.55)
-        fuss = rest.get_bottom(); self.play(rest.animate.stretch(.86, 1, about_point=fuss), run_time=.1); self.play(rest.animate(rate_func=rate_functions.ease_out_back).stretch(1 / .86, 1, about_point=fuss), run_time=.3)
-        datei, d = sprich(sprecher.FEST[0]); self.add_sound(datei)
-        self.play(LaggedStart(*[FadeIn(b, shift=UP * .35) for g in s for b in g], lag_ratio=.12), Rotate(arm, .32, about_point=gelenk, rate_func=there_and_back), run_time=.8)
-        self.play(FadeIn(unter), Rotate(arm, .32, about_point=gelenk, rate_func=there_and_back), run_time=.6); self.wait(.3)
+        f = self.figur().move_to([-3.3, .1, 0]); schatten, rest = f[0].set_opacity(.14), VGroup(*f[1:]); arm = VGroup(*f[3:6]); gelenk = f[3].get_corner(DL); s = self.schriftzug(1.05).next_to(f, RIGHT, buff=.75).shift(UP * .45)
+        unter = text("erklärt", 54, DUNKEL).next_to(s, DOWN, buff=.42, aligned_edge=RIGHT); ziel = rest.get_center(); grund = s[0][0].get_bottom()[1]; hoch = s[0][0].height
+        linien = VGroup(*[Line([s.get_left()[0] - .3, y, 0], [s.get_right()[0] + .3, y, 0], color=BLAU, stroke_width=1.5, stroke_opacity=.35) for y in (grund + hoch, grund)])
+        marker = ArcBetweenPoints(unter.get_corner(DL) + [-.14, .2, 0], unter.get_corner(DR) + [.16, .26, 0], angle=.07, color=GELB, stroke_width=30, stroke_opacity=.75)
+        rest.shift(UP * 7); self.play(rest.animate(rate_func=rate_functions.ease_in_quad).move_to(ziel), GrowFromCenter(schatten), FadeIn(q), run_time=.5)
+        fuss = rest.get_bottom(); self.play(rest.animate.stretch(.88, 1, about_point=fuss), run_time=.1); self.play(rest.animate(rate_func=rate_functions.ease_out_back).stretch(1 / .88, 1, about_point=fuss), run_time=.28)
+        stift = VGroup(f[4], f[5]); heim = stift.copy(); spitze = max(heim[1].points, key=lambda p: np.linalg.norm(p - heim[0].get_center())).copy(); SCHREIB = PI * .93
+        def halte(m, punkt, w): m.become(heim.copy().rotate(w, about_point=spitze).shift(np.array(punkt) - spitze))      # Spitze auf den Punkt, um w gedreht
+        def fliege(a, b, wa, wb, bogen=.5): return UpdateFromAlphaFunc(stift, lambda m, t: halte(m, a + (b - a) * smooth(t) + UP * bogen * np.sin(PI * smooth(t)), wa + (wb - wa) * smooth(t)), rate_func=linear)
+        def schreibe(zeichen, dauer, strich):
+            """Umriss für Umriss, der Stift fährt mit; jedes Zeichen füllt sich, sobald er weiter ist"""
+            n = len(zeichen); l, r, u, o = zeichen.get_left()[0], zeichen.get_right()[0], zeichen.get_bottom()[1], zeichen.get_top()[1]
+            weg = lambda t: np.array([l + (r - l) * t, (u + o) / 2 - (o - u) * .36 * np.cos(TAU * n * t), 0])
+            return weg, [LaggedStart(*[DrawBorderThenFill(b, stroke_width=strich, stroke_color=b.get_fill_color()) for b in zeichen], lag_ratio=.3, run_time=dauer * 1.22),
+                         UpdateFromAlphaFunc(stift, lambda m, t: halte(m, weg(min(t * 1.22, 1)), SCHREIB), rate_func=linear, run_time=dauer * 1.22)]
+        wort = VGroup(*s[0], *s[1]); stift.set_z_index(5); w1, a1 = schreibe(wort, 1.35, 3); w2, a2 = schreibe(unter, .6, 2)
+        self.play(fliege(spitze, w1(0), 0, SCHREIB, .9), *[Create(x) for x in linien], run_time=.5); self.play(*a1)
+        self.play(fliege(w1(1), w2(0), SCHREIB, SCHREIB, 0), FadeOut(linien), run_time=.22); self.play(*a2)
+        a, b = marker.get_start(), marker.get_end(); marker.set_z_index(-1); self.play(fliege(w2(1), a, SCHREIB, SCHREIB, 0), run_time=.2)
+        self.play(Create(marker, rate_func=smooth), UpdateFromAlphaFunc(stift, lambda m, t: halte(m, marker.point_from_proportion(0) if t == 0 else a + (b - a) * smooth(t), SCHREIB), rate_func=linear), run_time=.4)
+        self.play(fliege(b, spitze, SCHREIB, TAU, .9), LaggedStart(*[z.animate(rate_func=there_and_back).shift(UP * .12) for z in wort], lag_ratio=.12), run_time=.65); stift.become(heim).set_z_index(0)
+        self.play(Rotate(arm, .32, about_point=gelenk, rate_func=there_and_back), run_time=.5); self.wait(.25); unter = VGroup(marker, unter)
         t = VGroup(text(self.nummer, 34, BLAU, True), text(self.titel, 52, DUNKEL, True)).arrange(DOWN, buff=.35); t[1].scale_to_fit_width(min(12.4, t[1].width)); t.arrange(DOWN, buff=.35)
         marke = VGroup(schatten, rest)
-        self.play(FadeOut(VGroup(s, unter), shift=UP * .5), marke.animate.scale(.3).to_corner(DR, buff=.3), FadeIn(t, shift=UP * .4), run_time=.8); self.remove(marke, schatten, rest); self.marke = marke; self.add(marke)
+        self.play(FadeOut(VGroup(s, unter), shift=UP * .3), run_time=.3); self.play(marke.animate.scale(.3).to_corner(DR, buff=.3), FadeIn(t, shift=UP * .4), run_time=.7); self.remove(marke, schatten, rest); self.marke = marke; self.add(marke)
         self.sag(sprecher.titelsatz(self.titel), unter=self.titel, pause=.5); self.play(FadeOut(t, shift=UP * .4), FadeOut(q), run_time=.5)
     def abspann(self):
         self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke], run_time=.6)
         t = VGroup(text("Mehr üben in Blattwerk:", 36, GRAU), text(self.nummer, 84, BLAU, True), text("Dieses Video noch einmal: Mediencode \\textbf{" + self.code + "}", 32, GRAU)).arrange(DOWN, buff=.45)
-        self.sag(sprecher.FEST[1], FadeIn(t, shift=UP * .3), unter=f"Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter {self.nummer}.", pause=1)
+        self.sag(sprecher.SCHLUSS, FadeIn(t, shift=UP * .3), unter=f"Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter {self.nummer}.", pause=1)
         self.play(FadeOut(t), FadeOut(self.marke), run_time=.6)
     def leere(self, *behalten): self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke and m not in behalten], run_time=.6)
     def merke(self, kopf, *zeilen):

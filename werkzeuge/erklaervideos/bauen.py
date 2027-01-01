@@ -25,7 +25,8 @@ def bau(n, schnell=False):
     lauf(BIN / "ffmpeg", "-y", "-loglevel", "error", "-i", m, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "1", "-c:a", "aac", "-b:a", "96k", "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart", z)
     d = float(lauf(BIN / "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", z))
     if not schnell:
-        lauf(BIN / "ffmpeg", "-y", "-loglevel", "error", "-ss", "4.6", "-i", z, "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "4", F / f"{n}.jpg")      # Titelbild
+        m, t = map(float, re.search(r"(\d+):([\d.]+) -->", (F / f"{n}.vtt").read_text("utf8")).groups())      # erster Satz: Da steht der Titel
+        lauf(BIN / "ffmpeg", "-y", "-loglevel", "error", "-ss", f"{m * 60 + t + .6:.2f}", "-i", z, "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "4", F / f"{n}.jpg")      # Titelbild
         j.write_text(json.dumps({**angaben(n), "s": round(d), "h": h}, ensure_ascii=False), "utf8")
     return f"{n}: {int(d // 60)}:{int(d % 60):02d} min, {z.stat().st_size / 1e6:.1f} MB"
 

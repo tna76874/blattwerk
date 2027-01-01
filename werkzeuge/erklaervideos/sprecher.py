@@ -4,7 +4,7 @@ SPRACHE ist blattwerk-inhalt/sprache neben diesem Repo, sonst die Umgebungsvaria
 import ast, hashlib, json, os, pathlib, re, sys
 W = pathlib.Path(__file__).resolve().parent; STUECKE = pathlib.Path(os.environ.get("SPRACHE", W.parents[2] / "blattwerk-inhalt/sprache")) / "stuecke"; SPRACHE = "German"
 _l = json.loads((STUECKE.parent / "stimmen.json").read_text("utf8")); STIMME = _l["aktiv"]; NACHWEIS = _l["stimmen"][STIMME]["nachweis"]      # gewechselt wird mit SPRACHE/stimme.py nimm NAME
-FEST = ["Blattwerk erklärt.", "Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter der Nummer auf deinem Blatt."]
+SCHLUSS = "Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter der Nummer auf deinem Blatt."
 def name(text, stimme=None):
     k = text.lower()
     for a, b in zip("äöüß", ("ae", "oe", "ue", "ss")): k = k.replace(a, b)
@@ -18,12 +18,12 @@ def titelsatz(t): return t if t[-1] in "?!" else t + "."
 
 def saetze(n):
     """der Titel und alle fest geschriebenen Sätze in sag("…"), in der Reihenfolge des Videos"""
-    q = (W / f"{n.lower()}.py").read_text("utf8"); S = [FEST[0], titelsatz(re.search(r'nummer, titel = ".*?", "(.*?)"', q)[1])]
+    q = (W / f"{n.lower()}.py").read_text("utf8"); S = [titelsatz(re.search(r'nummer, titel = ".*?", "(.*?)"', q)[1])]
     A = [k for k in ast.walk(ast.parse(q)) if isinstance(k, ast.Call) and isinstance(k.func, ast.Attribute) and k.func.attr == "sag"]
     for k in sorted(A, key=lambda k: (k.lineno, k.col_offset)):
         if not isinstance(k.args[0], ast.Constant): raise SystemExit(f"{n}, Zeile {k.lineno}: sag() braucht einen festen Satz")
         S.append(k.args[0].value)
-    return S + FEST[1:]
+    return S + [SCHLUSS]
 def videos(): return sorted(p.stem.upper() for p in W.glob("[a-z]*_*_*.py"))
 
 
