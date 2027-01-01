@@ -5,4 +5,5 @@
 !LICENSE-INHALTE
 !src/lernmodell/LIZENZ.md
 !werkzeuge/docker/nginx.conf
+!werkzeuge/docker/videos.conf
 !werkzeuge/docker/einstellungen.sh
