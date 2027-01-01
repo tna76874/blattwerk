@@ -5,11 +5,15 @@ const lies = <T,>(n: string) => JSON.parse(readFileSync(`public/medien/${n}.json
 const RSS = `<?xml version="1.0"?><rss><channel><item><title>Vulkan &lt;img src=x onerror=alert(1)&gt; bricht aus</title><link>https://www.tagesschau.de/a-100.html</link><pubDate>Sat, 26 Dec 2026 10:00:00 GMT</pubDate></item><item><title>Fremd</title><link>https://boese.example/a</link></item><item><title>Skript</title><link>javascript:alert(1)</link></item></channel></rss>`;
 let aussen: [string, RequestInit | undefined][] = [], antwort: () => Response = () => new Response(RSS);
 const ruhe = async () => { for (let i = 0; i < 12; i++) await new Promise(r => setTimeout(r, 0)); };
-beforeEach(() => { localStorage.clear(); aussen = []; antwort = () => new Response(RSS); vi.stubGlobal('fetch', async (u: string, i?: RequestInit) => { if (u.startsWith('medien/')) return new Response(readFileSync('public/' + u, 'utf8')); aussen.push([u, i]); return antwort(); }); });
+beforeEach(() => { localStorage.clear(); aussen = []; antwort = () => new Response(RSS); vi.stubGlobal('fetch', async (u: string, i?: RequestInit) => { if (u.startsWith('medien/')) return new Response(readFileSync('public/' + u, 'utf8')); if (u === 'erklaervideos/liste.json') return new Response('', { status: 404 }); aussen.push([u, i]); return antwort(); }); });
 const zeige = async (s: Promise<HTMLElement>) => { const el = await s; document.body.replaceChildren(el); await ruhe(); return el; }, knopf = (el: Element, t: string) => [...el.querySelectorAll('button')].find(b => b.textContent === t)!;
 const thema = Object.values(C).find(x => x.a === 's' && x.z === 'geografie/9-1.4')! && Object.entries(C).find(([, x]) => x.a === 's' && x.z === 'geografie/9-1.4')![0];
 
 describe('Medien', () => {
+  it('Erklärvideos: ohne eigenen Server geht erst beim Abspielen eine Anfrage an GitHub', async () => {
+    const el = await zeige(medienSeite('')), karten = el.querySelectorAll('.erklaervideo'); expect(karten.length).toBeGreaterThan(0); expect(el.querySelector('.erklaervideo video[poster]')).toBeNull(); expect(karten[0].textContent).toContain('IP-Adresse'); expect(aussen).toEqual([]);
+    antwort = () => new Response('', { status: 404 }); knopf(karten[0], 'Video abspielen').click(); await ruhe(); expect(aussen.map(x => x[0])).toEqual([expect.stringMatching(/^https:\/\/raw\.githubusercontent\.com\/.*\/liste\.json$/)]); expect(aussen[0][1]).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' }); expect(karten[0].textContent).toContain('Noch einmal versuchen');
+  });
   it('fragt ohne Zustimmung nirgends an und fragt je Seite nur einmal', async () => {
     for (const s of [medienSeite(''), medienSeite('geografie'), medienSeite('geografie/9-1.4'), codeSeite(thema)]) await zeige(s); expect(aussen).toEqual([]);
     expect(document.querySelectorAll('.einwilligung')).toHaveLength(1); knopf(document.body, 'Nein').click(); await ruhe(); expect(aussen).toEqual([]);
