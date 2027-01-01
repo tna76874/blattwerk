@@ -22,7 +22,8 @@ def _sag(r):
             i += 1
         aus += r[:m.start()] + f'self.sag("{g}"' + r[m.end():i - 1] + (f', unter="{z}"' if z != g else "") + ")"; r = r[i:]
     return aus + r
-def video(nr, titel, kurz, rumpf, modul="bausteine"):
+def video(nr, titel, kurz, rumpf, modul="bausteine", basis="Video"):
     """Kurzschrift: T("Überschrift"), SAG(…) mit Ziffern, HEFT("Aufgabe", …), PAUSE, K("Merktitel", …) gibt k und m. Der Rumpf steht ganz links."""
     r = _sag(textwrap.dedent(rumpf).strip("\n")); r = re.sub(r"^T\(", "self.teil(", r, flags=re.M); r = re.sub(r"^HEFT\(", "self.heft(", r, flags=re.M); r = re.sub(r"\bPAUSE\b", "self.denkpause()", r); r = re.sub(r"^K\(", "k, m = self.kasten(", r, flags=re.M)
-    _schreibe(nr, titel, kurz, modul, "Video", "\n    def inhalt(self):\n" + textwrap.indent(r, " " * 8) + "\n")
+    _schreibe(nr, titel, kurz, modul, basis, "\n    def inhalt(self):\n" + textwrap.indent(r, " " * 8) + "\n")
+def physik(nr, titel, kurz, rumpf): video(nr, titel, kurz, rumpf, "physik", "Physik")

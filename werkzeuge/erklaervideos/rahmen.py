@@ -29,7 +29,7 @@ def sprich(text):
 
 
 def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
-ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "μ": r"\mu ", "σ": r"\sigma ", "⊥": r"\perp ", "∥": r"\parallel "}
+ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "μ": r"\mu ", "σ": r"\sigma ", "⊥": r"\perp ", "Φ": r"\Phi ", "φ": r"\varphi ", "λ": r"\lambda ", "ω": r"\omega ", "Ω": r"\Omega ", "Δ": r"\Delta ", "ε": r"\varepsilon ", "ϑ": r"\vartheta ", "∼": r"\sim ", "⊙": r"\odot ", "⊗": r"\otimes ", "∥": r"\parallel "}
 def latex(t):
     t = re.sub(r"\|[-−](?=[\d\\a-z])", "|{-}", t)      # Punkte wie P(3|−4): kein Abstand vor dem Minus
     """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
@@ -116,12 +116,17 @@ def teil(m, s, nr=0):
     for _ in range(nr + 1): k = t.index(s, k + 1)
     return VGroup(*m[k:k + len(s)])
 def ohne(m, *weg): return VGroup(*[c for c in m if not any(c is w for w in weg)])      # nie zwei Bewegungen für dasselbe Zeichen: Es verschwände
+def worte(a):
+    """gewöhnlicher Text (nicht zwischen $) für LaTeX"""
+    for k, v in ZEICHEN.items(): a = a.replace(k, {"−": "--", "€": r"\,\euro{}", "·": "$\\cdot$", "≠": "$\\neq$", "°": r"${}^{\circ}$"}.get(k, v))
+    return re.sub(" {2,}", lambda m: r"\hspace*{%.1fem}" % (len(m[0]) * .3), a.replace(" \\,", "\\,")).replace("…", r"\dots{}").replace("✓", r"\ding{51}").replace("✗", r"\ding{55}").replace("%", r"\%")
 def text(t, g=34, farbe=DUNKEL, fett=False):
     """Text in Latin Modern. Alles Mathematische steht zwischen $…$."""
     o = t.split("$"); roh_ = list(o); roh = re.sub(r"[\s$]", "", t)
     for i, a in enumerate(o):
-        for k, v in ZEICHEN.items(): a = a.replace(k, v if i % 2 else {"−": "--", "€": r"\,\euro{}", "·": "$\\cdot$", "≠": "$\\neq$", "°": r"${}^{\circ}$"}.get(k, v))
-        o[i] = a if i % 2 else re.sub(" {2,}", lambda m: r"\hspace*{%.1fem}" % (len(m[0]) * .3), a.replace(" \\,", "\\,")).replace("…", r"\dots{}").replace("✓", r"\ding{51}").replace("✗", r"\ding{55}").replace("%", r"\%")
+        if i % 2:
+            for k, v in ZEICHEN.items(): a = a.replace(k, v)
+        o[i] = a if i % 2 else worte(a)
     t = "$".join(o); m = _fertig(latex(r"\boldmath\textbf{" + t + "}" if fett else t), g * 1.12, farbe); m.t = roh; i = 0
     for k, a in enumerate(roh_):
         a = klar(a) if k % 2 else re.sub("ffi|ffl|ff|fi|fl", "\0", re.sub(r"\s", "", a)); roh_[k] = (i, a); i += len(a)

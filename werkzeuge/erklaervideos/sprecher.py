@@ -6,7 +6,7 @@ W = pathlib.Path(__file__).resolve().parent; STUECKE = pathlib.Path(os.environ.g
 _l = json.loads((STUECKE.parent / "stimmen.json").read_text("utf8")); STIMME = _l["aktiv"]; NACHWEIS = _l["stimmen"][STIMME]["nachweis"]      # gewechselt wird mit SPRACHE/stimme.py nimm NAME
 SCHLUSS = "Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter der Nummer auf deinem Blatt."
 SCHLUSS_SIE = "Jetzt sind Sie dran. Aufgaben dazu finden Sie in Blattwerk unter der Nummer auf Ihrem Blatt."
-def schluss(n): return SCHLUSS_SIE if n.startswith("MJ") else SCHLUSS      # in der Kursstufe wird gesiezt
+def schluss(n): return SCHLUSS_SIE if re.match("[A-Z]+J", n) else SCHLUSS      # in der Kursstufe wird gesiezt
 def name(text, stimme=None):
     k = text.lower()
     for a, b in zip("äöüß", ("ae", "oe", "ue", "ss")): k = k.replace(a, b)
