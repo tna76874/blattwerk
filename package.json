@@ -8,7 +8,7 @@
     "dev": "vite --host",
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview --host",
-    "test": "vitest run --exclude werkzeuge/simulatoren/circuitjs1 --exclude werkzeuge/simulatoren/ray-optics"
+    "test": "vitest run"
   },
   "dependencies": {
     "@codemirror/commands": "^6.11.2",
