@@ -19,6 +19,13 @@ def _klammer(s, i):
     for j in range(i, len(s)):
         t += (s[j] == "{") - (s[j] == "}")
         if not t: return s[i + 1:j], j + 1
+def _ende(s, i):
+    """Stelle des > zum <…| ab i, auch verschachtelt"""
+    t = 0
+    for j in range(i, len(s)):
+        t += (s[j] == "<") - (s[j] == ">")
+        if not t: return j
+    raise ValueError(s)
 def _mathe(s, farbe=None):
     """Formel -> (LaTeX, [(Zeichen, Farbe), …] in Lesefolge). <B|…> gibt allem darin die Farbe von B."""
     L, Z, i = "", [], 0; setze = lambda l, t, f: (Z.extend((c, farbe or f) for c in t), l)[1]
@@ -26,7 +33,7 @@ def _mathe(s, farbe=None):
         r = s[i:]
         if m := re.match(r"\s+|\\[,;! ]|\\quad|\\left|\\right", r): L += m[0]; i += len(m[0]); continue
         if m := re.match(r"<([^|<>]+)\|", r):
-            j = s.index(">", i); l, z = _mathe(s[i + len(m[0]):j], F_.get(m[1], m[1] if m[1][0] == "#" else None)); L += "{" + l + "}"; Z += z; i = j + 1; continue
+            j = _ende(s, i); l, z = _mathe(s[i + len(m[0]):j], F_.get(m[1], m[1] if m[1][0] == "#" else None)); L += "{" + l + "}"; Z += z; i = j + 1; continue
         if m := re.match(r"\\([dt]?frac)", r):
             a, j = _klammer(s, i + len(m[0])); b, j = _klammer(s, j); la, za = _mathe(a, farbe); lb, zb = _mathe(b, farbe); L += f"\\{m[1]}{{{la}}}{{{lb}}}"; Z += za + [("/", farbe)] + zb; i = j; continue
         if r.startswith(r"\sqrt"): a, j = _klammer(s, i + 5); la, za = _mathe(a, farbe); L += r"\sqrt{" + la + "}"; Z += [("√", farbe), ("/", farbe)] + za; i = j; continue
@@ -36,9 +43,9 @@ def _mathe(s, farbe=None):
         if m := re.match(r"(\d[\d,]*)(\s*·\s*10\^\{(-?\d+)\})?(?:\s*(" + _U + r")(?![A-Za-zΑ-ω]))?", r):
             f = next((F_[g] for g in _E[m[4]] if g in F_), None) if m[4] else None; l, t = _einheit(m[4]) if m[4] else ("", "")
             L += setze(m[1] + (r" \cdot 10^{%s}" % m[3] if m[2] else "") + l, m[1] + ("·10" + m[3].replace("-", "−") if m[2] else "") + t, f); i += len(m[0]); continue
-        if m := re.match(r"(Δ?)(?:\\(vec|dot)\{([A-Za-zΑ-ω])\}|([A-Za-zΑ-ω]))(?:_(?:\{([^{}]*)\}|(\w)))?", r):
+        if m := re.match(r"(Δ?)(?:\\(vec|dot|hat)\{([A-Za-zΑ-ω])\}|([A-Za-zΑ-ω]))(?:_(?:\{([^{}]*)\}|(\w)))?", r):
             b, u = m[3] or m[4], m[5] or m[6] or ""; q = lambda c: ZEICHEN.get(c, c); f = F_.get(b + u, F_.get(b))
-            L += setze((q("Δ") if m[1] else "") + (f"\\{m[2]}{{{q(b)}}}" if m[2] else q(b)) + (("_{" + ("\\mathrm{%s}" % u if len(u) > 1 and u.isalpha() else q(u)) + "}") if u else ""), m[1] + {"vec": "→", "dot": "˙", None: ""}[m[2]] + b + u, f); i += len(m[0]); continue
+            L += setze((q("Δ") if m[1] else "") + (f"\\{m[2]}{{{q(b)}}}" if m[2] else q(b)) + (("_{" + ("\\mathrm{%s}" % u if len(u) > 1 and u.isalpha() else q(u)) + "}") if u else ""), m[1] + {"vec": "→", "dot": "˙", "hat": "^", None: ""}[m[2]] + b + u, f); i += len(m[0]); continue
         c = r[0]; L += {"-": "-", "[": "[", "%": r"\%"}.get(c, ZEICHEN.get(c, c)); Z += [("−" if c == "-" else c, farbe)] * (2 if c == "≠" else 1); i += 1
     return L, Z
 def ph(t, g=38, farbe=DUNKEL, fett=False):
@@ -127,6 +134,16 @@ def feder(A, B, n=9, r=.2, farbe=DUNKEL, w=5):
     """Schraubenfeder als Zickzack von A nach B"""
     A, B = pt(*A[:2]), pt(*B[:2]); u = einheit(B - A); q = np.array([-u[1], u[0], 0]); l = laenge(A, B); a = min(.2, l * .1); P = [A, A + u * a] + [A + u * (a + (l - 2 * a) * (i + .5) / n) + q * r * (-1) ** i for i in range(n)] + [B - u * a, B]; return VMobject(color=farbe, stroke_width=w).set_points_as_corners(P)
 
+def kondensator(P, h=.9, d=.26, oben=None, g=30):
+    """Schaltzeichen, liegt in einer senkrechten Leitung. oben: Vorzeichen der oberen Platte oder None"""
+    P = pt(*P[:2]); k = VGroup(*[Line(P + pt(-h / 2, s * d / 2), P + pt(h / 2, s * d / 2), color=DUNKEL, stroke_width=8) for s in (1, -1)])
+    if oben: k.add(*[text({"+": "$+$", "−": "$-$"}[z], g + 6, DUNKEL, True).move_to(P + pt(-h / 2 - .1, s * (d / 2 + .24))) for z, s in ((oben, 1), ("−" if oben == "+" else "+", -1))])
+    return k
+def spulenzeichen(P, n=4, r=.17, farbe=DUNKEL):
+    """Schaltzeichen Spule, senkrecht, Bögen nach rechts. Länge 2nr"""
+    P = pt(*P[:2]); return VGroup(*[Arc(r, PI / 2, -PI, arc_center=P + UP * r * (n - 1 - 2 * i), color=farbe, stroke_width=5) for i in range(n)])
+def leitung(*Q, w=4): return VMobject(color=DUNKEL, stroke_width=w).set_points_as_corners([pt(*q[:2]) for q in Q])
+
 
 class Diagramm(VGroup):
     """Diagramm ab ort (links unten), b × h. x, y: (von, bis, Schritt); namen: „$I$ in A“. p(x, y), kreuze(), gerade(m, c), kurve(f, a, b). Messpunkte nie verbinden."""
@@ -135,9 +152,9 @@ class Diagramm(VGroup):
         if gitter: self.add(*[Line(P(k, y[0]), P(k, y[1]), color=NETZ, stroke_width=2) for k in R(x)], *[Line(P(x[0], k), P(x[1], k), color=NETZ, stroke_width=2) for k in R(y)])
         pf = dict(color=DUNKEL, stroke_width=4, buff=0, tip_length=.2, max_stroke_width_to_length_ratio=99, max_tip_length_to_length_ratio=1); nx, ny = max(0, y[0]), max(0, x[0]); self.add(Arrow(P(x[0], nx), P(x[1], nx) + RIGHT * .35, **pf), Arrow(P(ny, y[0]), P(ny, y[1]) + UP * .35, **pf))
         fx, fy = (next((c for z, c in reversed(_mathe(q.split("$")[1])[1]) if c), DUNKEL) if "$" in q else DUNKEL for q in namen); z0 = P(x[0], y[0])
-        if zahlen[0]: self.add(*[text(f"${n(k)}$", g, fx).next_to([P(k, 0)[0], (P(0, nx) if y[0] >= 0 else P(0, 0))[1], 0], DOWN, buff=.14) for k in R(x) if k or (x[0] == 0 == y[0])])
+        if zahlen[0]: self.add(*[schild(text(f"${n(k)}$", g, fx), GRUND).next_to([P(k, 0)[0], (P(0, nx) if y[0] >= 0 else P(0, 0))[1], 0], DOWN, buff=.1) for k in R(x) if k or (x[0] == 0 == y[0])])
         if zahlen[1]: self.add(*[text(f"${n(k)}$", g, fy).next_to([P(ny, 0)[0], P(0, k)[1], 0], LEFT, buff=.14) for k in R(y) if k])
-        self.add(ph(namen[0], g + 4).next_to(P(x[1], nx) + RIGHT * .35, DOWN if y[0] < 0 else UP, buff=.16).align_to(P(x[1], 0) + RIGHT * .5, RIGHT), ph(namen[1], g + 4).next_to(P(ny, y[1]) + UP * .25, RIGHT, buff=.16))
+        self.add(ph(namen[0], g + 4).next_to(P(x[1], nx) + RIGHT * .35, DOWN if y[0] < 0 else UP, buff=.58 if y[0] < 0 and zahlen[0] else .16).align_to(P(x[1], 0) + RIGHT * .5, RIGHT), ph(namen[1], g + 4).next_to(P(ny, y[1]) + UP * .25, RIGHT, buff=.16))
     def p(self, a, b): return self.o + pt((a - self.x[0]) * self.ex, (b - self.y[0]) * self.ey)
     def kreuze(self, X, Y, farbe=DUNKEL, r=.1): return VGroup(*[VGroup(Line(self.p(a, b) + pt(-r, -r), self.p(a, b) + pt(r, r), color=farbe, stroke_width=5), Line(self.p(a, b) + pt(-r, r), self.p(a, b) + pt(r, -r), color=farbe, stroke_width=5)) for a, b in zip(X, Y)])
     def gerade(self, m, c, farbe=DUNKEL, a=None, e=None, strich=False): a, e = self.x[0] if a is None else a, self.x[1] if e is None else e; return strecke(self.p(a, m * a + c), self.p(e, m * e + c), farbe, 6, strich)
