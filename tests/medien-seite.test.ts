@@ -49,8 +49,14 @@ describe('Medien', () => {
   });
   it('erklärt falsche Codes', async () => { const el = await zeige(codeSeite('ABCDE')); expect(el.querySelector('h1')!.textContent).toBe('Diesen Mediencode gibt es nicht'); });
   it('Auswahl: Adressen, Lizenz, Codes und Themen stimmen', () => {
-    expect(new Set(B.map(b => b.c)).size).toBe(B.length); for (const b of B) { expect(sichereAdresse(b.u, A.hosts), b.u).toBe(new URL(b.u).href); expect(C[b.c]?.a).toBe('b'); expect(b.l && b.w && b.q && b.d && b.th.length, b.t).toBeTruthy(); expect(JSON.stringify(b)).not.toContain('mediathekviewweb'); }
+    expect(new Set(B.map(b => b.c)).size).toBe(B.length); for (const b of B) { expect(sichereAdresse(b.u, A.hosts), b.u).toBe(new URL(b.u).href); expect(C[b.c]?.a).toBe('b'); expect(b.l && b.w && b.q && (b.d || b.q === 'LEIFIphysik') && b.th.length, b.t).toBeTruthy(); expect(JSON.stringify(b)).not.toContain('mediathekviewweb'); }
     expect(Object.values(C).filter(x => x.a === 'm').every(x => x.a === 'm' && sichereAdresse(x.u, A.hosts))).toBe(true); expect(nummer({ fach: 'geografie', klasse: '9', nr: '1.4' })).toBe('G9-1.4');
+  });
+  it('LEIFIphysik: eigener Abschnitt mit Mediencodes, jeder Versuch kommt vor, nichts wird vorab geladen', async () => {
+    const alle = B.filter(b => b.q === 'LEIFIphysik' && !b.n); expect(alle.length).toBeGreaterThan(90); expect((await zeige(medienSeite(''))).querySelector('a[href="#/medien/leifi"]')).not.toBeNull();
+    const el = await zeige(medienSeite('leifi')), da = new Set<string>(), klassen = [...el.querySelectorAll<HTMLButtonElement>('.reiter')]; for (const k of klassen.filter(x => x.textContent !== 'nur mit Film')) { k.click(); const c = [...el.querySelectorAll('.medium .mcode')].map(x => x.textContent!.replace('Mediencode ', '')); expect(new Set(c).size).toBe(c.length); c.forEach(x => da.add(x)); }
+    expect([...da].sort()).toEqual(alle.map(b => b.c).sort()); expect(el.textContent).not.toContain('Invalid'); expect(aussen).toEqual([]);
+    const film = knopf(el, 'nur mit Film'); film.click(); expect(film.getAttribute('aria-pressed')).toBe('true'); expect([...el.querySelectorAll('.medium .nummer')].every(x => x.textContent === 'Video')).toBe(true);
   });
   it('eine Anfrage bleibt klein', () => { const q = anfrage(['Boden. Klima', 'Vulkan'], ['Quarks'], 2, 30); expect(q.size).toBeLessThanOrEqual(60); expect(q.queries[0]).toEqual({ fields: ['title'], query: 'Boden Klima' }); });
 });

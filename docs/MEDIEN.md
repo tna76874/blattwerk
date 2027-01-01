@@ -16,6 +16,10 @@
 
 Texte, Beschreibungen und Bilder der Sender sind nicht dabei. Quelle ist immer der Sender, nie die Suche, die das Video gefunden hat.
 
+## Versuche bei LEIFIphysik
+
+`#/medien/leifi` zeigt 106 Versuche nach Klasse und Einheit, auf Wunsch nur die mit Film. Jeder hat einen Mediencode und steht auch bei seinem Thema. Blattwerk verlinkt nur, Bilder und Filme liegen nicht hier. Die Fotos tragen auf LEIFIphysik fast alle CC BY-NC 4.0 (Urheber: FWU), die Filme keine Lizenz. Ein Datum nennt die Seite nicht, deshalb fehlt es auf den Karten.
+
 ## Mediencodes
 
 Vier Zeichen und ein Prüfzeichen aus `3479ACDEFHJKMNPRTWX`, auf dem Blatt mit dem Medien-Zeichen davor (Bildschirm mit Abspielpfeil, wie in der Navigation). `#/med/R73WP` öffnet ihn.

@@ -1,6 +1,6 @@
 /** Lädt die Auswahl aus dem Medienkatalog (public/medien, erzeugt von auswahl.py). Alles liegt auf der eigenen Seite, nichts davon fragt fremde Anbieter. */
 import type { Listen, Muster } from './filter';
-export interface Beitrag { c: string; a: 'artikel' | 'video' | 'ton' | 'lernspiel' | 'sammlung'; t: string; q: string; u: string; d: string; l: string; th: string[]; w: string; r?: string; m?: number; b?: string; h?: string; n?: 1 }
+export interface Beitrag { c: string; a: 'artikel' | 'video' | 'ton' | 'lernspiel' | 'sammlung' | 'versuch'; t: string; q: string; u: string; d: string; l: string; th: string[]; w: string; r?: string; m?: number; b?: string; h?: string; n?: 1 }
 export interface Feed { id: string; t: string; q: string; u: string; w: string; f: string[]; k: string; l: string }
 export type Code = { a: 'b'; t?: string; q?: string; th?: string[]; /** überholt */ v?: 1; /** Code des Ersatzes */ e?: string } | { a: 's'; z: string; t: string } | { a: 'm'; z: string; t: string; q: string; u: string } | { a: 'q'; t: string };
 /** Quelle eines Blatts. m: Medienart, t: Titel, q: Urheber, u: Adresse, p: feste Fassung, l: Lizenz, d: abgerufen, g: zuletzt mit dem Original verglichen, b: Blätter, o: Titel beim Anbieter, v: Notenvorlage, w: nicht mehr da */
