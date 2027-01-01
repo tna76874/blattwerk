@@ -26,6 +26,7 @@ def _bruch(a, b):
     if (a, b) == (1, 2): return "ein halb"
     return zahl(a, "") + " " + NENNER.get(b, (zahl(b) + ("tel" if b % 100 < 20 and b % 100 else "stel")).capitalize())
 def sprechbar(t):
+    t = re.sub(r"(?<=\d)(?=[xynabkrπ](?![a-zäöüß²]))|(?<=\d)(?=[xynabkr]²)|(?<=π)(?=[a-z])", "  ", t); t = re.sub(r"(?<!\d )(?<!\d)\b([a-ln-zA-Z])²", r"\1 Quadrat", t)
     t = re.sub(r"\b(mit|von|aus|nach|bei|zu|seit) 1 (km|mm|cm|dm|m|kg|g|l|ml|m²|cm²|h|min|s|t)\b(?! bis)", lambda m: f"{m[1]} eine" + ("r " + WEIBLICH[m[2]] if m[2] in WEIBLICH else "m " + EIN[m[2]]), t); t = re.sub(r"\b(mit|von|aus|nach|bei|zu) 1 (Meter|Zenti|Dezi|Milli|Kilo|Liter|Kubik|Quadrat|Gramm|Prozent)", r"\1 einem \2", t)
     R = r"(\d{1,3}(?: \d{3})+|\d+)"; U = "|".join(sorted(map(re.escape, EIN), key=len, reverse=True))
     t = re.sub(r"\(([−+][\d, ]*\d)\)", r"\1", t); t = re.sub(r"(\d+):(\d\d) Uhr", lambda m: zahl(int(m[1]), "") + " Uhr" + (" " + zahl(int(m[2])) if int(m[2]) else ""), t); t = re.sub(r"(\d+) Uhr", lambda m: zahl(int(m[1]), "") + " Uhr", t)

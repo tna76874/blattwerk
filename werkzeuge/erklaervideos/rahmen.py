@@ -31,6 +31,7 @@ def sprich(text):
 def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
 ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "⊥": r"\perp ", "∥": r"\parallel "}
 def latex(t):
+    t = re.sub(r"\|[-−](?=[\d\\a-z])", "|{-}", t)      # Punkte wie P(3|−4): kein Abstand vor dem Minus
     """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
     z = LAGER / "tex" / (hashlib.sha256(t.encode()).hexdigest()[:20] + ".svg")
     if not z.exists():
@@ -58,7 +59,7 @@ def rolle(**k):
         if t[0] in k and t[1] == "=" and "(−?\\d*)x" not in t and t.count("(") == 1: MUSTER[i] = (t, k[t[0]])      # am Anfang von inhalt(): andere Buchstabenfarben nur für dieses Video
 # Gleichungen, deren Zahlen von selbst die Farbe ihrer Rolle bekommen (ganze Zeile muss passen, Hochzahlen stehen einfach dahinter)
 MUSTER = [(r"y=(−?\d*)x\+?(−?\d+)?", M_, C_), (r"y=(−?\d+)/(\d+)x\+?(−?\d+)", M_, X_, C_), (r"(?:y=)?(−?\d+)·(\(?−?\d+\)?)\+?(−?\d+)=(−?\d+)", M_, X_, C_, Y_), (r"(−?\d+)=(−?\d+)·(\d+)\+c", Y_, M_, X_), (r"(−?\d+)=c", C_), (r"c=(−?\d+)", C_), (r"a=([\d,]+)", M_), (r"x=(−?[\d,]+)", X_)]
-def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ",")).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\left", "").replace(r"\right", "").replace(r"\!", "").replace(r"\;", "").replace(r"\sin", "sin").replace(r"\cos", "cos").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
+def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\sqrt(?=\{)", "√/", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ","))).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\left", "").replace(r"\right", "").replace(r"\!", "").replace(r"\;", "").replace(r"\sin", "sin").replace(r"\cos", "cos").replace(r"\tan", "tan").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
 def faerbe(m, f):
     for z in m: z.set_fill(f, 1).set_stroke(f, 1)
     return m
@@ -73,7 +74,7 @@ def male(m, *paare):
     return m
 def rollen(m, t, muster=MUSTER):
     """Buchstaben und Zahlen einer Gleichung nach ihrer Rolle färben, t: ein Zeichen je Teil von m"""
-    for z, c in zip(m, re.sub("log|sin|cos", "···", t)):
+    for z, c in zip(m, re.sub("log|sin|cos|tan", "···", t)):
         if c in ROLLE: faerbe([z], ROLLE[c])
     if t.startswith("f("): faerbe([m[0], m[1], m[t.index(")")]], Y_)
     for k in re.finditer(r"\((−?\d+)\|(−?\d+)\)", t): faerbe(m[k.start(1):k.end(1)], X_); faerbe(m[k.start(2):k.end(2)], Y_)
