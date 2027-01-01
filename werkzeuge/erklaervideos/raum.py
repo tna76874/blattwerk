@@ -23,7 +23,7 @@ class Raum(VGroup):
     def __init__(self, n=(4, 5, 4), ort=(-4.6, -1), e=.8, zahlen=True, g=24, minus=(0, 0, 0)):
         super().__init__(); self.o = pt(*ort); self.e = e; P = self.p; E = np.eye(3); pf = dict(color=DUNKEL, stroke_width=4, buff=0, tip_length=.18, max_stroke_width_to_length_ratio=99, max_tip_length_to_length_ratio=1); d = (UL * .8, DOWN, LEFT)
         for i in range(3):
-            self.add(Arrow(P(*(-E[i] * minus[i])), P(*(E[i] * (n[i] + .55))), **pf), text(f"$x_{i + 1}$", g + 6).next_to(P(*(E[i] * (n[i] + .55))), (DOWN, RIGHT, UP)[i], buff=.1)); q = (UP * .07, UP * .07, RIGHT * .07)[i]
+            self.add(Arrow(P(*(-E[i] * minus[i])), P(*(E[i] * (n[i] + .55))), **pf), text(f"$x_{i + 1}$", g + 6, (X_, Y_, C_)[i]).next_to(P(*(E[i] * (n[i] + .55))), (DOWN, RIGHT, UP)[i], buff=.1)); q = (UP * .07, UP * .07, RIGHT * .07)[i]
             for k in range(-minus[i], n[i] + 1):
                 if k: self.add(Line(P(*(E[i] * k)) - q, P(*(E[i] * k)) + q, color=DUNKEL, stroke_width=3))
                 if k and zahlen: self.add(text(str(k) if k > 0 else f"$-{-k}$", g).next_to(P(*(E[i] * k)), d[i], buff=.1))

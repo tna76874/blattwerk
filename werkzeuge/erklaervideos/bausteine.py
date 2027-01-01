@@ -1,6 +1,7 @@
 """bausteine.py: kurze Schreibweise für Erklärvideos und Zeichnungen für die Klassen 5 und 6. Ergänzt geometrie.py und zufall.py.
 Video kann mehr als Erklaervideo: teil("Überschrift") räumt auf und beginnt einen Abschnitt, in sag() darf ein Ding ohne FadeIn stehen, heft() stellt die Aufgabe zum Anhalten."""
 from zufall import *
+from raum import *
 BLAUFELD = "#b9d0f5"; PETROLHELL = "#bfe3e0"
 
 
@@ -20,10 +21,10 @@ class Video(Erklaervideo):
     def heft(self, *t, y=2.3, g=36):
         """Aufgabe zum Anhalten, steht links unter dem Ring. Erste Zeile fett. Gibt die Zeilen zurück."""
         if self._lief: self.leere()
-        z = [passt(satz("Im Heft: " + q if i == 0 else q, -6.4, y - i * .68, g=g - (2 if i else 0), fett=i == 0)) for i, q in enumerate(t)]; self._lief, self._kopf = True, tuple(z); return z
+        z = [passt(satz("Im Heft: " + q if i == 0 else q, -6.4, y - i * .68, g=g - (2 if i else 0), fett=i == 0)) for i, q in enumerate(t)]; [fnamen(q) for q in z]; self._lief, self._kopf = True, tuple(z); return z
     def kasten(self, t, *z):
         if self._lief: self.leere()
-        k, m = self.merke(t, *z); return k, list(m)
+        k, m = self.merke(t, *z); return k, [fnamen(q) for q in m]
 
 
 def passt(m, bis=6.8):
@@ -42,6 +43,25 @@ def zl(*t, x=-5.6, y=1.9, d=.95, g=40, bis=6.8, **k):
         p = q[2 if z else 1:]; r.append(passt(male(m, *p) if p else m, bis))
     return r
 def gut(*t, x=-5.6, y=.4, d=.95, g=40): return zl(*[(q if isinstance(q, str) else q[0]) + " ✓" for q in t], x=x, y=y, d=d, g=g, farbe=GRUEN, fett=True)      # Lösungen
+def fnamen(q):
+    try: striche(q)
+    except AssertionError: return q
+    for m in re.finditer(r"F('*)\(([^()]*)\)", q.t): farbig(q, ZWEI, *range(m.start(), m.start(2)), m.end() - 1)
+    return q
+def koord(*t, **k):
+    """wie zl(), x₁ blau, x₂ violett, x₃ ocker wie die Koordinaten im Raum"""
+    r = zl(*t, **k)
+    for q in r:
+        s = klar(q.t)
+        if len(s) == len(q):
+            for m in re.finditer(r"x([123])", s): farbig(q, {"1": X_, "2": Y_, "3": C_}[m[1]], m.start(), m.start() + 1)
+    return r
+def fz(*t, **k):
+    """wie zl(), dazu Funktionsklammern in ihrer Farbe: f violett, f' rot, f'' petrol (striche) und Stammfunktion F petrol"""
+    return [fnamen(q) for q in zl(*t, **k)]
+def flaeche(N, f, a, b, farbe=BLAUFELD, g=lambda x: 0, n=60, w=0, deckung=.75):
+    """Fläche zwischen den Graphen von f und g im Netz N von a bis b, liegt unter den Graphen"""
+    x = np.linspace(a, b, n); return Polygon(*[N.p(t, f(t)) for t in x], *[N.p(t, g(t)) for t in x[::-1]], color=DUNKEL, stroke_width=w, fill_color=farbe, fill_opacity=deckung).set_z_index(-1)
 def feld(P, b, h, farbe=WHITE, w=4): return Rectangle(width=b, height=h, color=DUNKEL, stroke_width=w, fill_color=farbe, fill_opacity=1).move_to(pt(*P))
 def karten(t, P, b=.9, h=.95, farbe=WHITE, g=40):
     """Kästchen nebeneinander, je ein Text, Mitte bei P. farbe: eine oder eine Liste"""

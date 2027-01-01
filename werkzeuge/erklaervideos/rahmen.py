@@ -59,7 +59,7 @@ def rolle(**k):
         if t[0] in k and t[1] == "=" and "(−?\\d*)x" not in t and t.count("(") == 1: MUSTER[i] = (t, k[t[0]])      # am Anfang von inhalt(): andere Buchstabenfarben nur für dieses Video
 # Gleichungen, deren Zahlen von selbst die Farbe ihrer Rolle bekommen (ganze Zeile muss passen, Hochzahlen stehen einfach dahinter)
 MUSTER = [(r"y=(−?\d*)x\+?(−?\d+)?", M_, C_), (r"y=(−?\d+)/(\d+)x\+?(−?\d+)", M_, X_, C_), (r"(?:y=)?(−?\d+)·(\(?−?\d+\)?)\+?(−?\d+)=(−?\d+)", M_, X_, C_, Y_), (r"(−?\d+)=(−?\d+)·(\d+)\+c", Y_, M_, X_), (r"(−?\d+)=c", C_), (r"c=(−?\d+)", C_), (r"a=([\d,]+)", M_), (r"x=(−?[\d,]+)", X_)]
-def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\sqrt(?=\{)", "√/", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ","))).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\left", "").replace(r"\right", "").replace(r"\!", "").replace(r"\;", "").replace(r"\sin", "sin").replace(r"\cos", "cos").replace(r"\tan", "tan").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
+def klar(t): return re.sub(r"[\^_{}\s$]", "", re.sub(r"\\sqrt(?=\{)", "√/", re.sub(r"\\[td]?frac\{([^{}]*)\}\{([^{}]*)\}", r"\1/\2", t.replace("{,}", ","))).replace(r"\cdot", "·").replace(r"\approx", "=").replace(r"\log", "log").replace(r"\left", "").replace(r"\right", "").replace(r"\!", "").replace(r"\;", "").replace(r"\sin", "sin").replace(r"\cos", "cos").replace(r"\tan", "tan").replace(r"\ln", "ln").replace(r"\int", "∫").replace(r"\infty", "∞").replace(r"\vec", "→").replace(r"\%", "%").replace(r"\,", "").replace("-", "−"))
 def faerbe(m, f):
     for z in m: z.set_fill(f, 1).set_stroke(f, 1)
     return m
@@ -76,8 +76,9 @@ def rollen(m, t, muster=MUSTER):
     """Buchstaben und Zahlen einer Gleichung nach ihrer Rolle färben, t: ein Zeichen je Teil von m"""
     for z, c in zip(m, re.sub("log|sin|cos|tan", "···", t)):
         if c in ROLLE: faerbe([z], ROLLE[c])
+    if "x3" in t: [faerbe(m[k.start():k.end()], (X_, Y_, C_)[int(k[1]) - 1]) for k in re.finditer("x([123])", t)]      # Koordinaten im Raum
     if t.startswith("f("): faerbe([m[0], m[1], m[t.index(")")]], Y_)
-    for k in re.finditer(r"\((−?\d+)\|(−?\d+)\)", t): faerbe(m[k.start(1):k.end(1)], X_); faerbe(m[k.start(2):k.end(2)], Y_)
+    for k in re.finditer(r"\((−?[\d,e]+)\|(−?[\d,e]+)(?:\|(−?[\d,e]+))?\)", t): [faerbe(m[k.start(i):k.end(i)], f) for i, f in ((1, X_), (2, Y_), (3, C_)) if k[i]]
     for p, *f in muster:
         if k := re.fullmatch(p, t):
             for i, c in enumerate(f, 1):
