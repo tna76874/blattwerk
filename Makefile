@@ -3,7 +3,7 @@ PORT ?= 5173
 QUELLEN ?= ../blattwerk-inhalt/katalog
 export QUELLEN
 .DEFAULT_GOAL := hilfe
-.PHONY: hilfe simulatoren simulatoren-neu dev test bau vorschau katalog generator neu sauber
+.PHONY: hilfe erklaervideos simulatoren simulatoren-neu dev test bau vorschau katalog generator neu sauber
 
 hilfe: ## diese Übersicht
 	@grep -hE '^[a-z]+:.*##' $(MAKEFILE_LIST) | sed -E 's/^([a-z]+):.*## (.*)/  \1\t\2/' | expand -t 14
@@ -22,6 +22,9 @@ simulatoren-neu: node_modules/.fertig ## neueste Fassung beider Simulatoren hole
 	node werkzeuge/simulatoren/bauen.mjs
 	npx vitest run tests/simulatoren.test.ts
 	@echo "Passt alles im Browser? Dann: git add werkzeuge/simulatoren && git commit"
+
+erklaervideos: ## Erklärvideos bauen, nur geänderte (werkzeuge/erklaervideos/LIESMICH.md)
+	werkzeuge/erklaervideos/lager/umgebung/bin/python werkzeuge/erklaervideos/bauen.py nach public/erklaervideos
 
 dev: simulatoren ## Entwicklungsserver, lädt bei jeder Änderung neu (PORT=5173)
 	npx vite --host --port $(PORT) --strictPort

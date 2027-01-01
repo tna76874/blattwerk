@@ -21,3 +21,8 @@ public/luanti/bau/
 
 # Simulatoren: werden aus den Submodulen gebaut (werkzeuge/simulatoren/LIESMICH.md)
 public/simulatoren/
+
+# Erklärvideos: Stimme, Umgebung und Zwischenstände. Die fertigen Videos in public/erklaervideos gehören ins Repo.
+werkzeuge/erklaervideos/lager
+werkzeuge/erklaervideos/media/
+__pycache__/

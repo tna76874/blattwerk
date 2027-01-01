@@ -1,0 +1,155 @@
+"""Gemeinsamer Rahmen der Erklärvideos: Vorspann mit dem Blattwerk-Zeichen, Sprecher, Untertitel, Formeln, Waage.
+Ein Video ist eine Klasse mit `nummer`, `titel` und `inhalt()`. Gesprochen wird mit sag("Satz", Animation, …): Die Animationen verteilen
+sich gleichmäßig auf die Dauer des Satzes, danach geht es weiter. So passen Bild und Ton immer zusammen, auch wenn ein Text sich ändert."""
+import hashlib, os, pathlib, re, shutil, subprocess, tempfile, wave
+import manimpango
+from manim import *
+W = pathlib.Path(__file__).resolve().parent; BW = W.parents[1]; LAGER = pathlib.Path(os.environ.get("ERKLAER_LAGER", W / "lager"))      # Stimme, Zwischenstände, fertige Videos: nicht im Repo
+for s in ("Regular", "Bold"): manimpango.register_font(str(BW / f"werkzeuge/luanti/aussehen/schrift/AtkinsonHyperlegible-{s}.ttf"))
+SCHRIFT = "Atkinson Hyperlegible"; DUNKEL, GRUND, HELL, GELB, BLAU, BLAUHELL, GRUEN, ROT, GRAU = "#17324d", "#eef4f9", "#d5dfe8", "#ffc83d", "#1f5fc4", "#dbe8fc", "#1c7a46", "#b3261e", "#52687c"
+config.background_color = GRUND
+STIMME = os.environ.get("STIMME", "de_DE-thorsten-high"); TEMPO = 1.12      # größer = langsamer
+MASS = .00031      # Größe von Latin Modern, geeicht an der Ziffernhöhe der Hausschrift
+_stimme = None
+
+
+def sprich(text):
+    """Satz -> (WAV-Datei, Dauer). Jeder Satz wird nur einmal erzeugt."""
+    global _stimme
+    z = LAGER / "ton" / (hashlib.sha256(f"{STIMME}|{TEMPO}|{text}".encode()).hexdigest()[:20] + ".wav")
+    if not z.exists():
+        from piper_tts import PiperVoice, SynthesisConfig
+        _stimme = _stimme or PiperVoice.load(str(LAGER / f"stimmen/{STIMME}.onnx")); z.parent.mkdir(parents=True, exist_ok=True); t = z.with_suffix(".teil")
+        with wave.open(str(t), "wb") as w: _stimme.synthesize_wav(text, w, syn_config=SynthesisConfig(length_scale=TEMPO, noise_scale=.5, noise_w_scale=.6))
+        t.rename(z)
+    with wave.open(str(z)) as w: return str(z), w.getnframes() / w.getframerate()
+
+
+def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
+ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "€": r"\text{\euro}"}
+def latex(t):
+    """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
+    z = LAGER / "tex" / (hashlib.sha256(t.encode()).hexdigest()[:20] + ".svg")
+    if not z.exists():
+        z.parent.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory() as o:
+            # vierfach vergrößert gesetzt: pdftocairo rundet auf 1/64 pt, das sieht man sonst
+            (pathlib.Path(o) / "a.tex").write_text(r"\documentclass[preview,border=2pt]{standalone}\usepackage[T1]{fontenc}\usepackage{lmodern,amsmath,amssymb,eurosym,pifont,graphicx,icomma}\usepackage{siunitx}\sisetup{locale=DE}\begin{document}\scalebox{4}{" + t + r"}\end{document}", "utf8")
+            r = subprocess.run(["/usr/bin/pdflatex", "-interaction=nonstopmode", "-halt-on-error", "a.tex"], cwd=o, capture_output=True, text=True, errors="replace")
+            if r.returncode: raise ValueError(t + "\n" + r.stdout[-800:])
+            subprocess.run(["/usr/bin/pdftocairo", "-svg", "a.pdf", "a.svg"], cwd=o, check=True); t_ = z.with_suffix(f".{os.getpid()}"); v = (pathlib.Path(o) / "a.svg").read_text("utf8")
+            # Manim kennt keine Verweise auf Zeichen (<use>): Pfade direkt einsetzen
+            d = dict(re.findall(r'<g id="(glyph[\w-]+)">\s*<path d="([^"]*)"/>', v)); v = re.sub(r"<defs>.*?</defs>", "", v, flags=re.S)
+            v = re.sub(r'<use xlink:href="#(glyph[\w-]+)" x="([\d.-]+)" y="([\d.-]+)"/>', lambda m: f'<path transform="translate({m[2]} {m[3]})" d="{d[m[1]]}"/>' if d[m[1]] else "", v); t_.write_text(v, "utf8"); t_.rename(z)
+    k = LAGER / f"roh/{z.stem}_{os.getpid()}.svg"      # eigener Name je Satz: Manim merkt sich Dateien nach Namen
+    k.parent.mkdir(parents=True, exist_ok=True); shutil.copy(z, k); m = SVGMobject(str(k), height=None, width=None); k.unlink(); return VGroup(*m.family_members_with_points())
+def _fertig(m, g, farbe): return m.scale(g * MASS, about_point=ORIGIN).set_fill(farbe, 1).set_stroke(farbe, .5).move_to(ORIGIN)      # feiner Strich: Latin Modern ist für Bildschirme etwas dünn
+def text(t, g=34, farbe=DUNKEL, fett=False):
+    """Text in Latin Modern. Alles Mathematische steht zwischen $…$."""
+    o = t.split("$")
+    for i, a in enumerate(o):
+        for k, v in ZEICHEN.items(): a = a.replace(k, v if i % 2 else {"−": "--", "€": r"\,\euro{}", "·": "$\\cdot$", "≠": "$\\neq$"}.get(k, v))
+        o[i] = a if i % 2 else re.sub(" {2,}", lambda m: r"\hspace*{%.1fem}" % (len(m[0]) * .3), a.replace(" \\,", "\\,")).replace("…", r"\dots{}").replace("✓", r"\ding{51}").replace("✗", r"\ding{55}").replace("%", r"\%")
+    t = "$".join(o); return _fertig(latex(r"\boldmath\textbf{" + t + "}" if fett else t), g * 1.12, farbe)
+def gl(t, g=46, farbe=DUNKEL):
+    """Gleichung in einer Zeile, gesetzt mit LaTeX. x ist kursiv und blau. Die Zeichen sind einzeln ansprechbar: gl("3x + 2")[1] ist das x."""
+    o = [c for c in t if c != " "]; r = "".join(ZEICHEN.get(c, c) for c in t); r = re.sub(r"(^|[=<>(]\s*)-", r"\1{-}", r)      # Vorzeichen ohne Abstand
+    m = _fertig(latex(f"${r}$"), g, farbe); assert len(o) == len(m), (t, len(o), len(m))
+    for c, z in zip(o, m):
+        if c == "x": z.set_fill(BLAU).set_stroke(BLAU, 1)
+    return m
+def untereinander(*z, abstand=.78, oben=3.1, mitte=0.0, g=46):
+    """Gleichungen so setzen, dass die Gleichheitszeichen untereinander stehen. z: Texte; zurück: Liste von Formeln"""
+    r = []
+    for i, t in enumerate(z):
+        m = gl(t, g); k = next(j for j, c in enumerate(t.replace(" ", "")) if c in "=<>≤≥"); m.move_to([0, 0, 0]); m.shift([mitte - m[k].get_center()[0], oben - i * abstand - m[k].get_center()[1], 0]); r.append(m)
+    return r
+def umformung(t, neben, x=4.0): return text("$|\\;" + re.sub(r"^([−·:+]) ?", lambda m: "{%s}\\," % m[1], t) + "$", 40, GRAU).move_to([x, neben[0].get_center()[1], 0], aligned_edge=LEFT).match_y(neben)
+
+
+class Erklaervideo(Scene):
+    """nummer: Lektion, titel, kurz: was man danach kann, code: Mediencode aus blattwerk-inhalt/medien/codes.json"""
+    nummer = titel = kurz = code = ""
+    def construct(self):
+        self.spur = []; self.vorspann(); self.inhalt(); self.abspann(); self.untertitel()
+    # ------------------------------------------------ Sprecher
+    def sag(self, satz, *anim, unter=None, pause=.35):
+        """satz: so, wie er gesprochen wird („drei x“). unter: abweichender Untertitel („3x“)."""
+        datei, d = sprich(satz); t0 = self.time; self.add_sound(datei); n = len(anim); self.spur.append((t0, t0 + d, unter or satz))
+        for i, a in enumerate(anim):
+            a = a if isinstance(a, (list, tuple)) else [a]; rest = t0 + d * (i + 1) / n - self.time; z = min(max(rest, .5), 1.4); self.play(*a, run_time=z)
+            if (r := t0 + d * (i + 1) / n - self.time) > .05: self.wait(r)
+        if (r := t0 + d + pause - self.time) > .05: self.wait(r)
+    def untertitel(self):
+        z = lambda s: f"{int(s // 3600):02d}:{int(s % 3600 // 60):02d}:{s % 60:06.3f}"; aus = ["WEBVTT", ""]
+        for a, b, t in self.spur:
+            k = -(-len(t) // 84); ziel, zeilen = len(t) / k, [""]      # gleich lange Teile, damit am Ende kein einzelnes Wort übrig bleibt
+            for x in t.split(): zeilen[-1:] = [zeilen[-1] + " " + x if zeilen[-1] else x] if len(zeilen) == k or len(zeilen[-1]) + len(x) / 2 < ziel else [zeilen[-1], x]
+            n, v = sum(map(len, zeilen)), a
+            for y in zeilen: e = v + (b - a) * len(y) / n; aus += [f"{z(v)} --> {z(e)}", y, ""]; v = e
+        (LAGER / "fertig").mkdir(parents=True, exist_ok=True); (LAGER / f"fertig/{type(self).__name__}.vtt").write_text("\n".join(aus), "utf8")
+    # ------------------------------------------------ Vorspann und Abspann
+    def figur(self, h=3.4):
+        """Das Blattwerk-Blatt. Teile in Zeichenreihenfolge: Schatten, Beine, linker Arm, rechter Arm, Stift (2), Blatt …"""
+        z = LAGER / f"roh/figur_{os.getpid()}.svg"; z.parent.mkdir(parents=True, exist_ok=True); shutil.copy(BW / "src/logo/figur_winkt.svg", z)     # Manim schreibt eine Zwischendatei daneben
+        m = SVGMobject(str(z), height=h); z.unlink(); return m
+    def schriftzug(self, h=.9):
+        m = VGroup(*hausschrift("Blatt", 72, DUNKEL), *hausschrift("werk", 72, GRUEN)); a, b = VGroup(*m[:5]), VGroup(*m[5:]); b.next_to(a, RIGHT, buff=.05, aligned_edge=DOWN); return VGroup(a, b).scale_to_fit_height(h)
+    def vorspann(self):
+        f = self.figur().move_to([-3.1, .1, 0]); schatten, rest = f[0].set_opacity(.14), VGroup(*f[1:]); arm = VGroup(*f[3:6]); gelenk = f[3].get_corner(DL); s = self.schriftzug().next_to(f, RIGHT, buff=.7).shift(UP * .35)
+        unter = text("erklärt", 40, GRAU).next_to(s, DOWN, buff=.25, aligned_edge=LEFT); ziel = rest.get_center(); rest.shift(UP * 7)
+        self.play(rest.animate(rate_func=rate_functions.ease_in_quad).move_to(ziel), GrowFromCenter(schatten), run_time=.55)
+        fuss = rest.get_bottom(); self.play(rest.animate.stretch(.86, 1, about_point=fuss), run_time=.1); self.play(rest.animate(rate_func=rate_functions.ease_out_back).stretch(1 / .86, 1, about_point=fuss), run_time=.3)
+        datei, d = sprich("Blattwerk erklärt."); self.add_sound(datei)
+        self.play(LaggedStart(*[FadeIn(b, shift=UP * .35) for g in s for b in g], lag_ratio=.12), Rotate(arm, .32, about_point=gelenk, rate_func=there_and_back), run_time=.8)
+        self.play(FadeIn(unter), Rotate(arm, .32, about_point=gelenk, rate_func=there_and_back), run_time=.6); self.wait(.3)
+        t = VGroup(text(self.nummer, 34, BLAU, True), text(self.titel, 52, DUNKEL, True)).arrange(DOWN, buff=.35); t[1].scale_to_fit_width(min(12.4, t[1].width)); t.arrange(DOWN, buff=.35)
+        marke = VGroup(schatten, rest)
+        self.play(FadeOut(VGroup(s, unter), shift=UP * .5), marke.animate.scale(.3).to_corner(DR, buff=.3), FadeIn(t, shift=UP * .4), run_time=.8); self.remove(marke, schatten, rest); self.marke = marke; self.add(marke)
+        self.sag(self.titel if self.titel[-1] in "?!" else self.titel + ".", unter=self.titel, pause=.5); self.play(FadeOut(t, shift=UP * .4), run_time=.5)
+    def abspann(self):
+        self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke], run_time=.6)
+        t = VGroup(text("Mehr üben in Blattwerk:", 36, GRAU), text(self.nummer, 84, BLAU, True), text("Dieses Video noch einmal: Mediencode \\textbf{" + self.code + "}", 32, GRAU)).arrange(DOWN, buff=.45)
+        self.sag("Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter der Nummer auf deinem Blatt.", FadeIn(t, shift=UP * .3), unter=f"Jetzt bist du dran. Aufgaben dazu findest du in Blattwerk unter {self.nummer}.", pause=1)
+        self.play(FadeOut(t), FadeOut(self.marke), run_time=.6)
+    def leere(self, *behalten): self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke and m not in behalten], run_time=.6)
+    def merke(self, kopf, *zeilen):
+        """Merkkasten, Zeilen erscheinen einzeln über das Ergebnis"""
+        k = text(kopf, 38, DUNKEL, True); z = VGroup(*[t if isinstance(t, Mobject) else text(t, 32) for t in zeilen]).arrange(DOWN, buff=.38, aligned_edge=LEFT); g = VGroup(k, z).arrange(DOWN, buff=.45, aligned_edge=LEFT)
+        r = RoundedRectangle(width=g.width + 1, height=g.height + .9, corner_radius=.25, fill_color=WHITE, fill_opacity=1, stroke_color=HELL, stroke_width=3).move_to(g); b = Line(r.get_corner(UL) + DOWN * .25, r.get_corner(DL) + UP * .25, color=GELB, stroke_width=12)
+        VGroup(r, b, g).move_to(UP * .3); return VGroup(r, b, k), z
+    def denkpause(self, s=5):
+        """Ring, der abläuft: Zeit zum Selberrechnen"""
+        k = Circle(.42, color=HELL, stroke_width=10).move_to([5.9, 3.1, 0]); a = Arc(.42, PI / 2, -TAU, color=BLAU, stroke_width=10, arc_center=k.get_center()); self.play(FadeIn(k), FadeIn(a), run_time=.3); self.play(Uncreate(a, rate_func=linear), run_time=s); self.play(FadeOut(k), run_time=.2)
+
+
+class Waage(VGroup):
+    """Balkenwaage. links/rechts: (Schachteln, Kugeln). kippe(w) neigt sie (w > 0: rechts unten)."""
+    def __init__(self, links, rechts, y=-2.55):
+        super().__init__(); self.w = 0; self.y = y; c = dict(color=DUNKEL, stroke_width=6)
+        self.fuss = VGroup(Polygon([-.55, y - .95, 0], [.55, y - .95, 0], [0, y, 0], fill_color=GELB, fill_opacity=1, **c), Line([-1.2, y - .95, 0], [1.2, y - .95, 0], **c)); self.balken = Line([-3.6, y, 0], [3.6, y, 0], color=DUNKEL, stroke_width=9)
+        self.seiten = []
+        for sx, (n, k) in ((-1, links), (1, rechts)):
+            x = sx * 3.6; teller = VGroup(Line([x, y, 0], [x, y + .5, 0], **c), Line([x - 2.1, y + .5, 0], [x + 2.1, y + .5, 0], color=DUNKEL, stroke_width=9)); s = [self.schachtel() for _ in range(n)]; q = [Circle(.19, color=DUNKEL, stroke_width=3, fill_color=GELB, fill_opacity=1) for _ in range(k)]
+            self.ordne(s, q, x, y + .55); self.seiten.append({"x": x, "teller": teller, "s": s, "k": q}); self.add(teller, *s, *q)
+        self.add(self.balken, self.fuss)
+    def schachtel(self):
+        r = RoundedRectangle(width=.82, height=.82, corner_radius=.1, fill_color=BLAUHELL, fill_opacity=1, stroke_color=BLAU, stroke_width=4); return VGroup(r, gl("x", 46).move_to(r))
+    def plaetze(self, n, k, x, y):
+        sp = -(-k // 2) if k > 3 else k; b = n * .92 + (.15 if n and k else 0) + sp * .42; l = x - b / 2
+        return [[l + .46 + i * .92, y + .43, 0] for i in range(n)], [[l + n * .92 + (.15 if n else 0) + .21 + (i % sp) * .42, y + .21 + (i // sp) * .4, 0] for i in range(k)]
+    def ordne(self, s, q, x, y):
+        a, b = self.plaetze(len(s), len(q), x, y)
+        for m, p in zip(s + q, a + b): m.move_to(p)
+    def kippe(self, w):
+        d = w - self.w; self.w = w; h = 3.6 * np.sin(d); r = [Rotate(self.balken, -d, about_point=[0, self.y, 0])]
+        for i, s in enumerate(self.seiten): r.append(VGroup(s["teller"], *s["s"], *s["k"]).animate.shift([0, h if i == 0 else -h, 0]))
+        return r
+    def nimm(self, i, s=0, k=0):
+        """Teile von Seite i (0 links, 1 rechts) wegnehmen; zurück: (Animationen, weggenommene Teile)"""
+        S = self.seiten[i]; weg = S["s"][len(S["s"]) - s:] + S["k"][len(S["k"]) - k:]; S["s"] = S["s"][:len(S["s"]) - s]; S["k"] = S["k"][:len(S["k"]) - k]; self.remove(*weg); return [FadeOut(m, shift=UP * 1.2) for m in weg], weg
+    def ruecke(self):
+        r = []
+        for i, S in enumerate(self.seiten):
+            a, b = self.plaetze(len(S["s"]), len(S["k"]), S["x"], self.y + .55); r += [m.animate.move_to(p) for m, p in zip(S["s"] + S["k"], a + b)]
+        return r

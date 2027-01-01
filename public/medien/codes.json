@@ -2891,5 +2891,8 @@
 "MED7A":{"a":"l","z":"optik/sammellinse","t":"Sammellinse und Brennpunkt"},
 "ETW7H":{"a":"l","z":"optik/zerstreuungslinse","t":"Zerstreuungslinse"},
 "A9ANN":{"a":"l","z":"optik/bild","t":"Bild einer Kerze"},
-"7XT4A":{"a":"l","z":"optik/lochkamera","t":"Lochkamera"}
+"7XT4A":{"a":"l","z":"optik/lochkamera","t":"Lochkamera"},
+"K4W7E":{"a":"e","z":"M7-2.1","t":"Gleichungen lösen mit der Waage"},
+"RF7PN":{"a":"e","z":"M7-2.2","t":"Vom Text zur Gleichung"},
+"RT4C4":{"a":"e","z":"M7-2.3","t":"Ungleichungen: Wann dreht sich das Zeichen?"}
 }

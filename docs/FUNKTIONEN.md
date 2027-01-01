@@ -49,6 +49,7 @@ Ausgesuchte Filme, Artikel, Töne und Lernspiele aus öffentlich-rechtlichen Ang
 
 ![Medien nach Fächern mit Eingabefeld für den Mediencode](bilder/medien.webp)
 
+- **Erklärvideos:** eigene kurze Videos mit Sprecher und Untertiteln, in der Medien-Rubrik „Erklärvideos“, beim Fach und in der passenden Lektion. Jedes hat einen Mediencode. Gemacht mit Manim, die fertigen Dateien liegen im Repo (`werkzeuge/erklaervideos/LIESMICH.md`).
 - **Mediencode:** fünf Zeichen vom Arbeitsblatt, zum Beispiel `R73WP`, auf dem Blatt mit dem Medien-Zeichen davor. Er führt zu einem Beitrag, zu einer Suche oder zu einer Nachrichtenliste. Das Feld auf der Startseite versteht ihn auch.
 - **Aktuelles:** Schlagzeilen und Videos zum Thema, frisch vom Anbieter. Blattwerk fragt vorher einmal, die Erlaubnis lässt sich zurücknehmen.
 - Mehr dazu: [MEDIEN.md](MEDIEN.md).

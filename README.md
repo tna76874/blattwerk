@@ -102,6 +102,8 @@ Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt sein
 - **Aufgaben und Inhalte** (`katalog/`, `training/`, `loesungen/`): [CC BY-NC-SA 4.0](LICENSE-INHALTE), Namen nennen, nicht kommerziell, Weitergabe unter gleichen Bedingungen. Namensnennung: „Blattwerk“.
 - **Lernmodell** (`src/lernmodell/*.wasm`): [alle Rechte vorbehalten](src/lernmodell/LIZENZ.md). Diese Dateien dürfen nicht weitergegeben, anderswo eingesetzt oder entschlüsselt werden.
 
+Die Erklärvideos entstehen mit [Manim](https://www.manim.community) (MIT). Den Text spricht [Piper](https://github.com/OHF-Voice/piper1-gpl) (GPL 3) mit der Stimme „Thorsten“ (CC0). Beide Werkzeuge laufen nur beim Bauen.
+
 Zwei Labore sind eigenständige Programme in einem eigenen Rahmen: der Schaltungssimulator [CircuitJS1](https://github.com/pfalstad/circuitjs1) (GPL 2 oder später) und die [Ray Optics Simulation](https://github.com/pfalstad/ray-optics) (Apache 2.0). Herkunft, Anpassungen und neue Fassungen: [werkzeuge/simulatoren](werkzeuge/simulatoren/LIESMICH.md).
 
 Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly und pdf.js (Apache 2.0), Pyodide (MPL 2.0), Peewee und SQLAlchemy (MIT), CodeMirror und KaTeX (MIT), der Java-Übersetzer aus TeaVM (Apache 2.0) und OpenJDK (GPL 2 mit Classpath Exception, siehe [public/java](public/java/LIESMICH.md)) und die Schrift Atkinson Hyperlegible (OFL).
