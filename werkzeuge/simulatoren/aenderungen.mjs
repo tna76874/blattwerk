@@ -85,5 +85,33 @@ export const AENDERUNGEN = {
     ['public/locale/locale_de.txt', 'deutscher Knopf', '\n"Reset"="Reset"', '\n"Reset"="Neustart"'],
     ['ExportAsUrlDialog.ts', 'kein Kurzlink-Dienst', 'static readonly shortRelaySupported = true;', 'static readonly shortRelaySupported: boolean = false; // Blattwerk: ohne fremden Dienst'],
   ],
-  optik: [],
+  optik: [
+    ['src/app/main.js', 'eigene Farben und Voreinstellungen', "import { app } from './services/app'", "import { app } from './services/app'\nimport { vorher, nachher } from './blattwerk.js'"],
+    ['src/app/main.js', 'eigene Farben vor dem ersten Aufbau', '  app.initScene()\n', '  vorher()\n  app.initScene()\n'],
+    ['src/app/main.js', 'Aufbauten von Blattwerk laden', '  app.initAppService()\n', '  app.initAppService()\n  nachher(app)\n'],
+    ['src/app/components/Sidebar.vue', 'kein KI-Assistent: Knopf', `          <button
+            type="button"
+            class="sidebar-tab"
+            :class="{ active: activeTab === 'ai' }"
+            role="tab"
+            :aria-selected="activeTab === 'ai'"
+            @click="setActiveTab('ai')"
+          >
+            AI <sup class="sidebar-beta-badge">Beta</sup>
+          </button>
+`, ''],
+    ['src/app/components/Sidebar.vue', 'kein KI-Assistent: Feld', `        <AiTab v-if="aiOpened" v-show="showSidebar && activeTab === 'ai'" />\n`, ''],
+    ['src/app/components/Sidebar.vue', 'kein KI-Assistent: Programm', ", AiTab: defineAsyncComponent(() => import('./sidebar/AiTab.vue'))", ''],
+    ['src/app/store/preferences.js', 'kein KI-Assistent: Einstellung', "['visual', 'code', 'ai']", "['visual', 'code']"],
+    ['src/app/components/VirtualKeyboard.vue', 'deutsche Tasten', '>Ctrl</button>', '>Strg</button>'],
+    ['src/app/components/VirtualKeyboard.vue', 'deutsche Tasten', '>Shift</button>', '>Umschalt</button>'],
+    ['src/app/components/toolbar/SettingsList.vue', 'keine Adresse mitführen: Im Rahmen sieht man sie nicht', `  <ToggleControl
+    :label="$t('simulator:settings.autoSyncUrl.title')"
+    :popoverContent="$t('simulator:settings.autoSyncUrl.description')"
+    v-model="autoSyncUrl"
+    :layout="layout"
+  />
+`, ''],
+    ['webpack.config.mjs', 'keine Quelltextkarten ausliefern', "devtool: isProduction ? 'source-map' : 'eval-source-map'", 'devtool: false'],
+  ],
 };

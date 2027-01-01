@@ -4,5 +4,5 @@
 	shallow = true
 [submodule "werkzeuge/simulatoren/ray-optics"]
 	path = werkzeuge/simulatoren/ray-optics
-	url = https://github.com/pfalstad/ray-optics
+	url = https://github.com/ricktu288/ray-optics
 	shallow = true

@@ -26,6 +26,14 @@ function seite(f, { kopf, fuss = '' }) {
   const rest = t.match(/<(?:script|link|img|iframe)[^>]*(?:src|href)="https?:[^"]*"/); if (rest || /google-analytics/.test(t) || !t.includes('Content-Security-Policy')) throw new Error(`${f}: Es ist noch etwas von einem fremden Server übrig: ${rest?.[0] ?? 'Statistik oder fehlende Regel'}`);
   writeFileSync(f, t);
 }
+/** Die Optik bringt eigene Pakete mit. Sie liegen neben denen von Blattwerk und werden nur geholt, wenn sich ihre Liste ändert (braucht npm, Netz und make). */
+function pakete(q) {
+  const liste = ['package.json', 'package-lock.json'].map(f => lies(join(q, f))), lager = join(PAKETE, '.cache/simulatoren-optik'), o = join(lager, createHash('sha256').update(liste.join()).digest('hex').slice(0, 12)); if (existsSync(o + '/fertig')) return o + '/node_modules';
+  rmSync(lager, { recursive: true, force: true }); mkdirSync(o, { recursive: true }); writeFileSync(o + '/package.json', liste[0]); writeFileSync(o + '/package-lock.json', liste[1]); console.log('Ray Optics Simulation: Pakete werden geholt (etwa eine Minute)');
+  // ohne optionale Pakete: Die braucht nur die Website des Originals. GitHub-Pakete über https, nicht über ssh.
+  execFileSync('npm', ['ci', '--omit=optional', '--no-audit', '--no-fund', '--loglevel=error'], { cwd: o, stdio: ['ignore', 'ignore', 'inherit'], env: { ...process.env, GIT_CONFIG_COUNT: '2', GIT_CONFIG_KEY_0: 'url.https://github.com/.insteadOf', GIT_CONFIG_VALUE_0: 'ssh://git@github.com/', GIT_CONFIG_KEY_1: 'url.https://github.com/.insteadOf', GIT_CONFIG_VALUE_1: 'git@github.com:' } });
+  writeFileSync(o + '/fertig', ''); return o + '/node_modules';
+}
 const BAU = {
   schaltung: { quelle: 'circuitjs1', lizenz: 'COPYING.txt', name: 'CircuitJS1', von: 'Paul Falstad und Iain Sharp', art: 'GPL 2 oder später', adresse: 'https://github.com/pfalstad/circuitjs1', bau(q, ziel) {
     cpSync(join(q, 'ts'), KOPIE + '/ts', { recursive: true }); const o = KOPIE + '/ts'; symlinkSync(PAKETE, o + '/node_modules', 'dir'); aendere('schaltung', o);
@@ -37,15 +45,19 @@ const BAU = {
     for (const f of SCHRIFT) cpSync(join(PAKETE, '@fontsource/atkinson-hyperlegible/files', f), join(ziel, 'schrift', f));
     cpSync(join(q, 'ts/public/circuitjs/font/LICENSE.txt'), ziel + '/LIZENZ-Symbole.txt');
   } },
-  optik: { quelle: 'ray-optics', lizenz: 'LICENSE', name: 'Ray Optics Simulation', von: 'Rick Tu (ricktu288), j3soon und Paul Falstad', art: 'Apache 2.0', adresse: 'https://github.com/pfalstad/ray-optics', bau(q, ziel) {
-    for (const o of ['simulator', 'img', 'samples']) cpSync(join(q, o), join(ziel, o), { recursive: true }); const s = ziel + '/simulator'; aendere('optik', s);
-    for (const [von, f] of [['jquery/dist/jquery.min.js', 'jquery.js'], ['bootstrap/dist/js/bootstrap.bundle.min.js', 'bootstrap.js'], ['bootstrap/dist/css/bootstrap.min.css', 'bootstrap.css'], ['knockout/build/output/knockout-latest.js', 'knockout.js']]) writeFileSync(join(s, f), lies(join(PAKETE, von)).replace(/\n?(?:\/\/|\/\*)# sourceMappingURL.*$/m, ''));
-    for (const f of ['blattwerk.css', 'blattwerk.js', 'de.js']) cpSync(join(HIER, 'optik', f), join(s, f));
-    for (const f of SCHRIFT) cpSync(join(PAKETE, '@fontsource/atkinson-hyperlegible/files', f), join(ziel, 'schrift', f));
-    const js = n => `<script src="${n}"></script>`, f = s + '/index.html';
-    // Die vier Bibliotheken kommen vor das erste eigene Skript, die deutsche Sprachdatei vor die Werkzeugleiste.
-    writeFileSync(f, lies(f).replace('<script src="index.js">', ['jquery.js', 'bootstrap.js', 'knockout.js'].map(js).join('') + '<script src="index.js">').replace('<script src="ToolBarGroup.js">', js('de.js') + '<script src="ToolBarGroup.js">').replace('<link rel="stylesheet" href="style.css">', '<link rel="stylesheet" href="bootstrap.css"><link rel="stylesheet" href="style.css">'));
-    seite(f, { kopf: '<link rel="stylesheet" href="blattwerk.css">', fuss: js('blattwerk.js') });
+  optik: { quelle: 'ray-optics', lizenz: 'LICENSE', name: 'Ray Optics Simulation', von: 'Yi-Ting Tu (ricktu288) und weiteren', art: 'Apache 2.0', adresse: 'https://github.com/ricktu288/ray-optics', bau(q, ziel) {
+    const o = KOPIE + '/optik', app = o + '/src/app', json = f => JSON.parse(lies(f)); for (const n of readdirSync(q)) if (!['.git', 'data', 'test', 'integrations', 'node_modules', 'dist'].includes(n)) cpSync(join(q, n), join(o, n), { recursive: true });
+    mkdirSync(o + '/data'); cpSync(join(q, 'data/localeRoutes.json'), o + '/data/localeRoutes.json'); aendere('optik', o);
+    for (const f of ['blattwerk.css', 'blattwerk.js']) cpSync(join(HIER, 'optik', f), join(app, f)); SCHRIFT.forEach((f, i) => cpSync(join(PAKETE, '@fontsource/atkinson-hyperlegible/files', f), `${app}/schrift-${['400', '700'][i]}.woff2`));
+    // Der KI-Assistent schickt Aufbau und Text an puter.com: ganz heraus, nicht nur versteckt.
+    for (const f of ['src/app/components/sidebar/AiTab.vue', 'src/app/services/ai', 'ai-tools']) rmSync(join(o, f), { recursive: true });
+    // Nur Deutsch, mit Englisch als Ersatz. Eigene Texte gehen vor und füllen Lücken.
+    for (const n of readdirSync(o + '/locales')) if (!['de', 'en'].includes(n)) rmSync(join(o, 'locales', n), { recursive: true });
+    for (const [d, texte] of Object.entries(json(join(HIER, 'optik/de.json')))) { const f = `${o}/locales/de/${d}.json`, t = json(f); for (const [k, v] of Object.entries(texte)) { const w = k.split('.'), l = w.pop(); w.reduce((x, n) => x[n] ??= {}, t)[l] = v; } writeFileSync(f, JSON.stringify(t)); }
+    symlinkSync(pakete(q), o + '/node_modules', 'dir'); execFileSync(process.execPath, ['node_modules/webpack/bin/webpack.js', '--mode=production', '--stats=errors-only'], { cwd: o, stdio: ['ignore', 'inherit', 'inherit'] });
+    cpSync(o + '/dist', ziel, { recursive: true }); rmSync(ziel + '/simulator/manifest', { recursive: true, force: true }); for (const f of readdirSync(ziel + '/img')) if (/^Symbola\.(eot|svg|ttf)$/.test(f) || ['image.png'].includes(f)) rmSync(join(ziel, 'img', f));
+    seite(ziel + '/simulator/index.html', { kopf: '' });
+    for (const f of readdirSync(ziel, { recursive: true })) if (/\.(js|html)$/.test(f) && /puter\.com|google-analytics/.test(lies(join(ziel, f)))) throw new Error(`optik/${f}: Der KI-Assistent oder eine Statistik ist noch drin. Bitte in aenderungen.mjs nachziehen.`);
   } },
 };
 let fehlt = 0;

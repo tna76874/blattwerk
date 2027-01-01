@@ -104,7 +104,7 @@ Eingaben bleiben im Browser. Wer in einer Gruppe im Treffpunkt ist, bewahrt sein
 
 Die Erklärvideos entstehen mit [Manim](https://www.manim.community) (MIT). Den Text spricht [Qwen3-TTS](https://github.com/QwenLM/Qwen3-TTS) (Apache 2.0) nach freien Aufnahmen von [Thorsten-Voice](https://www.thorsten-voice.de) (CC0) oder nach einer anderen freigegebenen Aufnahme; der Vorspann nennt sie. Beide Werkzeuge laufen nur beim Bauen.
 
-Zwei Labore sind eigenständige Programme in einem eigenen Rahmen: der Schaltungssimulator [CircuitJS1](https://github.com/pfalstad/circuitjs1) (GPL 2 oder später) und die [Ray Optics Simulation](https://github.com/pfalstad/ray-optics) (Apache 2.0). Herkunft, Anpassungen und neue Fassungen: [werkzeuge/simulatoren](werkzeuge/simulatoren/LIESMICH.md).
+Zwei Labore sind eigenständige Programme in einem eigenen Rahmen: der Schaltungssimulator [CircuitJS1](https://github.com/pfalstad/circuitjs1) (GPL 2 oder später) und die [Ray Optics Simulation](https://github.com/ricktu288/ray-optics) (Apache 2.0). Herkunft, Anpassungen und neue Fassungen: [werkzeuge/simulatoren](werkzeuge/simulatoren/LIESMICH.md).
 
 Mitgelieferte Bibliotheken behalten ihre eigenen Lizenzen, unter anderem Blockly und pdf.js (Apache 2.0), Pyodide (MPL 2.0), Peewee und SQLAlchemy (MIT), CodeMirror und KaTeX (MIT), der Java-Übersetzer aus TeaVM (Apache 2.0) und OpenJDK (GPL 2 mit Classpath Exception, siehe [public/java](public/java/LIESMICH.md)) und die Schrift Atkinson Hyperlegible (OFL).
 

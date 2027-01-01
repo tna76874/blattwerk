@@ -3,9 +3,11 @@
 | Labor | Programm | Urheber | Lizenz |
 |---|---|---|---|
 | `#/labor/schaltung` | [CircuitJS1](https://github.com/pfalstad/circuitjs1) | Paul Falstad, Iain Sharp | GPL 2 oder später |
-| `#/labor/optik` | [Ray Optics Simulation](https://github.com/pfalstad/ray-optics), Abspaltung von [ricktu288/ray-optics](https://github.com/ricktu288/ray-optics) | ricktu288, j3soon, Paul Falstad | Apache 2.0 |
+| `#/labor/optik` | [Ray Optics Simulation](https://github.com/ricktu288/ray-optics) | Yi-Ting Tu (ricktu288) und weitere | Apache 2.0 |
 
 Beide sind **Submodule** und bleiben unverändert. `bauen.mjs` arbeitet in einer Kopie, wendet die Anpassungen an und legt das Ergebnis nach `public/simulatoren/` (nicht in Git). Nach dem Klonen einmal: `git submodule update --init`. `make dev`, `make test` und `make bau` bauen die Simulatoren bei Bedarf mit. Fehlt ein Submodul, sagt das Labor das, der Rest der Seite läuft.
+
+Die Optik wird mit ihren eigenen npm-Paketen und Webpack gebaut. Das braucht `make`, `git` und beim ersten Mal Netz. Die Pakete liegen danach in `node_modules/.cache/simulatoren-optik` und werden nur neu geholt, wenn sich ihre Liste ändert.
 
 ## Neue Fassung übernehmen
 
@@ -22,8 +24,8 @@ Jeder Aufbau hat eine feste Adresse wie `#/labor/schaltung/reihe`. Die Kürzel (
 ## Was angepasst wird
 
 - **Startoptionen** (`src/labor/simulatoren.ts`): Deutsch, Widerstand als Rechteck, Gatter nach IEC, heller Grund, Farben.
-- **Aussehen**: `schaltung/blattwerk.css`, `optik/blattwerk.css`. Deutsche Texte der Optik: `optik/de.js`.
-- **Quelltext** (`aenderungen.mjs`): Lampe als Kreis mit Kreuz, Leuchtdiode als Diode mit Pfeilen, neue Lampen für 6 V, deutsche Knöpfe, kein Werbefeld, kein Kurzlink-Dienst, kein eigener Zwischenspeicher.
+- **Aussehen**: `schaltung/blattwerk.css`, `optik/blattwerk.css`. Deutsche Texte der Optik: `optik/de.json` (ergänzt und ersetzt die des Originals). Verbindung zu Blattwerk und Farben der Optik: `optik/blattwerk.js`.
+- **Quelltext** (`aenderungen.mjs`): Lampe als Kreis mit Kreuz, Leuchtdiode als Diode mit Pfeilen, neue Lampen für 6 V, deutsche Knöpfe, kein Werbefeld, kein Kurzlink-Dienst, kein eigener Zwischenspeicher. Aus der Optik fliegt der KI-Assistent ganz heraus, denn er schickt Aufbau und Text an einen fremden Dienst.
 - **Keine fremden Server**: Die Originale laden Skripte von Dropbox, Google Analytics, jQuery, Bootstrap und Cloudflare. Der Bau nimmt sie heraus, die nötigen Bibliotheken (jQuery, Bootstrap, Knockout, lz-string, alle MIT) kommen aus `node_modules`. Zusätzlich verbietet eine Regel in der Seite jede Verbindung nach außen.
 
 ## Lizenzen einhalten

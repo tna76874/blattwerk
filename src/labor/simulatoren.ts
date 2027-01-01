@@ -37,7 +37,7 @@ const P = (x: number, y: number) => ({ type: 1, x, y, exist: true }), L = (type:
 const QUELLE = (x: number, y: number) => ({ type: 'radiant', x, y, p: .5 }), GLAS = (p: number, ...e: [number, number][]) => ({ type: 'refractor', path: e.map(([x, y]) => ({ x, y, arc: false })), notDone: false, p });
 /** Aufbauten der optischen Bank auf einer Fläche b × h. */
 export const OPTIK: Record<string, { b: number; h: number; objs: object[]; rayDensity_light?: number; mode?: string }> = {
-  'Ebener Spiegel': { b: 900, h: 420, objs: [L('mirror', 150, 340, 750, 340), L('laser', 250, 120, 450, 340), L('protractor', 450, 340, 450, 140)] },
+  'Ebener Spiegel': { b: 900, h: 560, objs: [L('mirror', 150, 340, 750, 340), L('laser', 250, 120, 450, 340), L('protractor', 450, 340, 450, 140)] },
   'Von Luft in Glas': { b: 900, h: 460, objs: [L('halfplane', 100, 230, 800, 230, { p: 1.5 }), L('laser', 270, 50, 450, 230), L('protractor', 450, 230, 450, 60)] },
   'Von Glas in Luft': { b: 900, h: 460, objs: [L('halfplane', 100, 230, 800, 230, { p: 1.5 }), L('laser', 370, 410, 450, 230), L('protractor', 450, 230, 450, 400)] },
   'Lichtleiter': { b: 900, h: 320, objs: [GLAS(1.5, [150, 130], [150, 190], [850, 190], [850, 130]), L('laser', 60, 100, 150, 160)] },
