@@ -3,6 +3,7 @@ Ergebnis: lager/fertig/<Name>.{mp4,vtt,jpg,json}. „nach“ legt alles mit list
 „stumm“ ist wie schnell, aber ohne Ton: Jeder Satz dauert so lange, wie er ungefähr gesprochen wird. Ohne Namen kommen dabei die Videos aus vorbereitet/ dran, sonst nie."""
 import concurrent.futures, hashlib, json, os, pathlib, re, shutil, subprocess, sys
 import sprecher
+from vorschau import vorschau
 W = pathlib.Path(__file__).resolve().parent; BW = W.parents[1]; LAGER = pathlib.Path(os.environ.get("ERKLAER_LAGER", W / "lager")).resolve(); F = LAGER / "fertig"
 BIN = pathlib.Path(sys.executable).parent; ENV = {**os.environ, "PATH": f"{BIN}:{os.environ['PATH']}", "PYTHONDONTWRITEBYTECODE": "1", "ERKLAER_LAGER": str(LAGER), "OMP_NUM_THREADS": "2", "PYTHONPATH": f"{W}:{W / 'vorbereitet'}"}
 ROH = LAGER / "roh"; quelle = sprecher.quelle
@@ -27,8 +28,7 @@ def bau(n, schnell=False):
     lauf(BIN / "ffmpeg", "-y", "-loglevel", "error", "-i", m, "-af", "loudnorm=I=-16:TP=-1.5:LRA=11", "-ar", "48000", "-ac", "1", "-c:a", "aac", "-b:a", "96k", "-c:v", "libx264", "-preset", "slow", "-crf", "24", "-pix_fmt", "yuv420p", "-movflags", "+faststart", z)
     d = float(lauf(BIN / "ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", z))
     if not schnell:
-        m, t = map(float, re.search(r"(\d+):([\d.]+) -->", (F / f"{n}.vtt").read_text("utf8")).groups())      # erster Satz: Da steht der Titel
-        lauf(BIN / "ffmpeg", "-y", "-loglevel", "error", "-ss", f"{m * 60 + t + .6:.2f}", "-i", z, "-frames:v", "1", "-vf", "scale=960:-2", "-q:v", "4", F / f"{n}.jpg")      # Titelbild
+        vorschau(z, F / f"{n}.vtt", F / f"{n}.jpg")
         j.write_text(json.dumps({**angaben(n), "s": round(d), "h": h}, ensure_ascii=False), "utf8")
     return f"{n}: {int(d // 60)}:{int(d % 60):02d} min, {z.stat().st_size / 1e6:.1f} MB"
 
