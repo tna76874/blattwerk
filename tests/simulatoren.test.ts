@@ -1,6 +1,10 @@
 import { describe, expect, it } from 'vitest'; import { existsSync, readdirSync, readFileSync } from 'node:fs'; import { join } from 'node:path';
+import { FREI, LABORE, LABORWORTE } from '../src/labor/liste';
 import { AUFBAUTEN, OPTIK, SCHALTUNGEN } from '../src/labor/simulatoren';
 const O = 'public/simulatoren', lies = (f: string) => readFileSync(join(O, f), 'utf8');
+describe('Ohne Code zu finden', () => {
+  it('beide Simulatoren stehen vorn und haben Suchwörter', () => { expect(FREI.map(x => x[0])).toEqual(Object.keys(AUFBAUTEN)); for (const [n] of FREI) { expect(LABORE.some(l => l[0] === n), n).toBe(true); expect(LABORWORTE[n]).toBeTruthy(); } expect(LABORWORTE.schaltung).toContain('falstad'); expect(LABORWORTE.optik).toContain('ray optics'); });
+});
 describe('Vorlagen', () => {
   it('jeder Aufbau hat genau ein Kürzel', () => { expect(Object.values(AUFBAUTEN.schaltung).sort()).toEqual(Object.keys(SCHALTUNGEN).sort()); expect(Object.values(AUFBAUTEN.optik).sort()).toEqual(Object.keys(OPTIK).sort()); });
   it('jeder Mediencode zu einem Labor findet seinen Aufbau', () => { const c = JSON.parse(readFileSync('public/medien/codes.json', 'utf8')) as Record<string, { a: string; z: string; t: string }>; for (const [k, x] of Object.entries(c)) if (x.a === 'l') { const [l, a] = x.z.split('/'); expect(AUFBAUTEN[l]?.[a], k).toBe(x.t); } });

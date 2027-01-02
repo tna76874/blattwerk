@@ -19,3 +19,7 @@ export const LABORE: [string, string, string, string, string?][] = [
   ['zeitleiste', 'Zeitleiste ordnen', 'geschichte', 'Was war zuerst?', 'ab 7'], ['dreifelder', 'Drei Felder', 'geschichte', 'Wie wird ein Dorf satt?', 'ab 8'], ['juli1914', 'Juli 1914', 'geschichte', 'Wer konnte den Krieg aufhalten?', 'ab 9'], ['reichstag', 'Mehrheiten in Weimar', 'geschichte', 'Wer konnte noch regieren?', 'ab 9'], ['inflation1923', 'Brot für Milliarden', 'geschichte', 'Was ist der Lohn nächste Woche wert?', 'ab 9'],
   ['marktpreis', 'Preis am Markt', 'wbs', 'Wer macht den Preis?', 'ab 8'], ['fischteich', 'Fischteich für alle', 'wbs', 'Wie viel ist zu viel?', 'ab 8'], ['ratenkauf', 'Handy auf Raten', 'wbs', 'Was kostet es wirklich?', 'ab 8'], ['schuelerfirma', 'Schülerfirma', 'wbs', 'Ab wann gibt es Gewinn?', 'ab 9'], ['steuertarif', 'Steuern in Stufen', 'wbs', 'Lohnt sich mehr Lohn?', 'ab 11'],
 ];
+/** Die großen Simulatoren zum freien Experimentieren: stehen auf Start, Laborübersicht und Physikseite vorn. */
+export const FREI: [string, string, string][] = [['schaltung', 'Schaltungen bauen', 'Der Simulator von Falstad: Strom fließen sehen'], ['optik', 'Optische Bank', 'Ray Optics: Licht auf Spiegel und Linsen schicken']];
+/** Wonach man sonst noch sucht. */
+export const LABORWORTE: Record<string, string> = { schaltung: 'falstad circuitjs circuit simulator schaltplan schaltkreis stromkreis elektronik strom spannung diode led', optik: 'ray optics rayoptics simulator optik licht spiegel linse brechung strahlen lochkamera' };
