@@ -29,7 +29,7 @@ def sprich(text):
 
 
 def hausschrift(t, g, farbe): return Text(t, font=SCHRIFT, font_size=g, color=farbe, weight=BOLD)      # nur für den Schriftzug „Blattwerk“
-ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "μ": r"\mu ", "σ": r"\sigma ", "⊥": r"\perp ", "Φ": r"\Phi ", "φ": r"\varphi ", "λ": r"\lambda ", "ω": r"\omega ", "Ω": r"\Omega ", "Δ": r"\Delta ", "ε": r"\varepsilon ", "ϑ": r"\vartheta ", "∼": r"\sim ", "⊙": r"\odot ", "⊗": r"\otimes ", "∥": r"\parallel "}
+ZEICHEN = {"−": "-", "·": r"\cdot ", "≠": r"\neq ", "≤": r"\leq ", "≥": r"\geq ", "≈": r"\approx ", "→": r"\to ", "∞": r"\infty ", "±": r"\pm ", "€": r"\text{\euro}", "°": r"^{\circ}", "α": r"\alpha ", "β": r"\beta ", "γ": r"\gamma ", "π": r"\pi ", "μ": r"\mu ", "σ": r"\sigma ", "⊥": r"\perp ", "Φ": r"\Phi ", "τ": r"\tau ", "φ": r"\varphi ", "λ": r"\lambda ", "ω": r"\omega ", "Ω": r"\Omega ", "Δ": r"\Delta ", "ε": r"\varepsilon ", "ϑ": r"\vartheta ", "∼": r"\sim ", "⊙": r"\odot ", "⊗": r"\otimes ", "∥": r"\parallel "}
 def latex(t):
     t = re.sub(r"\|[-−](?=[\d\\a-z])", "|{-}", t)      # Punkte wie P(3|−4): kein Abstand vor dem Minus
     """LaTeX -> Vektorpfade, ein Teil je Zeichen in Lesereihenfolge. Weg: pdflatex, pdftocairo. Jeder Satz wird nur einmal gesetzt."""
