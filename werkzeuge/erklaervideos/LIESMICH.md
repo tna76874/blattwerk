@@ -42,3 +42,7 @@ Erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen. Da
 - Manim Community: MIT. Qwen3-TTS: Apache 2.0. Beide sind nur Werkzeug, nicht Teil der Website.
 - Stimme: nachgebildet nach zwei Aufnahmen aus Thorsten-Voice (TV-44kHz-Full, 2022.10 Neutral, CC0). Andere Stimme für alle Videos: `stimme.py` in `blattwerk-inhalt/sprache`. Nie die Stimme einer Person nachbilden, die das nicht ausdrücklich erlaubt hat. Jede Seite mit Video sagt, dass ein Computer spricht, und der Vorspann nennt unten links Modell, Vorlage und Lizenzen (`nachweis` in `stimmen.json`).
 - Schrift Atkinson Hyperlegible: SIL OFL.
+
+## Physikvideos
+
+Bausteine und Farben stehen in `physik.py`. `groessen(F=KRAFT, v=GRUEN)` legt je Video die Farbe jeder Größe fest, sie gilt in Bild, Formel und Einheit. In `$…$` gehen Einheiten hinter Zahlen (`$5 m/s$`), Hochzahlen als `²`, `³` oder `^{n}` und Kerne als `\kern{226}{88}{Ra}`. Brüche brauchen mehr Zeilenabstand (`d` ab 1,2) oder den Doppelpunkt. Das kleine Vorschaubild in Blattwerk macht `vorschau.py`.
