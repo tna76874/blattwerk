@@ -49,6 +49,7 @@ def _mathe(s, farbe=None):
         if m := re.match(r"(Δ?)(?:\\(vec|dot|hat)\{([A-Za-zΑ-ω])\}|([A-Za-zΑ-ω]))(?:_(?:\{([^{}]*)\}|(\w)))?", r):
             b, u = m[3] or m[4], m[5] or m[6] or ""; vor = b; q = lambda c: ZEICHEN.get(c, c); f = F_.get(m[1] + b + u, F_.get(b + u, F_.get(b)))
             L += setze((q("Δ") if m[1] else "") + (f"\\{m[2]}{{{q(b)}}}" if m[2] else q(b)) + (("_{" + ("\\mathrm{%s}" % u if len(u) > 1 and u.isalpha() else q(u)) + "}") if u else ""), m[1] + {"vec": "→", "dot": "˙", "hat": "^", None: ""}[m[2]] + b + u, f); i += len(m[0]); continue
+        if r[0] in "²³": n = "23"["²³".index(r[0])]; L += "^{" + n + "}"; Z.append((n, farbe or (Z[-1][1] if Z and Z[-1][0].isalpha() else None))); i += 1; continue
         c = r[0]; L += {"-": "-", "[": "[", "%": r"\%"}.get(c, ZEICHEN.get(c, c)); Z += [("−" if c == "-" else c, farbe)] * (2 if c == "≠" else 1); i += 1
     return L, Z
 def ph(t, g=38, farbe=DUNKEL, fett=False):
