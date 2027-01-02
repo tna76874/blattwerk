@@ -7,8 +7,8 @@ FELD, STROM, KRAFT, LAENGE, SPANNUNG = X_, M_, Y_, C_, ZWEI      # Ursache rot, 
 F_ = {}; ZEICHEN["η"] = r"\eta "; ZEICHEN["ρ"] = r"\varrho "
 def groessen(**k): F_.clear(); F_.update(k)
 # Einheit -> Größen, die so gemessen werden. Die erste, die im Video eine Farbe hat, gilt.
-EINHEIT = {"T mT μT nT": "B", "A mA": "I", "V mV kV": "U", "N mN cN kN nN": "F", "m cm mm km nm μm": "s d l r h b x λ a", "m/s km/s km/h": "v c", "s ms μs min h": "t T", "Hz kHz MHz GHz": "f", "Vs mVs": "Φ", "J mJ kJ eV keV kWh": "E W", "kg g": "m", "C nC μC mC fC": "q Q e",
-           "Ω kΩ": "R", "F μF nF mF": "C", "H mH": "L", "°": "α φ β", "m² cm² mm²": "A", "N/A mN/A": "k", "N/m N/cm": "D", "m/s² N/kg": "a g", "V/m kV/m": "E", "W kW mW MW GW": "P", "K °C": "T ϑ", "V/s T/s mT/s": "k", "Vs/Am": "μ", "J/K": "", "kg/m": "", "g/cm³ kg/m³": "ρ", "1/s": "f ω", "eVs Js": "h"}
+EINHEIT = {"T mT μT nT": "B", "A mA": "I", "V mV kV": "U", "N mN cN kN nN": "F", "m cm mm km nm μm": "s d l r h b x λ a", "m/s km/s km/h": "v c", "s ms μs min h": "t T", "Hz kHz MHz GHz": "f", "Vs mVs": "Φ", "J mJ kJ eV keV kWh": "E W", "kg g mg": "m", "C nC μC mC fC": "q Q e",
+           "Ω kΩ": "R", "F μF nF mF": "C", "H mH": "L", "°": "α φ β", "m² cm² mm²": "A", "N/A mN/A": "k", "N/m N/cm": "D", "m/s² N/kg": "a g", "V/m kV/m": "E", "W kW mW MW GW": "P", "K °C": "T ϑ", "V/s T/s mT/s": "k", "Vs/Am": "μ", "J/K": "", "kg/m": "", "g/cm³ kg/m³": "ρ", "mSv μSv": "H", "Bq kBq MBq": "A", "1/s": "f ω", "eVs Js": "h"}
 _E = {e: g.split() for k, g in EINHEIT.items() for e in k.split()}; _U = "|".join(sorted(map(re.escape, _E), key=len, reverse=True))
 def _einheit(u):
     if u == "°": return r"{}^{\circ}", "°"
@@ -39,7 +39,8 @@ def _mathe(s, farbe=None):
             a, j = _klammer(s, i + len(m[0])); b, j = _klammer(s, j); la, za = _mathe(a, farbe); lb, zb = _mathe(b, farbe); L += f"\\{m[1]}{{{la}}}{{{lb}}}"; Z += za + [("/", farbe)] + zb; i = j; continue
         if r.startswith(r"\sqrt"): a, j = _klammer(s, i + 5); la, za = _mathe(a, farbe); L += r"\sqrt{" + la + "}"; Z += [("√", farbe), ("/", farbe)] + za; i = j; continue
         if r.startswith("^{"): a, j = _klammer(s, i + 1); la, za = _mathe(a, farbe or (Z[-1][1] if Z and Z[-1][0] != ")" else None)); L += "^{" + la + "}"; Z += za; i = j; continue
-        if m := re.match(r"'([^']+)'", r): L += r"\mathrm{" + m[1].replace("Ω", r"\Omega ") + "}"; Z += [(c, farbe) for c in m[1]]; i += len(m[0]); continue      # 'N': aufrecht
+        if m := re.match(r"\\kern\{(\d+)\}\{(\d+)\}\{(\w+)\}", r): L += r"{}^{%s}_{%s}\mathrm{%s}" % (m[1], r"\phantom{0}" * (len(m[1]) - len(m[2])) + m[2], m[3]); Z += [(c, F_.get("A")) for c in m[1]] + [(c, F_.get("Z")) for c in m[2]] + [(c, farbe) for c in m[3]]; i += len(m[0]); continue      # \kern{226}{88}{Ra}
+        if m := re.match(r"'([^']+)'(?:_(\w))?", r): L += r"\mathrm{" + m[1].replace("Ω", r"\Omega ") + "}" + (f"_{{{m[2]}}}" if m[2] else ""); Z += [(c, farbe) for c in m[1] + (m[2] or "")]; i += len(m[0]); continue      # 'N': aufrecht, 'CO'_2
         if m := re.match(r"\\(sin|cos|tan|ln|log)", r): L += m[0] + " "; Z += [(c, farbe) for c in m[1]]; i += len(m[0]); continue
         if m := re.match(r"(\d[\d,]*)(\s*·\s*10\^\{(-?\d+)\})?(?:\s*(" + _U + r")(?![A-Za-zΑ-ω]))?", r):
             f = (F_[vor] if vor in _E[m[4]] and vor in F_ else next((F_[g] for g in _E[m[4]] if g in F_), None)) if m[4] else None;      # „λ = 4 cm“: Farbe von λ, auch wenn cm sonst zu s gehört
