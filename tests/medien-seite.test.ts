@@ -11,7 +11,7 @@ const thema = Object.values(C).find(x => x.a === 's' && x.z === 'geografie/9-1.4
 
 describe('Medien', () => {
   it('Erklärvideos: ohne eigenen Server geht erst beim Abspielen eine Anfrage an GitHub', async () => {
-    const el = await zeige(medienSeite('')), karten = el.querySelectorAll('.erklaervideo'); expect(karten.length).toBeGreaterThan(0); expect(el.querySelector('.erklaervideo video[poster]')).toBeNull(); expect(karten[0].textContent).toContain('IP-Adresse'); expect(aussen).toEqual([]);
+    const el = await zeige(medienSeite('')), karten = el.querySelectorAll('.erklaervideo'); expect(karten.length).toBeGreaterThan(0); expect(el.querySelector('.erklaervideo video')).toBeNull(); expect(karten[0].textContent).not.toContain('IP-Adresse'); const zeile = karten[0].querySelector<HTMLButtonElement>('.vzeile')!; expect(zeile.getAttribute('aria-expanded')).toBe('false'); zeile.click(); expect(zeile.getAttribute('aria-expanded')).toBe('true'); expect(karten[0].textContent).toContain('IP-Adresse'); expect(aussen).toEqual([]);
     antwort = () => new Response('', { status: 404 }); knopf(karten[0], 'Video abspielen').click(); await ruhe(); expect(aussen.map(x => x[0])).toEqual([expect.stringMatching(/^https:\/\/raw\.githubusercontent\.com\/.*\/liste\.json$/)]); expect(aussen[0][1]).toMatchObject({ credentials: 'omit', referrerPolicy: 'no-referrer' }); expect(karten[0].textContent).toContain('Noch einmal versuchen');
   });
   it('fragt ohne Zustimmung nirgends an und fragt je Seite nur einmal', async () => {
