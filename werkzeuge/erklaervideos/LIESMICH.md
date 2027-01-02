@@ -46,3 +46,5 @@ Erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen. Da
 ## Physikvideos
 
 Bausteine und Farben stehen in `physik.py`. `groessen(F=KRAFT, v=GRUEN)` legt je Video die Farbe jeder Größe fest, sie gilt in Bild, Formel und Einheit. In `$…$` gehen Einheiten hinter Zahlen (`$5 m/s$`), Hochzahlen als `²`, `³` oder `^{n}` und Kerne als `\kern{226}{88}{Ra}`. Brüche brauchen mehr Zeilenabstand (`d` ab 1,2) oder den Doppelpunkt. Das kleine Vorschaubild in Blattwerk macht `vorschau.py`.
+
+Zu einer neuen Lektion gehört eine Zeile in `src/medien/vorwissen.ts`: welche früheren Videos man dafür braucht („Kannst du das noch?“).

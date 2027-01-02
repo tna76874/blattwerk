@@ -1,0 +1,8 @@
+import { describe, expect, it } from 'vitest'; import { existsSync, readdirSync, readFileSync } from 'node:fs'; import { liesNummer } from '../src/faecher'; import { VORWISSEN } from '../src/medien/vorwissen';
+const da = (n: string) => { const o = liesNummer(n); return !!o && existsSync(`katalog/${o.fach}/${o.klasse}/${o.nr}.md`); }, rang = (n: string) => { const o = liesNummer(n)!, [a, b] = o.nr.split('.').map(Number); return (o.klasse[0] === 'J' ? 11 + Number(o.klasse[1]) : Number(o.klasse)) * 10000 + a * 100 + b; };
+const O = 'werkzeuge/erklaervideos', filme = new Set([O, O + '/vorbereitet'].flatMap(d => readdirSync(d).filter(f => /^[a-z]+\d*_\d+_\d+\w*\.py$/.test(f)).map(f => readFileSync(`${d}/${f}`, 'utf8').match(/nummer, titel = "(.*?)"/)![1])));
+describe('Kannst du das noch?', () => {
+  it('nennt nur Lektionen, die es gibt, mit Video, höchstens drei und keine doppelt', () => { expect(VORWISSEN.size).toBeGreaterThan(200); for (const [n, v] of VORWISSEN) { expect(da(n), n).toBe(true); expect(v.length, n).toBeLessThanOrEqual(3); expect(new Set(v).size, n).toBe(v.length); for (const x of v) { expect(da(x), `${n}: ${x}`).toBe(true); expect(filme.has(x), `${n}: kein Video zu ${x}`).toBe(true); } } });
+  it('Vorwissen kommt immer vor der Lektion', () => { for (const [n, v] of VORWISSEN) for (const x of v) expect(liesNummer(x)!.fach === liesNummer(n)!.fach ? rang(x) < rang(n) : Math.floor(rang(x) / 10000) <= Math.floor(rang(n) / 10000), `${n}: ${x}`).toBe(true); });
+  it('jede Zeile steht nur einmal da', () => { const t = readFileSync('src/medien/vorwissen.ts', 'utf8').match(/^[A-Z]+\w*-\d+\.\d+(?=: )/gm)!; expect(new Set(t).size).toBe(t.length); });
+});
