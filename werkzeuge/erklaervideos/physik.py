@@ -2,6 +2,7 @@
 den Rest macht ph(): „0,2 T“ bekommt die Farbe von B, weil T die Einheit von B ist. Dazu Magnete, Feldlinien, Leiter, Ladungen, die Hand der Drei-Finger-Regel, Messdiagramme."""
 from bausteine import *
 from rahmen import _fertig
+from hand_form import drei_finger, faust as faust_form
 FELD, STROM, KRAFT, LAENGE, SPANNUNG = X_, M_, Y_, C_, ZWEI      # Ursache rot, Feld blau, Wirkung violett, Längen und Flächen ocker, Spannung petrol
 F_ = {}
 def groessen(**k): F_.clear(); F_.update(k)
@@ -118,18 +119,30 @@ def feldlinien(pole, winkel, rand=(-7, -3.9, 7, 3.9), r0=.12, w=4, von=0):
             if not (rand[0] < X[0] < rand[2] and rand[1] < X[1] < rand[3]) or any(s * z < 0 and np.hypot(X[0] - x, X[1] - y) < .1 for x, y, s in pole): break
         k = VMobject(color=FELD, stroke_width=w).set_points_as_corners([pt(*q) for q in (Q[::3] + [Q[-1]])[::z]]); G.add(VGroup(k, spitze(k)))
     return G
-def spule(P, b=4, h=1.5, n=8, oben_hinein=False, r=.17):
-    """Spule im Längsschnitt: oben und unten die Drähte, Strom rot"""
+def spule(P, b=4, h=1.5, n=8, oben_hinein=True, r=.17):
+    """Spule im Längsschnitt: oben und unten die Drähte, physikalischer Strom (Elektronen) rot. oben hinein: Feld innen nach rechts, Nordpol rechts (linke Hand)"""
     P = pt(*P[:2]); x = [(-b / 2 + (i + .5) * b / n) for i in range(n)]; return VGroup(*[kreuz(P + pt(u, h / 2), oben_hinein, STROM, r, grund=WHITE) for u in x], *[kreuz(P + pt(u, -h / 2), not oben_hinein, STROM, r, grund=WHITE) for u in x]).set_z_index(2)
-def hand(P, namen=("I", "B", "F"), farben=(STROM, FELD, KRAFT), links=False, e=1.0, g=34):
-    """Drei-Finger-Regel: Daumen nach oben, Zeigefinger zur Seite, Mittelfinger auf den Betrachter zu (schräg gezeichnet). Rechte Hand: Zeigefinger nach links. Teile: Hand, Daumen, Zeigefinger, Mittelfinger"""
-    P = pt(*P[:2]); s = 1 if links else -1; R = [pt(0, 1), pt(s, 0), pt(s * .62, -.72)]; L = (.95, 1.15, .95); a = (pt(-s * .05, .3), pt(s * .3, .2), pt(s * .22, -.15))
-    def finger(i, w=.3):
-        A, B = P + a[i] * e, P + a[i] * e + R[i] * L[i] * e; return VGroup(Line(A, B, color=DUNKEL, stroke_width=100 * w * e), Dot(B, w * e / 2, color=DUNKEL), Line(A, B, color="#f3d9c2", stroke_width=100 * w * e - 9), Dot(B, w * e / 2 - .045, color="#f3d9c2"))
-    H = VGroup(RoundedRectangle(width=.95 * e, height=1.05 * e, corner_radius=.28 * e, color=DUNKEL, stroke_width=4.5, fill_color="#f3d9c2", fill_opacity=1).move_to(P + pt(-s * .2, -.1) * e)); T = [H]
-    for i in range(3):
-        u = einheit(R[i]); B = P + a[i] * e + R[i] * L[i] * e + u * .2 * e; v = pfeil(B, B + u * .75 * e, farben[i], 8); T.append(VGroup(finger(i), v, ph(f"${namen[i]}$", g, farben[i]).next_to(v.get_end(), (RIGHT, UP, RIGHT if links else LEFT)[i], buff=.14)))
-    return VGroup(T[0], T[1], T[2], T[3])
+HAUT, AERMEL = "#f3d3b8", "#8fa9c4"
+def _form(T, P, e, w=4.5):
+    """Umrisse aus hand_form.py zeichnen"""
+    G = VGroup()
+    for a, q in T:
+        m = VMobject(color=GRAU_ if a == "l" else DUNKEL, stroke_width=w * {"l": .5, "n": .5}.get(a, 1)); m.set_points_as_corners([P + pt(x, y) * e for x, y in (q if a in "lo" else [*q, q[0]])])
+        if a != "l": m.set_fill({"n": "#fdf1e8", "s": AERMEL}.get(a, HAUT), 1)
+        G.add(m)
+    return G
+GRAU_ = "#5b5148"
+def hand(P, namen=("I", "B", "F"), farben=(STROM, FELD, KRAFT), e=.72, g=36):
+    """Drei-Finger-Regel, immer die linke Hand (physikalische Stromrichtung, Elektronen von − nach +): Daumen oben, Zeigefinger rechts, Mittelfinger auf den Betrachter zu. Teile: Hand, Daumenpfeil, Zeigefingerpfeil, Mittelfingerpfeil"""
+    P = pt(*P[:2]); G = VGroup(_form(drei_finger(), P, e))
+    for (x, y), d, n, f, wo in zip(((-.45, 2.62), (3.07, .52), (1.92, -1.4)), ((0, 1), (1, 0), (.69, -.73)), namen, farben, (RIGHT, UP, RIGHT)):
+        A = P + pt(x, y) * e; v = pfeil(A, A + pt(*d) * .85, f, 9, .28); G.add(VGroup(v, ph(f"${n}$", g, f).next_to(v.get_end(), wo, buff=.16)))
+    return G
+def faust(P, namen=("I", "B"), e=.72, g=36, pole=True):
+    """Linke Faust um einen senkrechten Draht: Daumen in Richtung der Elektronen, Finger in Feldrichtung (vorn nach links). Teile: Draht, Hand, Strompfeil, Feldring"""
+    P = pt(*P[:2]); h, v = faust_form(); q = lambda x, y: P + pt(x, y) * e; dr = Rectangle(width=.34 * e, height=6.2 * e, color=DUNKEL, stroke_width=3, fill_color="#c98a55", fill_opacity=1).move_to(q(0, .3)); vz = [text(t, 38, DUNKEL, True).next_to(q(0, y), LEFT, buff=.22) for t, y in (("$-$", -2.6), ("$+$", 3.15))] if pole else []
+    ip = pfeil(q(-.45, 1.35), q(-.45, 2.75), STROM, 9, .28); rh = Arc(1, 0, PI, color=FELD, stroke_width=5).stretch(1.15 * e, 0).stretch(.34 * e, 1); rv = Arc(1, 0, -PI, color=FELD, stroke_width=7).stretch(1.15 * e, 0).stretch(.34 * e, 1); m = q(0, -1.62); rh.shift(m - pt(0, 0)); rv.shift(m - pt(0, 0))
+    rh.move_to(m + UP * .17 * e); rv.move_to(m + DOWN * .17 * e); return VGroup(VGroup(rh, dr, *vz), VGroup(_form(h, P, e), dr.copy(), _form(v, P, e)), VGroup(ip, ph(f"${namen[0]}$", g, STROM).next_to(ip, LEFT, buff=.14)), VGroup(rv, spitze(rv, .62, FELD, .17), ph(f"${namen[1]}$", g, FELD).next_to(rv, RIGHT, buff=.2)))
 def welle(x0, x1, y, A, n, phi=0, farbe=FELD, w=6, N=160): return VMobject(color=farbe, stroke_width=w).set_points_smoothly([pt(x0 + (x1 - x0) * t, y + A * np.sin(TAU * n * t + phi)) for t in np.linspace(0, 1, N)])
 def feder(A, B, n=9, r=.2, farbe=DUNKEL, w=5):
     """Schraubenfeder als Zickzack von A nach B"""

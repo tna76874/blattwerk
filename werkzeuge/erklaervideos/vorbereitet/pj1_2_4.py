@@ -16,7 +16,7 @@ class PJ1_2_4(Physik):
         self.sag("Am selben Ort addieren sich beide Felder wie Kräfte, mit einem Parallelogramm. Das nennt man Superposition.", [h1, h2, w[2]], GrowArrow(rs))
         self.sag("Die Nadel dreht sich in die Richtung des Gesamtfelds. Der Kompass zeigt falsch.", [Rotate(nd, -np.arctan(.75), about_point=O), FadeIn(w[3])])
         self.teil("Wie stark ist das Feld des Kabels?")
-        dr = kreuz((-4.4, -.3), False, STROM, .24, 5); kr = VGroup(*[VGroup(c := Circle(r, color=ZWEI, stroke_width=4).move_to(pt(-4.4, -.3)), spitze(c, .12, ZWEI)) for r in (.8, 1.7)]); ab = vektor((-4.4, -.3), (1.2, -1.2), None, LAENGE); rn = ph("$r$", 36).move_to(pt(-3.35, -.85))
+        dr = kreuz((-4.4, -.3), True, STROM, .24, 5); kr = VGroup(*[VGroup(c := Circle(r, color=ZWEI, stroke_width=4).move_to(pt(-4.4, -.3)), spitze(c, .12, ZWEI)) for r in (.8, 1.7)]); ab = vektor((-4.4, -.3), (1.2, -1.2), None, LAENGE); rn = ph("$r$", 36).move_to(pt(-3.35, -.85))
         w = pz("$B_K = \\dfrac{μ_0 · I}{2π · r}$", "$μ_0 = 1,257 · 10^{-6} Vs/Am$", "$I = 3 A$,  $r = 4 cm$:", "$B_K = \\dfrac{1,257 · 10^{-6} Vs/Am · 3 A}{2π · 0,04 m} ≈ <BK|15 μT>$", x=-1.9, y=2, d=1.2)
         self.sag("Für ein langes gerades Kabel steht die Formel in der Merkhilfe oder im Material. r ist der Abstand vom Kabel.", [dr, kr], [ab, rn, w[0]], unter="Für ein langes gerades Kabel steht die Formel in der Merkhilfe oder im Material. r ist der Abstand vom Kabel.")
         self.sag("My null ist die magnetische Feldkonstante.", w[1], unter="μ₀ ist die magnetische Feldkonstante.")

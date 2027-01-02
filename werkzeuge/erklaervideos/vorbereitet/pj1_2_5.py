@@ -10,7 +10,7 @@ class PJ1_2_5(Physik):
         groessen(B=FELD, I=STROM, F=KRAFT, b=LAENGE, s=LAENGE, k=ZWEI)
         self.teil("Der Versuch")
         fe = feldraum(-6.1, -2.2, -2.1, -.4, 6, 2, name="B").set_z_index(-1); ra = VGroup(Rectangle(width=2.2, height=2.5, color=DUNKEL, stroke_width=8).move_to(pt(-4.1, -.05))); wa = VGroup(Rectangle(width=1.8, height=.7, color=DUNKEL, stroke_width=4, fill_color=WHITE, fill_opacity=1).move_to(pt(-4.1, 2.35)), text("Kraftmesser", 22).move_to(pt(-4.1, 2.35)), Line(pt(-4.1, 2), pt(-4.1, 1.2), color=DUNKEL, stroke_width=4))
-        ip = pfeil((-3.5, -1.3), (-4.7, -1.3), STROM, 8); il = ph("$I$", 34).move_to(pt(-4.1, -1)); fp = vektor((-4.1, -1.35), (0, -1.35), "F", KRAFT, RIGHT); bm = masse((-5.2, -2.25), (-3, -2.25), "$b$", DOWN, LAENGE, 32, .1)
+        ip = pfeil((-4.7, -1.3), (-3.5, -1.3), STROM, 8); il = ph("$I$", 34).move_to(pt(-4.1, -1)); fp = vektor((-4.1, -1.35), (0, -1.35), "F", KRAFT, RIGHT); bm = masse((-5.2, -2.25), (-3, -2.25), "$b$", DOWN, LAENGE, 32, .1)
         w = pz("Rähmchen mit $n$ Windungen", "Nur die untere Kante zählt:", "Die Kräfte auf die Seiten heben sich auf.", "Länge im Feld:  $s = n · b$", "$F = B · I · n · b$", x=-1.2, y=1.9, d=.95, g=36)
         self.sag("Ein Drahträhmchen hängt an einem Kraftmesser. Seine untere Kante steckt in einem Magnetfeld.", [wa, ra, w[0]], fe)
         self.sag("Fließt Strom, zieht eine Kraft die untere Kante nach unten. Die Kräfte auf die beiden Seiten heben sich auf.", [ip, il, w[1]], [fp[0], fp[1], w[2]])

@@ -30,7 +30,7 @@ class PJ2_3_3(Physik):
         self.sag("Elektronen treffen einzeln auf wie Kugeln und bilden doch Streifen wie Wellen.", [Z[1][3], Z[2][3]])
         self.sag("Solche Objekte nennt man Quantenobjekte. Auch Licht verhält sich so.", w[0], w[1])
         self.teil("Was lässt sich vorhersagen?")
-        D = Diagramm((-2.4, 2.4, 1.2), (0, 1, 1), ("Ort", "$P$"), (-6.1, -1.4), 4.8, 3, gitter=False, zahlen=(False, False)); kv = D.kurve(dicht, farbe=Y_, n=240)
+        D = Diagramm((-2.4, 2.4, 1.2), (0, 1, 1), ("Ort", "$P$"), (-6.1, -1.4), 4.8, 3, gitter=False, zahlen=(False, False)); D[-2].next_to(D.p(2.4, 0), DOWN, buff=.15); kv = D.kurve(dicht, farbe=Y_, n=240)
         w = pz("einzelner Treffer:  nicht vorhersagbar", "Wahrscheinlichkeit $P$:  genau bekannt", "Maximum:  viele Treffer", "Minimum:  fast keine", "viele Treffer zeigen die Kurve", x=-.6, y=1.9, d=.92, g=36)
         self.sag("Wo das nächste Elektron landet, kann niemand vorhersagen. Das liegt nicht an schlechten Geräten.", w[0])
         self.sag("Genau bekannt ist aber die Wahrscheinlichkeit für jeden Ort.", [D, kv, w[1]])

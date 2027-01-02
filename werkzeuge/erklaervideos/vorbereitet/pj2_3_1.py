@@ -34,7 +34,7 @@ class PJ2_3_1(Physik):
         self.sag("Davon kostet der Austritt vier Komma drei Elektronenvolt. Es bleiben null Komma sieben Elektronenvolt.", w[2], unter="Davon kostet der Austritt 4,3 eV. Es bleiben 0,7 eV.")
         self.sag("Ein rotes Photon hat nur ein Komma neun Elektronenvolt. Das genügt bei Zink nie.", w[3], unter="Ein rotes Photon hat nur 1,9 eV. Das genügt bei Zink nie.")
         self.teil("Die Einstein-Gerade")
-        D = Diagramm((0, 12, 2), (-3, 3, 1), ("$f$ in $<f|10^{14} \\,'Hz'>$", "$<Ekin|E_{kin}>$ in $<#17324d|'eV'>$"), (-6, -2.3), 5, 4.5); g1 = D.gerade(.414, -1.9, STROM, 4.59, 11.6); g2 = D.gerade(.414, -1.9, STROM, 0, 4.59, True); g0 = Dot(D.p(4.59, 0), .11, color=ZWEI); ga = Dot(D.p(0, -1.9), .11, color=LAENGE)
+        D = Diagramm((0, 12, 2), (-3, 3, 1), ("$f$ in $<f|10^{14} \\,'Hz'>$", "$<Ekin|E_{kin}>$ in $<#17324d|'eV'>$"), (-6, -2.3), 5, 4.5); g1 = D.gerade(.414, -2.1, STROM, 5.07, 11.6); g2 = D.gerade(.414, -2.1, STROM, 0, 5.07, True); g0 = Dot(D.p(5.07, 0), .11, color=ZWEI); ga = Dot(D.p(0, -2.1), .11, color=LAENGE)
         w = pz("Metall Caesium", "Steigung:  $h$, für alle Metalle gleich", "Nullstelle:  Grenzfrequenz $f_G$", "Achsenabschnitt:  $-E_A$", x=.1, y=1.6, d=1, g=36)
         self.sag("Misst man die größte Energie bei vielen Frequenzen, liegen die Werte auf einer Geraden.", [D, Create(g1), FadeIn(w[0])])
         self.sag("Ihre Steigung ist die Planck-Konstante. Sie ist bei jedem Metall gleich.", w[1])
