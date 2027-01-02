@@ -21,7 +21,7 @@ Erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen. Da
 ## Neues Video
 
 1. Datei in `vorbereitet/` schreiben, Name wie die Lektion (`m7_2_1.py`, Klasse `M7_2_1`). `pruefe.py` aufrufen, dann `bauen.py stumm` und ansehen (`lager/fertig/<Name>_stumm.mp4`).
-2. `sprecher.py` schreibt die Sprechaufträge, auch für `vorbereitet/`. Gesprochen wird auf einem schnellen Rechner mit dem Repo `blattwerk-vertonung` (Ablauf in dessen `LIESMICH.md`), einzelne Sätze auch hier mit `sprechen.py` im Inhalte-Repo.
+2. Gleich danach `python3 hier/auftraege.py` in `blattwerk-vertonung` und dort committen, damit der schnelle Rechner die neuen Sätze beim nächsten `./start.sh` mitnimmt. Das ruft `sprecher.py` auf, der die Sprechaufträge schreibt, auch für `vorbereitet/`. Gesprochen wird auf einem schnellen Rechner mit dem Repo `blattwerk-vertonung` (Ablauf in dessen `LIESMICH.md`), einzelne Sätze auch hier mit `sprechen.py` im Inhalte-Repo.
 3. Sind alle Sätze gesprochen, erledigt `blattwerk-vertonung/hier/einsortieren.py videos` diesen Schritt für alle fertigen Videos. Von Hand: Datei aus `vorbereitet/` hierher verschieben. Titel in `blattwerk-inhalt/medien/erklaervideos.json` eintragen, dort in `werkzeuge/medien` `codes.py vergeben` und `auswahl.py` aufrufen. Der Code steht in der Datei schon so, wie `codes.py` ihn berechnet. Der Test `tests/erklaervideos.test.ts` prüft, ob alles zusammenpasst.
 4. Mit `bauen.py schnell` ansehen und anhören, dann `material.sh videos`. Quellen und Töne committen. Die Medienseite, die Lektion und der Code finden das Video von selbst.
 
@@ -42,6 +42,7 @@ Erst mit „schnell“ fertig machen und dann einmal in voller Größe bauen. Da
 - Manim Community: MIT. Qwen3-TTS: Apache 2.0. Beide sind nur Werkzeug, nicht Teil der Website.
 - Stimme: nachgebildet nach zwei Aufnahmen aus Thorsten-Voice (TV-44kHz-Full, 2022.10 Neutral, CC0). Andere Stimme für alle Videos: `stimme.py` in `blattwerk-inhalt/sprache`. Nie die Stimme einer Person nachbilden, die das nicht ausdrücklich erlaubt hat. Jede Seite mit Video sagt, dass ein Computer spricht, und der Vorspann nennt unten links Modell, Vorlage und Lizenzen (`nachweis` in `stimmen.json`).
 - Schrift Atkinson Hyperlegible: SIL OFL.
+- Die Videos selbst: CC BY-NC-SA 4.0. Die Zeichen dafür stehen das ganze Video über klein unten links (`lizenzzeichen` in `rahmen.py`, kommt von selbst). Diese Ecke bleibt frei, `pruefe.py` meldet, was darauf liegt.
 
 ## Physikvideos
 

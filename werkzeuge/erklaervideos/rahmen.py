@@ -148,11 +148,21 @@ def untereinander(*z, abstand=.78, oben=3.1, mitte=0.0, g=46):
 def umformung(t, neben, x=4.0): return text("$|\\;" + re.sub(r"^([−·:+]) ?", lambda m: "{%s}\\," % m[1], t) + "$", 40, GRAU).move_to([x, neben[0].get_center()[1], 0], aligned_edge=LEFT).match_y(neben)
 
 
+def lizenzzeichen(h=.25, farbe=GRAU):
+    """CC BY-NC-SA 4.0 als kleine Zeichen: Creative Commons, Name nennen, nicht kommerziell (Euro), gleiche Bedingungen"""
+    def kreis(*m): return VGroup(Circle(1, color=farbe, stroke_width=2.2), *m)
+    st = dict(color=farbe, stroke_width=2.6); c = lambda x: Arc(.3, PI * .28, PI * 1.44, arc_center=[x, 0, 0], **st); voll = dict(fill_color=farbe, fill_opacity=1, stroke_width=0)
+    cc = kreis(c(-.34), c(.4)); by = kreis(Circle(.17, **voll).move_to(UP * .56), RoundedRectangle(width=.62, height=.56, corner_radius=.1, **voll).move_to(UP * .04), Rectangle(width=.34, height=.62, **voll).move_to(DOWN * .4))
+    nc = kreis(Arc(.5, PI * .28, PI * 1.44, arc_center=[.12, 0, 0], **st), Line([-.62, .15, 0], [.2, .15, 0], **st), Line([-.62, -.15, 0], [.2, -.15, 0], **st), Line([-.71, .71, 0], [.71, -.71, 0], **st))
+    sa = kreis(Arc(.5, PI * .9, -PI * 1.6, **st), Polygon([-.76, .2, 0], [-.2, .2, 0], [-.48, -.16, 0], **voll))
+    z = VGroup(cc, by, nc, sa).arrange(RIGHT, buff=.28).scale_to_fit_height(h); return VGroup(z, text("CC BY-NC-SA 4.0", 13.5, farbe).next_to(z, RIGHT, buff=.12)).to_corner(DL, buff=.16).set_z_index(9)
+
+
 class Erklaervideo(Scene):
     """nummer: Lektion, titel, kurz: was man danach kann, code: Mediencode aus blattwerk-inhalt/medien/codes.json"""
     nummer = titel = kurz = code = ""
     def construct(self):
-        rolle(); self.spur = []; self.vorspann(); self.inhalt(); self.abspann(); self.untertitel()
+        rolle(); self.spur = []; self.lizenz = lizenzzeichen(); self.add(self.lizenz); self.vorspann(); self.inhalt(); self.abspann(); self.untertitel()
     # ------------------------------------------------ Sprecher
     def sag(self, satz, *anim, unter=None, pause=.35, takt=.5):
         """satz: so, wie er gesprochen wird („drei x“). unter: abweichender Untertitel („3x“). takt: so lange dauert jede Animation mindestens, auch über den Satz hinaus."""
@@ -178,7 +188,7 @@ class Erklaervideo(Scene):
         m = VGroup(*hausschrift("Blatt", 72, DUNKEL), *hausschrift("werk", 72, GRUEN)); a, b = VGroup(*m[:5]), VGroup(*m[5:]); b.next_to(a, RIGHT, buff=.05, aligned_edge=DOWN); return VGroup(a, b).scale_to_fit_height(h)
     def vorspann(self):
         """Ohne Sprecher: Das Blatt landet, sein Stift schreibt „Blattwerk“ auf Heftlinien, unterstreicht „erklärt“ und kommt zurück in die Hand."""
-        q = text(sprecher.NACHWEIS, 13.5, GRAU).to_corner(DL, buff=.3)      # Herkunft und Lizenz der Stimme
+        q = text(sprecher.NACHWEIS, 13.5, GRAU).next_to(self.lizenz, UP, buff=.14, aligned_edge=LEFT)      # Herkunft und Lizenz der Stimme
         f = self.figur().move_to([-3.3, .1, 0]); schatten, rest = f[0].set_opacity(.14), VGroup(*f[1:]); arm = VGroup(*f[3:6]); gelenk = f[3].get_corner(DL); s = self.schriftzug(1.05).next_to(f, RIGHT, buff=.75).shift(UP * .45)
         unter = text("erklärt", 54, DUNKEL).next_to(s, DOWN, buff=.42, aligned_edge=RIGHT); ziel = rest.get_center(); grund = s[0][0].get_bottom()[1]; hoch = s[0][0].height
         linien = VGroup(*[Line([s.get_left()[0] - .3, y, 0], [s.get_right()[0] + .3, y, 0], color=BLAU, stroke_width=1.5, stroke_opacity=.35) for y in (grund + hoch, grund)])
@@ -205,12 +215,13 @@ class Erklaervideo(Scene):
         marke = VGroup(schatten, rest)
         self.play(FadeOut(VGroup(s, unter), shift=UP * .3), run_time=.3); self.play(marke.animate.scale(.3).to_corner(DR, buff=.3), FadeIn(t, shift=UP * .4), run_time=.7); self.remove(marke, schatten, rest); self.marke = marke; self.add(marke)
         self.sag(sprecher.titelsatz(self.titel), unter=self.titel, pause=.5); self.play(FadeOut(t, shift=UP * .4), FadeOut(q), run_time=.5)
+    def bleibt(self, m): return m in (self.marke, self.lizenz) or m in self.marke or m in self.lizenz      # steht das ganze Video über im Bild
     def abspann(self):
-        self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke], run_time=.6)
+        self.play(*[FadeOut(m) for m in self.mobjects if not self.bleibt(m)], run_time=.6)
         t = VGroup(text("Mehr üben in Blattwerk:", 36, GRAU), text(self.nummer, 84, BLAU, True), text("Dieses Video noch einmal: Mediencode \\textbf{" + self.code + "}", 32, GRAU)).arrange(DOWN, buff=.45)
         s = sprecher.schluss(self.nummer); self.sag(s, FadeIn(t, shift=UP * .3), unter=s.split("unter der")[0] + f"unter {self.nummer}.", pause=1)
         self.play(FadeOut(t), FadeOut(self.marke), run_time=.6)
-    def leere(self, *behalten): self.play(*[FadeOut(m) for m in self.mobjects if m is not self.marke and m not in self.marke and m not in behalten], run_time=.6)
+    def leere(self, *behalten): self.play(*[FadeOut(m) for m in self.mobjects if not self.bleibt(m) and m not in behalten], run_time=.6)
     def merke(self, kopf, *zeilen):
         """Merkkasten, Zeilen erscheinen einzeln über das Ergebnis"""
         k = text(kopf, 38, DUNKEL, True); z = VGroup(*[t if isinstance(t, Mobject) else text(t, 32) for t in zeilen]).arrange(DOWN, buff=.38, aligned_edge=LEFT); g = VGroup(k, z).arrange(DOWN, buff=.45, aligned_edge=LEFT)

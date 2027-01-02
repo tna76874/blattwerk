@@ -2894,5 +2894,21 @@
 "7XT4A":{"a":"l","z":"optik/lochkamera","t":"Lochkamera"},
 "K4W7E":{"a":"e","z":"M7-2.1","t":"Gleichungen lösen mit der Waage"},
 "RF7PN":{"a":"e","z":"M7-2.2","t":"Vom Text zur Gleichung"},
-"RT4C4":{"a":"e","z":"M7-2.3","t":"Ungleichungen: Wann dreht sich das Zeichen?"}
+"RT4C4":{"a":"e","z":"M7-2.3","t":"Ungleichungen: Wann dreht sich das Zeichen?"},
+"J4KEJ":{"a":"e","z":"M10-1.1","t":"Zehnerpotenzen"},
+"4MPE3":{"a":"e","z":"M10-1.2","t":"Potenzgesetze"},
+"W3NXA":{"a":"e","z":"M10-1.3","t":"Wurzeln als Potenzen"},
+"P4H74":{"a":"e","z":"M10-1.4","t":"Potenz- und Wurzelgleichungen"},
+"9N4EH":{"a":"e","z":"M10-2.1","t":"Prisma und Zylinder"},
+"DWT79":{"a":"e","z":"M10-2.2","t":"Pyramide und Kegel"},
+"9N7EX":{"a":"e","z":"M10-2.3","t":"Kugel und zusammengesetzte Körper"},
+"DT7KW":{"a":"e","z":"M10-3.1","t":"Potenzfunktionen und ihre Graphen"},
+"M9N9W":{"a":"e","z":"M10-3.2","t":"Exponentialfunktionen: Wachsen mit einem Faktor"},
+"7F4AT":{"a":"e","z":"M10-3.3","t":"Logarithmus: Welche Hochzahl fehlt?"},
+"HNA3F":{"a":"e","z":"M10-4.1","t":"Graphen verschieben, strecken, spiegeln"},
+"EW979":{"a":"e","z":"M10-4.2","t":"Symmetrie und Verhalten im Unendlichen"},
+"E9KKA":{"a":"e","z":"M10-4.3","t":"Nullstellen finden"},
+"J7C7T":{"a":"e","z":"M10-5.1","t":"Bogenmaß und Einheitskreis"},
+"XK44F":{"a":"e","z":"M10-5.2","t":"Sinus- und Kosinusfunktion"},
+"47J7R":{"a":"e","z":"M10-5.3","t":"Periodische Vorgänge"}
 }

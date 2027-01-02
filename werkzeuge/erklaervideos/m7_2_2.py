@@ -28,7 +28,7 @@ class M7_2_2(Erklaervideo):
         self.sag("Sechs Euro zahlt Mia auf jeden Fall.", hebe(teil(a[0], "6€"), scale_factor=1.3), flug(teil(a[0], "6")[0], t[0][0]))
         self.sag("Jede Stunde kostet vier Euro. Bei x Stunden sind das vier mal x.", hebe(teil(a[1], "4€"), scale_factor=1.3), [FadeIn(t[1]), flug(teil(a[1], "4")[0], t[2][0])], flug(x[0], t[2][1]), unter="Jede Stunde kostet 4 €. Bei x Stunden sind das 4 · x.")
         self.sag("Zusammen sind es achtzehn Euro.", hebe(teil(a[2], "18€"), scale_factor=1.3), [FadeIn(t[3]), *[flug(p, q) for p, q in zip(teil(a[2], "18"), t[4])]], unter="Zusammen sind es 18 €.")
-        b = self.streifen([(6, "6", "#ffe9ad")] + [(4, "4", WHITE)] * 3, -3.3, 7.6, -6.3); faerbe(b[0][1], C_); [faerbe(q[1], X_) for q in b[1:]]; b.add(text("$= 18$", 40, Y_, True).next_to(b, RIGHT, buff=.3))
+        b = self.streifen([(6, "6", "#ffe9ad")] + [(4, "4", WHITE)] * 3, -3.1, 7.6, -6.3); faerbe(b[0][1], C_); [faerbe(q[1], X_) for q in b[1:]]; b.add(text("$= 18$", 40, Y_, True).next_to(b, RIGHT, buff=.3))
         z1, z2 = gl("4x = 12").move_to([X, -1.3, 0], aligned_edge=LEFT), gl("x = 3").move_to([X, -2.2, 0], aligned_edge=LEFT)
         for z in (z1, z2): z.shift([t[3].get_center()[0] - z[-3 if z is z1 else -2].get_center()[0], 0, 0])
         faerbe(z1[:2], X_); T = VGroup(*[c for g in t for c in g]); T.t = "6+4x=18"

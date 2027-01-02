@@ -18,6 +18,9 @@ def pruefe(n, bilder=False):
             if m.width and (m.get_left()[0] < -7.05 or m.get_right()[0] > 7.05 or m.get_top()[1] > 3.97 or m.get_bottom()[1] < -3.97): aus.append(f"ragt hinaus nach „{satz[:50]}“: {getattr(m, 't', type(m).__name__)} x {m.get_left()[0]:.1f}…{m.get_right()[0]:.1f} y {m.get_bottom()[1]:.1f}…{m.get_top()[1]:.1f}")
         for a in T:
             if (k := getattr(self, "marke", None)) and a.get_right()[0] > k.get_left()[0] and a.get_bottom()[1] < k.get_top()[1] - .1: aus.append(f"am Maskottchen nach „{satz[:50]}“: {a.t}")
+        z = self.lizenz; eigen = {id(x) for x in z.get_family()}
+        for m in {id(x): x for q in self.mobjects for x in q.get_family()}.values():
+            if isinstance(m, VMobject) and id(m) not in eigen and len(m.points) and max(m.get_fill_opacity(), m.get_stroke_opacity()) > 0 and m.get_left()[0] < z.get_right()[0] and m.get_bottom()[1] < z.get_top()[1]: aus.append(f"auf der Lizenz nach „{satz[:50]}“: {type(m).__name__} bis y {m.get_bottom()[1]:.2f}, ab x {m.get_left()[0]:.1f}"); break
         N = [m for q in self.mobjects for m in q.get_family() if type(m).__name__ == "Netz"]
         for q in N:
             (l, u, _), (r, o, _) = q.p(q.x[0], q.y[0]), q.p(q.x[1], q.y[1]); eigen = {id(x) for x in gesetzt(q)}

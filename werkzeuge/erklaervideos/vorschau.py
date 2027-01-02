@@ -6,8 +6,8 @@ FF = pathlib.Path(sys.executable).parent / "ffmpeg"; B, H = 480, 270
 def szene(video, t):
     r = subprocess.run([FF, "-loglevel", "error", "-ss", f"{t:.2f}", "-i", video, "-frames:v", "1", "-vf", f"scale={2 * B}:{2 * H}", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"], capture_output=True, check=True); return np.frombuffer(r.stdout, np.uint8).reshape(2 * H, 2 * B, 3)
 def sauber(a):
-    """Überschrift oben und Maskottchen unten rechts verschwinden im Hintergrund, Zeilen werden dabei nicht zerschnitten"""
-    a = a.copy(); g = a[4, 4]; voll = (np.abs(a.astype(int) - g).sum(2) > 60).any(1); o = next((y for y in range(56, 160) if not voll[y:y + 3].any()), 62); a[:o] = g; a[-135:, -130:] = g; return a
+    """Überschrift oben, Lizenz unten links und Maskottchen unten rechts verschwinden im Hintergrund, Zeilen werden dabei nicht zerschnitten"""
+    a = a.copy(); g = a[4, 4]; voll = (np.abs(a.astype(int) - g).sum(2) > 60).any(1); o = next((y for y in range(56, 160) if not voll[y:y + 3].any()), 62); a[:o] = g; a[-135:, -130:] = a[-36:, :210] = g; return a
 def inhalt(a): return np.abs(a.astype(int) - a[4, 4].astype(int)).sum(2) > 60
 def vorschau(video, vtt, ziel):
     z = [int(m) * 60 + float(s) for m, s in re.findall(r"--> (?:\d+:)?(\d+):([\d.]+)", pathlib.Path(vtt).read_text("utf8"))]; z = [t for t in z[1:] if t < .6 * z[-1]] or z[-1:]
