@@ -7,7 +7,7 @@ FELD, STROM, KRAFT, LAENGE, SPANNUNG = X_, M_, Y_, C_, ZWEI      # Ursache rot, 
 F_ = {}
 def groessen(**k): F_.clear(); F_.update(k)
 # Einheit -> Größen, die so gemessen werden. Die erste, die im Video eine Farbe hat, gilt.
-EINHEIT = {"T mT μT nT": "B", "A mA": "I", "V mV kV": "U", "N mN cN kN nN": "F", "m cm mm km nm μm": "s d l r h b x λ a", "m/s km/s km/h": "v c", "s ms μs min h": "t T", "Hz kHz MHz GHz": "f", "Vs mVs": "Φ", "J mJ kJ eV keV": "E W", "kg g": "m", "C nC μC mC fC": "q Q e",
+EINHEIT = {"T mT μT nT": "B", "A mA": "I", "V mV kV": "U", "N mN cN kN nN": "F", "m cm mm km nm μm": "s d l r h b x λ a", "m/s km/s km/h": "v c", "s ms μs min h": "t T", "Hz kHz MHz GHz": "f", "Vs mVs": "Φ", "J mJ kJ eV keV kWh": "E W", "kg g": "m", "C nC μC mC fC": "q Q e",
            "Ω kΩ": "R", "F μF nF mF": "C", "H mH": "L", "°": "α φ β", "m² cm² mm²": "A", "N/A mN/A": "k", "N/m": "D", "m/s²": "a g", "V/m kV/m": "E", "W kW mW": "P", "K °C": "T ϑ", "V/s T/s mT/s": "k", "Vs/Am": "μ", "J/K": "", "kg/m": "", "1/s": "f ω", "eVs Js": "h"}
 _E = {e: g.split() for k, g in EINHEIT.items() for e in k.split()}; _U = "|".join(sorted(map(re.escape, _E), key=len, reverse=True))
 def _einheit(u):
